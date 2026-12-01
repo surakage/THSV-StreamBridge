@@ -200,12 +200,20 @@ describe('the blank placeholder video', () => {
     expect(calls.filter((call) => call.action === 'source.set')).toHaveLength(2);
   });
 
-  it('leaves the video sources alone and lets the page play every clip once SprigCast pages play H.264', async () => {
+  it('only hides the unused video sources and lets the page play every clip once SprigCast pages play H.264', async () => {
     const root = await mkdtemp(join(tmpdir(), 'clip-blank-'));
-    const { link, calls } = fakeLink({ 'sources.list': () => ({ sources: [{ id: 'v', name: 'StreamBridge Raid Clip Video', kind: 'media' }, { id: 'w', name: 'StreamBridge Clip Video', kind: 'media' }] }), 'source.get': () => ({ settings: { path: '' } }) }, ['browser.h264']);
+    const layout = { shapes: { horizontal: { items: [{ id: 'm', name: 'StreamBridge Raid Clip Video', kind: 'media', sprig: false }, { id: 's1', name: 'Raid Scout', kind: 'sprig', sprig: true, items: [{ id: 'n', name: 'StreamBridge Raid Clip Window', kind: 'window_capture', sprig: false }] }] } } };
+    const { link, calls } = fakeLink({ 'sources.list': () => ({ sources: [{ id: 'v', name: 'StreamBridge Raid Clip Video', kind: 'media' }, { id: 'w', name: 'StreamBridge Clip Video', kind: 'media' }] }), 'source.get': () => ({ settings: { path: '' } }), 'blooms.list': () => ({ blooms: [{ name: 'Ending Soon' }] }), 'layout.get': () => layout }, ['browser.h264']);
     const video = new SprigCastClipVideo({ sprigcast: async () => link, cacheClip: async () => '', cacheDirectory: root, placeholderFile: join(root, 'blank.webm'), report: () => undefined });
     await video.refresh();
-    expect(calls.map((call) => call.action)).toEqual(['sources.list']);
+    // Seen on 2026-11-27: the idle Raid Clip Video, no longer used, drew a black box over the Ending page.
+    expect(calls.filter((call) => call.action === 'item.hide').map((call) => call.fields)).toEqual([{ item: 'StreamBridge Raid Clip Video', bloom: 'Ending Soon' }, { item: 'StreamBridge Raid Clip Window', sprig: 's1' }]);
+    expect(calls.some((call) => call.action === 'source.set' || call.action === 'media.stop' || call.action === 'item.show')).toBe(false);
+    const before = calls.length;
+    await video.refresh();
+    expect(calls.slice(before).map((call) => call.action)).toEqual(['sources.list']);
+    calls.length = 0;
+    await video.refresh();
     expect(video.claims('thsv.random-clip-player', { appVideo: true, url: `/overlay/cache/${FILE}` })).toBe(false);
     expect(video.claims('thsv.raid-scout', { appVideo: true, url: `/overlay/cache/${FILE}` })).toBe(false);
     video.stop('thsv.random-clip-player');

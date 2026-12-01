@@ -49,14 +49,14 @@ async function fakeStudio(initialStatus: number): Promise<FakeStudio> {
   return studio;
 }
 
-function automation(studio: FakeStudio | undefined, overrides: { virtualCamera?: boolean; studioEnabled?: boolean; notLiveRecheckMs?: number; startWaitMs?: number; pauseLimitMs?: number } = {}) {
+function automation(studio: FakeStudio | undefined, overrides: { virtualCamera?: boolean; studioEnabled?: boolean; notLiveRecheckMs?: number; startWaitMs?: number; pauseLimitMs?: number; streaming?: boolean } = {}) {
   const onLiveState = vi.fn<(live: boolean) => Promise<void>>(async () => undefined);
   const control = new TikTokLiveStudioControl({ ports: studio === undefined ? [1] : [1, studio.port], connectTimeoutMs: 500, requestTimeoutMs: 1_000 });
   const reminder = { broadcastStarted: vi.fn(async () => undefined), broadcastStopped: vi.fn(async () => undefined), pauseFailed: vi.fn(async () => undefined), pauseResumed: vi.fn(async () => undefined) };
   const sceneRoles = () => ({ starting: 'Starting Soon', break: 'Be Right Back', ending: 'Ending' });
   const logger = { debug: vi.fn(), info: vi.fn(), warn: vi.fn(), error: vi.fn() };
   const ensureVirtualCamera = vi.fn(async () => overrides.virtualCamera ?? true);
-  return { control, reminder, logger, ensureVirtualCamera, onLiveState, make: (settingsPath: string) => new TikTokLiveAutomation({ settingsPath, control, reminder, ensureVirtualCamera, onLiveState, notLiveRecheckMs: overrides.notLiveRecheckMs ?? 300, studioEnabled: async () => overrides.studioEnabled ?? true, logger, confirmTimeoutMs: 1_500, sceneRoles, ...(overrides.startWaitMs === undefined ? {} : { startWaitMs: overrides.startWaitMs }), ...(overrides.pauseLimitMs === undefined ? {} : { pauseLimitMs: overrides.pauseLimitMs }) }) };
+  return { control, reminder, logger, ensureVirtualCamera, onLiveState, make: (settingsPath: string) => new TikTokLiveAutomation({ settingsPath, control, reminder, ensureVirtualCamera, onLiveState, notLiveRecheckMs: overrides.notLiveRecheckMs ?? 300, studioEnabled: async () => overrides.studioEnabled ?? true, logger, confirmTimeoutMs: 1_500, sceneRoles, ...(overrides.streaming === undefined ? {} : { streaming: () => overrides.streaming }), ...(overrides.startWaitMs === undefined ? {} : { startWaitMs: overrides.startWaitMs }), ...(overrides.pauseLimitMs === undefined ? {} : { pauseLimitMs: overrides.pauseLimitMs }) }) };
 }
 
 async function settingsFile(): Promise<{ path: string; cleanup: () => Promise<void> }> {
@@ -294,6 +294,41 @@ describe('TikTokLiveAutomation', () => {
       expect(studio.presses).toHaveLength(4);
       expect(await subject.status()).toMatchObject({ last: { trigger: 'obs-stopped', outcome: 'not-live' } });
       expect(h.reminder.broadcastStopped).not.toHaveBeenCalled();
+    } finally { await file.cleanup(); }
+  });
+
+  it('still pauses on Break and ends on Ending when Go LIVE was done by hand, while the streaming app streams', async () => {
+    const studio = await fakeStudio(0); const file = await settingsFile();
+    try {
+      const h = automation(studio, { streaming: true }); const subject = h.make(file.path);
+      await subject.setEnabled({ enabled: true });
+      await subject.broadcastStarted('Starting Soon');
+      studio.onPress = 'reject';
+      await subject.sceneChanged('Gameplay');
+      expect(await subject.status()).toMatchObject({ last: { trigger: 'starting-ended', outcome: 'reminder' } });
+      // The creator answers the reminder and goes LIVE in LIVE Studio by hand.
+      studio.onPress = 'toggle'; studio.status = 2;
+      await subject.sceneChanged('Be Right Back');
+      expect(studio.status).toBe(1);
+      await subject.sceneChanged('Gameplay');
+      expect(studio.status).toBe(2);
+      await subject.sceneChanged('Ending');
+      expect(studio.status).toBe(0);
+      expect(await subject.status()).toMatchObject({ last: { trigger: 'ending-scene', outcome: 'ended-live' } });
+      await subject.broadcastStopped();
+      expect(studio.presses).toHaveLength(4);
+    } finally { await file.cleanup(); }
+  });
+
+  it('leaves a hand-started TikTok LIVE alone on Ending when the streaming app is not streaming', async () => {
+    const studio = await fakeStudio(2); const file = await settingsFile();
+    try {
+      const h = automation(studio, { streaming: false }); const subject = h.make(file.path);
+      await subject.setEnabled({ enabled: true });
+      await subject.sceneChanged('Be Right Back');
+      await subject.sceneChanged('Ending');
+      expect(studio.presses).toEqual([]);
+      expect(studio.status).toBe(2);
     } finally { await file.cleanup(); }
   });
 
