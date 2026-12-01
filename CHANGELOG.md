@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- Fixed: in Critter Catch, a new critter's name showed up first, vanished, then came back with the critter. The name plate was shown while the critter's picture was still loading and was only hidden once the walk-in started. It now stays hidden until the critter has walked in, then fades in once.
+- Fixed: Critter Catch no longer flashes a critter's name before the critter. The name plate now waits until the critter has loaded and walked in.
 
 - Fixed: TikTok kept streaming after your Ending scene came on, and didn't pause on your Break scene, when Go LIVE had been done by hand. On 2026-11-27 LIVE Studio refused StreamBridge's Go LIVE when the Starting scene ended, the reminder came up and Go LIVE was pressed in LIVE Studio, and from then on StreamBridge treated TikTok as not started by it and left it alone until the stream stopped. While your streaming app is streaming, the Break and Ending scenes now follow LIVE Studio's own state, so a TikTok LIVE started by hand is paused on Break, continued after it and ended on Ending.
 
