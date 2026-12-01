@@ -2624,6 +2624,35 @@ test('Critter Catch shows the next critter after the last one was caught', async
   expect(await page.locator('#cc-plate').evaluate((element) => getComputedStyle(element).opacity)).toBe('1');
 });
 
+test('Critter Catch keeps the name plate hidden until the critter has walked in', async ({ page }) => {
+  await installAddOnOverlayTransport(page);
+  const hostHtml = await readFile('overlays/browser/addon-host.html', 'utf8');
+  await page.route('**/overlay/addons/thsv.critter-catch', async (route) => await route.fulfill({ contentType: 'text/html', body: hostHtml }));
+  // Slow art download, like a cold browser source on stream.
+  await page.route('**/overlay/addons/critters.js*', async (route) => { await new Promise((resolve) => setTimeout(resolve, 800)); await route.continue(); });
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto('/overlay/addons/thsv.critter-catch');
+  const opacities: string[] = [];
+  await page.exposeFunction('ccOpacity', (value: string) => { opacities.push(value); });
+  await page.evaluate(() => {
+    const plate = document.getElementById('cc-plate') as HTMLElement;
+    const sample = (): void => { if (!document.getElementById('critter-catch')?.classList.contains('hidden')) void (window as unknown as { ccOpacity: (value: string) => Promise<void> }).ccOpacity(getComputedStyle(plate).opacity); requestAnimationFrame(sample); };
+    requestAnimationFrame(sample);
+  });
+  await publishAddOnEvent(page, 'thsv.critter-catch', 'thsv.critter-catch.critters.update', {
+    moduleId: 'thsv.critter-catch', cardKind: 'critter-catch', visible: true, spawnId: 'visit-walk', position: 'bottom-right', size: 'medium', showKeepers: true, hint: 'Type !catch',
+    remainingMs: 90_000, durationMs: 90_000, status: 'wild', throws: [],
+    critter: { number: 1, name: 'Pinecub', rarity: 'common', rarityName: 'Common', type: 'Forest', art: 'pinecub', glimmer: false },
+    labels: { wild: 'A wild', glimmer: 'Glimmer' },
+  });
+  await expect(page.locator('#cc-art svg')).toHaveCount(1);
+  await expect.poll(() => page.locator('#cc-plate').evaluate((element) => getComputedStyle(element).opacity), { timeout: 5_000 }).toBe('1');
+  // The plate fades in once; it never shows, fades out and comes back.
+  const firstShown = opacities.findIndex((value) => Number(value) > 0);
+  expect(firstShown).toBeGreaterThan(0);
+  expect(opacities.slice(firstShown).every((value, index, list) => index === 0 || Number(value) >= Number(list[index - 1]))).toBe(true);
+});
+
 test('Critter Catch keeps the critter\'s own colours after it breaks free of a Jar', async ({ page }) => {
   await installAddOnOverlayTransport(page);
   const hostHtml = await readFile('overlays/browser/addon-host.html', 'utf8');

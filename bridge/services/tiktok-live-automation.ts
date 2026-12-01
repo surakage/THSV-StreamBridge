@@ -29,6 +29,8 @@ export interface TikTokLiveAutomationOptions {
   readonly confirmTimeoutMs?: number;
   /** How long to keep asking when LIVE Studio first reports "not live" as OBS stops. */
   readonly notLiveRecheckMs?: number;
+  /** Whether the streaming app is streaming right now (undefined while unknown). */
+  readonly streaming?: () => boolean | undefined;
   /** How long to wait for the Starting scene to end before giving up and showing the Go LIVE reminder (15 min). */
   readonly startWaitMs?: number;
   /** TikTok ends a pause after about 5 minutes: continue before that (4:30). */
@@ -123,7 +125,14 @@ export class TikTokLiveAutomation {
   public sceneChanged(sceneName: string): Promise<void> {
     const scene = sceneName.trim();
     return this.serialize(async () => {
-      if (scene === '' || this.phase === 'idle' || this.phase === 'ended') return;
+      if (scene === '' || this.phase === 'ended') return;
+      if (this.phase === 'idle') {
+        // TikTok was started by hand, or StreamBridge never saw the stream start (seen on 2026-11-27: the Ending scene
+        // left TikTok live). While the streaming app streams, Ending and Break still follow LIVE Studio's own state.
+        if ((scene !== this.role('ending') && scene !== this.role('break')) || this.options.streaming?.() !== true || !await this.active()) return;
+        await this.run(scene === this.role('ending') ? 'ending-scene' : 'break-started', scene === this.role('ending') ? () => this.endLive() : () => this.pause());
+        return;
+      }
       if (scene === this.role('ending')) {
         if (this.phase === 'waiting') { this.clearTimers(); this.phase = 'ended'; this.record('ending-scene', 'not-live', 'The Ending scene came on before TikTok was started.'); return; }
         await this.run('ending-scene', () => this.endLive());

@@ -2335,12 +2335,14 @@
       const generation = ccGeneration;
       ccSpawnId = spawnId; ccPayload = payload; ccSeen = new Set(throws.map((item) => item.id));
       ccPlateText(payload);
+      // A walking-in critter brings its name plate with it: keep the plate hidden while the art loads, or the name
+      // shows up first, fades out for the walk and comes back.
+      if (fresh) ccPlate.style.opacity = '0';
       critterCatch.classList.remove('hidden'); ccShown = true;
       ccDuration = Math.max(1_000, Number(payload.durationMs) || 1_000); ccDeadline = Date.now() + Math.max(0, Number(payload.remainingMs) || 0); ccTick();
       await ccDrawCritter(payload.critter);
       if (generation !== ccGeneration) return;
       if (fresh) {
-        ccPlate.style.opacity = '0';
         const frames = [{ transform: 'translateX(160%)' }];
         for (let index = 1; index < 6; index += 1) frames.push({ transform: `translateX(${String(160 - (index * 160) / 6)}%) translateY(${index % 2 ? '-8%' : '0'})` });
         frames.push({ transform: 'translateX(0) translateY(0)' });

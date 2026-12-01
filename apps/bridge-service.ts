@@ -532,6 +532,7 @@ const tiktokLiveAutomation = new TikTokLiveAutomation({
   reminder: tiktokLiveReminder,
   // TikTok strikes still screens: wait out Starting, pause on Break, end on Ending.
   sceneRoles: () => config.sceneRoles,
+  streaming: () => obsBroadcastMonitor.live(),
   // The virtual camera of the creator's streaming app (SprigCast Camera when SprigCast streams); plain OBS when none is saved.
   ensureVirtualCamera: async () => (await directSceneConnections.streamingAppVirtualCamera()) ?? await obsDirectSceneClient.ensureVirtualCamera(),
   studioEnabled: async () => (await streamerBotLauncher.status()).optionalApps.tiktokstudio.enabled,

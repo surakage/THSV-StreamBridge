@@ -251,8 +251,12 @@ export class SprigCastClipVideo {
         if (names.has(module.sourceName)) this.ready.add(moduleId); else { this.ready.delete(moduleId); this.rested.delete(moduleId); }
         if (module.window !== undefined && windows.has(module.window.sourceName)) this.windowReady.add(moduleId); else this.windowReady.delete(moduleId);
       }
-      // Pages that play H.264 play every clip themselves: the video sources are left exactly as they are, untouched.
-      if (!this.pagesPlayH264) for (const moduleId of this.ready) if (!this.rested.has(moduleId) && !this.running.has(moduleId)) await this.restIfEmpty(link, moduleId);
+      // Pages that play H.264 play every clip themselves, so the video sources an older setup made are never used. They
+      // are hidden once per connection: left showing, the idle one drew a black box over the Raid Scout page (2026-11-27).
+      for (const moduleId of this.ready) {
+        if (this.rested.has(moduleId) || this.running.has(moduleId)) continue;
+        if (this.pagesPlayH264) await this.hideUnused(link, moduleId); else await this.restIfEmpty(link, moduleId);
+      }
     } catch (error) { this.ready.clear(); this.windowReady.clear(); this.rested.clear(); this.sprigcastActive = false; this.options.logger?.debug('SprigCast clip video check failed', { error }); }
   }
 
@@ -267,6 +271,15 @@ export class SprigCastClipVideo {
     const exists = path !== '' && (await stat(path).then((info) => info.isFile(), () => false));
     // Older setups left the video source showing while idle: hide it too (rest() hides it from now on).
     await this.inOrder(moduleId, async () => { if (this.running.has(moduleId)) return; if (exists) await this.hideVideo(link, moduleId); else await this.rest(link, moduleId); });
+    this.rested.add(moduleId);
+  }
+
+  /** SprigCast plays the clips in the page: hide the unused video source and Edge window wherever they sit. Nothing else changes. */
+  private async hideUnused(link: SprigCastLink, moduleId: string): Promise<void> {
+    const module = CLIP_VIDEO_MODULES[moduleId]; if (module === undefined) return;
+    for (const name of [module.sourceName, ...(module.window === undefined ? [] : [module.window.sourceName])]) {
+      for (const where of await placesHolding(link, name)) await link.request('item.hide', { item: name, ...where }).catch(() => undefined);
+    }
     this.rested.add(moduleId);
   }
 
@@ -621,6 +634,21 @@ async function sprigsHolding(link: SprigCastLink, itemName: string): Promise<rea
     for (const layout of Object.values(record(answer['shapes']))) walk(record(layout)['items'], undefined);
   }
   return [...found];
+}
+/** Every spot holding an item with this name: inside a sprig ({sprig}) or straight in a bloom ({bloom}). */
+async function placesHolding(link: SprigCastLink, itemName: string): Promise<readonly Readonly<Record<string, string>>[]> {
+  const found = new Map<string, Readonly<Record<string, string>>>();
+  const walk = (rows: unknown, bloom: string, sprig: string | undefined): void => {
+    for (const row of Array.isArray(rows) ? rows as LayoutItem[] : []) {
+      if (row.sprig) walk(row.items, bloom, row.id);
+      else if (row.name === itemName) found.set(sprig === undefined ? `bloom:${bloom}` : `sprig:${sprig}`, sprig === undefined ? { bloom } : { sprig });
+    }
+  };
+  for (const bloom of bloomNames(await link.request('blooms.list'))) {
+    const answer = record(await link.request('layout.get', { bloom }));
+    for (const layout of Object.values(record(answer['shapes']))) walk(record(layout)['items'], bloom, undefined);
+  }
+  return [...found.values()];
 }
 function bloomNames(answer: unknown): readonly string[] {
   const list = record(answer)['blooms'];

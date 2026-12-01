@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- Fixed: in Critter Catch, a new critter's name showed up first, vanished, then came back with the critter. The name plate was shown while the critter's picture was still loading and was only hidden once the walk-in started. It now stays hidden until the critter has walked in, then fades in once.
+
+- Fixed: TikTok kept streaming after your Ending scene came on, and didn't pause on your Break scene, when Go LIVE had been done by hand. On 2026-11-27 LIVE Studio refused StreamBridge's Go LIVE when the Starting scene ended, the reminder came up and Go LIVE was pressed in LIVE Studio, and from then on StreamBridge treated TikTok as not started by it and left it alone until the stream stopped. While your streaming app is streaming, the Break and Ending scenes now follow LIVE Studio's own state, so a TikTok LIVE started by hand is paused on Break, continued after it and ended on Ending.
+
+- Fixed: the black box from 4.1.168 came back with SprigCast builds whose pages play clips themselves. StreamBridge stopped looking after its old clip video sources there, so their black placeholders stayed on screen. It now hides StreamBridge Clip Video and the Raid Clip Video, Window and Sound sources once each time it connects. You can also delete those sources in SprigCast; nothing uses them anymore.
+
 ## [4.1.170] - 2026-11-27
 
 - Changed: StreamBridge speaks SprigCast's new API 1 when SprigCast offers it (fields under `data`, events as `{event, group, data, at}`, camelCase answers). With an older SprigCast it stays on API 0 as before. Nothing changes on stream.
