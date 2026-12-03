@@ -18,16 +18,16 @@ test('the licence card activates a key, shows only its hint and can remove it', 
   const card = page.locator('#licence-card');
   await expect(card.locator('#licence-state')).toContainText('free during the beta');
   await expect(card.locator('#licence-badge')).toHaveText('Beta');
-  await card.getByLabel('Licence key').fill('38B1460A-5104-4067-A91D-77B872934D51');
+  await card.getByLabel('Licence Key').fill('38B1460A-5104-4067-A91D-77B872934D51');
   await card.getByRole('button', { name: 'Activate' }).click();
   await expect(card.locator('#licence-state')).toContainText('Activated. Key …4D51 · StreamBridge');
   expect(sentKey).toBe('38B1460A-5104-4067-A91D-77B872934D51');
   await expect(card.locator('#licence-badge')).toHaveText('Active');
-  await expect(card.getByLabel('Licence key')).toBeHidden();
+  await expect(card.getByLabel('Licence Key')).toBeHidden();
   page.once('dialog', (dialog) => void dialog.accept());
-  await card.getByRole('button', { name: 'Remove from this PC' }).click();
+  await card.getByRole('button', { name: 'Remove from This PC' }).click();
   await expect(card.locator('#licence-state')).toContainText('Removed from this PC.');
-  await expect(card.getByLabel('Licence key')).toBeVisible();
+  await expect(card.getByLabel('Licence Key')).toBeVisible();
 });
 
 test('a free PC picks its two platforms, and a third cannot be ticked', async ({ page }) => {
@@ -44,7 +44,7 @@ test('a free PC picks its two platforms, and a third cannot be ticked', async ({
   await expect(picker.getByLabel('Kick')).toBeChecked();
   await picker.getByLabel('YouTube').check();
   await expect(picker.getByLabel('Twitch')).toBeDisabled();
-  await picker.getByRole('button', { name: 'Save platforms' }).click();
+  await picker.getByRole('button', { name: 'Save Platforms' }).click();
   await expect(page.locator('#licence-state')).toContainText('applies the next time StreamBridge starts');
   expect(saved).toEqual(['youtube', 'kick']);
 });

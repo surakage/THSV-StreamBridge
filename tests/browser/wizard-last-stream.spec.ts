@@ -15,13 +15,13 @@ test('Start here shows a recap of the last stream with counts and problems', asy
   await unlock(page);
   const card = page.locator('#last-stream');
   await expect(card).toBeVisible();
-  await expect(card.locator('#last-stream-title')).toHaveText('Last stream');
+  await expect(card.locator('#last-stream-title')).toHaveText('Last Stream');
   await expect(card.locator('#last-stream-when')).toContainText('2 h 30 min');
   await expect(card.locator('#last-stream-badge')).toHaveText('Check the log');
   await expect(card.locator('#last-stream-numbers')).toContainText('Twitch');
   await expect(card.locator('#last-stream-numbers')).toContainText('1,234 messages · 87 chatters');
   await expect(card.locator('#last-stream-numbers')).toContainText('Rewards redeemed');
-  await expect(card.locator('#last-stream-numbers')).not.toContainText('Gifted subs');
+  await expect(card.locator('#last-stream-numbers')).not.toContainText('Gifted Subs');
   await expect(card.locator('#last-stream-problem-list li')).toHaveText(['Kick chat reconnecting']);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });

@@ -50,10 +50,10 @@ test('a fresh feature lists each missing step with a count badge and jumps to th
 
   const navigation = page.locator('[data-view="setup-checklist"]');
   await expect(navigation).toHaveAttribute('data-count', '3');
-  await expect(navigation).toHaveText('Setup checklist');
+  await expect(navigation).toHaveText('Setup Checklist');
   await expect(navigation).toHaveAttribute('title', '3 open items');
   await navigation.click();
-  await expect(page.locator('[data-panel="setup-checklist"] h2')).toHaveText('Setup checklist');
+  await expect(page.locator('[data-panel="setup-checklist"] h2')).toHaveText('Setup Checklist');
 
   const card = page.locator('[data-checklist-feature="thsv.village-jukebox"]');
   await expect(card.locator('.status-chip')).toHaveText('3 to do');

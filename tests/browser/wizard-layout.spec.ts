@@ -18,7 +18,7 @@ test('fresh installer opens a focused guided setup without exposing advanced too
   await expect(page.locator('#workspace')).toHaveAttribute('data-workspace-mode', 'guided');
   await expect(page.locator('#guided-setup-progress')).toHaveText(/^[3-5] of 7 complete$/u); // Evidence-based steps can finish while the fresh Bridge is still starting.
   await expect(page.locator('.workspace > nav .nav:visible')).toHaveText([
-    'Start here', 'Setup checklist', 'Platforms', 'Streamer.bot', 'Overlays', 'Widgets', 'Extensions', 'Test & finish', 'Lock',
+    'Start Here', 'Setup Checklist', 'Platforms', 'Streamer.bot', 'Overlays', 'Widgets', 'Extensions', 'Test & Finish', 'Lock',
   ]);
   await expect(page.getByRole('button', { name: 'Diagnostics', exact: true })).toBeHidden();
 
@@ -29,7 +29,7 @@ test('fresh installer opens a focused guided setup without exposing advanced too
     }
     await expect(page.locator('#guided-setup-progress')).toHaveText('7 of 7 complete', { timeout: 1_500 });
   }).toPass();
-  await page.getByRole('button', { name: 'Finish setup' }).click();
+  await page.getByRole('button', { name: 'Finish Setup' }).click();
   await expect(page.locator('#workspace')).toHaveAttribute('data-workspace-mode', 'management');
   await expect(page.getByRole('button', { name: 'Add-ons', exact: true })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Extensions', exact: true })).toBeVisible();
@@ -52,21 +52,21 @@ test('built-in live captions expose no-import setup, full styling, and unsaved p
   await page.getByRole('button', { name: 'Closed Captions', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Closed Captions' })).toBeVisible();
   await expect(page.getByText('No Streamer.bot import is required.')).toBeVisible();
-  await expect(page.getByLabel('Live-caption source')).toHaveValue(/\/overlay\/captions$/u);
+  await expect(page.getByLabel('Live-caption Source')).toHaveValue(/\/overlay\/captions$/u);
   const panel = page.locator('[data-panel="live-captions"]');
   await expect(panel.getByLabel('Use close alternate recognition phrases when an accent correction matches')).toBeChecked();
-  await expect(panel.getByLabel('Mask common profanity in captions')).toBeChecked();
-  await panel.getByLabel('Accent corrections, one per line').fill('hidden slot village => Hidden Sloth Village');
-  await panel.getByLabel('Additional words or phrases to mask').fill('heck no');
+  await expect(panel.getByLabel('Mask Common Profanity in Captions')).toBeChecked();
+  await panel.getByLabel('Accent Corrections, One per Line').fill('hidden slot village => Hidden Sloth Village');
+  await panel.getByLabel('Additional Words or Phrases to Mask').fill('heck no');
   await panel.locator('summary').filter({ hasText: '2. Text' }).click();
   await panel.locator('summary').filter({ hasText: '3. Placement' }).click();
-  await panel.getByLabel('Font size (pixels)', { exact: true }).fill('72');
+  await panel.getByLabel('Font Size (pixels)', { exact: true }).fill('72');
   await panel.locator('select[name="backgroundMode"]').selectOption('highlight');
   expect(await panel.locator(':invalid').evaluateAll((elements) => elements.map((element) => element.getAttribute('name')))).toEqual([]);
-  await page.getByRole('button', { name: 'Send preview caption' }).click();
+  await page.getByRole('button', { name: 'Send Preview Caption' }).click();
   await expect(page.locator('#live-captions-state')).toContainText('including unsaved design changes');
-  await panel.getByLabel('Accent corrections, one per line').fill('missing separator');
-  await page.getByRole('button', { name: 'Stage live-caption settings' }).click();
+  await panel.getByLabel('Accent Corrections, One per Line').fill('missing separator');
+  await page.getByRole('button', { name: 'Stage Live-Caption Settings' }).click();
   await expect(page.locator('#live-captions-state')).toHaveText('Accent correction line 1 must use heard => intended.');
 });
 
@@ -76,10 +76,10 @@ test('diagnostics exposes the seamless operations center and its safety boundari
     body: JSON.stringify({ issues: [], components: [], repairable: false }),
   }));
   await unlock(page);
-  await page.getByRole('button', { name: 'Live confidence', exact: true }).click();
+  await page.getByRole('button', { name: 'Live Confidence', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Live Confidence', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Run safe rehearsal' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Back up and repair' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Run Safe Rehearsal' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Back Up and Repair' })).toBeDisabled();
   await expect(page.locator('#operational-timeline-list')).toBeVisible();
   await expect(page.locator('#post-stream-report')).toBeVisible();
   await expect(page.locator('#operations-state')).toContainText(/Health (?:ready|needs attention).*installed-state.*redacted events retained/iu);
@@ -145,7 +145,7 @@ test('connection center explains a stopped Streamer.bot session and offers safe 
   await expect(page.locator('#connection-center-summary')).toHaveText('StreamBridge is running, but Streamer.bot delivery is disconnected.');
   await expect(page.locator('#connection-streamerbot-detail')).toContainText('port 8081');
   await expect(page.getByRole('button', { name: 'Start Streamer.bot', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Open connection settings' }).click();
+  await page.getByRole('button', { name: 'Open Connection Settings' }).click();
   await expect(page.locator('[data-panel="streamerbot"]')).toBeVisible();
 });
 
@@ -167,7 +167,7 @@ test('direct scene profiles stay secret and identify native versus fallback test
   await page.route('**/wizard/api/broadcast-connections/test', async (route) => await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ available: true, transport: 'direct-websocket', message: 'Direct OBS WebSocket connected and returned 4 scene(s).' }) }));
   await page.route('**/wizard/api/broadcast-connections/export', async (route) => await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ format: 'thsv-broadcast-connections-metadata-v1', exportedAt: '2026-08-25T12:00:00.000Z', secretPolicy: 'Credentials are never exported.', connections: [{ id: profile.id, name: profile.name, provider: profile.provider, url: profile.url, enabled: true, credentialRequired: true }] }) }));
   await unlock(page);
-  await page.getByRole('button', { name: 'Scene connections', exact: true }).click();
+  await page.getByRole('button', { name: 'Scene Connections', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Connections', exact: true })).toBeVisible();
   await expect(page.locator('#direct-provider-guidance')).toContainText('Tools → WebSocket Server Settings');
   // The form follows the chosen app: SprigCast pairs instead of taking a password, and switching clears a typed one.
@@ -191,14 +191,14 @@ test('direct scene profiles stay secret and identify native versus fallback test
   await expect(page.locator('#direct-connection-events')).toContainText('18 ms');
   // Discovery, checks and backups are folded into their own labelled sections.
   await page.locator('[data-disclosure-key="panel:streamerbot:find"] > summary').click();
-  await page.getByRole('button', { name: 'Discover local endpoints' }).click();
+  await page.getByRole('button', { name: 'Discover Local Endpoints' }).click();
   await expect(page.locator('#direct-connection-discovery')).toContainText('exact configured process PID 44');
   await page.getByRole('button', { name: 'Prefill only' }).click();
   await expect(page.locator('#direct-connection-form input[name="url"]')).toHaveValue('ws://127.0.0.1:4455');
   await page.locator('#custom-direct-discovery-form input[name="port"]').fill('4457');
-  await page.getByRole('button', { name: 'Check this one port' }).click();
+  await page.getByRole('button', { name: 'Check This One Port' }).click();
   await expect(page.locator('#direct-connection-discovery')).toContainText('ws://127.0.0.1:4457');
-  await page.getByRole('button', { name: 'Run installed-app acceptance' }).click();
+  await page.getByRole('button', { name: 'Run Installed-App Acceptance' }).click();
   await expect(page.locator('#broadcast-vendor-acceptance')).toContainText('obs64.exe · PID 44');
   await page.getByRole('button', { name: 'Test direct' }).click();
   await expect(page.locator('#direct-connections-state')).toContainText('Native direct connection');
@@ -206,12 +206,12 @@ test('direct scene profiles stay secret and identify native versus fallback test
   await expect(page.locator('#direct-connection-form input[name="credential"]')).toHaveValue('');
   await expect(page.locator('#direct-connection-form select[name="rotationReminderDays"]')).toHaveValue('90');
   await expect(page.locator('#direct-connection-form input[name="latencyWarningMs"]')).toHaveValue('1500');
-  await page.locator('[data-disclosure-key="panel:streamerbot:backup"] > summary').click(); const downloadPromise = page.waitForEvent('download'); await page.getByRole('button', { name: 'Export profile names and URLs' }).click(); const download = await downloadPromise; const exported = await readFile(await download.path(), 'utf8'); expect(exported).toContain('thsv-broadcast-connections-metadata-v1'); expect(exported).not.toContain('token-value'); expect(exported).not.toContain('never-plain');
+  await page.locator('[data-disclosure-key="panel:streamerbot:backup"] > summary').click(); const downloadPromise = page.waitForEvent('download'); await page.getByRole('button', { name: 'Export Profile Names and URLs' }).click(); const download = await downloadPromise; const exported = await readFile(await download.path(), 'utf8'); expect(exported).toContain('thsv-broadcast-connections-metadata-v1'); expect(exported).not.toContain('token-value'); expect(exported).not.toContain('never-plain');
   await page.locator('#direct-connections-import-file').setInputFiles({ name: 'connections.json', mimeType: 'application/json', buffer: Buffer.from(exported) });
   await expect(page.locator('#direct-connections-import-form')).toBeVisible();
   await page.locator(`[data-import-credential="${profile.id}"]`).fill('replacement-secret');
   await page.locator('#direct-connections-import-form input[name="approvedByCreator"]').check();
-  await page.getByRole('button', { name: 'Protect and import profiles' }).click();
+  await page.getByRole('button', { name: 'Protect and Import Profiles' }).click();
   await expect(page.locator('#direct-connections-import-form')).toBeHidden();
 });
 
@@ -242,9 +242,9 @@ test('overlay setup assistant gives host-specific sources and remembers checked 
   // Add all, starter scenes and Save power work in OBS and SprigCast (with blooms), and the pick is the same one Extensions use.
   await page.locator('#overlay-host').selectOption('sprigcast');
   await expect(page.locator('.overlay-add-all')).toBeVisible();
-  await expect(page.locator('#overlay-add-all-obs')).toHaveText('Add all to SprigCast');
+  await expect(page.locator('#overlay-add-all-obs')).toHaveText('Add All to SprigCast');
   await expect(page.locator('#overlay-starter-scenes-hint')).toContainText('Ending SprigCast blooms');
-  await expect(page.locator('#overlay-save-power-obs')).toHaveText('Save power in SprigCast');
+  await expect(page.locator('#overlay-save-power-obs')).toHaveText('Save Power in SprigCast');
   await page.locator('#overlay-host').selectOption('meld');
   await expect(page.locator('#overlay-host-instructions')).toContainText('add a Browser layer');
   await expect(page.locator('.overlay-add-all')).toBeHidden();
@@ -307,9 +307,9 @@ test('pre-stream check requires healthy local evidence and an automatically veri
   await expect.poll(() => inspectionCalls).toBe(1);
   await page.getByRole('button', { name: 'Diagnostics', exact: true }).click();
 
-  await expect(page.getByRole('heading', { name: 'Test & finish', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Test & Finish', exact: true })).toBeVisible();
   const grid = page.locator('#pre-stream-grid');
-  await expect(page.locator('#pre-stream-title')).toHaveText('Needs attention');
+  await expect(page.locator('#pre-stream-title')).toHaveText('Needs Attention');
   await expect(page.locator('#pre-stream-count')).toHaveText(/^\d+ of 17 checks passed$/u);
   await expect(page.locator('#pre-stream-badge')).toHaveText('2 steps left');
   // Only problems are listed up front, each with one fix button; passed checks wait in a closed fold.
@@ -338,7 +338,7 @@ test('pre-stream check requires healthy local evidence and an automatically veri
   await expect(page.getByLabel(/Streamer\.bot import verified/u)).not.toBeChecked();
   await expect(page.getByLabel(/Streamer\.bot import verified/u)).toBeDisabled();
   triggersReady = true;
-  await page.getByRole('button', { name: 'Run check', exact: true }).click();
+  await page.getByRole('button', { name: 'Run Check', exact: true }).click();
   await expect(page.locator('#pre-stream-title')).toHaveText('Ready to stream');
   await expect(page.locator('#pre-stream-badge')).toHaveText('All set');
   await expect(page.getByLabel(/Streamer\.bot import verified/u)).toBeChecked();
@@ -360,13 +360,13 @@ test('diagnostics explains periodic acceptance, OBS reconciliation, and report r
   await unlock(page);
   await expect(page.locator('#overview-acceptance')).toContainText('2 live checks need attention');
   await expect(page.locator('#overview-acceptance')).toContainText('1 due, 1 due soon');
-  await page.getByRole('button', { name: 'Live acceptance', exact: true }).click();
+  await page.getByRole('button', { name: 'Live Acceptance', exact: true }).click();
     await expect(page.locator('#live-acceptance-list')).toContainText('Periodic recheck due');
     await expect(page.locator('#live-acceptance-list')).toContainText('Recheck due soon');
   await expect(page.locator('#live-acceptance-audit')).toContainText('binding migrated');
-  await page.getByRole('button', { name: 'Snooze 1 hour' }).click();
+  await page.getByRole('button', { name: 'Snooze 1 Hour' }).click();
   await expect(page.locator('#live-acceptance-reminder-state')).toContainText('Snoozed until');
-  await page.getByRole('button', { name: 'Resume reminders' }).click();
+  await page.getByRole('button', { name: 'Resume Reminders' }).click();
   await expect(page.locator('#live-acceptance-reminder-state')).toHaveText('Notifications are active.');
   await page.getByRole('button', { name: 'Overlays', exact: true }).click();
   await page.getByText('Expected Sources', { exact: true }).click();
@@ -379,7 +379,7 @@ test('diagnostics explains periodic acceptance, OBS reconciliation, and report r
   await expect(page.locator('#pre-stream-comparison')).toContainText('Bridge readiness');
   await page.getByLabel('Keep up to five sanitized reports in this browser').check();
   const downloadPromise = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Export sanitized pre-stream report' }).click();
+  await page.getByRole('button', { name: 'Export Sanitized Pre-Stream Report' }).click();
   await downloadPromise;
   await expect(page.locator('#pre-stream-history')).toContainText('StreamBridge 4.0.2');
   await page.getByRole('button', { name: 'Compare now' }).click();
@@ -423,7 +423,7 @@ test('the overlay check lives on Overlays with numbered setup steps', async ({ p
   await expect(panel.locator('.overlay-flow > .overlay-flow-step :is(.overlay-flow-body > h4, .overlay-check-head h4)')).toHaveText(['Streaming App', 'Add Overlays', 'Overlap Check']);
   await expect(panel.locator('.page-sections')).toHaveCount(0);
   await expect(panel.getByText('Expected Sources', { exact: true })).toBeVisible();
-  await panel.getByRole('button', { name: 'Check layout' }).click();
+  await panel.getByRole('button', { name: 'Check Layout' }).click();
   await expect(page.locator('#overlay-layout-summary')).toHaveText('1 overlap found in 1 scene(s).');
   await expect(page.locator('#overlay-layout-summary')).toHaveAttribute('data-state', 'warning');
   await expect(page.locator('#overlay-layout-results .layout-scene.has-warning')).toContainText('StreamBridge Alerts covers Camera.');
@@ -436,7 +436,7 @@ test('guided Overlays opens the overlay setup steps and ticking every source com
   await page.getByRole('button', { name: 'Unlock' }).click();
   await expect(page.locator('#workspace')).toHaveAttribute('data-workspace-mode', 'guided');
   await expect(page.locator('[data-setup-step="overlays"] input')).not.toBeChecked();
-  await page.locator('[data-setup-step="overlays"]').getByRole('button', { name: 'Set up overlays' }).click();
+  await page.locator('[data-setup-step="overlays"]').getByRole('button', { name: 'Set Up Overlays' }).click();
   await expect(page.locator('[data-panel="overlay-widgets"]')).toBeVisible();
   await expect(page.locator('[data-view="overlay-widgets"]')).toHaveText('Overlays');
   await expect(page.locator('#overlay-source-checklist [data-overlay-source]').first()).toBeVisible();
@@ -445,7 +445,7 @@ test('guided Overlays opens the overlay setup steps and ticking every source com
   for (const checkbox of await page.locator('#widget-source-checklist [data-overlay-verified]').all()) await checkbox.check();
   await page.getByRole('button', { name: 'Overlays', exact: true }).click();
   await expect(page.locator('[data-overlay-step="sources"]')).toHaveClass(/is-done/u);
-  await page.getByRole('button', { name: 'Start here', exact: true }).click();
+  await page.getByRole('button', { name: 'Start Here', exact: true }).click();
   await expect(page.locator('[data-setup-step="overlays"] input')).toBeChecked();
 });
 
@@ -463,8 +463,8 @@ test('wizard uses the wide canvas, keeps cards aligned, and confirms local contr
   expect(new Set(cardHeights.map((height) => Math.round(height))).size).toBe(1);
 
   await page.getByRole('button', { name: 'Commands', exact: true }).click();
-  await page.getByRole('button', { name: 'Expand all' }).click();
-  await expect(page.locator('#wizard-feedback')).toContainText('Expand all applied in this page.');
+  await page.getByRole('button', { name: 'Expand All' }).click();
+  await expect(page.locator('#wizard-feedback')).toContainText('Expand All applied in this page.');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
 });
 
@@ -472,23 +472,23 @@ test('every sidebar destination opens exactly one matching Wizard panel', async 
   await page.addInitScript(() => { localStorage.setItem('thsv.wizard.developer-pages', 'on'); });
   await unlock(page);
   const destinations = [
-    ['Overview', 'overview', 'Start here'],
-    ['Setup checklist', 'setup-checklist', 'Setup checklist'],
+    ['Overview', 'overview', 'Start Here'],
+    ['Setup Checklist', 'setup-checklist', 'Setup Checklist'],
     ['Platforms', 'platforms', 'Platforms'],
-    ['Streamer.bot', 'streamerbot', 'Streamer.bot connection'],
+    ['Streamer.bot', 'streamerbot', 'Streamer.bot Connection'],
     ['Commands', 'command-sync', 'Commands'],
-    ['Timed Actions', 'timed-actions', 'Timed actions'],
-    ['Chat Overlay', 'chat-overlay', 'Chat overlay'],
+    ['Timed Actions', 'timed-actions', 'Timed Actions'],
+    ['Chat Overlay', 'chat-overlay', 'Chat Overlay'],
     ['Alerts', 'alerts', 'Alerts'],
     ['Viewer Foundation', 'viewer-foundation', 'Viewer Foundation'],
     ['Community Analytics', 'community-analytics', 'Community Analytics'],
-    ['All extensions', 'addons', 'Extensions'],
+    ['All Extensions', 'addons', 'Extensions'],
     ['Blockers', 'blockers', 'Blockers'],
-    ['Ownership', 'ownership', 'Ownership registry'],
-    ['Release Readiness', 'release-readiness', 'Release readiness'],
+    ['Ownership', 'ownership', 'Ownership Registry'],
+    ['Release Readiness', 'release-readiness', 'Release Readiness'],
     ['Overlays', 'overlay-widgets', 'Overlays'],
     ['Widgets', 'stream-widgets', 'Widgets'],
-    ['Diagnostics', 'diagnostics', 'Test & finish'],
+    ['Diagnostics', 'diagnostics', 'Test & Finish'],
   ] as const;
 
   for (const [label, panel, heading] of destinations) {
@@ -511,11 +511,11 @@ test('release readiness combines lifecycle, PR checks, post-release evidence, an
   await page.getByRole('button', { name: 'Release Readiness', exact: true }).click();
   await expect(page.locator('#release-readiness-summary')).toContainText('Needs review');
   await expect(page.locator('#release-readiness-state')).toContainText('last successful GitHub status');
-  await page.getByRole('button', { name: 'Refresh GitHub status' }).click();
+  await page.getByRole('button', { name: 'Refresh GitHub Status' }).click();
   await expect(page.locator('#release-readiness-checks')).toContainText('PR #9');
   await expect(page.locator('#release-readiness-summary')).toContainText('Ready for creator');
   await expect(page.locator('#release-readiness-summary')).toContainText('Verified');
-  await expect(page.locator('#release-readiness-summary')).toContainText('Repository protection');
+  await expect(page.locator('#release-readiness-summary')).toContainText('Repository Protection');
   await expect(page.locator('#release-readiness-handoff')).toContainText('Exact main confirmed');
   await expect(page.locator('#release-readiness-handoff')).toContainText('a'.repeat(40));
   await expect(page.locator('#release-readiness-protection')).toContainText('Immutable releases: true');
@@ -619,14 +619,14 @@ test('Your data backs up everything, exports one extension and stages a restore'
   await unlock(page);
   const card = page.locator('#your-data');
   await expect(card).toContainText('Extension Data');
-  await expect(card.getByRole('button', { name: 'Download backup' })).toBeVisible();
+  await expect(card.getByRole('button', { name: 'Download Backup' })).toBeVisible();
   const download = page.waitForEvent('download');
-  await card.getByRole('button', { name: 'Download backup' }).click();
+  await card.getByRole('button', { name: 'Download Backup' }).click();
   expect((await download).suggestedFilename()).toMatch(/^streambridge-backup-\d{4}-\d{2}-\d{2}\.json$/u);
-  await card.getByText('Export one extension').click();
+  await card.getByText('Export One Extension').click();
   await expect(card.locator('.your-data-row', { hasText: 'Quote Vault' })).toContainText('2 KB saved');
   await expect(card.locator('.your-data-row', { hasText: 'Local Clock' })).toHaveCount(0);
-  await card.getByText('Saved backups').click();
+  await card.getByText('Saved Backups').click();
   await card.locator(`[data-your-data-restore-backup="${backup}"]`).click();
   await expect(card.locator('.your-data-restore')).toContainText('Old Extension');
   await expect(card.locator('.your-data-choices input[value="thsv.gone"]')).toBeDisabled();
@@ -677,7 +677,7 @@ test('extension details resize only their own card and keep complete names visib
 test('standard tablet and mobile widths keep every revised page inside the viewport', async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 1024 });
   await unlock(page);
-  for (const destination of ['Overview', 'Setup checklist', 'Streamer.bot', 'Commands']) {
+  for (const destination of ['Overview', 'Setup Checklist', 'Streamer.bot', 'Commands']) {
     // A nav button may carry an open-item count badge (CSS ::after), which becomes part of its accessible name.
     const name = new RegExp(`^${destination.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?: \\d+)?$`);
     await page.getByRole('button', { name }).click();
@@ -723,17 +723,17 @@ test('Go-Live Check on Start here runs the read-only check and shows its headlin
   const card = page.locator('#go-live-check');
   await expect(card.getByRole('heading', { name: 'Go-Live Check' })).toBeVisible();
   await expect(page.locator('#go-live-badge')).toHaveText('Not checked');
-  await card.getByRole('button', { name: 'Check now' }).click();
+  await card.getByRole('button', { name: 'Check Now' }).click();
   await expect(page.locator('#go-live-badge')).not.toHaveText(/Not checked|Checking/u);
   await expect(page.locator('#go-live-summary')).toContainText('checks passed');
-  await card.getByRole('button', { name: 'See details' }).click();
+  await card.getByRole('button', { name: 'See Details' }).click();
   await expect(page.locator('#pre-stream-check')).toBeVisible();
 });
 
 test('fresh setup creates one selective Streamer.bot import and exposes its trigger guide', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await unlock(page);
-  await page.getByRole('button', { name: 'Streamer.bot import', exact: true }).click();
+  await page.getByRole('button', { name: 'Streamer.bot Import', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Import', exact: true })).toBeVisible();
   await expect(page.locator('[data-import-kind="core"] input')).toHaveCount(13);
   await expect(page.locator('[data-import-kind="core"] input:checked')).toHaveCount(13);
@@ -741,15 +741,15 @@ test('fresh setup creates one selective Streamer.bot import and exposes its trig
   await expect(page.locator('[data-import-kind="addon"] input')).toHaveCount(1);
   expect(await page.locator('[data-import-kind="addon"] input:disabled').count()).toBeGreaterThan(0);
   // The trigger checklist is readable before downloading, for creators re-importing a single package.
-  await expect(page.getByRole('button', { name: 'Review trigger contract' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Review Trigger Contract' })).toBeEnabled();
   await expect(page.locator('#universal-trigger-list')).toContainText('After every import, add these triggers again');
   const downloadPromise = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Create & download one import' }).click();
+  await page.getByRole('button', { name: 'Create & Download One Import' }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe(`THSV-StreamBridge-Universal-Setup-${STREAMBRIDGE_VERSION}.sb`);
   await expect(page.locator('#universal-import-state')).toContainText('Import it, save Streamer.bot, then verify here');
-  await expect(page.getByRole('button', { name: 'I finished importing — verify now' })).toBeEnabled();
-  await page.getByRole('button', { name: 'Review trigger contract' }).click();
+  await expect(page.getByRole('button', { name: 'I Finished Importing — Verify Now' })).toBeEnabled();
+  await page.getByRole('button', { name: 'Review Trigger Contract' }).click();
   await expect(page.locator('#universal-trigger-guide')).toHaveAttribute('open', '');
   await expect(page.locator('#universal-trigger-list')).toContainText('Native Platform Intake');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
@@ -775,14 +775,14 @@ test('universal import recovery previews, repairs, restarts, and verifies the tr
   await page.route('**/wizard/api/test-all-integrations', async (route) => await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ready: true, checks: [], suppressed: [] }) }));
   page.on('dialog', (dialog) => void dialog.accept());
   await unlock(page);
-  await page.getByRole('button', { name: 'Streamer.bot import', exact: true }).click();
+  await page.getByRole('button', { name: 'Streamer.bot Import', exact: true }).click();
   const downloadPromise = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Create & download one import' }).click();
+  await page.getByRole('button', { name: 'Create & Download One Import' }).click();
   await downloadPromise;
-  await page.getByRole('button', { name: 'I finished importing — verify now' }).click();
+  await page.getByRole('button', { name: 'I Finished Importing — Verify Now' }).click();
   await expect(page.locator('#universal-import-recovery')).toContainText('29 previewed changes');
-  await expect(page.getByRole('button', { name: 'Back up, repair, restart & verify' })).toBeEnabled();
-  await page.getByRole('button', { name: 'Back up, repair, restart & verify' }).click();
+  await expect(page.getByRole('button', { name: 'Back Up, Repair, Restart & Verify' })).toBeEnabled();
+  await page.getByRole('button', { name: 'Back Up, Repair, Restart & Verify' }).click();
   await expect(page.locator('#universal-import-state')).toContainText('Recovered 29 items');
   await expect(page.locator('#universal-import-recovery')).toContainText('Import, triggers, and add-on approvals are ready');
 });
@@ -905,9 +905,9 @@ test('the readiness overlay line reads the overlays from the picked streaming ap
   await page.route('**/wizard/api/streaming-app/browser-sources', async (route) => await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ app: 'sprigcast', supported: true, connected: true, sources: [{ name: 'Chat', url: 'http://127.0.0.1:8787/overlay/chat?layout=vertical' }] }) }));
   await unlock(page);
   const card = page.locator('#go-live-check');
-  await card.getByRole('button', { name: 'Check now' }).click();
+  await card.getByRole('button', { name: 'Check Now' }).click();
   await expect(page.locator('#go-live-badge')).not.toHaveText(/Not checked|Checking/u);
-  await card.getByRole('button', { name: 'See details' }).click();
+  await card.getByRole('button', { name: 'See Details' }).click();
   await expect(page.locator('#pre-stream-check')).toContainText(/1 of \d+ overlays are in SprigCast\. Missing: .*StreamBridge Alerts/u);
 });
 
@@ -917,7 +917,7 @@ test('the menu shows six groups and opens one group at a time', async ({ page })
   await page.getByLabel('Control token').fill('playwright-control-token-with-32-characters');
   await page.getByRole('button', { name: 'Unlock' }).click();
   const nav = page.locator('.workspace > nav');
-  await expect(nav.locator('.nav-group')).toHaveText(['Home', 'Connections', 'Chat', 'On stream', 'Extensions', 'Health']);
+  await expect(nav.locator('.nav-group')).toHaveText(['Home', 'Connections', 'Chat', 'On Stream', 'Extensions', 'Health']);
   await expect(nav.locator('[data-view="overview"]')).toBeVisible();
   await expect(nav.locator('[data-view="timed-actions"]')).toBeHidden();
   await nav.locator('.nav-group[data-nav-group="chat"]').click();
@@ -951,13 +951,13 @@ test('Extensions search and On / Off chips narrow the extension groups', async (
 test('long pages split into tabs and rare settings fold under More options', async ({ page }) => {
   await unlock(page);
   await page.evaluate(() => delete document.documentElement.dataset.allTabs);
-  await page.getByRole('button', { name: 'Scene connections', exact: true }).click();
+  await page.getByRole('button', { name: 'Scene Connections', exact: true }).click();
   const panel = page.locator('[data-panel="scene-connections"]');
   const tabs = panel.getByRole('tablist', { name: 'Page parts' });
-  await expect(tabs.getByRole('tab')).toHaveText(['Connections', 'Scene lights']);
+  await expect(tabs.getByRole('tab')).toHaveText(['Connections', 'Scene Lights']);
   await expect(tabs.getByRole('tab', { name: 'Connections' })).toHaveAttribute('aria-selected', 'true');
   await expect(panel.locator('#key-lights')).toBeHidden();
-  await tabs.getByRole('tab', { name: 'Scene lights' }).click();
+  await tabs.getByRole('tab', { name: 'Scene Lights' }).click();
   await expect(panel.locator('#key-lights')).toBeVisible();
   await expect(panel.locator('.direct-connections-card')).toBeHidden();
   // Jumping to a field on a hidden tab switches to that tab.
@@ -965,10 +965,10 @@ test('long pages split into tabs and rare settings fold under More options', asy
   await expect(panel.locator('.direct-connections-card')).toBeVisible();
   await expect(tabs.getByRole('tab', { name: 'Connections' })).toHaveAttribute('aria-selected', 'true');
   const more = panel.locator('#direct-connection-form > details.more-options');
-  await expect(more.locator('summary')).toHaveText('More options');
-  await expect(panel.getByLabel('Latency warning threshold')).toBeHidden();
+  await expect(more.locator('summary')).toHaveText('More Options');
+  await expect(panel.getByLabel('Latency Warning Threshold')).toBeHidden();
   await more.locator('summary').click();
-  await expect(panel.getByLabel('Latency warning threshold')).toBeVisible();
+  await expect(panel.getByLabel('Latency Warning Threshold')).toBeVisible();
   await expect(panel.getByLabel('Protect and save this connection on this computer')).toBeVisible();
 });
 

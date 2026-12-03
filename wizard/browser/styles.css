@@ -1934,3 +1934,14 @@ button[data-tone="danger"][data-tone]{--fill:#d4434b;--ink:#ffffff;--rim:#9c2229
 .quick-starts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
 .quick-starts-label{flex-basis:100%;margin:0 0 2px;color:var(--text);font-weight:800}
 .overlay-card-actions [data-overlay-add-app]{grid-column:1/-1}
+/* Timer message groups: one box per place picked under Post in. */
+.timed-platform-boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.timed-platform-box{display:grid;gap:6px;margin:0}
+.timed-platform-box-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.timed-platform-box-head strong{color:var(--text);font-weight:800}
+.timed-platform-box-head small{color:var(--muted);font-weight:600}
+.timed-platform-box textarea{width:100%;min-height:84px}
+.timed-message-group-header label{flex:1 1 220px}
+/* Dropdowns: our own chevron, kept clear of the rounded edge (the browser's arrow sat against it). */
+select:not([multiple]):not([size]):not(.segmented-source){-webkit-appearance:none;appearance:none;padding-right:44px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat;text-overflow:ellipsis}
+select:not([multiple]):not([size]):not(.segmented-source):hover,select:not([multiple]):not([size]):not(.segmented-source):focus-visible{background-image:linear-gradient(45deg,transparent 50%,var(--text) 50%),linear-gradient(135deg,var(--text) 50%,transparent 50%)}

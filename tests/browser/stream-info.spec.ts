@@ -8,7 +8,7 @@ const profiles = [
 
 test('Stream info unlocks with the Wizard password and says when Creator Controls is missing', async ({ page }) => {
   await page.goto('/wizard/stream-info');
-  await page.getByLabel('Wizard password').fill(TOKEN);
+  await page.getByLabel('Wizard Password').fill(TOKEN);
   await page.getByRole('button', { name: 'Unlock' }).click();
   await expect(page.getByText('Creator Controls is not installed.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Update all platforms' })).toBeDisabled();
@@ -18,7 +18,7 @@ test('Stream info unlocks with the Wizard password and says when Creator Control
 test('Stream info says when Streamer.bot is not connected', async ({ page }) => {
   await page.route('**/wizard/api/stream-info', (route) => route.fulfill({ json: { streamerBotConnected: false, creatorControls: { installed: true, running: true, enabled: true, controllerApproved: true, profiles }, categoryPilot: { installed: false, enabled: false, consoleGames: [] } } }));
   await page.goto('/wizard/stream-info');
-  await page.getByLabel('Wizard password').fill(TOKEN);
+  await page.getByLabel('Wizard Password').fill(TOKEN);
   await page.getByRole('button', { name: 'Unlock' }).click();
   await expect(page.getByText('Streamer.bot is not connected. Start Streamer.bot, then press Refresh.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Update all platforms' })).toBeDisabled();
@@ -26,7 +26,7 @@ test('Stream info says when Streamer.bot is not connected', async ({ page }) => 
 
 test('Stream info rejects a wrong password', async ({ page }) => {
   await page.goto('/wizard/stream-info');
-  await page.getByLabel('Wizard password').fill('not-the-password');
+  await page.getByLabel('Wizard Password').fill('not-the-password');
   await page.getByRole('button', { name: 'Unlock' }).click();
   await expect(page.getByText('That password did not work.')).toBeVisible();
 });
@@ -41,7 +41,7 @@ test('Stream info sends the edited profile and shows each platform result', asyn
   await page.route('**/wizard/api/stream-info/apply', async (route) => { sent = route.request().postDataJSON(); await route.fulfill({ status: 202, json: { requestId: 'stream-info-00000000-0000-4000-8000-000000000000' } }); });
   await page.route('**/wizard/api/stream-info/results/*', (route) => route.fulfill({ json: { state: 'done', success: false, results: [{ platform: 'twitch', success: true }, { platform: 'kick', success: false }] } }));
   await page.goto('/wizard/stream-info');
-  await page.getByLabel('Wizard password').fill(TOKEN);
+  await page.getByLabel('Wizard Password').fill(TOKEN);
   await page.getByRole('button', { name: 'Unlock' }).click();
   await expect(page.getByLabel('Stream title')).toHaveValue('Starting soon');
   await page.getByRole('radio', { name: 'Gameplay' }).click();

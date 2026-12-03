@@ -214,31 +214,31 @@
     ],
     'scene-connections': [
       ['connections', 'Connections', ':scope > .direct-connections-card'],
-      ['lights', 'Scene lights', ':scope > #key-lights'],
+      ['lights', 'Scene Lights', ':scope > #key-lights'],
     ],
     'streamerbot-import': [
       ['import', 'Import', ':scope > .universal-import-card'],
       ['imported', 'Imported', ':scope > details.form-section'],
     ],
     'command-sync': [
-      ['viewers', 'Viewer commands', ':scope > .command-directory-card:nth-of-type(1)'],
-      ['mods', 'Moderator commands', ':scope > .command-directory-card:nth-of-type(2)'],
+      ['viewers', 'Viewer Commands', ':scope > .command-directory-card:nth-of-type(1)'],
+      ['mods', 'Moderator Commands', ':scope > .command-directory-card:nth-of-type(2)'],
     ],
     'discord': [
       ['webhooks', 'Webhooks', ':scope > #discord-webhooks'],
       ['screenshots', 'Screenshots', ':scope > #discord-screenshots'],
     ],
     'chat-overlay': [
-      ['look', 'Chat look', ':scope > #chat-overlay-form'],
-      ['source', 'Browser source', ':scope > div.transaction'],
+      ['look', 'Chat Look', ':scope > #chat-overlay-form'],
+      ['source', 'Browser Source', ':scope > div.transaction'],
     ],
     'overlay-widgets': [
-      ['setup', 'Set up', ':scope > #overlay-setup-assistant'],
+      ['setup', 'Set Up', ':scope > #overlay-setup-assistant'],
       ['theme', 'Theme', ':scope > #overlay-theme'],
     ],
     'live-captions': [
       ['captions', 'Captions', ':scope > #live-captions-form'],
-      ['source', 'Browser source', ':scope > div.transaction'],
+      ['source', 'Browser Source', ':scope > div.transaction'],
     ],
     'alerts': [
       ['alerts', 'Alerts', ':scope > .alert-platform-guide, :scope > .alert-editor'],
@@ -246,7 +246,7 @@
     ],
     'addons': [
       ['extensions', 'Extensions', '#addon-list > .main-feature-hub'],
-      ['app', 'Streaming app', '#addon-list > .broadcast-app-compatibility'],
+      ['app', 'Streaming App', '#addon-list > .broadcast-app-compatibility'],
     ],
     'viewer-foundation': [
       ['settings', 'Settings', '.viewer-foundation-integration > .addon-settings-shell'],
@@ -260,7 +260,7 @@
     ],
     'live-confidence': [
       ['installed', 'Installed', '.operations-grid > section:nth-of-type(1)'],
-      ['health', 'Live health', '.operations-grid > section:nth-of-type(2)'],
+      ['health', 'Live Health', '.operations-grid > section:nth-of-type(2)'],
       ['rehearsal', 'Rehearsal', '.operations-grid > section:nth-of-type(3)'],
       ['timeline', 'Timeline', '.operations-grid > section:nth-of-type(4)'],
       ['report', 'Report', '.operations-grid > section:nth-of-type(5)'],
@@ -370,7 +370,7 @@
       details.className = 'more-options full-row facebook-full';
       details.dataset.disclosureKey = `fold:${fold.key}`;
       const summary = document.createElement('summary');
-      summary.textContent = 'More options';
+      summary.textContent = 'More Options';
       const grid = document.createElement('div');
       grid.className = `${form.className} more-options-grid`;
       details.append(summary, grid);

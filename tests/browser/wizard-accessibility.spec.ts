@@ -92,7 +92,7 @@ for (const theme of ['light', 'dark']) {
     await page.goto('/wizard/');
     await page.getByLabel('Control token').fill('playwright-control-token-with-32-characters');
     await page.getByRole('button', { name: 'Unlock' }).click();
-    await expect(page.getByRole('dialog', { name: 'Update available' })).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole('dialog', { name: 'Update Available' })).toBeVisible({ timeout: 15_000 });
     expect(await page.evaluate(audit)).toEqual([]);
   });
 }

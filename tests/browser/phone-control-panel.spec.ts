@@ -25,11 +25,11 @@ test('a phone pairs with the code from the PC, opens the Control Panel, and pair
     await page.addInitScript(() => { Object.defineProperty(Crypto.prototype, 'randomUUID', { value: undefined, configurable: true }); });
     await page.goto(`http://127.0.0.1:${String(port)}/`);
     await expect(page.getByRole('heading', { name: 'Pair this phone' })).toBeVisible();
-    await page.getByLabel('Pairing code').fill('000000');
+    await page.getByLabel('Pairing Code').fill('000000');
     await page.getByRole('button', { name: 'Pair' }).click();
     await expect(page.locator('#login-error')).not.toBeEmpty();
     const { code } = phone.createCode();
-    await page.getByLabel('Pairing code').fill(`${code.slice(0, 3)} ${code.slice(3)}`);
+    await page.getByLabel('Pairing Code').fill(`${code.slice(0, 3)} ${code.slice(3)}`);
     await page.getByRole('button', { name: 'Pair' }).click();
     await expect(page.locator('#workspace')).toBeVisible();
     expect(phone.status().phones).toHaveLength(1);

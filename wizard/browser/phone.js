@@ -23,7 +23,7 @@
     const input = element('input', { id: 'phone-code', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: '7', spellcheck: 'false' });
     const button = element('button', { type: 'submit' }, 'Pair');
     const form = element('form', { id: 'phone-pair-form' });
-    form.append(element('label', { for: 'phone-code' }, 'Pairing code'), input, button);
+    form.append(element('label', { for: 'phone-code' }, 'Pairing Code'), input, button);
     const error = element('p', { id: 'login-error', class: 'error', role: 'alert' }, message);
     login.replaceChildren(
       element('h2', { id: 'login-heading' }, 'Pair this phone'),

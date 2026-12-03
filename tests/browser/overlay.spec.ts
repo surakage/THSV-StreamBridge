@@ -74,25 +74,25 @@ test('wizard presents the safe Streamer.bot launcher as a guided connection work
   await page.locator('#login-form button').click();
   await page.locator('[data-view="streamerbot"]').click();
   await expect(page.getByRole('heading', { name: 'Launcher' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Detect automatically' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Detect Automatically' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Choose Streamer.bot.exe' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Start all streaming tools' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Start Streamer.bot only' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Start All Streaming Tools' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Start Streamer.bot Only' })).toBeVisible();
   // The start-up programs sit in a folded section so the launcher part stays short.
   await page.locator('[data-disclosure-key="panel:streamerbot:launch-apps"] > summary').click();
   await expect(page.getByRole('heading', { name: 'Program List' })).toBeVisible();
-  await expect(page.getByLabel('OBS executable')).toBeVisible();
-  await expect(page.getByLabel('Speaker.bot executable')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Review paths & create desktop shortcut' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Open installed folder' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Copy Stream Deck target' })).toBeVisible();
-  await expect(page.getByLabel('Stream Deck one-button target')).toHaveAttribute('readonly', '');
+  await expect(page.getByLabel('OBS Executable')).toBeVisible();
+  await expect(page.getByLabel('Speaker.bot Executable')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Review Paths & Create Desktop Shortcut' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Open Installed Folder' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Copy Stream Deck Target' })).toBeVisible();
+  await expect(page.getByLabel('Stream Deck One-Button Target')).toHaveAttribute('readonly', '');
   await expect(page.locator('#streamerbot-launcher-state')).toContainText(/Safe launcher|Streamer\.bot/u);
   await page.locator('[data-view="overview"]').click();
-  await expect(page.getByRole('button', { name: 'Download recovery key' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Copy control token' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Download Recovery Key' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Copy Control Token' })).toBeVisible();
   const downloadPromise = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Download recovery key' }).click();
+  await page.getByRole('button', { name: 'Download Recovery Key' }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe('THSV StreamBridge Recovery Key.txt');
   const downloadPath = await download.path();
@@ -386,7 +386,7 @@ test('wizard exposes automatic commands and one shared non-repeating timed-messa
   await page.locator('#new-timed-action-entry').click();
   const timedForm = page.locator('#timed-action-form');
   await expect(timedForm.locator('[name="id"]')).toHaveValue('social-rotation');
-  await expect(timedForm.locator('[name="selectionMode"]')).toHaveValue('shuffle-container');
+  await expect(timedForm.locator('[name="selectionMode"]')).toHaveValue('platform-shuffle');
   await expect(timedForm.locator('[name="actionId"]')).toHaveValue('7d107c29-1127-5bb1-ae8b-6f04d89a71d4');
   await expect(timedForm.locator('[name="deliveryPlatform"]:checked')).toHaveCount(5);
   // Everyday fields are on screen; the rest fold under More options.
@@ -395,34 +395,40 @@ test('wizard exposes automatic commands and one shared non-repeating timed-messa
   await expect(timedForm.locator('[name="name"]')).toBeVisible();
   await expect(timedForm.locator('[name="intervalMode"]')).toBeVisible();
   await expect(timedForm.getByRole('button', { name: 'Save', exact: true })).toBeVisible();
-  await expect(page.locator('#timed-action-readiness')).toContainText('as one non-repeating rotation');
+  await expect(page.locator('#timed-action-readiness')).toContainText('non-repeating rotations for 5 platforms');
   await expect(page.locator('#timed-platform-message-editor')).toBeHidden();
   await expect(page.locator('#timed-shared-messages')).toBeVisible();
   await expect(timedForm.locator('[name="template"] option[value="community-links"]')).toHaveCount(1);
   await expect(timedForm.locator('[name="template"] option[value="rules-help"]')).toHaveCount(1);
   await expect(timedForm.locator('[name="template"] option[value="support"]')).toHaveCount(1);
   await expect(timedForm.locator('[name="template"] option[value="schedule"]')).toHaveCount(1);
-  const sharedMessages = timedForm.locator('[name="messages"]');
-  const firstGroupMessages = timedForm.locator('[data-timed-group-messages="0"]');
-  await expect(firstGroupMessages).toHaveValue(/Enjoying the stream/u);
-  await firstGroupMessages.fill('One complete shared message.\nA second shared message.');
+  // Every group has its own box for each place picked under Post in.
+  const twitchBox = timedForm.locator('[data-timed-group-platform="0:twitch"]');
+  await expect(twitchBox).toHaveValue(/Enjoying the stream/u);
+  await expect(timedForm.locator('[data-timed-group="0"] [data-timed-group-platform]')).toHaveCount(5);
+  await twitchBox.fill('One complete Twitch message.\nA second Twitch message.');
+  await timedForm.getByRole('button', { name: 'Copy Twitch to all' }).click();
+  await expect(timedForm.locator('[data-timed-group-platform="0:youtube"]')).toHaveValue('One complete Twitch message.\nA second Twitch message.');
+  await timedForm.locator('[data-timed-group-platform="0:youtube"]').fill('A YouTube-only message.\nAnother YouTube message.');
   await timedForm.locator('#add-timed-message-group').click();
   await timedForm.locator('[data-timed-group-name="1"]').fill('Community links');
-  await timedForm.locator('[data-timed-group-messages="1"]').fill('Join the Discord community.');
-  await expect(sharedMessages).toHaveValue('One complete shared message.\nA second shared message.\nJoin the Discord community.');
-  await expect(page.locator('#timed-action-summary')).toContainText('2 editing group(s) combine into one shuffle list');
+  await timedForm.locator('[data-timed-group-platform="1:twitch"]').fill('Join the Discord community.');
+  await expect(timedForm.locator('[data-timed-box-count="0:youtube"]')).toHaveText('2 · 200 max');
+  await expect(page.locator('#timed-action-summary')).toContainText('Each place shuffles its own messages from every group');
   await timedForm.locator('[name="deliveryPlatform"][value="kick"]').uncheck();
+  await expect(timedForm.locator('[data-timed-group-platform="0:kick"]')).toHaveCount(0);
+  await expect(timedForm.locator('[data-timed-group-platform="1:twitch"]')).toHaveValue('Join the Discord community.');
   await expect(page.locator('#timed-platform-message-editor')).toBeHidden();
   await timedForm.locator('[name="intervalMode"]').selectOption('random');
   await expect(timedForm.locator('[data-timed-fixed]')).toBeHidden();
   await expect(timedForm.locator('[data-timed-random]')).toHaveCount(2);
   await expect(page.locator('#timed-action-summary')).toContainText('random minutes');
 
-  await timedForm.locator('summary').filter({ hasText: 'More options' }).click();
+  await timedForm.locator('summary').filter({ hasText: 'More Options' }).click();
   await timedForm.locator('[name="template"]').selectOption('community-links');
   await page.locator('#apply-timer-template').click();
   await expect(timedForm.locator('[name="enabled"]')).not.toBeChecked();
-  await expect(timedForm.locator('[data-timed-group-messages="0"]')).toHaveValue(/replace-with-your-discord-link/u);
+  await expect(timedForm.locator('[data-timed-group-platform="0:twitch"]')).toHaveValue(/replace-with-your-discord-link/u);
 });
 
 test('wizard applies editable chat and alert wording presets without changing other platforms', async ({ page }) => {
@@ -440,7 +446,7 @@ test('wizard applies editable chat and alert wording presets without changing ot
   await expect(page.locator('[data-event-template="follow"]')).toHaveValue('{actor} followed');
 
   await page.locator('[data-view="alerts"]').click();
-  await expect(page.locator('[data-select-alert="youtube:gift"]')).toHaveText('Jewels gift');
+  await expect(page.locator('[data-select-alert="youtube:gift"]')).toHaveText('Jewels Gift');
   await expect(page.locator('[data-select-alert="kick:gift"]')).toHaveText('Gift');
   await expect(page.locator('[data-select-alert="tiktok:gift"]')).toHaveText('Gift');
   await page.locator('[data-select-alert="youtube:super-chat"]').click();
@@ -606,7 +612,7 @@ test('wizard shows only the selected platform events and exposes platform color 
   await expect(page.locator('[data-platform-event]')).toHaveCount(7);
   await expect(page.locator('#chat-event-template-editor')).toContainText('New subscriber (free)');
   await expect(page.locator('#chat-event-template-editor')).toContainText('New paid member');
-  await expect(page.locator('#chat-event-template-editor')).toContainText('Jewels gift');
+  await expect(page.locator('#chat-event-template-editor')).toContainText('Jewels Gift');
   await expect(page.locator('#chat-event-template-editor')).not.toContainText('Raid');
 
   await page.locator('#chat-event-platform').selectOption('tiktok');
@@ -678,8 +684,8 @@ test('wizard automatically stages safe configuration imports and provides a real
   await expect(page.locator('#cancel')).toBeEnabled();
   await expect(page.locator('#global-change-bar')).toBeVisible();
   await expect(page.locator('#global-change-bar')).toHaveAttribute('data-state', 'pending');
-  await expect(page.locator('#global-change-bar')).toContainText('Unsaved changes');
-  await expect(page.locator('#global-change-bar')).toContainText('Save with backup');
+  await expect(page.locator('#global-change-bar')).toContainText('Unsaved Changes');
+  await expect(page.locator('#global-change-bar')).toContainText('Save with Backup');
 
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
@@ -2684,7 +2690,7 @@ test('A dress rehearsal test gets an answer from the page, and Critter Catch rep
   await publishAddOnEvent(page, 'thsv.critter-catch', 'thsv.critter-catch.critters.update', { ...base, throws: [] });
   await expect.poll(async () => (await reports()).filter((report) => report['phase'] === 'shown').length).toBe(1);
   expect((await reports())[0]).toMatchObject({ moduleId: 'thsv.critter-catch', rehearsalId: 'rehearsal-1-critters', host: 'browser', visible: true });
-  await publishAddOnEvent(page, 'thsv.critter-catch', 'thsv.critter-catch.critters.update', { ...base, throws: [{ id: 'miss', keeper: 'Dress rehearsal', jar: 'honey', ok: false, wobbles: 1 }] });
+  await publishAddOnEvent(page, 'thsv.critter-catch', 'thsv.critter-catch.critters.update', { ...base, throws: [{ id: 'miss', keeper: 'Dress Rehearsal', jar: 'honey', ok: false, wobbles: 1 }] });
   await expect.poll(async () => (await reports()).find((report) => report['phase'] === 'check'), { timeout: 10_000 }).toMatchObject({ check: 'critter-colours', ok: true });
 });
 
@@ -2726,7 +2732,7 @@ test('Overlay text stays readable on a small page: no run-together, clipped or c
   await installAddOnOverlayTransport(page);
   const hostHtml = await readFile('overlays/browser/addon-host.html', 'utf8');
   await page.route('**/overlay/addons/thsv.*', async (route) => await route.fulfill({ contentType: 'text/html', body: hostHtml }));
-  const samples: Record<string, { topic: string; payload: Record<string, unknown> }> = {"thsv.scoreboard": {"topic": "scoreboard.update", "payload": {"title": "Today's stream", "position": "top-right", "money": "", "rows": [{"id": "follows", "label": "Follows", "today": 18, "platforms": [{"platform": "twitch", "value": 11}, {"platform": "youtube", "value": 4}, {"platform": "kick", "value": 3}], "record": 25, "newRecord": false}, {"id": "subs", "label": "Subs & members", "today": 6, "platforms": [{"platform": "twitch", "value": 4}, {"platform": "youtube", "value": 2}], "record": 6, "newRecord": true}, {"id": "giftedSubs", "label": "Gifted subs", "today": 10, "platforms": [{"platform": "twitch", "value": 10}], "record": 20, "newRecord": false}, {"id": "bits", "label": "Bits", "today": 1200, "platforms": [{"platform": "twitch", "value": 1200}], "record": 3000, "newRecord": false}, {"id": "tips", "label": "Tips & Super Chats", "today": 45, "platforms": [{"platform": "tips", "value": 25}, {"platform": "youtube", "value": 20}], "record": 120, "newRecord": false}, {"id": "raids", "label": "Raids", "today": 1, "platforms": [{"platform": "twitch", "value": 1}], "record": 3, "newRecord": false}, {"id": "chatters", "label": "Chatters", "today": 52, "platforms": [{"platform": "twitch", "value": 30}, {"platform": "youtube", "value": 12}, {"platform": "kick", "value": 10}], "record": 52, "newRecord": true}], "preview": true, "templatePreview": true}}, "thsv.village-polls": {"topic": "poll.update", "payload": {"cardKind": "village-polls", "state": "open", "question": "Which cozy community activity should we choose for the next village night?", "totalVotes": 42, "openedAt": "2026-11-20T17:55:48.006Z", "closesAt": "2026-11-20T17:57:18.006Z", "winnerIndexes": [], "preview": true, "options": [{"index": 1, "label": "Community game night", "votes": 16, "percentage": 38, "platforms": {"twitch": 7, "youtube": 4, "kick": 3, "tiktok": 2}}, {"index": 2, "label": "Movie watch-along", "votes": 11, "percentage": 26, "platforms": {"twitch": 4, "youtube": 3, "kick": 2, "tiktok": 2}}, {"index": 3, "label": "Creative build challenge", "votes": 8, "percentage": 19, "platforms": {"twitch": 3, "youtube": 2, "kick": 2, "tiktok": 1}}, {"index": 4, "label": "Chill story night", "votes": 7, "percentage": 17, "platforms": {"twitch": 2, "youtube": 2, "kick": 1, "tiktok": 2}}], "durationMs": 12000, "style": {"layout": "compact", "showPercentages": true, "showVoteCounts": true, "showTimer": true, "showPlatformBreakdown": false, "transition": "slide", "backgroundColor": "#111923", "backgroundOpacity": 0.72, "accentColor": "#7ff5cc", "textColor": "#ffffff"}}}, "thsv.village-roll-call": {"topic": "card.show", "payload": {"cardKind": "village-roll-call", "mode": "preview", "headline": "Roll Call", "subtitle": "Monthly check-in leaderboard", "monthLabel": "CURRENT SEASON", "leaders": [{"rank": 1, "displayName": "Example Viewer", "count": 31}, {"rank": 2, "displayName": "CozySloth", "count": 29}, {"rank": 3, "displayName": "Early Bird", "count": 27}, {"rank": 4, "displayName": "Night Owl", "count": 24}, {"rank": 5, "displayName": "Night Wanderer", "count": 21}], "title": "VILLAGE ROLL CALL \u2022 PREVIEW", "text": "1. Example Viewer (7) \u2022 2. CozySloth (5) \u2022 3. Early Bird (4)", "durationMs": 20000, "preview": true}}};
+  const samples: Record<string, { topic: string; payload: Record<string, unknown> }> = {"thsv.scoreboard": {"topic": "scoreboard.update", "payload": {"title": "Today's stream", "position": "top-right", "money": "", "rows": [{"id": "follows", "label": "Follows", "today": 18, "platforms": [{"platform": "twitch", "value": 11}, {"platform": "youtube", "value": 4}, {"platform": "kick", "value": 3}], "record": 25, "newRecord": false}, {"id": "subs", "label": "Subs & members", "today": 6, "platforms": [{"platform": "twitch", "value": 4}, {"platform": "youtube", "value": 2}], "record": 6, "newRecord": true}, {"id": "giftedSubs", "label": "Gifted Subs", "today": 10, "platforms": [{"platform": "twitch", "value": 10}], "record": 20, "newRecord": false}, {"id": "bits", "label": "Bits", "today": 1200, "platforms": [{"platform": "twitch", "value": 1200}], "record": 3000, "newRecord": false}, {"id": "tips", "label": "Tips & Super Chats", "today": 45, "platforms": [{"platform": "tips", "value": 25}, {"platform": "youtube", "value": 20}], "record": 120, "newRecord": false}, {"id": "raids", "label": "Raids", "today": 1, "platforms": [{"platform": "twitch", "value": 1}], "record": 3, "newRecord": false}, {"id": "chatters", "label": "Chatters", "today": 52, "platforms": [{"platform": "twitch", "value": 30}, {"platform": "youtube", "value": 12}, {"platform": "kick", "value": 10}], "record": 52, "newRecord": true}], "preview": true, "templatePreview": true}}, "thsv.village-polls": {"topic": "poll.update", "payload": {"cardKind": "village-polls", "state": "open", "question": "Which cozy community activity should we choose for the next village night?", "totalVotes": 42, "openedAt": "2026-11-20T17:55:48.006Z", "closesAt": "2026-11-20T17:57:18.006Z", "winnerIndexes": [], "preview": true, "options": [{"index": 1, "label": "Community game night", "votes": 16, "percentage": 38, "platforms": {"twitch": 7, "youtube": 4, "kick": 3, "tiktok": 2}}, {"index": 2, "label": "Movie watch-along", "votes": 11, "percentage": 26, "platforms": {"twitch": 4, "youtube": 3, "kick": 2, "tiktok": 2}}, {"index": 3, "label": "Creative build challenge", "votes": 8, "percentage": 19, "platforms": {"twitch": 3, "youtube": 2, "kick": 2, "tiktok": 1}}, {"index": 4, "label": "Chill story night", "votes": 7, "percentage": 17, "platforms": {"twitch": 2, "youtube": 2, "kick": 1, "tiktok": 2}}], "durationMs": 12000, "style": {"layout": "compact", "showPercentages": true, "showVoteCounts": true, "showTimer": true, "showPlatformBreakdown": false, "transition": "slide", "backgroundColor": "#111923", "backgroundOpacity": 0.72, "accentColor": "#7ff5cc", "textColor": "#ffffff"}}}, "thsv.village-roll-call": {"topic": "card.show", "payload": {"cardKind": "village-roll-call", "mode": "preview", "headline": "Roll Call", "subtitle": "Monthly check-in leaderboard", "monthLabel": "CURRENT SEASON", "leaders": [{"rank": 1, "displayName": "Example Viewer", "count": 31}, {"rank": 2, "displayName": "CozySloth", "count": 29}, {"rank": 3, "displayName": "Early Bird", "count": 27}, {"rank": 4, "displayName": "Night Owl", "count": 24}, {"rank": 5, "displayName": "Night Wanderer", "count": 21}], "title": "VILLAGE ROLL CALL \u2022 PREVIEW", "text": "1. Example Viewer (7) \u2022 2. CozySloth (5) \u2022 3. Early Bird (4)", "durationMs": 20000, "preview": true}}};
   samples['thsv.streamer-punishments'] = { topic: 'tracker.update', payload: { visible: true, title: 'PUNISHMENTS', monthLabel: 'NOVEMBER', position: 'bottom-left', now: 'NOW: 10 PUSHUPS', rows: [{ name: 'Pushups', owed: 20, month: 140 }, { name: 'Situps', owed: 0, month: 60 }] } };
   for (const [moduleId, sample] of Object.entries(samples)) for (const [width, height] of [[420, 240], [410, 288]] as const) {
     await page.setViewportSize({ width, height });

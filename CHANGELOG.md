@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Changed: dropdowns have their own arrow, set in from the rounded edge instead of pressed against it.
+- Changed: titles, tabs, buttons and field labels across the Setup Wizard use Title Case (for example "Setup Checklist", "Save Screenshot Settings", "What to Capture"). Translations are unchanged.
+- Changed: in Timed actions, every message group has its own box for each place you post to (Twitch, YouTube, Kick, TikTok, Facebook), with that place's character limit shown. Untick a place and its box goes away. "Copy Twitch to all" fills the other boxes in one click. Each place shuffles its own messages from every group with no repeats; older timers open with their messages already in each box.
 - Changed: the Setup Wizard uses SprigCast's colors: Night Canopy greens in Dark and Morning Canopy cream in Light, with SprigCast's green buttons and highlights. Timed actions' Save and Cancel no longer float over the fields, Health rows show their full text, and "1 platforms" now reads "1 platform".
 - Changed: Setup Wizard buttons are raised and color coded like SprigCast: Save is green, Delete and Remove are red, Test and Check are blue, the main action keeps the accent. Header icons are clean line icons on round raised buttons, the picked page tab is a raised green pill, and the open menu page has an accent bar.
 - Added: every widget and overlay card, plus the Alerts, Chat Overlay and Closed Captions sources, has Add to OBS (or SprigCast / Streamlabs Desktop): one click puts it, at its size, into the StreamBridge Overlays scene. Timed actions start from a ready-made timer (Socials, Community, Rules, Support, Schedule, Hydrate, Stretch or Blank) in one click.
