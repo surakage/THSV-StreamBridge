@@ -894,7 +894,7 @@ const manifest = {
     'Enable the extension and restart StreamBridge. Press Send a critter now in the Control Panel to test it.',
   ],
   uninstallationSteps: ['Disable the extension and remove its browser source. Field Journals and monthly catches are kept until you delete its data.'], migrations: [],
-  healthChecks: [{ id: `${MODULE_ID}.runtime`, description: 'Confirms critters wander in on schedule, throws are paid and rolled fairly, catches land in Field Journals, and monthly stats reset on the 1st.' }],
+  healthChecks: [{ id: `${MODULE_ID}.runtime`, description: 'Checks critters arrive on time, throws are paid and fair, catches reach Field Journals, and stats reset monthly.' }],
 };
 
 export { manifest };

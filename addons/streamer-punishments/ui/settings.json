@@ -1,5 +1,5 @@
 {
-  "intro": "Viewers spend points on short screen effects or on exercises you do on camera. Effects run one at a time. Exercises get a countdown, then StreamBridge switches to a safe scene until you or a mod mark them done.",
+  "intro": "Viewers spend points on short screen effects or on-camera exercises. Effects run one at a time; exercises count down, then switch to a safe scene until marked done.",
   "order": [
     "enabled",
     "effects",
@@ -61,7 +61,7 @@
         "effects",
         "exercises"
       ],
-      "notice": "Screen effects: type each effect's source and filter, then press Check under the list to see which ones are ready in your streaming app and how to make the rest. Prices are StreamBridge points. For Twitch and Kick, create channel point rewards with their own prices and paste each reward ID into its Twitch or Kick box (right-click the reward in Streamer.bot and choose Copy Reward Id). Kick rewards have no limit or cooldown of their own, so StreamBridge enforces the exercise limit and cooldowns below for Kick. Leave Redemption Skips Queue off on Kick rewards so a blocked redemption can be rejected from the Kick queue."
+      "notice": "Type each effect's source and filter, then press Check to see which are ready. For Twitch and Kick, paste each channel point reward ID into its box (in Streamer.bot, right-click the reward > Copy Reward Id). On Kick, leave Redemption Skips Queue off."
     },
     {
       "id": "exercise-flow",
@@ -78,7 +78,7 @@
         "exerciseLimitPerStream",
         "exerciseCooldownMinutes"
       ],
-      "notice": "The shared exercise limit (5 by default) counts every exercise from every platform, Twitch rewards included, and chat says how many are left after each one. At the limit, !buy spends no points; refused Twitch and Kick redemptions stay in the reward queue for a mod to reject, so leave Skip Reward Requests Queue off. Exercises bought during Starting Soon, a break, or the ending wait until you are back on a normal scene. Monthly totals reset at your first stream in a new month."
+      "notice": "One exercise limit (5 by default) covers every platform, and chat says how many are left. At the limit, !buy takes no points and Twitch or Kick redemptions wait for a mod to reject. Exercises bought on a break wait until you're back. Totals reset monthly."
     },
     {
       "id": "commands",
@@ -125,7 +125,7 @@
         "beanSpinMessage",
         "beanDoneMessage"
       ],
-      "notice": "The wheel shows on the Streamer Punishments overlay. The bean goes on the owed list: the countdown runs, StreamBridge switches to your safe scene, and you or a mod type !done once it is eaten. Moderators can type !punish bean for a test spin."
+      "notice": "The wheel shows on the overlay. Then the countdown runs, StreamBridge switches to your safe scene, and you or a mod type !done once it's eaten. Mods test with !punish bean."
     },
     {
       "id": "messages",

@@ -2,7 +2,7 @@
 
 **Module:** `thsv.critter-catch` · **Version:** `4.1.173` · **Built in (extension)**
 
-Wild Village Critters wander onto the stream now and then. Viewers throw Jars with !catch, a channel point reward or a gift, paid with Viewer Foundation points, and each catch goes into their own Field Journal.
+Village Critters wander onto the stream. Viewers throw Jars with !catch, a reward or a gift, and each catch fills their Field Journal.
 
 Critter Catch lets wild Village Critters wander onto your stream now and then. Viewers (Keepers) throw a Jar with `!catch`, paid with Viewer Foundation points, a channel point reward or a gift. Each throw is rolled fairly, and every Keeper whose Jar lands adds the critter to their own Field Journal. A missed throw can scare the critter off, and a rare shiny Glimmer version turns up about once in 200 visits.
 
@@ -75,17 +75,17 @@ Change these in the wizard. Defaults are what a fresh install uses.
 | --- | --- | --- |
 | Enable Critter Catch |  | Off |
 | Platforms it works on | Viewers on these platforms can throw Jars, and wild critters are announced in their chats. | `twitch`, `youtube`, `kick`, `tiktok`, `facebook` |
-| Where typing !catch throws a Jar | Untick a platform (such as Twitch or Kick) to throw only with the channel point rewards listed under Jars. !catch journal, top and info still work everywhere. | `twitch`, `youtube`, `kick`, `tiktok`, `facebook` |
+| Where typing !catch throws a Jar | Untick a platform to throw only with the rewards under Jars. Journal, top and info still work everywhere. | `twitch`, `youtube`, `kick`, `tiktok`, `facebook` |
 | Chat command | Viewers type it to throw a Jar. Add honey or moon for a stronger Jar, journal for their Field Journal, top for this month's best Keepers, or info and a critter's name. Moderators add spawn, end, pause or resume. Do not include the ! prefix. | `catch` |
 | Word for a Honey Jar | Viewers type !catch honey. Change it to match your language. | `honey` |
 | Word for a Moon Jar | Viewers type !catch moon. | `moon` |
 | Which critters visit | The 151 built-in Village Critters, your own list, or both. | `village` |
-| Your own critters | Each row is one critter: its name, rarity, type, a picture link (https, a PNG, GIF or WebP) and its Field Journal entry. | (none) |
+| Your own critters | Each row is one critter: name, rarity, type, picture link (https PNG, GIF or WebP) and journal entry. | (none) |
 | Jar cost | Viewer Foundation points for one throw. 0 makes it free. | 50 |
 | Honey Jar cost | A Honey Jar catches 1.5 times as often as a Jar. | 150 |
 | Moon Jar cost | A Moon Jar catches 2.5 times as often as a Jar. | 400 |
-| Rewards and gifts that throw a Jar | Use a Twitch or Kick channel point reward's ID (from Reward Timers or the Bridge's reward list) or its exact name, or a TikTok or YouTube gift name. The viewer already paid, so no Viewer Foundation points are taken. | (none) |
-| Turn the Twitch Jar rewards on only while a critter is on screen | Needs the reward IDs above, the Reward Administration action in Streamer.bot, and Twitch rewards created in Streamer.bot (Twitch only lets the app that made a reward switch or refund it). A Twitch redemption that cannot throw (no critter, or already caught) is refunded. Kick rewards stay on: Streamer.bot has no Kick reward controls yet. | On |
+| Rewards and gifts that throw a Jar | A Twitch or Kick reward ID or exact name, or a TikTok or YouTube gift name. The viewer already paid, so no points are taken. | (none) |
+| Turn the Twitch Jar rewards on only while a critter is on screen | Needs the reward IDs above, Streamer.bot's Reward Administration action, and Twitch rewards made in Streamer.bot. Twitch throws that can't land are refunded. Kick rewards stay on. | On |
 | Who catches it | Everyone whose throw lands gets the critter, or only the first and then it leaves. | `everyone` |
 | Seconds between one Keeper's throws |  | 5 |
 | Highest catch chance (%) | No throw is ever surer than this. | 90 |
@@ -150,7 +150,7 @@ Change these in the wizard. Defaults are what a fresh install uses.
 
 ## Health checks
 
-- **thsv.critter-catch.runtime:** Confirms critters wander in on schedule, throws are paid and rolled fairly, catches land in Field Journals, and monthly stats reset on the 1st.
+- **thsv.critter-catch.runtime:** Checks critters arrive on time, throws are paid and fair, catches reach Field Journals, and stats reset monthly.
 
 ## Data and permissions
 

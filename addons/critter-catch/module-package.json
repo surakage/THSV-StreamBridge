@@ -2,7 +2,7 @@
   "packageFormat": "thsv-addon-v2",
   "packageKind": "executable",
   "author": "THSV StreamBridge",
-  "description": "Wild Village Critters wander onto the stream now and then. Viewers throw Jars with !catch, a channel point reward or a gift, paid with Viewer Foundation points, and each catch goes into their own Field Journal.",
+  "description": "Village Critters wander onto the stream. Viewers throw Jars with !catch, a reward or a gift, and each catch fills their Field Journal.",
   "changelog": "4.1.173: aligned with THSV StreamBridge 4.1.173, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 4.1.62: initial release with 151 Village Critters drawn for the stream (or your own list), Jar, Honey Jar and Moon Jar throws paid with Viewer Foundation points, rewards and gifts, fair rolls, Glimmer critters, Field Journals, monthly hall of fame, Control Panel tab and a catch animation overlay.",
   "permissions": [
     "events.subscribe",
@@ -65,7 +65,7 @@
     "healthChecks": [
       {
         "id": "thsv.critter-catch.runtime",
-        "description": "Confirms critters wander in on schedule, throws are paid and rolled fairly, catches land in Field Journals, and monthly stats reset on the 1st."
+        "description": "Checks critters arrive on time, throws are paid and fair, catches reach Field Journals, and stats reset monthly."
       }
     ]
   },
@@ -74,18 +74,18 @@
   "files": [
     {
       "path": "dist/index.js",
-      "size": 83055,
-      "sha256": "d8e9dedefdef5316db028eafee50486cfb93fdd712d1c10d23a30dbc8911ddf7"
+      "size": 83024,
+      "sha256": "aa9aab7a6aaf563c507da064ffdfb79a3d3924fcc7f879056b5de2f64a40a648"
     },
     {
       "path": "schemas/config.json",
-      "size": 17552,
-      "sha256": "e15907a4bb3679dc3df46e87310027ed358a2996120efa7f96c62571ca3f43ff"
+      "size": 17230,
+      "sha256": "2df8803c9337c59023273d0b3bed9bb14db0785a75d042c09cc405a73242aefd"
     },
     {
       "path": "ui/settings.json",
-      "size": 9670,
-      "sha256": "7f1bc03ef50a4a441235f458e7cec9d36c3ae4bc83dc576bfc19a6e867877f4b"
+      "size": 9310,
+      "sha256": "1a2de3c2ce8c5a19f2ed772d6804e427e366c476baa09b08d8b7402adf367eb5"
     },
     {
       "path": "README.md",

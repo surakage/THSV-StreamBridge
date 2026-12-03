@@ -1,5 +1,5 @@
 {
-  "intro": "Beginner setup: turn on safe observation, select your platforms, add any words or domains you always want flagged, save, and test. Observation never moderates anyone. Automatic actions remain a separate optional step.",
+  "intro": "Start with safe observation: pick your platforms, add words or sites to flag, save and test. Observation never moderates anyone.",
   "order": ["enabled", "enabledPlatforms", "blockedTerms", "blockedDomains", "detectLinks", "detectRepeatedMessages", "detectCaps", "detectRepeatedCharacters", "detectLongMessages", "exemptBroadcaster", "exemptModerators", "exemptVips", "exemptSubscribers", "enforcementEnabled", "creatorApprovedEnforcement", "banTerms", "banPlatforms", "enforcementMode", "repeatOffenderTimeoutEnabled", "repeatOffenderThreshold", "repeatOffenderWindowSeconds", "repeatOffenderTimeoutSeconds", "allowedDomains", "maximumLinks", "minimumCapsLetters", "maximumCapsPercent", "maximumCharacterRun", "maximumMessageCharacters", "repeatWindowSeconds", "repeatMessageCount", "enforcementPlatforms", "enforcedRules", "minimumRuleMatches", "timeoutSeconds", "warningMessage", "maximumEnforcementsPerMinute", "perUserEnforcementCooldownSeconds", "ignoredAccounts", "includeSimulated", "retainedIncidents", "retentionHours", "maximumTrackedObservations"],
   "sections": [
     {
@@ -8,7 +8,7 @@
       "description": "Watch for problems without taking action against anyone.",
       "open": true,
       "fields": ["enabled", "enabledPlatforms", "blockedTerms", "blockedDomains"],
-      "notice": "Matched messages are hidden from the local StreamBridge browser chat before presentation. Provider warnings, deletes, timeouts, and bans remain off until separately approved."
+      "notice": "Matched messages are hidden from StreamBridge's chat. Warnings, deletes, timeouts and bans stay off until you approve them."
     },
     {
       "id": "common-rules",
@@ -16,28 +16,28 @@
       "description": "Simple on/off switches; beginner-friendly limits are already supplied.",
       "open": true,
       "fields": ["detectLinks", "detectRepeatedMessages", "detectCaps", "detectRepeatedCharacters", "detectLongMessages"],
-      "notice": "You do not need to change the number limits for your first test. Open Advanced tuning later only if normal chat is being flagged too often or not often enough."
+      "notice": "Keep the number limits for your first test. Open Advanced tuning only if chat is flagged too often or not enough."
     },
     {
       "id": "trusted-roles",
       "title": "3. People Chat Guard should leave alone",
       "description": "Broadcaster and moderators are exempt by default.",
       "fields": ["exemptBroadcaster", "exemptModerators", "exemptVips", "exemptSubscribers"],
-      "notice": "For one specific viewer, use the Trusted viewers manager below. Reply to their message with !guardtrust after importing and enabling that command. You do not need to find or type their user ID."
+      "notice": "To trust one viewer, reply to their message with !guardtrust (import and turn on that command first)."
     },
     {
       "id": "automatic-actions",
       "title": "4. Optional automatic action",
       "description": "Skip this section if you only want reports and rule testing.",
       "fields": ["enforcementEnabled", "creatorApprovedEnforcement", "enforcementMode", "banTerms", "banPlatforms", "repeatOffenderTimeoutEnabled", "repeatOffenderThreshold", "repeatOffenderWindowSeconds", "repeatOffenderTimeoutSeconds"],
-      "notice": "Recommended live policy: Warn first, then suppress the third matched offender for ten minutes on every THSV overlay. Twitch, YouTube, and Kick also receive native timeouts; TikTok uses the local timeout because TikFinity exposes no native moderation action. Both approval switches must be on before Chat Guard can act."
+      "notice": "Recommended: warn first, then hide the third offender for ten minutes on every overlay. Twitch, YouTube and Kick also get a real timeout; TikTok uses a local one. Turn on both approval switches first."
     },
     {
       "id": "rule-tuning",
       "title": "5. Advanced rule tuning",
       "description": "Optional thresholds for deciding when a message should be flagged.",
       "fields": ["allowedDomains", "maximumLinks", "minimumCapsLetters", "maximumCapsPercent", "maximumCharacterRun", "maximumMessageCharacters", "repeatWindowSeconds", "repeatMessageCount", "ignoredAccounts", "includeSimulated"],
-      "notice": "Most users should keep these defaults. Allowed domains is an allowlist: when it contains anything, links outside the list are flagged. Legacy ignored accounts require platform|stable-user-id; prefer !guardtrust instead."
+      "notice": "Most people keep these defaults. If Allowed domains lists anything, links to other sites are flagged. Prefer !guardtrust over ignored accounts."
     },
     {
       "id": "action-limits",
@@ -51,7 +51,7 @@
       "title": "7. Data limits",
       "description": "Optional local retention controls.",
       "fields": ["retainedIncidents", "retentionHours", "maximumTrackedObservations"],
-      "notice": "By default, only a limited number of scrambled codes and rule IDs are kept for troubleshooting. Chat text and ordinary viewer identities are not stored. For viewers you chose to trust, only their account ID is kept."
+      "notice": "Only a few scrambled codes and rule IDs are kept. Chat text and viewer names are never stored; trusted viewers keep only their account ID."
     }
   ],
   "fields": {

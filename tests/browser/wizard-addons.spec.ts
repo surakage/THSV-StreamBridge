@@ -547,7 +547,7 @@ test('wizard configures raid scouting and chat safety add-ons', async ({ page })
   await expect(page.locator('[data-addon-id="thsv.chat-guard"] .addon-trigger-readiness')).toContainText('Moderation import optional');
   await expect(page.locator('[data-addon-id="thsv.chat-guard"] .addon-trigger-readiness')).toContainText('!guardtrust');
   await expect(chatGuardSettings.locator(':scope > details')).toHaveCount(7);
-  await expect(chatGuardSettings).toContainText('Beginner setup');
+  await expect(chatGuardSettings).toContainText('Start with safe observation');
   await expect(chatGuardSettings.locator('summary').filter({ hasText: 'Safe beginner setup' })).toBeVisible();
   await expect(chatGuardSettings.locator('summary').filter({ hasText: 'Common spam checks' })).toBeVisible();
   await expect(chatGuardSettings.getByLabel('Turn on safe observation')).not.toBeChecked();

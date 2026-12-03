@@ -57,11 +57,11 @@
       "data/addons/.state/thsv.chat-guard/"
     ],
     "installationSteps": [
-      "Enable safe observation, select the public-chat platforms to watch, optionally enter obvious blocked words or websites, then save and restart. Observation cannot moderate anyone.",
+      "Turn on safe observation, pick the platforms to watch, add any blocked words or sites, then save and restart. Observation never moderates.",
       "Import the matching Chat Guard Streamer.bot package. Leave both helpers triggerless; the legacy !guardtrust Command object may remain disabled.",
       "Use the rule tester and privacy-safe moderation dashboard. Filter incidents and label false positives before changing enforcement rules.",
-      "To trust one viewer, reply to their message with !guardtrust as the broadcaster or a moderator. It works through your main chat connection after restart.",
-      "Optional: approve Moderate, turn on both automatic-action safety switches, and begin with Warn. Use delete, timeout, or ban only after genuine live acceptance."
+      "To trust a viewer, reply to their message with !guardtrust as the broadcaster or a mod. It works after a restart.",
+      "Optional: approve Moderate, turn on both safety switches and start with Warn. Use delete, timeout or ban only once you trust it live."
     ],
     "uninstallationSteps": [
       "Uninstall the add-on. Its private, anonymous incident records are kept for a later reinstall or for you to review."
@@ -79,8 +79,8 @@
   "files": [
     {
       "path": "dist/index.js",
-      "size": 41286,
-      "sha256": "93bafdcfff9fc144763744ada371491e0b7ce62fd6ee76e23f75b9388655ed22"
+      "size": 41180,
+      "sha256": "a8aae30109d726dacc8aa00529ba083fb482f13c6aab154f260beaf4df883aee"
     },
     {
       "path": "schemas/config.json",
@@ -89,8 +89,8 @@
     },
     {
       "path": "ui/settings.json",
-      "size": 6924,
-      "sha256": "ee0baaad6b6216ca118d827c6f90508fc9cbc37d6c5051ebea2875a6329017ea"
+      "size": 6375,
+      "sha256": "5db46bb07d4713884b9e9c550e747f36de4c04a8780c8367d0964cd00f24e89e"
     },
     {
       "path": "README.md",
