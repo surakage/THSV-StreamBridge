@@ -2686,7 +2686,7 @@ const WIZARD_ASSETS: Readonly<Record<string, { readonly file: string; readonly c
   '/wizard/ui-refresh.js': { file: 'ui-refresh.js', contentType: 'text/javascript; charset=utf-8' },
   '/wizard/styles.css': { file: 'styles.css', contentType: 'text/css; charset=utf-8' },
   '/wizard/emote-preview.svg': { file: 'emote-preview.svg', contentType: 'image/svg+xml; charset=utf-8' },
-  '/wizard/streambridge-icon.png': { file: 'streambridge-icon.png', contentType: 'image/png' },
+  '/wizard/streambridge-logo.svg': { file: 'streambridge-logo.svg', contentType: 'image/svg+xml; charset=utf-8' },
   '/wizard/stream-info-tools.js': { file: 'stream-info-tools.js', contentType: 'text/javascript; charset=utf-8' },
   '/wizard/bug-report.js': { file: 'bug-report.js', contentType: 'text/javascript; charset=utf-8' },
   '/wizard/i18n.js': { file: 'i18n.js', contentType: 'text/javascript; charset=utf-8' },

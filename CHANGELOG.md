@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Changed: the Setup Wizard header now shows the StreamBridge mark from the website (the circle with the bridge arch over stream waves) instead of the old app icon.
+
 ## [4.1.173] - 2026-12-03
 
 - Changed: the Setup Wizard has a new, calmer look. The header shows the StreamBridge logo and name, Restart, Control Panel, language, theme and a ⋯ menu (Guided setup and Report a bug moved there). The side menu has six groups (Home, Connections, Chat, On stream, Extensions, Health); only the open group lists its pages. Buttons and fields share one 40 px height, and cards, spacing and colors are the same on every page in dark and light themes. Nothing was removed.

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="114 124 796 796" width="796" height="796">
+  <!-- StreamBridge mark: a circle with a bridge arch cut through it and a stream flowing underneath. -->
+  <defs>
+    <clipPath id="sb-circle"><circle cx="512" cy="522" r="378"/></clipPath>
+    <mask id="sb-cut" maskUnits="userSpaceOnUse" x="114" y="124" width="796" height="796">
+      <circle cx="512" cy="522" r="378" fill="#fff"/>
+      <path d="M282 553 V521 A229 229 0 0 1 740 521 V553 Z" fill="#000"/>
+      <rect x="114" y="553" width="796" height="380" fill="#000"/>
+      <g fill="#fff">
+        <path d="M100 590 C180 605 230 612 290 605 C380 595 440 530 512 530 C584 530 644 595 734 605 C794 612 844 605 924 590 V645 C844 660 794 667 734 660 C644 650 584 585 512 585 C440 585 380 650 290 660 C230 667 180 660 100 645 Z"/>
+        <path d="M100 682 C180 697 230 704 290 697 C380 687 440 622 512 622 C584 622 644 687 734 697 C794 704 844 697 924 682 V737 C844 752 794 759 734 752 C644 742 584 677 512 677 C440 677 380 742 290 752 C230 759 180 752 100 737 Z"/>
+        <path d="M100 776 C180 791 230 798 290 791 C380 781 440 716 512 716 C584 716 644 781 734 791 C794 798 844 791 924 776 V940 H100 Z"/>
+      </g>
+    </mask>
+  </defs>
+  <circle cx="512" cy="522" r="378" fill="#a8d26d" mask="url(#sb-cut)" clip-path="url(#sb-circle)"/>
+</svg>
