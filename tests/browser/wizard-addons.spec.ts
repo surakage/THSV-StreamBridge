@@ -456,6 +456,8 @@ test('Stream Break & End Guard derives its cadence and selects detected scenes w
   await unlockWizard(page);
   await installPackagedAddOn(page, 'addons/stream-session-guard', 'stream-session-guard.thsv-addon', 'thsv.stream-session-guard');
   await page.getByRole('button', { name: 'Extensions', exact: true }).click();
+  // Opening Extensions reloads the list and redraws it; wait for that, or it can redraw over the choices made below.
+  await expect(page.locator('#addon-state')).not.toHaveAttribute('aria-busy', 'true');
   const available = await page.evaluate(`state.addOns.some((candidate) => candidate.moduleId === 'thsv.stream-session-guard')`);
   expect(available).toBe(true);
   await page.evaluate(`state.selectedAddOnId = 'thsv.stream-session-guard'; state.sceneCatalog = ${JSON.stringify(detectedScenes)}; renderAddOns();`);
@@ -668,11 +670,18 @@ test('wizard configures clip, executable, and hydration add-ons', async ({ page,
   await openAddOnTab(page, 'sample.no-op', 'streamerbot');
   await page.getByText('Approve Streamer.bot actions', { exact: true }).click();
   await expect(page.getByText('Your saved action grants remain active.', { exact: false })).toBeVisible();
-  await page.evaluate(`state.liveActions = [
+  // A live-action scan or extension reload still in flight can redraw over these test actions, so set them until they stick.
+  await expect(async () => {
+    await expect(page.locator('#addon-state')).not.toHaveAttribute('aria-busy', 'true');
+    // The automatic Streamer.bot action scan replaces state.liveActions when it finishes, so let it finish first.
+    expect(await page.evaluate('state.addOnActionScan')).not.toBe('running');
+    await page.evaluate(`state.liveActions = [
     { id: 'ad3cf90f-b320-5ae2-a493-485a5485e0ce', name: 'THSV Addon - Random Clip Player - Get Clip Download', group: 'THSV Addon - Random Clip Player', enabled: true },
     { id: 'f89e397b-7106-5101-a620-b0f5da4facf9', name: 'THSV Addon - Random Clip Player - Get Clips', group: 'THSV Addon - Random Clip Player', enabled: true },
     { id: 'e32d29f1-fc2a-58e5-a1f2-a7731f29d940', name: 'THSV Command - Lurk', group: 'THSV StreamBridge - Commands', enabled: true },
   ]; renderAddOns();`);
+    await expect(page.locator('[data-addon-action-group="sample.no-op"]')).toHaveValue('THSV Addon - Random Clip Player', { timeout: 1_500 });
+  }).toPass({ timeout: 15_000 });
   await expect(page.getByText('No actions approved yet.')).toBeVisible();
   // With no recommended action for this add-on, the manual picker opens on its own after the scan.
   await expect(page.locator('[data-addon-action-grants="sample.no-op"] > details')).toHaveAttribute('open', '');

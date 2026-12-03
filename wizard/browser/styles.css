@@ -1967,3 +1967,6 @@ select:not([multiple]):not([size]):not(.segmented-source):hover,select:not([mult
 @media (max-width:1100px){.chat-layout-options{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
 /* While the save bar is showing, pop-up messages sit above it so its buttons stay reachable. */
 body:has(#global-change-bar:not(.hidden)) .wizard-feedback{bottom:150px}
+/* Repair buttons appear only when a check finds something to repair. */
+.universal-import-card .button-row:has(> #repair-universal-import-triggers:disabled):has(> #repair-universal-import-grants:disabled){display:none}
+.universal-import-choose>summary small{margin-left:8px;color:var(--muted);font-weight:600}

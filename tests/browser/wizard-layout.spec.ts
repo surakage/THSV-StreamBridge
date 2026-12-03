@@ -16,7 +16,7 @@ test('fresh installer opens a focused guided setup without exposing advanced too
   await page.getByRole('button', { name: 'Unlock' }).click();
 
   await expect(page.locator('#workspace')).toHaveAttribute('data-workspace-mode', 'guided');
-  await expect(page.locator('#guided-setup-progress')).toHaveText(/^[3-5] of 7 complete$/u); // Evidence-based steps can finish while the fresh Bridge is still starting.
+  await expect(page.locator('#guided-setup-progress')).toHaveText(/^[2-4] of 6 complete$/u); // Evidence-based steps can finish while the fresh Bridge is still starting.
   await expect(page.locator('.workspace > nav .nav:visible')).toHaveText([
     'Start Here', 'Setup Checklist', 'Platforms', 'Streamer.bot', 'Overlays', 'Widgets', 'Extensions', 'Test & Finish', 'Lock',
   ]);
@@ -27,7 +27,7 @@ test('fresh installer opens a focused guided setup without exposing advanced too
     for (const checkbox of await page.locator('[data-setup-step] input[type="checkbox"]:not(:disabled)').all()) {
       if (!(await checkbox.isChecked())) await checkbox.click();
     }
-    await expect(page.locator('#guided-setup-progress')).toHaveText('7 of 7 complete', { timeout: 1_500 });
+    await expect(page.locator('#guided-setup-progress')).toHaveText('6 of 6 complete', { timeout: 1_500 });
   }).toPass();
   await page.getByRole('button', { name: 'Finish Setup' }).click();
   await expect(page.locator('#workspace')).toHaveAttribute('data-workspace-mode', 'management');
@@ -190,6 +190,8 @@ test('direct scene profiles stay secret and identify native versus fallback test
   await expect(page.locator('#direct-connection-list')).not.toContainText(/password|token-value/iu);
   await expect(page.locator('#direct-connection-events')).toContainText('18 ms');
   // Discovery, checks and backups are folded into their own labelled sections.
+  // Discovery, checks and backups sit together under one Advanced fold.
+  await page.locator('details.connection-tools > summary').click();
   await page.locator('[data-disclosure-key="panel:streamerbot:find"] > summary').click();
   await page.getByRole('button', { name: 'Discover Local Endpoints' }).click();
   await expect(page.locator('#direct-connection-discovery')).toContainText('exact configured process PID 44');
@@ -748,7 +750,7 @@ test('fresh setup creates one selective Streamer.bot import and exposes its trig
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe(`THSV-StreamBridge-Universal-Setup-${STREAMBRIDGE_VERSION}.sb`);
   await expect(page.locator('#universal-import-state')).toContainText('Import it, save Streamer.bot, then verify here');
-  await expect(page.getByRole('button', { name: 'I Finished Importing — Verify Now' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Verify Import' })).toBeEnabled();
   await page.getByRole('button', { name: 'Review Trigger Contract' }).click();
   await expect(page.locator('#universal-trigger-guide')).toHaveAttribute('open', '');
   await expect(page.locator('#universal-trigger-list')).toContainText('Native Platform Intake');
@@ -779,7 +781,7 @@ test('universal import recovery previews, repairs, restarts, and verifies the tr
   const downloadPromise = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Create & Download One Import' }).click();
   await downloadPromise;
-  await page.getByRole('button', { name: 'I Finished Importing — Verify Now' }).click();
+  await page.getByRole('button', { name: 'Verify Import' }).click();
   await expect(page.locator('#universal-import-recovery')).toContainText('29 previewed changes');
   await expect(page.getByRole('button', { name: 'Back Up, Repair, Restart & Verify' })).toBeEnabled();
   await page.getByRole('button', { name: 'Back Up, Repair, Restart & Verify' }).click();
@@ -969,7 +971,8 @@ test('long pages split into tabs and rare settings fold under More options', asy
   await expect(panel.getByLabel('Latency Warning Threshold')).toBeHidden();
   await more.locator('summary').click();
   await expect(panel.getByLabel('Latency Warning Threshold')).toBeVisible();
-  await expect(panel.getByLabel('Protect and save this connection on this computer')).toBeVisible();
+  // Pressing Save Connection is the approval; no extra tick box.
+  await expect(panel.locator('#direct-connection-form [name="approvedByCreator"]')).toBeChecked();
 });
 
 test('timers start from a ready-made one, widgets add to OBS in one click, buttons show their color', async ({ page }) => {

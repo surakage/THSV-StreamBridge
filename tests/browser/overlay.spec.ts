@@ -1364,8 +1364,11 @@ test('runtime chat layouts are distinct cards, speech bubbles, nameplates, and c
   expect(await first.evaluate((message) => message.getBoundingClientRect().width / (message.parentElement?.getBoundingClientRect().width ?? 1))).toBeGreaterThan(.95);
 
   await page.evaluate("document.body.dataset.layout = 'bubble'");
-  await expect(first).toHaveCSS('align-self', 'flex-start');
-  await expect(youtube).toHaveCSS('align-self', 'flex-end');
+  // Check where the bubbles sit, not the computed keyword: newer Chromium reports flex-start as flow-start.
+  const edges = (message: Element) => { const box = message.getBoundingClientRect(); const parent = (message.parentElement ?? message).getBoundingClientRect(); return { left: box.left - parent.left, right: parent.right - box.right }; };
+  await expect.poll(async () => (await first.evaluate(edges)).left).toBeLessThan(24);
+  await expect.poll(async () => (await youtube.evaluate(edges)).right).toBeLessThan(24);
+  expect((await youtube.evaluate(edges)).left).toBeGreaterThan((await first.evaluate(edges)).left);
   expect(await first.evaluate((message) => message.getBoundingClientRect().width / (message.parentElement?.getBoundingClientRect().width ?? 1))).toBeLessThan(.9);
 
   await page.evaluate("document.body.dataset.layout = 'minimal'");

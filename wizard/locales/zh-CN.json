@@ -8715,5 +8715,12 @@
  "Something needs attention (see Diagnostics)": "有内容需要处理（见“测试并完成”）",
  "Something needs attention (see Diagnostics); {0} open in OBS or a browser.": "有事项需要处理（见“测试并完成”）；{0} 已在 OBS 或浏览器中打开。",
  "Saved with a backup.": "已连同备份保存。",
- "Pick a timer on the left, or press Add Timer.": "在左侧选择一个计时器，或点“添加计时器”。"
+ "Pick a timer on the left, or press Add Timer.": "在左侧选择一个计时器，或点“添加计时器”。",
+ "Six quick steps. You can change anything later.": "六个快速步骤。之后可以随时修改。",
+ "Download the import": "下载导入文件",
+ "Import it in Streamer.bot": "在 Streamer.bot 中导入",
+ "Press Verify Import": "点击“验证导入”",
+ "Verify Import": "验证导入",
+ "Safe to make again: your StreamBridge actions update instead of doubling up.": "可以放心重新生成：StreamBridge 动作会更新而不会重复。",
+ "Leave these as they are unless you want fewer actions in Streamer.bot.": "除非想减少 Streamer.bot 中的动作，否则保持不变即可。"
 }

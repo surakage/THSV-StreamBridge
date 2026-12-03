@@ -378,6 +378,20 @@
     details.append(...rare);
     details.addEventListener('invalid', (event) => { details.open = true; event.target.closest?.('details.form-section')?.setAttribute('open', ''); }, true);
   };
+  // Scene Connections: discovery, reliability, maintenance, dry runs, backups and activity sit together under one Advanced fold.
+  const foldConnectionTools = () => {
+    const keys = ['find', 'reliability', 'profiles', 'dry-run', 'backup', 'activity'].map((key) => `[data-disclosure-key="panel:streamerbot:${key}"]`).join(',');
+    const parts = [...document.querySelectorAll(keys)];
+    if (!parts.length || parts[0].closest('.connection-tools')) return;
+    const details = document.createElement('details');
+    details.className = 'more-options connection-tools';
+    details.dataset.disclosureKey = 'fold:connection-tools';
+    const summary = document.createElement('summary');
+    summary.textContent = 'Advanced';
+    details.append(summary);
+    parts[0].before(details);
+    details.append(...parts);
+  };
   const foldRareSettings = () => {
     for (const fold of FOLDS) {
       const form = document.querySelector(fold.form);
@@ -558,8 +572,10 @@
         // Only show a part the menu would show (developer pages and mode-hidden pages stay out).
         for (const button of bar.querySelectorAll('[data-switch-view]')) {
           const nav = navFor(button.dataset.switchView);
-          button.hidden = !nav || nav.classList.contains('mode-hidden') || (nav.classList.contains('hidden') && !nav.classList.contains('nav-merged'));
+          button.hidden = button.dataset.switchView !== view && (!nav || nav.classList.contains('mode-hidden') || (nav.classList.contains('hidden') && !nav.classList.contains('nav-merged')));
         }
+        // One part on its own needs no switch.
+        bar.hidden = [...bar.querySelectorAll('[data-switch-view]')].filter((button) => !button.hidden).length < 2;
       }
     }
   };
@@ -568,6 +584,7 @@
     buildHeaderMenu();
     foldRareSettings();
     foldChatOverlay();
+    foldConnectionTools();
     cleanIcons();
     timerQuickStarts();
     decorateNav(document);
