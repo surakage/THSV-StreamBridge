@@ -1900,3 +1900,37 @@ button.ghost:hover,.button-link.ghost:hover{background:var(--raised-hover)}
 .more-options>summary{min-height:46px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--text)}
 .more-options>.more-options-grid{margin:0;padding:4px 0 16px;border:0;background:transparent;box-shadow:none}
 .operations-grid>section[data-tab-pane]{grid-column:1/-1}
+/* ---------- Raised, color-coded buttons (2026-12), as SprigCast draws them ----------
+   Lit from above: a bright line on top, the color, then a darker lip at the foot, inside a darker edge.
+   Save green, Delete red, Test blue in both themes; the main action keeps the accent; the rest are plain. */
+:root:not([data-theme="light"]){--plain-fill:#2e3c35;--plain-ink:#e6ede8;--plain-rim:#1b2420}
+:root[data-theme="light"]{--plain-fill:#e6dfca;--plain-ink:#102817;--plain-rim:#8c8466;--raised:#e6dfca;--raised-hover:#ece6d4;--raised-edge:#8c8466}
+button[data-tone][data-tone],:root .header-actions button:not(.header-more-menu button){
+  --fill:var(--plain-fill);--ink:var(--plain-ink);--rim:var(--plain-rim);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--fill),#fff 22%) 0 6%,color-mix(in srgb,var(--fill),#fff 10%) 9%,color-mix(in srgb,var(--fill),#fff 3%) 50%,color-mix(in srgb,var(--fill),#000 5%) 92%,color-mix(in srgb,var(--fill),#000 14%) 95% 100%);
+  color:var(--ink);border:1px solid var(--rim);border-radius:13px;font-weight:800;box-shadow:0 1px 2px rgba(0,0,0,.22);transform:none}
+button[data-tone][data-tone]:hover:not(:disabled),:root .header-actions button:not(.header-more-menu button):hover{filter:brightness(1.07);transform:none}
+button[data-tone][data-tone]:active:not(:disabled),:root .header-actions button:not(.header-more-menu button):active{filter:brightness(.94);box-shadow:none}
+button[data-tone="main"][data-tone]{--fill:var(--button);--ink:var(--button-text);--rim:color-mix(in srgb,var(--button),#000 30%)}
+button[data-tone="save"][data-tone]{--fill:#5fdc99;--ink:#0c2b1a;--rim:#2a9a5c}
+button[data-tone="test"][data-tone]{--fill:#74bfec;--ink:#0b2236;--rim:#3a80b5}
+button[data-tone="danger"][data-tone]{--fill:#d4434b;--ink:#ffffff;--rim:#9c2229}
+/* Icon-only buttons: the raised dark disc with a light icon, in Dark and in Light. */
+:root .header-actions button:is(.theme-toggle,.header-more-toggle,.language-button):not(.header-more-menu button){--fill:#2e3c35;--ink:#eef5f0;--rim:#1b2420;width:40px;min-width:40px;height:40px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.theme-toggle .theme-icon{display:none}
+.theme-toggle .theme-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.button-icon{width:18px;height:18px;flex:none;stroke-linecap:round;stroke-linejoin:round}
+:root:not([data-theme="light"]) .theme-moon,:root[data-theme="light"] .theme-sun{display:none}
+#restart-bridge{display:inline-flex;align-items:center;gap:7px}
+#restart-bridge>span[aria-hidden="true"]{display:inline-flex}
+/* Page tabs: a raised strip; the picked tab is the accent, raised, so it pops. */
+.page-tabs{background:var(--page);border-color:var(--section-rule);box-shadow:inset 0 1px 3px rgba(0,0,0,.25)}
+.page-tabs .page-tab{color:var(--nav)}
+.page-tabs .page-tab[aria-selected="true"]{background:linear-gradient(180deg,color-mix(in srgb,var(--button),#fff 22%) 0 6%,color-mix(in srgb,var(--button),#fff 8%) 9%,var(--button) 55%,color-mix(in srgb,var(--button),#000 12%) 100%);color:var(--button-text);box-shadow:0 0 0 1px color-mix(in srgb,var(--button),#000 30%),0 2px 4px rgba(0,0,0,.25)}
+/* Side menu: the open page is a raised pill with an accent bar, group names stand out. */
+.workspace>nav .nav.active,.workspace>nav [data-nav-member].active{background:linear-gradient(180deg,color-mix(in srgb,var(--nav-picked),#fff 10%),var(--nav-picked));box-shadow:inset 3px 0 0 var(--accent),0 1px 3px rgba(0,0,0,.25);font-weight:800}
+.workspace>nav .nav-group,.workspace>nav [data-nav-group]{font-weight:800;color:var(--text)}
+.workspace>nav [data-nav-member]:hover:not(.active){background:var(--nav-hover)}
+.quick-starts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.quick-starts-label{flex-basis:100%;margin:0 0 2px;color:var(--text);font-weight:800}
+.overlay-card-actions [data-overlay-add-app]{grid-column:1/-1}

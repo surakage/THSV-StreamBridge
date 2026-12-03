@@ -8097,5 +8097,17 @@
  "Variables": "Variables",
  "Viewer Commands": "Commandes spectateurs",
  "Web Access": "Accès web",
- "Widget Setup": "Config. des widgets"
+ "Widget Setup": "Config. des widgets",
+ "Socials": "Réseaux",
+ "Rules": "Règles",
+ "Schedule": "Planning",
+ "Hydrate": "Hydratation",
+ "Stretch": "Étirements",
+ "Blank": "Vide",
+ "Start from": "Partir de",
+ "Add to OBS": "Ajouter à OBS",
+ "Add to SprigCast": "Ajouter à SprigCast",
+ "Add to Streamlabs Desktop": "Ajouter à Streamlabs Desktop",
+ "Add it after your stream, not while you are live.": "Ajoute-le après ton live, pas pendant.",
+ "Check Scene connections, or use Copy URL.": "Vérifie les connexions de scène ou utilise Copier l'URL."
 }

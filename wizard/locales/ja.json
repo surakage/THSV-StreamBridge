@@ -8108,5 +8108,17 @@
  "Variables": "変数",
  "Viewer Commands": "視聴者コマンド",
  "Web Access": "Web アクセス",
- "Widget Setup": "ウィジェット設定"
+ "Widget Setup": "ウィジェット設定",
+ "Socials": "SNS",
+ "Rules": "ルール",
+ "Schedule": "スケジュール",
+ "Hydrate": "水分補給",
+ "Stretch": "ストレッチ",
+ "Blank": "空白",
+ "Start from": "ここから開始",
+ "Add to OBS": "OBS に追加",
+ "Add to SprigCast": "SprigCast に追加",
+ "Add to Streamlabs Desktop": "Streamlabs Desktop に追加",
+ "Add it after your stream, not while you are live.": "配信中ではなく、配信後に追加してください。",
+ "Check Scene connections, or use Copy URL.": "シーン接続を確認するか、URL をコピーを使ってください。"
 }

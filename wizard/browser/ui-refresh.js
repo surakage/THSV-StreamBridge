@@ -380,7 +380,104 @@
       details.addEventListener('invalid', () => { details.open = true; }, true);
     }
   };
+  // Button colors, as in SprigCast: Save is green, Delete and Remove are red, Test and Check are blue, the
+  // page's main action keeps the accent and every other button is a plain raised one. Menus, tabs, chips and
+  // pickers draw their own buttons and are left alone.
+  const TONE_SKIP = '.workspace > nav, .page-tabs, .language-menu, .header-more-menu, .alert-tree, .extension-filter-bar, .segmented, .stepper, .header-actions, .wizard-feedback';
+  const TONE_SKIP_CLASS = /\b(nav|page-tab|segmented-option|addon-tab|stepper-button|clamp-toggle|chip|link-button|tab)\b/;
+  const TONE_WORDS = [
+    ['danger', /^(delete|remove|clear|reset|uninstall|disconnect|revoke|forget|erase|discard|back up and repair)\b/i],
+    ['save', /^(save|keep)\b/i],
+    ['test', /^(test|check|preview|try|run|refresh|reload|find|detect|scan|send a test|verify)\b/i],
+  ];
+  const toneButtons = (root) => {
+    const buttons = root instanceof HTMLButtonElement ? [root] : root.querySelectorAll ? root.querySelectorAll('button:not([data-tone])') : [];
+    for (const button of buttons) {
+      if (button.dataset.tone || TONE_SKIP_CLASS.test(button.className) || button.closest(TONE_SKIP) || button.getAttribute('role') === 'tab' || button.getAttribute('role') === 'option') continue;
+      const words = button.textContent.trim();
+      const match = button.classList.contains('danger') ? 'danger' : TONE_WORDS.find(([, pattern]) => pattern.test(words))?.[0];
+      button.dataset.tone = match ?? (button.classList.contains('ghost') ? 'plain' : button.type === 'submit' ? 'save' : 'main');
+    }
+  };
+  // Header icons: one drawn line set (the menu's own style) instead of text symbols, and each icon-only button is
+  // SprigCast's raised round disc with a light icon in both themes.
+  const cleanIcons = () => {
+    const restart = document.querySelector('#restart-bridge > span[aria-hidden="true"]');
+    if (restart && !restart.querySelector('svg')) { restart.textContent = ''; restart.append(svgIcon('<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>', 'button-icon')); }
+    const theme = document.getElementById('theme-toggle');
+    if (theme && !theme.querySelector('svg')) {
+      theme.prepend(
+        svgIcon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>', 'button-icon theme-sun'),
+        svgIcon('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>', 'button-icon theme-moon'),
+      );
+    }
+  };
+  // Few-click setup. Each overlay and widget card gets "Add to OBS" (or SprigCast / Streamlabs Desktop): one click
+  // puts that one browser source, at its size, into the "StreamBridge Overlays" scene through the saved connection.
+  // Existing scenes and sources are never changed. Copy URL stays for anyone adding it by hand.
+  const addOneToApp = async (button) => {
+    const id = button.dataset.overlayAddApp;
+    const words = (text) => (typeof overlayToolWords === 'function' ? overlayToolWords(text) : text);
+    const source = (typeof overlaySourceCatalog === 'function' ? overlaySourceCatalog() : []).find((entry) => entry.id === id);
+    if (!source || typeof api !== 'function') return;
+    if (typeof streamerIsLive === 'function' && streamerIsLive()) { showWizardFeedback?.('Add it after your stream, not while you are live.', 'warning', button); return; }
+    button.disabled = true;
+    try {
+      const result = await api('/wizard/api/broadcast-connections/obs/add-overlays', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ app: overlayToolApp(), sceneName: 'StreamBridge Overlays', sources: [{ name: source.name, url: new URL(source.path, bridgeOrigin).href, width: source.width, height: source.height }] }) });
+      const setup = readOverlaySetupState(); setup.verified[source.id] = true; saveOverlaySetupState(setup); renderOverlaySetupAssistant();
+      showWizardFeedback(words((result.added || []).length ? `Added ${source.name} to the StreamBridge Overlays scene in OBS.` : `${source.name} is already in OBS. Nothing changed.`), 'success', button);
+    } catch (error) {
+      showWizardFeedback(`${error.message} ${words('Check Scene connections, or use Copy URL.')}`, 'warning', button);
+    } finally { button.disabled = false; }
+  };
+  const addAppButtons = (root) => {
+    if (typeof overlaySourceCatalog !== 'function' || !root.querySelectorAll) return;
+    for (const actions of root.querySelectorAll('.overlay-card-actions')) {
+      const test = actions.querySelector('[data-overlay-test]');
+      if (!test || actions.querySelector('[data-overlay-add-app]')) continue;
+      const add = document.createElement('button');
+      add.type = 'button';
+      add.className = 'compact';
+      add.dataset.overlayAddApp = test.dataset.overlayTest;
+      add.dataset.tone = 'main';
+      add.textContent = typeof overlayToolWords === 'function' ? overlayToolWords('Add to OBS') : 'Add to OBS';
+      add.addEventListener('click', () => void addOneToApp(add));
+      actions.prepend(add);
+    }
+  };
+  // Timed actions start from a ready-made timer: one click fills the form, then edit the words and Save.
+  const TIMER_STARTS = [['social-rotation', 'Socials'], ['community-links', 'Community'], ['rules-help', 'Rules'], ['support', 'Support'], ['schedule', 'Schedule'], ['hydration', 'Hydrate'], ['stretch', 'Stretch'], ['custom', 'Blank']];
+  const timerQuickStarts = () => {
+    const empty = document.getElementById('timed-action-editor-empty');
+    if (!empty || empty.querySelector('.quick-starts')) return;
+    const box = document.createElement('div');
+    box.className = 'quick-starts';
+    const label = document.createElement('p');
+    label.className = 'quick-starts-label';
+    label.textContent = 'Start from';
+    box.append(label);
+    for (const [template, name] of TIMER_STARTS) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'ghost compact quick-start';
+      button.dataset.timerStart = template;
+      button.dataset.tone = template === 'custom' ? 'plain' : 'main';
+      button.textContent = name;
+      button.addEventListener('click', () => {
+        document.getElementById('new-timed-action-entry')?.click();
+        const form = document.getElementById('timed-action-form');
+        if (!form?.elements.template) return;
+        form.elements.template.value = template;
+        document.getElementById('apply-timer-template')?.click();
+        form.elements.name?.focus();
+      });
+      box.append(button);
+    }
+    empty.append(box);
+  };
   const enhance = (root) => {
+    addAppButtons(root);
+    toneButtons(root);
     for (const select of root.querySelectorAll('.addon-setting select:not([data-segmented]):not([data-scene-catalog-select])')) segment(select);
     for (const input of root.querySelectorAll('input[type="number"]:not([data-stepper])')) {
       input.dataset.stepper = 'true';
@@ -394,6 +491,8 @@
     enhance(document);
     buildHeaderMenu();
     foldRareSettings();
+    cleanIcons();
+    timerQuickStarts();
     decorateNav(document);
     for (const panel of document.querySelectorAll('.view[data-panel]')) { buildTabs(panel); outlinePage(panel); }
     new MutationObserver((records) => {

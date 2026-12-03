@@ -8109,5 +8109,17 @@
  "Variables": "변수",
  "Viewer Commands": "시청자 명령",
  "Web Access": "웹 접속",
- "Widget Setup": "위젯 설정"
+ "Widget Setup": "위젯 설정",
+ "Socials": "소셜",
+ "Rules": "규칙",
+ "Schedule": "일정",
+ "Hydrate": "수분 보충",
+ "Stretch": "스트레칭",
+ "Blank": "빈 타이머",
+ "Start from": "시작 템플릿",
+ "Add to OBS": "OBS에 추가",
+ "Add to SprigCast": "SprigCast에 추가",
+ "Add to Streamlabs Desktop": "Streamlabs Desktop에 추가",
+ "Add it after your stream, not while you are live.": "방송 중이 아닐 때, 방송 후에 추가하세요.",
+ "Check Scene connections, or use Copy URL.": "장면 연결을 확인하거나 URL 복사를 사용하세요."
 }

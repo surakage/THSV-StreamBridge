@@ -971,3 +971,21 @@ test('long pages split into tabs and rare settings fold under More options', asy
   await expect(panel.getByLabel('Latency warning threshold')).toBeVisible();
   await expect(panel.getByLabel('Protect and save this connection on this computer')).toBeVisible();
 });
+
+test('timers start from a ready-made one, widgets add to OBS in one click, buttons show their color', async ({ page }) => {
+  await unlock(page);
+  await page.getByRole('button', { name: 'Timed Actions', exact: true }).click();
+  const starts = page.locator('#timed-action-editor-empty .quick-starts');
+  await expect(starts.getByRole('button')).toHaveText(['Socials', 'Community', 'Rules', 'Support', 'Schedule', 'Hydrate', 'Stretch', 'Blank']);
+  await starts.getByRole('button', { name: 'Hydrate' }).click();
+  await expect(page.locator('#timed-action-form [name="name"]')).toHaveValue('Hydration reminder');
+  await expect(page.locator('#timed-action-form button[type="submit"]')).toHaveAttribute('data-tone', 'save');
+
+  let added: unknown;
+  await page.route('**/wizard/api/broadcast-connections/obs/add-overlays', async (route) => { added = route.request().postDataJSON(); await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ sceneName: 'StreamBridge Overlays', sceneCreated: true, added: ['StreamBridge Chat'], skipped: [], connectionName: 'OBS' }) }); });
+  await page.getByRole('button', { name: 'Widgets', exact: true }).click();
+  const card = page.locator('#widget-source-checklist .overlay-card-actions').first();
+  await card.getByRole('button', { name: 'Add to OBS' }).click();
+  await expect.poll(() => (added as { sceneName?: string } | undefined)?.sceneName).toBe('StreamBridge Overlays');
+  expect((added as { sources: { width: number }[] }).sources).toHaveLength(1);
+});
