@@ -582,8 +582,43 @@
       text.append(toggle);
     }
   };
+  // Tips: help under fields and under section titles hides until the Tips switch in the header is on, so pages show
+  // the settings themselves. Warnings, errors and status lines always show.
+  const TIPS_KEY = 'thsv.wizard.showTips';
+  const FIELD_HELP = '.view :is(label > small, label > .hint, summary small):not(.error):not([role="status"]):not([aria-live]):not(.addon-choice-off):not(.field-help)';
+  const markFieldHelp = (root) => {
+    if (!root.querySelectorAll) return;
+    for (const help of [...(root.matches?.(FIELD_HELP) ? [root] : []), ...root.querySelectorAll(FIELD_HELP)]) {
+      if (help.closest('[role="status"], [aria-live]') || help.querySelector('input, select, textarea, button')) continue;
+      help.classList.add('field-help');
+    }
+  };
+  const readTips = () => { try { return localStorage.getItem(TIPS_KEY) === 'on'; } catch { return false; } };
+  const applyTips = (on) => {
+    document.documentElement.dataset.tips = on ? 'on' : 'off';
+    const button = document.getElementById('tips-toggle');
+    if (button) { button.setAttribute('aria-pressed', String(on)); button.title = on ? 'Hide the help under each setting' : 'Show help under each setting'; }
+  };
+  const addTipsToggle = () => {
+    if (document.getElementById('tips-toggle')) return;
+    const theme = document.getElementById('theme-toggle');
+    if (!theme) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.id = 'tips-toggle';
+    button.className = 'ghost tips-toggle';
+    button.textContent = 'Tips';
+    button.addEventListener('click', () => {
+      const on = document.documentElement.dataset.tips !== 'on';
+      try { localStorage.setItem(TIPS_KEY, on ? 'on' : 'off'); } catch { /* Tips still switch for this visit. */ }
+      applyTips(on);
+    });
+    theme.before(button);
+    applyTips(readTips());
+  };
   const enhance = (root) => {
     addAppButtons(root);
+    markFieldHelp(root);
     clampLongText(root);
     hideRepeatedHelp(root);
     toneButtons(root);
@@ -649,6 +684,7 @@
     }
   };
   const start = () => {
+    addTipsToggle();
     enhance(document);
     buildHeaderMenu();
     foldRareSettings();

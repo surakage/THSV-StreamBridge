@@ -8864,5 +8864,7 @@
   "One browser source plays both sound extensions. Use it on one canvas only.": "1つのブラウザソースで両方のサウンド拡張機能を再生します。1つのキャンバスでのみ使ってください。",
   "For a vertical canvas, add &cardOrientation=vertical.": "縦型キャンバスには &cardOrientation=vertical を付けます。",
   "In SprigCast, turn on Keep running when hidden.": "SprigCast では Keep running when hidden をオンにします。",
-  "Show Less": "表示を減らす"
+  "Show Less": "表示を減らす",
+  "Hide the help under each setting": "各設定の説明を隠す",
+  "Show help under each setting": "各設定の説明を表示"
 }

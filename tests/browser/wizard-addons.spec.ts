@@ -340,6 +340,8 @@ test('wizard configures translation, alert, timer, and scene add-ons', async ({ 
   await shoutoutSettings.getByLabel('Show a platform-colored visual card').uncheck();
   await expect(shoutoutSettings.locator('input[name="overlayPlatforms"]').first()).not.toBeVisible();
   await shoutoutSettings.getByLabel('Show a platform-colored visual card').check();
+  // Help under settings shows with Tips on.
+  if (await page.locator('html').getAttribute('data-tips') !== 'on') await page.locator('#tips-toggle').click();
   await expect(shoutoutSettings.getByText('No clips are retrieved or played', { exact: false })).toBeVisible();
   expect(await page.locator('.content').evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
 
@@ -513,6 +515,8 @@ test('wizard configures raid scouting and chat safety add-ons', async ({ page })
   await raidScoutSettings.getByLabel('Let viewers suggest channels').check();
   await expect(raidScoutSettings.getByLabel('Twitch suggestion reward ID')).toBeVisible();
   await expect(raidScoutSettings.getByLabel('Maximum viewer suggestions per stream')).toHaveValue('20');
+  // Help under settings shows with Tips on.
+  if (await page.locator('html').getAttribute('data-tips') !== 'on') await page.locator('#tips-toggle').click();
   await expect(raidScoutSettings.getByText('Suggestions clear after the stream', { exact: false })).toBeVisible();
   await raidScoutSettings.getByLabel('Search preferred channels').uncheck();
   await expect(raidScoutSettings.getByLabel('Permanent preferred Twitch channels')).not.toBeVisible();

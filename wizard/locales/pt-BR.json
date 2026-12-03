@@ -8863,5 +8863,7 @@
   "One browser source plays both sound extensions. Use it on one canvas only.": "Uma fonte de navegador toca as duas extensões de som. Use em uma só tela.",
   "For a vertical canvas, add &cardOrientation=vertical.": "Para uma tela vertical, adicione &cardOrientation=vertical.",
   "In SprigCast, turn on Keep running when hidden.": "No SprigCast, ative Keep running when hidden.",
-  "Show Less": "Mostrar menos"
+  "Show Less": "Mostrar menos",
+  "Hide the help under each setting": "Ocultar a ajuda de cada configuração",
+  "Show help under each setting": "Mostrar a ajuda de cada configuração"
 }

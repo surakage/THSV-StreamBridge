@@ -2017,3 +2017,6 @@ button[data-tone][data-tone]:disabled{filter:saturate(.45);opacity:.62;box-shado
 :root .auto-clamp-toggle{display:block;width:auto;margin:4px 0 0;padding:0;text-align:left;font-size:.82rem}
 .clamp-quiet>.clamp-inner{-webkit-line-clamp:1}
 :root .repeat-help{display:none}
+/* Tips off (the default): help under settings and section titles hides; warnings and status lines stay. */
+:root:not([data-tips="on"]) .field-help{display:none}
+:root .tips-toggle[aria-pressed="true"]{background:var(--button);color:var(--button-ink,#07130d);border-color:var(--button)}

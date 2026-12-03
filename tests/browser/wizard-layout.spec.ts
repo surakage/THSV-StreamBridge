@@ -89,6 +89,8 @@ test('diagnostics exposes the seamless operations center and its safety boundari
   await expect(page.locator('#operations-state')).toContainText(/Health (?:ready|needs attention).*installed-state.*redacted events retained/iu);
   await page.getByRole('button', { name: 'Troubleshooting', exact: true }).click();
   await expect(page.getByText('Log Storage', { exact: true })).toBeVisible();
+  // Help under settings shows with Tips on.
+  if (await page.locator('html').getAttribute('data-tips') !== 'on') await page.locator('#tips-toggle').click();
   await expect(page.getByText('Set log budgets, preview, then prune archives only.')).toBeVisible();
 });
 
@@ -1036,4 +1038,19 @@ test('the same help line under several fields shows once per section', async ({ 
   const help = page.locator('#repeat-help-sample small');
   await expect(help.nth(0)).toBeVisible();
   await expect(help.nth(1)).toBeHidden();
+});
+
+test('help under settings hides until Tips is switched on, and Tips is remembered', async ({ page }) => {
+  await unlock(page);
+  await page.getByRole('button', { name: 'Troubleshooting', exact: true }).click();
+  await expect(page.getByText('Log Storage', { exact: true })).toBeVisible();
+  const help = page.getByText('Set log budgets, preview, then prune archives only.');
+  const tips = page.locator('#tips-toggle');
+  await expect(tips).toHaveAttribute('aria-pressed', 'false');
+  await expect(help).toBeHidden();
+  await tips.click();
+  await expect(tips).toHaveAttribute('aria-pressed', 'true');
+  await expect(help).toBeVisible();
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-tips', 'on');
 });

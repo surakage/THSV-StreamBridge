@@ -8868,5 +8868,7 @@
   "One browser source plays both sound extensions. Use it on one canvas only.": "一个浏览器源即可播放两个声音扩展。只在一个画布上使用。",
   "For a vertical canvas, add &cardOrientation=vertical.": "竖屏画布请加 &cardOrientation=vertical。",
   "In SprigCast, turn on Keep running when hidden.": "在 SprigCast 中打开 Keep running when hidden。",
-  "Show Less": "收起"
+  "Show Less": "收起",
+  "Hide the help under each setting": "隐藏每项设置下的说明",
+  "Show help under each setting": "显示每项设置下的说明"
 }
