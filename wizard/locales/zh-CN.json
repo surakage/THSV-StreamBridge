@@ -8852,5 +8852,16 @@
   "Show Zero Counts": "显示零人数",
   "Test Key": "测试密钥",
   "Test Rules": "测试规则",
-  "Open Panel": "打开面板"
+  "Open Panel": "打开面板",
+  "Browser Source Link": "浏览器源链接",
+  "Source size: {0}": "源尺寸：{0}",
+  "Pick a size, then copy its link into a browser source.": "选择尺寸，然后把链接复制到浏览器源。",
+  "One short strip: picture, name, platform and stats.": "一条短横幅：头像、名称、平台和数据。",
+  "Pick a label, then copy its link into a browser source. Add one source per label you want on screen.": "选择标签，然后把链接复制到浏览器源。每个要显示的标签各加一个源。",
+  "Share One Source": "共用一个源",
+  "Shared Page Link": "共享页面链接",
+  "Fan Crown, Roll Call, Chat Play Pack, Viewer Spotlight and First Five can share one browser source. It shows whichever card fires, one at a time, and uses less memory than five sources.": "Fan Crown、Roll Call、Chat Play Pack、Viewer Spotlight 和 First Five 可以共用一个浏览器源。它一次显示一张触发的卡片，比五个源更省内存。",
+  "Soundboard and Random Sound can share one browser source. It plays both, uses less memory, and should be on one canvas only so each sound is heard once.": "Soundboard 和 Random Sound 可以共用一个浏览器源。它播放两者、更省内存，只放在一个画布上，这样每个声音只响一次。",
+  "Each extension keeps its own settings here, and the single-card links still work. Use the shared page in place of the single-card sources, at the size you picked; add &cardOrientation=vertical for a vertical canvas.": "每个扩展的设置仍在这里，单卡链接也照常可用。按所选尺寸用共享页面代替单卡源；竖屏画布请加 &cardOrientation=vertical。",
+  "Each extension keeps its own settings here, and their own links still work. In SprigCast, switch on Keep running when hidden for it.": "每个扩展的设置仍在这里，各自的链接也照常可用。在 SprigCast 中请为它打开 Keep running when hidden。"
 }

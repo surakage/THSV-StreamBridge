@@ -3153,12 +3153,34 @@ function renderCombinedOverlayNote(addOn) {
   const page = COMBINED_OVERLAY_PAGES[addOn.moduleId];
   if (!page) return '';
   const url = `${bridgeOrigin}/overlay/combined/${page}${page === 'redemption-cards' ? '?cardSize=compact' : ''}`;
-  const text = page === 'redemption-cards'
-    ? 'Fan Crown, Roll Call, Chat Play Pack, Viewer Spotlight and First Five can share one browser source: the Redemption cards page. Why: every browser source is a separate web page your streaming app keeps open, each with its own share of graphics memory, so five pages that sit in the same spot and only ever show one card at a time cost a weaker PC more than they need to. How: the combined page runs each switched-on card extension inside it and shows whichever card fires, one at a time, exactly as the single pages did. Each extension keeps its own settings here, and the single-card links still work. Use it in place of the single-card sources, at the size you picked; add &cardOrientation=vertical for a vertical canvas.'
-    : 'Soundboard and Random Sound can share one browser source: the Sounds page. Why: every browser source is a separate web page your streaming app keeps open, and these two draw nothing, so one page is enough. How: the combined page runs both extensions inside it and plays their sounds exactly as their own pages did. Each extension keeps its own settings here, and their own links still work. Use it in place of their own sources, on one canvas only, so each sound is heard once. In SprigCast, switch on Keep running when hidden for it.';
+  const short = page === 'redemption-cards'
+    ? 'Fan Crown, Roll Call, Chat Play Pack, Viewer Spotlight and First Five can share one browser source. It shows whichever card fires, one at a time, and uses less memory than five sources.'
+    : 'Soundboard and Random Sound can share one browser source. It plays both, uses less memory, and should be on one canvas only so each sound is heard once.';
+  const more = page === 'redemption-cards'
+    ? 'Each extension keeps its own settings here, and the single-card links still work. Use the shared page in place of the single-card sources, at the size you picked; add &cardOrientation=vertical for a vertical canvas.'
+    : 'Each extension keeps its own settings here, and their own links still work. In SprigCast, switch on Keep running when hidden for it.';
   const key = `${addOn.moduleId}:combined`;
-  return `<p><strong>${safe(page === 'redemption-cards' ? 'One page for all redemption cards' : 'One page for both sound extensions')}</strong></p><p>${safe(text)}</p><label>Combined browser source URL<span class="inline-copy-field"><input readonly data-addon-overlay-url="${safe(key)}" value="${safe(url)}"><button type="button" data-copy-addon-overlay="${safe(key)}">Copy</button></span></label>`;
+  return `<details class="more-options overlay-combined-note" data-disclosure-key="addon:combined-page"><summary>Share One Source</summary><p>${safe(short)}</p><label>Shared Page Link<span class="inline-copy-field"><input readonly data-addon-overlay-url="${safe(key)}" value="${safe(url)}"><button type="button" data-copy-addon-overlay="${safe(key)}">Copy</button></span></label><small>${safe(more)}</small></details>`;
 }
+
+// One choice and one link, instead of a link and Copy button per size: picking a size swaps the link below it.
+function renderOverlaySizePicker(moduleId, label, choices) {
+  const key = `${moduleId}:picked`;
+  const [, firstSize, firstUrl] = choices[0];
+  const options = choices.map(([name, size, choiceUrl], index) => `<option value="${index}" data-url="${safe(choiceUrl)}" data-size="${safe(size)}">${safe(name)}</option>`).join('');
+  return `<div class="overlay-size-picker"><label>${safe(label)}<select data-overlay-size-select="${safe(key)}">${options}</select></label><label>Browser Source Link<span class="inline-copy-field"><input readonly data-addon-overlay-url="${safe(key)}" value="${safe(firstUrl)}"><button type="button" data-copy-addon-overlay="${safe(key)}">Copy</button></span></label><small class="overlay-size-hint" data-overlay-size-hint="${safe(key)}" ${firstSize ? '' : 'hidden'}>Source size: ${safe(firstSize)}</small></div>`;
+}
+
+document.addEventListener('change', (event) => {
+  const select = event.target instanceof Element ? event.target.closest('[data-overlay-size-select]') : null;
+  if (!select) return;
+  const option = select.selectedOptions[0];
+  const key = select.dataset.overlaySizeSelect;
+  const input = [...document.querySelectorAll('[data-addon-overlay-url]')].find((candidate) => candidate.dataset.addonOverlayUrl === key);
+  const hint = [...document.querySelectorAll('[data-overlay-size-hint]')].find((candidate) => candidate.dataset.overlaySizeHint === key);
+  if (input && option) input.value = option.dataset.url || '';
+  if (hint && option) { hint.textContent = `Source size: ${option.dataset.size || ''}`; hint.hidden = !option.dataset.size; }
+});
 
 function renderAddOnOverlayTools(addOn) {
   return `${renderAddOnOverlayToolsFor(addOn)}${renderCombinedOverlayNote(addOn)}`;
@@ -3167,30 +3189,26 @@ function renderAddOnOverlayTools(addOn) {
 function renderAddOnOverlayToolsFor(addOn) {
   const overlayPath = ADD_ON_OVERLAY_PATHS[addOn.moduleId] || `/overlay/addons/${addOn.moduleId}`;
   const url = `${addOn.moduleId === 'thsv.raid-scout' ? twitchEmbedSafeOrigin() : bridgeOrigin}${overlayPath}`;
+  const previewButtons = `<div class="button-row"><button type="button" data-preview-addon-overlay="${safe(addOn.moduleId)}" ${addOn.enabled ? '' : 'disabled'}>Show Template</button><button type="button" class="ghost" data-hide-addon-overlay="${safe(addOn.moduleId)}" ${addOn.enabled ? '' : 'disabled'}>Hide Preview</button></div>`;
   if (addOn.moduleId === 'thsv.viewer-spotlight') {
-    const variants = [['horizontal', 'Horizontal', '760 × 250', ''], ['vertical', 'Vertical', '410 × 350', '?overlayOrientation=vertical']].map(([key, name, dimensions, query]) => `<label>${name} · ${dimensions}<span class="inline-copy-field"><input readonly data-addon-overlay-url="${safe(`${addOn.moduleId}:${key}`)}" value="${safe(`${url}${query}`)}"><button type="button" data-copy-addon-overlay="${safe(`${addOn.moduleId}:${key}`)}">Copy</button></span></label>`).join('');
-    return `<p>The Spotlight card is one short strip: profile picture, name, the platform the viewer redeemed from, and their stats. Set your browser source to the size shown.</p><div class="form-grid">${variants}</div><div class="button-row"><button type="button" data-preview-addon-overlay="${safe(addOn.moduleId)}" ${addOn.enabled ? '' : 'disabled'}>Show Template</button><button type="button" class="ghost" data-hide-addon-overlay="${safe(addOn.moduleId)}" ${addOn.enabled ? '' : 'disabled'}>Hide Preview</button></div>`;
+    return `<p>One short strip: picture, name, platform and stats.</p>${renderOverlaySizePicker(addOn.moduleId, 'Layout', [['Horizontal', '760 × 250', url], ['Vertical', '410 × 350', `${url}?overlayOrientation=vertical`]])}${previewButtons}`;
   }
   if (['thsv.fan-crown', 'thsv.first-five', 'thsv.village-roll-call', 'thsv.chat-play-pack'].includes(addOn.moduleId)) {
-    const variants = [['compact', 'Compact landscape', '700 × 410', 'compact'], ['regular', 'Regular landscape', '980 × 574', 'regular'], ['compact-vertical', 'Compact vertical', '410 × 700', 'compact&cardOrientation=vertical'], ['regular-vertical', 'Regular vertical', '574 × 980', 'regular&cardOrientation=vertical']].map(([key, name, dimensions, query]) => `<label>${name} · ${dimensions}<span class="inline-copy-field"><input readonly data-addon-overlay-url="${safe(`${addOn.moduleId}:${key}`)}" value="${safe(`${url}?cardSize=${query}`)}"><button type="button" data-copy-addon-overlay="${safe(`${addOn.moduleId}:${key}`)}">Copy</button></span></label>`).join('');
-    return `<p>Choose either size for this individual overlay. Every redemption card uses the same outer frame within its size, so cards can share one position without different edges showing. Set your browser source to the dimensions shown.</p><div class="form-grid">${variants}</div><div class="button-row"><button type="button" data-preview-addon-overlay="${safe(addOn.moduleId)}" ${addOn.enabled ? '' : 'disabled'}>Show Template</button><button type="button" class="ghost" data-hide-addon-overlay="${safe(addOn.moduleId)}" ${addOn.enabled ? '' : 'disabled'}>Hide Preview</button></div>`;
+    const sizes = [['Compact landscape', '700 × 410', 'compact'], ['Regular landscape', '980 × 574', 'regular'], ['Compact vertical', '410 × 700', 'compact&cardOrientation=vertical'], ['Regular vertical', '574 × 980', 'regular&cardOrientation=vertical']].map(([name, dimensions, query]) => [name, dimensions, `${url}?cardSize=${query}`]);
+    return `<p>Pick a size, then copy its link into a browser source.</p>${renderOverlaySizePicker(addOn.moduleId, 'Size', sizes)}${previewButtons}`;
   }
   if (addOn.moduleId === 'thsv.stream-labels') {
     const labels = [
-      ['follower', 'Latest follower / YouTube subscriber'],
-      ['member', 'Latest paid member / subscription'],
-      ['gift-membership', 'Latest gift membership'],
-      ['support', 'Latest support'],
-      ['raid', 'Latest raid'],
-      ['reward', 'Latest reward'],
-      ['latest', 'Latest event'],
-      ['all', 'Combined label panel'],
-    ];
-    const urls = labels.map(([key, name]) => {
-      const labelUrl = `${url}?label=${key}`;
-      return `<label>${safe(name)}<span class="inline-copy-field"><input readonly data-addon-overlay-url="${safe(`${addOn.moduleId}:${key}`)}" value="${safe(labelUrl)}"><button type="button" data-copy-addon-overlay="${safe(`${addOn.moduleId}:${key}`)}">Copy</button></span></label>`;
-    }).join('');
-    return `<p>Each URL is a persistent transparent browser source fed by the bridge's existing event stream. Individual labels are best for normal OBS layouts; the combined panel is useful for testing or a compact supporter panel.</p><div class="form-grid">${urls}</div><div class="button-row"><button type="button" data-preview-addon-overlay="${safe(addOn.moduleId)}" ${addOn.enabled ? '' : 'disabled'}>Show Template</button><button type="button" class="ghost" data-hide-addon-overlay="${safe(addOn.moduleId)}" ${addOn.enabled ? '' : 'disabled'}>Hide Preview</button></div>${addOn.enabled ? '<small>The simulated preview uses the live label renderer and saved appearance.</small>' : '<small>Enable this extension to send a preview.</small>'}`;
+      ['Latest follower / YouTube subscriber', 'follower'],
+      ['Latest paid member / subscription', 'member'],
+      ['Latest gift membership', 'gift-membership'],
+      ['Latest support', 'support'],
+      ['Latest raid', 'raid'],
+      ['Latest reward', 'reward'],
+      ['Latest event', 'latest'],
+      ['Combined label panel', 'all'],
+    ].map(([name, key]) => [name, '', `${url}?label=${key}`]);
+    return `<p>Pick a label, then copy its link into a browser source. Add one source per label you want on screen.</p>${renderOverlaySizePicker(addOn.moduleId, 'Label', labels)}${previewButtons}${addOn.enabled ? '<small>The simulated preview uses the live label renderer and saved appearance.</small>' : '<small>Enable this extension to send a preview.</small>'}`;
   }
   if (addOn.moduleId === 'thsv.polls-predictions') return `<p>Add this as a full-canvas browser source at <strong>1920 x 1080</strong> in the scenes where polls and predictions should show. The cards sit in the corner you picked and appear only while a poll or prediction runs.</p><label>Polls &amp; Predictions browser source URL<input readonly data-addon-overlay-url="${safe(addOn.moduleId)}" value="${safe(url)}"></label><div class="button-row"><button type="button" data-copy-addon-overlay="${safe(addOn.moduleId)}">Copy URL</button><button type="button" data-preview-addon-overlay="${safe(addOn.moduleId)}" ${addOn.enabled ? '' : 'disabled'}>Show Template</button><button type="button" class="ghost" data-hide-addon-overlay="${safe(addOn.moduleId)}" ${addOn.enabled ? '' : 'disabled'}>Hide Preview</button></div>${addOn.enabled ? '<small>The preview shows example cards with your saved look. No real poll is started.</small>' : '<small>Enable this extension to send a preview.</small>'}`;
   if (addOn.moduleId === 'thsv.end-credits') return `<p>Add this once to your ending scene as a full-canvas browser source at <strong>1920 x 1080</strong> (or 1080 x 1920 for a vertical canvas). The credits roll each time the scene is shown and stop with the closing line in the middle.</p><label>End Credits browser source URL<input readonly data-addon-overlay-url="${safe(addOn.moduleId)}" value="${safe(url)}"></label><div class="button-row"><button type="button" data-copy-addon-overlay="${safe(addOn.moduleId)}">Copy URL</button><button type="button" data-preview-addon-overlay="${safe(addOn.moduleId)}" ${addOn.enabled ? '' : 'disabled'}>Show Template</button><button type="button" class="ghost" data-hide-addon-overlay="${safe(addOn.moduleId)}" ${addOn.enabled ? '' : 'disabled'}>Hide Preview</button></div>${addOn.enabled ? '<small>The preview rolls example names with your saved wording and style. Real names are never shown in it.</small>' : '<small>Enable this extension to send a preview.</small>'}`;

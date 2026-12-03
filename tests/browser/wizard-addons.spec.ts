@@ -1047,3 +1047,18 @@ test('Soundboard adds a sound file from this PC into its row and Random Sound ta
   await expect(folders.locator('textarea[name="folders"]')).toHaveValue('Funny | C:\\Sounds\\Funny |  |  |  | ');
   await folders.screenshot({ path: testInfo.outputPath('random-sound-row.png') });
 });
+
+test('redemption card overlays pick a size and show one link with one Copy button', async ({ page }) => {
+  await unlockWizard(page);
+  await installPackagedAddOn(page, 'addons/village-roll-call', 'village-roll-call.thsv-addon', 'thsv.village-roll-call');
+  const card = page.locator('[data-addon-id="thsv.village-roll-call"]');
+  await openAddOnTab(page, 'thsv.village-roll-call', 'overlay');
+  await card.locator('details:not([open]) > summary').evaluateAll((list) => list.forEach((summary) => (summary as HTMLElement).click()));
+  const link = card.locator('[data-addon-overlay-url="thsv.village-roll-call:picked"]');
+  await expect(link).toHaveValue(/\/overlay\/addons\/thsv\.village-roll-call\?cardSize=compact$/);
+  await expect(card.locator('[data-copy-addon-overlay="thsv.village-roll-call:picked"]')).toHaveCount(1);
+  await card.locator('[data-overlay-size-select]').selectOption({ label: 'Regular vertical' });
+  await expect(link).toHaveValue(/cardSize=regular&cardOrientation=vertical$/);
+  await expect(card.locator('[data-overlay-size-hint]')).toHaveText('Source size: 574 × 980');
+  await expect(card.getByText('Share One Source', { exact: true })).toBeVisible();
+});

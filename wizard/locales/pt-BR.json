@@ -8847,5 +8847,16 @@
   "Show Zero Counts": "Mostrar zeros",
   "Test Key": "Testar chave",
   "Test Rules": "Testar regras",
-  "Open Panel": "Abrir painel"
+  "Open Panel": "Abrir painel",
+  "Browser Source Link": "Link da fonte de navegador",
+  "Source size: {0}": "Tamanho da fonte: {0}",
+  "Pick a size, then copy its link into a browser source.": "Escolha um tamanho e copie o link para uma fonte de navegador.",
+  "One short strip: picture, name, platform and stats.": "Uma faixa curta: foto, nome, plataforma e estatísticas.",
+  "Pick a label, then copy its link into a browser source. Add one source per label you want on screen.": "Escolha um rótulo e copie o link para uma fonte de navegador. Uma fonte por rótulo que quiser mostrar.",
+  "Share One Source": "Compartilhar uma fonte",
+  "Shared Page Link": "Link da página compartilhada",
+  "Fan Crown, Roll Call, Chat Play Pack, Viewer Spotlight and First Five can share one browser source. It shows whichever card fires, one at a time, and uses less memory than five sources.": "Fan Crown, Roll Call, Chat Play Pack, Viewer Spotlight e First Five podem compartilhar uma fonte de navegador. Ela mostra o cartão acionado, um de cada vez, e usa menos memória que cinco fontes.",
+  "Soundboard and Random Sound can share one browser source. It plays both, uses less memory, and should be on one canvas only so each sound is heard once.": "Soundboard e Random Sound podem compartilhar uma fonte de navegador. Ela toca os dois, usa menos memória e deve ficar em uma só tela para cada som tocar uma vez.",
+  "Each extension keeps its own settings here, and the single-card links still work. Use the shared page in place of the single-card sources, at the size you picked; add &cardOrientation=vertical for a vertical canvas.": "Cada extensão mantém aqui suas configurações e os links de cartão único continuam funcionando. Use a página compartilhada no lugar das fontes únicas, no tamanho escolhido; adicione &cardOrientation=vertical para uma tela vertical.",
+  "Each extension keeps its own settings here, and their own links still work. In SprigCast, switch on Keep running when hidden for it.": "Cada extensão mantém aqui suas configurações e seus links continuam funcionando. No SprigCast, ative Keep running when hidden para ela."
 }

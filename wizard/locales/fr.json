@@ -8837,5 +8837,16 @@
   "Show Zero Counts": "Afficher les zéros",
   "Test Key": "Tester la clé",
   "Test Rules": "Tester règles",
-  "Open Panel": "Ouvrir le panneau"
+  "Open Panel": "Ouvrir le panneau",
+  "Browser Source Link": "Lien de source navigateur",
+  "Source size: {0}": "Taille de la source : {0}",
+  "Pick a size, then copy its link into a browser source.": "Choisissez une taille, puis copiez son lien dans une source navigateur.",
+  "One short strip: picture, name, platform and stats.": "Une courte bande : photo, nom, plateforme et stats.",
+  "Pick a label, then copy its link into a browser source. Add one source per label you want on screen.": "Choisissez un libellé, puis copiez son lien dans une source navigateur. Une source par libellé affiché.",
+  "Share One Source": "Partager une source",
+  "Shared Page Link": "Lien de la page partagée",
+  "Fan Crown, Roll Call, Chat Play Pack, Viewer Spotlight and First Five can share one browser source. It shows whichever card fires, one at a time, and uses less memory than five sources.": "Fan Crown, Roll Call, Chat Play Pack, Viewer Spotlight et First Five peuvent partager une source navigateur. Elle affiche la carte déclenchée, une à la fois, et utilise moins de mémoire que cinq sources.",
+  "Soundboard and Random Sound can share one browser source. It plays both, uses less memory, and should be on one canvas only so each sound is heard once.": "Soundboard et Random Sound peuvent partager une source navigateur. Elle joue les deux, utilise moins de mémoire et doit être sur un seul canevas pour que chaque son soit entendu une fois.",
+  "Each extension keeps its own settings here, and the single-card links still work. Use the shared page in place of the single-card sources, at the size you picked; add &cardOrientation=vertical for a vertical canvas.": "Chaque extension garde ses réglages ici et les liens de carte unique fonctionnent toujours. Utilisez la page partagée à la place des sources uniques, à la taille choisie ; ajoutez &cardOrientation=vertical pour un canevas vertical.",
+  "Each extension keeps its own settings here, and their own links still work. In SprigCast, switch on Keep running when hidden for it.": "Chaque extension garde ses réglages ici et ses liens fonctionnent toujours. Dans SprigCast, activez Keep running when hidden pour elle."
 }

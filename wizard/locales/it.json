@@ -8845,5 +8845,16 @@
   "Show Zero Counts": "Mostra zeri",
   "Test Key": "Prova chiave",
   "Test Rules": "Prova regole",
-  "Open Panel": "Apri pannello"
+  "Open Panel": "Apri pannello",
+  "Browser Source Link": "Link sorgente browser",
+  "Source size: {0}": "Dimensione sorgente: {0}",
+  "Pick a size, then copy its link into a browser source.": "Scegli una dimensione, poi copia il suo link in una sorgente browser.",
+  "One short strip: picture, name, platform and stats.": "Una breve striscia: foto, nome, piattaforma e statistiche.",
+  "Pick a label, then copy its link into a browser source. Add one source per label you want on screen.": "Scegli un'etichetta, poi copia il suo link in una sorgente browser. Una sorgente per ogni etichetta da mostrare.",
+  "Share One Source": "Condividi una sorgente",
+  "Shared Page Link": "Link pagina condivisa",
+  "Fan Crown, Roll Call, Chat Play Pack, Viewer Spotlight and First Five can share one browser source. It shows whichever card fires, one at a time, and uses less memory than five sources.": "Fan Crown, Roll Call, Chat Play Pack, Viewer Spotlight e First Five possono condividere una sorgente browser. Mostra la scheda attivata, una alla volta, e usa meno memoria di cinque sorgenti.",
+  "Soundboard and Random Sound can share one browser source. It plays both, uses less memory, and should be on one canvas only so each sound is heard once.": "Soundboard e Random Sound possono condividere una sorgente browser. Riproduce entrambi, usa meno memoria e va su una sola tela, così ogni suono si sente una volta.",
+  "Each extension keeps its own settings here, and the single-card links still work. Use the shared page in place of the single-card sources, at the size you picked; add &cardOrientation=vertical for a vertical canvas.": "Ogni estensione mantiene qui le sue impostazioni e i link delle singole schede funzionano ancora. Usa la pagina condivisa al posto delle sorgenti singole, alla dimensione scelta; aggiungi &cardOrientation=vertical per una tela verticale.",
+  "Each extension keeps its own settings here, and their own links still work. In SprigCast, switch on Keep running when hidden for it.": "Ogni estensione mantiene qui le sue impostazioni e i suoi link funzionano ancora. In SprigCast attiva Keep running when hidden per essa."
 }

@@ -8848,5 +8848,16 @@
   "Show Zero Counts": "0人も表示",
   "Test Key": "キーをテスト",
   "Test Rules": "ルールをテスト",
-  "Open Panel": "パネルを開く"
+  "Open Panel": "パネルを開く",
+  "Browser Source Link": "ブラウザソースのリンク",
+  "Source size: {0}": "ソースのサイズ: {0}",
+  "Pick a size, then copy its link into a browser source.": "サイズを選んで、そのリンクをブラウザソースにコピーします。",
+  "One short strip: picture, name, platform and stats.": "短い帯：写真、名前、プラットフォーム、統計。",
+  "Pick a label, then copy its link into a browser source. Add one source per label you want on screen.": "ラベルを選んで、そのリンクをブラウザソースにコピーします。表示するラベルごとにソースを1つ追加します。",
+  "Share One Source": "1つのソースを共有",
+  "Shared Page Link": "共有ページのリンク",
+  "Fan Crown, Roll Call, Chat Play Pack, Viewer Spotlight and First Five can share one browser source. It shows whichever card fires, one at a time, and uses less memory than five sources.": "Fan Crown、Roll Call、Chat Play Pack、Viewer Spotlight、First Five は1つのブラウザソースを共有できます。発動したカードを1枚ずつ表示し、5つのソースよりメモリを節約します。",
+  "Soundboard and Random Sound can share one browser source. It plays both, uses less memory, and should be on one canvas only so each sound is heard once.": "Soundboard と Random Sound は1つのブラウザソースを共有できます。両方を再生し、メモリを節約します。各音が1回だけ聞こえるよう、1つのキャンバスにだけ置いてください。",
+  "Each extension keeps its own settings here, and the single-card links still work. Use the shared page in place of the single-card sources, at the size you picked; add &cardOrientation=vertical for a vertical canvas.": "各拡張機能の設定はここに残り、単独カードのリンクも使えます。選んだサイズで単独ソースの代わりに共有ページを使い、縦型キャンバスには &cardOrientation=vertical を付けます。",
+  "Each extension keeps its own settings here, and their own links still work. In SprigCast, switch on Keep running when hidden for it.": "各拡張機能の設定はここに残り、個別のリンクも使えます。SprigCast では Keep running when hidden をオンにしてください。"
 }

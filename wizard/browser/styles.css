@@ -2004,3 +2004,9 @@ button[data-tone][data-tone]:disabled{filter:saturate(.45);opacity:.62;box-shado
 .addon-card .button-row+p,.addon-card .button-row+label{margin-top:12px}
 .overlay-source-variants>label:not(:first-of-type){display:block;margin-top:10px}
 [data-follower-pulse-output]{margin-top:10px}
+/* Overlay sizes: one choice and one link instead of a link per size. */
+.overlay-size-picker{display:grid;gap:12px;margin:12px 0 14px;max-width:640px}
+.overlay-size-picker>label{display:grid;gap:4px;margin:0}
+.overlay-size-hint{color:var(--muted)}
+.overlay-combined-note{margin-top:16px}
+.overlay-combined-note>p,.overlay-combined-note>label,.overlay-combined-note>small{display:block;margin:10px 0 0}

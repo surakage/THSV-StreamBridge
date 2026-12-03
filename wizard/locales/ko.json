@@ -8849,5 +8849,16 @@
   "Show Zero Counts": "0명도 표시",
   "Test Key": "키 테스트",
   "Test Rules": "규칙 테스트",
-  "Open Panel": "패널 열기"
+  "Open Panel": "패널 열기",
+  "Browser Source Link": "브라우저 소스 링크",
+  "Source size: {0}": "소스 크기: {0}",
+  "Pick a size, then copy its link into a browser source.": "크기를 고른 뒤 링크를 브라우저 소스에 복사하세요.",
+  "One short strip: picture, name, platform and stats.": "짧은 띠: 사진, 이름, 플랫폼, 통계.",
+  "Pick a label, then copy its link into a browser source. Add one source per label you want on screen.": "라벨을 고른 뒤 링크를 브라우저 소스에 복사하세요. 화면에 보일 라벨마다 소스를 하나씩 추가하세요.",
+  "Share One Source": "소스 하나 공유",
+  "Shared Page Link": "공유 페이지 링크",
+  "Fan Crown, Roll Call, Chat Play Pack, Viewer Spotlight and First Five can share one browser source. It shows whichever card fires, one at a time, and uses less memory than five sources.": "Fan Crown, Roll Call, Chat Play Pack, Viewer Spotlight, First Five는 브라우저 소스 하나를 함께 쓸 수 있습니다. 실행된 카드를 하나씩 보여 주며 소스 다섯 개보다 메모리를 덜 씁니다.",
+  "Soundboard and Random Sound can share one browser source. It plays both, uses less memory, and should be on one canvas only so each sound is heard once.": "Soundboard와 Random Sound는 브라우저 소스 하나를 함께 쓸 수 있습니다. 둘 다 재생하고 메모리를 덜 쓰며, 소리가 한 번만 들리도록 캔버스 하나에만 두세요.",
+  "Each extension keeps its own settings here, and the single-card links still work. Use the shared page in place of the single-card sources, at the size you picked; add &cardOrientation=vertical for a vertical canvas.": "각 확장 기능의 설정은 여기 그대로이며 단일 카드 링크도 계속 작동합니다. 고른 크기로 단일 카드 소스 대신 공유 페이지를 쓰고, 세로 캔버스에는 &cardOrientation=vertical을 붙이세요.",
+  "Each extension keeps its own settings here, and their own links still work. In SprigCast, switch on Keep running when hidden for it.": "각 확장 기능의 설정은 여기 그대로이며 자체 링크도 계속 작동합니다. SprigCast에서는 Keep running when hidden을 켜세요."
 }
