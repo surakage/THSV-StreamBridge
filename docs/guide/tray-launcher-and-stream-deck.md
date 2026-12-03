@@ -16,9 +16,9 @@
 
 ### 1. Choose the programs to start
 
-1. In the wizard, open **Streamer.bot** and find **Safe Streamer.bot launcher**.
+1. In the wizard, open **Streamer.bot** and find **Launcher**.
 2. Select **Detect automatically** or **Choose Streamer.bot.exe**.
-3. Under **Exact programs for one-button startup**, choose each app you use: **OBS Studio**, **Meld Studio**, **Streamlabs Desktop**, **Speaker.bot**, **TikFinity**, **TikTok LIVE Studio**, **Streamfog** and **Voicemod**.
+3. Under **Program List**, choose each app you use: **OBS Studio**, **Meld Studio**, **Streamlabs Desktop**, **Speaker.bot**, **TikFinity**, **TikTok LIVE Studio**, **Streamfog** and **Voicemod**.
 4. Tick **Start automatically** for each app you want started.
 
 Apps you do not choose are skipped. StreamBridge never downloads, updates or closes these apps.

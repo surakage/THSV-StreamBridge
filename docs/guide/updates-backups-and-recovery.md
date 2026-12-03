@@ -20,7 +20,7 @@ StreamBridge checks for new versions when Streamer.bot connects, and then at mos
 3. If a version is available, read **View release notes**, then select **Download & prepare**. The wizard downloads the file and checks it before preparing it. Nothing stops yet.
 4. When you are offline on every platform, select **Install verified update**.
 5. StreamBridge stops, installs the new version, restarts and reopens the wizard. If the new version does not start properly, the old one is put back.
-6. Go to **Streamer.bot > One Streamer.bot import**, make a new import with the same features, and import it in Streamer.bot (see [Streamer.bot import and approval](streamerbot-import-and-approval.md)).
+6. Go to **Streamer.bot > Import**, make a new import with the same features, and import it in Streamer.bot (see [Streamer.bot import and approval](streamerbot-import-and-approval.md)).
 
 Your settings, private data, logs, backups and add-on data are kept.
 

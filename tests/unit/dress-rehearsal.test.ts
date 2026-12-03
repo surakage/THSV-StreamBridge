@@ -164,7 +164,7 @@ describe('dress rehearsal', () => {
 describe('dress rehearsal translations', () => {
   const app = readFileSync(join('wizard', 'browser', 'app.js'), 'utf8');
   const uiStrings = [
-    'Dress rehearsal', 'Switch through my scenes in the rehearsal (scene changes also run their own actions, such as lights)', 'Off air only. Nothing is sent to chat or your platforms, and nothing starts streaming.', 'Stop',
+    'Dress rehearsal', 'Switch through my scenes in the rehearsal (scene changes also run their own actions, such as lights)', 'Off air only. Nothing is posted or streamed.', 'Stop',
     'Passed', 'Problem', 'Check this', 'Watch', 'Skipped', 'Streaming app', 'Go Live', 'Pre-stream check', 'Scenes', 'Screen effects', 'Overlays', 'Critter Catch', 'Clips', 'Open',
     'Checking your streaming app…', 'Asking the Stream doctor…', 'Running the pre-stream check…', 'Trying your scenes…', 'Checking screen effects…', 'Showing a test on each overlay…', 'Critter Catch: a miss, then a catch…', 'Playing a test clip…',
     'Dress rehearsal running…', 'Starting the dress rehearsal…', 'Dress rehearsal found problems. See the list.', 'Dress rehearsal finished.',

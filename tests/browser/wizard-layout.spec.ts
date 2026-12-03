@@ -85,7 +85,7 @@ test('diagnostics exposes the seamless operations center and its safety boundari
   await expect(page.locator('#operations-state')).toContainText(/Health (?:ready|needs attention).*installed-state.*redacted events retained/iu);
   await page.getByRole('button', { name: 'Troubleshooting', exact: true }).click();
   await expect(page.getByText('Log Storage', { exact: true })).toBeVisible();
-  await expect(page.getByText('Set separate active and archive budgets, preview the result, then prune archives only.')).toBeVisible();
+  await expect(page.getByText('Set log budgets, preview, then prune archives only.')).toBeVisible();
 });
 
 test('developer pages stay out of the sidebar until Troubleshooting turns them on', async ({ page }) => {
@@ -243,7 +243,7 @@ test('overlay setup assistant gives host-specific sources and remembers checked 
   await page.locator('#overlay-host').selectOption('sprigcast');
   await expect(page.locator('.overlay-add-all')).toBeVisible();
   await expect(page.locator('#overlay-add-all-obs')).toHaveText('Add all to SprigCast');
-  await expect(page.locator('#overlay-starter-scenes-hint')).toContainText('Makes four ready-made SprigCast blooms');
+  await expect(page.locator('#overlay-starter-scenes-hint')).toContainText('Ending SprigCast blooms');
   await expect(page.locator('#overlay-save-power-obs')).toHaveText('Save power in SprigCast');
   await page.locator('#overlay-host').selectOption('meld');
   await expect(page.locator('#overlay-host-instructions')).toContainText('add a Browser layer');

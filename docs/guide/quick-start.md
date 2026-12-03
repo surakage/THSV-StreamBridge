@@ -41,7 +41,7 @@ If Windows 11 Smart App Control blocks the installer, see [Install and first run
 
 The wizard's **Overview** page shows a **First-time setup** list. Start with the **Start here** box at the top:
 
-- **Where do you stream?** Tick only the platforms you use.
+- **Platforms** Tick only the platforms you use.
 - **Main platform:** the one you stream on most. The wizard links you to its setup guide.
 - **Start with:** **Essentials** (chat overlay, alerts, going live and ending, breaks, welcomes and shoutouts) is enough for most streamers. **Essentials + viewer fun** adds points, rewards, chat games, clips and giveaways. You can turn on more at any time.
 
@@ -62,7 +62,7 @@ Lost the wizard? Double-click the tray icon, or open `http://127.0.0.1:8787/wiza
 
 ## Step 4. Import into Streamer.bot (once)
 
-1. In the wizard, open **Streamer.bot** and scroll to **One Streamer.bot import**.
+1. In the wizard, open **Streamer.bot** and scroll to **Import**.
 2. Select **Select enabled features**, then **Create & download one import**. One `.sb` file downloads.
 3. In Streamer.bot, select **Import** and drag the `.sb` file in. Accept the custom code warning only for files from your own wizard or the official release.
 4. Close and reopen Streamer.bot once, so it saves the imported actions to disk.
@@ -70,7 +70,7 @@ Lost the wizard? Double-click the tray icon, or open `http://127.0.0.1:8787/wiza
 
 ![One Streamer.bot import](../images/quick-start/04-streamerbot-import.png)
 
-The import already includes the platform triggers (chat, follows, subs, raids, rewards, stream online and offline). Do not add those again by hand, or events arrive twice. The **Recommended trigger checklist** lists the few triggers that depend on your setup, such as Stream Deck buttons.
+The import already includes the platform triggers (chat, follows, subs, raids, rewards, stream online and offline). Do not add those again by hand, or events arrive twice. The **Trigger Checklist** lists the few triggers that depend on your setup, such as Stream Deck buttons.
 
 **Updating later:** a new import can remove triggers you added yourself. Before you import an update, note the triggers on your THSV actions, and re-add them afterwards. More detail: [Streamer.bot import and approval](streamerbot-import-and-approval.md).
 
@@ -95,7 +95,7 @@ First let StreamBridge talk to your streaming app, so break timers, clips and sc
 - **Streamlabs Desktop:** in Streamlabs open **Settings > Remote Control**, press the QR code, then **Show details**, and paste the token.
 - **Meld Studio:** pick Meld Studio. It needs no password.
 
-Then open **Overlays**. Under **Set up your overlays**, pick your streaming app.
+Then open **Overlays**. Under **Overlay Setup**, pick your streaming app.
 
 - **OBS and Streamlabs Desktop:** select **Add all to …** to put every overlay into one new scene called StreamBridge Overlays, or **Make starter scenes** for four ready-made scenes (Starting Soon, Live, Be Right Back and Ending). Your own scenes are never changed.
 - **Meld Studio:** select **Let Meld show overlays** once and choose **Yes** on the Windows prompt. Windows blocks Store apps such as Meld from showing pages on the same PC until you do. Then add a Browser layer for each overlay, paste its link and use the size shown.

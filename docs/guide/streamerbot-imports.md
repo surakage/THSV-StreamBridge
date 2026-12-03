@@ -12,14 +12,14 @@ This page shows where both are, how to import them in Streamer.bot, and what to 
 ## What you need
 
 - StreamBridge installed and the wizard open ([Install and first run](install-and-first-run.md)).
-- Streamer.bot 1.0.7 or newer, open, with its WebSocket server running. The wizard shows the exact minimum version under **One Streamer.bot import** ("Ready for Streamer.bot ... or newer").
+- Streamer.bot 1.0.7 or newer, open, with its WebSocket server running. The wizard shows the exact minimum version under **Import** ("Ready for Streamer.bot ... or newer").
 - The features you want turned on (**Extensions** page).
 
 ## Set it up: the one combined import (normal way)
 
 ### 1. Build the file in the wizard
 
-1. In the wizard, open **Streamer.bot** and scroll down to the card **One Streamer.bot import**.
+1. In the wizard, open **Streamer.bot** and scroll down to the **Import** card.
 2. Look at the three lists:
    - **Always included**: the connection, receiver, platform intake and launcher actions. These are ticked and greyed out, because StreamBridge always needs them. This part includes the Twitch, YouTube and Kick intake and the TikTok (TikFinity) intake.
    - **Included features**: the built-in extensions. Only tick what you plan to use.
@@ -67,7 +67,7 @@ For example:
 To get there quickly:
 
 1. In the wizard, open **Streamer.bot**.
-2. Under **Safe Streamer.bot launcher**, select **Open installed folder**. (The **Installed StreamBridge folder** box above it shows the same path.)
+2. Under **Launcher**, select **Open installed folder**. (The **Installed StreamBridge folder** box above it shows the same path.)
 3. Open `app`, then the folder with your current version number, then `packages\streamerbot`.
 
 You can also paste `%LOCALAPPDATA%\THSV StreamBridge` into the Windows File Explorer address bar.
@@ -104,7 +104,7 @@ If an add-on update changes its Streamer.bot actions, the wizard says so in its 
 - the minimum Streamer.bot version (currently 1.0.7);
 - the exact `.sb` file name, its size in bytes and its **SHA-256** checksum.
 
-The wizard reads this list to build the **One Streamer.bot import** card. When the release is built, any `.sb` whose size or checksum does not match the index stops the build, and the installer checks every copied file. You do not need to check anything by hand for a normal setup.
+The wizard reads this list to build the **Import** card. When the release is built, any `.sb` whose size or checksum does not match the index stops the build, and the installer checks every copied file. You do not need to check anything by hand for a normal setup.
 
 If you want to check a single file yourself (for example a recovery copy):
 
@@ -129,11 +129,11 @@ The import already puts these triggers on the right actions. **Do not add them a
 - **Scene Actions** (if included): Scene Changed for OBS Studio, Streamlabs Desktop and Meld Studio.
 - **Ad Break Companion** (if included): Twitch Upcoming Ad and Ad Run.
 
-The exact list for your file is in the wizard: select **Review trigger contract** to open the **Recommended trigger checklist**.
+The exact list for your file is in the wizard: select **Review trigger contract** to open the **Trigger Checklist**.
 
 ### Triggers you add yourself (setup-dependent)
 
-Some triggers depend on your own setup, so they cannot be in the file. The **Recommended trigger checklist** lists the ones for the features you picked. Common ones:
+Some triggers depend on your own setup, so they cannot be in the file. The **Trigger Checklist** lists the ones for the features you picked. Common ones:
 
 - a five-minute Streamer.bot Timed Action called **THSV StreamBridge Health** on **THSV StreamBridge - Monitor Connections** (optional connection warnings);
 - **Streaming Started / Stopped** from your broadcast app for Live Beacon and Raid Scout;
@@ -166,7 +166,7 @@ The pre-stream check compares the code inside each THSV action with this release
 
 Re-importing resets triggers you added and settings such as `thsvBridgeInstallPath` (for example on **Bridge Launcher**: the **Streamer.bot Started** trigger on Launch Bridge, the health timer on Monitor Connections, and the install folder). When that applies, the notice lists exactly what to put back, with the value you had, so auto-launch keeps working.
 
-Steps: **Streamer.bot > One Streamer.bot import**, tick the same features, **Create & download one import**, import it in Streamer.bot with **overwrite** on, then **I finished importing — verify now**.
+Steps: **Streamer.bot > Import**, tick the same features, **Create & download one import**, import it in Streamer.bot with **overwrite** on, then **I finished importing — verify now**.
 
 What overwriting keeps and what it replaces:
 

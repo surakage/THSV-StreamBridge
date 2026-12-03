@@ -50,7 +50,7 @@ These are the things StreamBridge cannot do, or can only do partly, before you s
 - With OBS, Streamer Punishments switches filters through Streamer.bot, so OBS must also be connected inside Streamer.bot. With Meld Studio and Streamlabs Desktop it uses the scene connection.
 - **Meld Studio** cannot rotate a layer, so a barrel roll needs a Meld effect that spins. Snap does not work in Meld Studio or Streamlabs Desktop.
 - **Streamlabs Desktop** needs its Remote Control token pasted once under **Scene connections**. Its remote control cannot pause hidden overlays, so **Save power** is OBS only.
-- **Overlap check:** **Check for overlaps** on the Overlays page reads OBS scenes only.
+- **Overlap check:** **Overlap Check** on the Overlays page reads OBS scenes only.
 
 ## Streamer.bot imports
 
