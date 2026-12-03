@@ -18,7 +18,8 @@ const result = spawnSync(process.execPath, [join(sourceRoot, 'installer', 'insta
   cwd: sourceRoot,
   encoding: 'utf8',
   windowsHide: true,
-  timeout: 180_000,
+  // Covers a slow stop (up to ~3 min), the file swap and the 90 s start check.
+  timeout: 420_000,
 });
 const output = [result.stdout, result.stderr, result.error?.message].filter(Boolean).join('\n').trim();
 await appendFile(logPath, `[${new Date().toISOString()}] Installer exit ${String(result.status ?? 1)}.${output ? `\n${output}\n` : '\n'}`, 'utf8');

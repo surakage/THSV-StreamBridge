@@ -1276,7 +1276,9 @@ input[type="color"]::-webkit-color-swatch{border:0;border-radius:calc(var(--radi
 .update-strip>.title-row>button{grid-column:3;grid-row:1;margin:0}
 .update-strip>#update-state{grid-column:2;grid-row:1;margin:0;padding:8px 12px;font-size:.92rem}
 .update-strip>#update-result{grid-column:1/-1}.update-strip>#update-result:empty{display:none}
-@media (max-width:760px){.update-strip{grid-template-columns:minmax(0,1fr) auto}.update-strip>#update-state{grid-column:1/-1;grid-row:2}}
+#bridge-updates{container-type:inline-size}
+/* The strip's own width decides, not the window: beside the menu it can be narrow on a wide screen, and the status squeezed to one word per line. */
+@container (max-width:720px){.update-strip>#update-state{grid-column:1/-1;grid-row:2}.update-strip>#idle-updates{grid-column:1/-1;grid-row:3}}
 .start-grid>.start-wide{grid-column:1/-1}
 
 /* Platforms: one switch per platform, a plain status line, and the rarely needed switch under Advanced. */

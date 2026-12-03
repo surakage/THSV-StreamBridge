@@ -69,6 +69,28 @@ function processOutput(result: ReturnType<typeof spawnSync>): string {
 }
 
 describe('portable Windows release installer', () => {
+  it('starts the current version again when the old one will not stop for an update', async () => {
+    if (process.platform !== 'win32') return;
+    const temporary = await mkdtemp(join(tmpdir(), 'thsv-stop-cancel-'));
+    const source = join(temporary, 'release'); const destination = join(temporary, 'install');
+    try {
+      await writePortableRelease(source, '8.0.0', 'throw new Error("previous fixture is intentionally not started")');
+      const initial = install(source, destination);
+      expect(initial.status, processOutput(initial)).toBe(0);
+      // Stands in for an old stop.mjs that gave up while StreamBridge was still closing.
+      await writeFile(join(destination, 'launcher', 'stop.mjs'), "process.stderr.write('StreamBridge did not stop within 15 seconds.'); process.exit(1);\n");
+      await writeFile(join(destination, 'launcher', 'start.mjs'), "import { writeFileSync } from 'node:fs'; import { join } from 'node:path'; writeFileSync(join(process.cwd(), 'restarted.txt'), process.argv.slice(2).join(' '));\n");
+      await writePortableRelease(source, '8.1.0', 'process.exit(23)');
+      const cancelled = installWithHealthCheck(source, destination);
+      expect(cancelled.status).not.toBe(0);
+      expect(processOutput(cancelled)).toContain('could not be stopped safely');
+      expect(processOutput(cancelled)).toContain('the current StreamBridge version was started again');
+      expect(await readFile(join(destination, 'restarted.txt'), 'utf8')).toBe('--wait');
+      expect(JSON.parse(await readFile(join(destination, 'data', 'runtime', 'install-manifest.json'), 'utf8'))).toMatchObject({ activeVersion: '8.0.0' });
+      await expect(stat(join(destination, 'app', '8.1.0'))).rejects.toThrow();
+    } finally { await rm(temporary, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }); }
+  }, 60_000);
+
   it.runIf(process.env['THSV_STARTUP_CHAOS'] === '1')('rolls back an isolated upgrade when the replacement exits before health', async () => {
     if (process.platform !== 'win32') return;
     const temporary = await mkdtemp(join(tmpdir(), 'thsv-chaos-rollback-'));

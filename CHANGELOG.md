@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Fixed: an update no longer fails when StreamBridge takes more than 15 seconds to close. Stop now waits up to 90 seconds, like Start, and the installer also waits for an older version that gives up early.
+- Fixed: if an update is cancelled before any files change, the installer starts your current StreamBridge again instead of leaving it stopped.
+- Fixed: the update status on Start Here no longer wraps one word per line beside Check Updates on narrow windows; it moves under the title instead.
+
 ## [4.1.174] - 2026-12-03
 
 - Changed: tidier pages across StreamBridge: links use the theme color instead of default blue, empty status lines take no room, Discord's automatic screenshot switches line up in columns, Health check names use Title Case, and the longest help lines on Home, Backups, Facebook, Commands and Health are shorter.

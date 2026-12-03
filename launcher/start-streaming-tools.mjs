@@ -121,7 +121,7 @@ async function startStreamerBotWithBridgeRecovery() {
   }
 
   process.stdout.write('A closed Streamer.bot session left a stale listener behind. Stopping the existing Bridge connection once, then retrying safely...\n');
-  try { runLauncher(join(launcherRoot, 'stop.mjs'), [], 25_000); }
+  try { runLauncher(join(launcherRoot, 'stop.mjs'), [], 100_000); }
   catch { /* The bounded retry below remains authoritative if shutdown was already in progress. */ }
   await new Promise((resolveDelay) => setTimeout(resolveDelay, STREAMERBOT_STALE_LISTENER_RECOVERY_MS));
   runLauncher(streamerBotLauncher, ['--install-root', installRoot], 110_000);
