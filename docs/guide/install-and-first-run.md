@@ -78,7 +78,7 @@ Open **Setup checklist**, right under **Overview** in the wizard menu. It lists,
 ## Check it works
 
 1. Open `http://127.0.0.1:8787/health` in your browser. It should say `healthy`.
-2. On **Overview**, the **Is StreamBridge ready?** box should show StreamBridge and Streamer.bot as ready.
+2. On **Overview**, the **Status** box should show StreamBridge and Streamer.bot as ready.
 3. Hover over the tray icon. It should say **Bridge is ready**.
 
 ## Common problems

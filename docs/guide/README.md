@@ -39,7 +39,7 @@ Other pages you will want later:
 - **Built in** means the feature comes with StreamBridge. You turn it on in the wizard on the **Extensions** page. Built-in features are grouped into seven extension groups (Broadcast Director, Clip Engine, Community Rewards, Community Messaging, Community Insights, Community Play, and Voice & Language).
 - **Switch on or off**: every feature is built in. Nothing needs a separate download; you only turn on what you use.
 
-After you turn on a feature, go back to **Streamer.bot > One Streamer.bot import** and make a new import that includes it. See [Where to find the Streamer.bot imports](streamerbot-imports.md).
+After you turn on a feature, go back to **Streamer.bot > Import** and make a new import that includes it. See [Where to find the Streamer.bot imports](streamerbot-imports.md).
 
 ## Core features
 
@@ -51,7 +51,7 @@ After you turn on a feature, go back to **Streamer.bot > One Streamer.bot import
 | YouTube | Chat, subscribers, memberships, Super Chats and Jewels through Streamer.bot | **Platforms** | [YouTube](platforms/youtube.md) |
 | Facebook Page | Live comments, follower milestones and timed comments, connected straight from the wizard | **Platforms > Facebook Page** | [Facebook Page](platforms/facebook.md) |
 | TikTok | Chat, follows, gifts, likes and subs through TikFinity, plus TikTok LIVE Studio go-live help | **Platforms** and **Streamer.bot** | [TikTok](platforms/tiktok.md) |
-| Streamer.bot imports | The one combined `.sb` import, the single recovery files and their checksums | **Streamer.bot > One Streamer.bot import** | [Where to find the Streamer.bot imports](streamerbot-imports.md) |
+| Streamer.bot imports | The one combined `.sb` import, the single recovery files and their checksums | **Streamer.bot > Import** | [Where to find the Streamer.bot imports](streamerbot-imports.md) |
 | Chat overlay and dock | Shows all your chats in one on-stream box, plus a dock you can reply from | **Chat Overlay** | [Browser overlay](../browser-overlay.md) |
 | Alerts | Follows, subs, gifts, cheers, raids, Super Chats and more on stream | **Alerts** | [Browser overlay](../browser-overlay.md) |
 | Closed Captions | Short-lived captions of your own speech, recognized by Streamer.bot | **Closed Captions** | [OBS and overlays](obs-and-overlays.md) |

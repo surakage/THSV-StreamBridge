@@ -336,7 +336,7 @@
   function optionLabel(value) { const words = String(value).replace(/([a-z])([A-Z])/gu, '$1 $2').replace(/-/gu, ' ').toLowerCase(); return words.charAt(0).toUpperCase() + words.slice(1); }
   function setNote(text, node) { const note = node?.closest?.('.fold')?.querySelector('.fold-note'); if (note) note.textContent = text; }
   function changed(node) {
-    state.editing = true; node?.closest?.('.fold')?.classList.add('dirty'); setNote('Unsaved changes', node);
+    state.editing = true; node?.closest?.('.fold')?.classList.add('dirty'); setNote('Unsaved Changes', node);
     const fold = node?.closest?.('.fold'); const count = fold?.querySelector('[data-count]');
     if (count) count.textContent = String(fold.querySelectorAll('.row-body .row, .chip-box .chip').length);
     const table = node?.closest?.('.row-table'); if (table) table.querySelector('.row-empty').hidden = table.querySelector('.row-body .row') !== null;

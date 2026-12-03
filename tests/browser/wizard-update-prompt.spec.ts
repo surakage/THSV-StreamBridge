@@ -30,7 +30,7 @@ test('a newer release opens the update pop-up, and Later keeps it closed for the
   const calls = await reportRelease(page, newerRelease);
   await page.goto('/wizard/');
   await unlock(page);
-  const popup = page.getByRole('dialog', { name: 'Update available' });
+  const popup = page.getByRole('dialog', { name: 'Update Available' });
   await expect(popup).toBeVisible({ timeout: 15_000 });
   await expect(popup).toHaveAttribute('aria-modal', 'true');
   await expect(popup).toContainText(`StreamBridge ${NEWER} is ready to install.`);
@@ -52,7 +52,7 @@ test('Later closes the pop-up with its button too', async ({ page }) => {
   await reportRelease(page, newerRelease);
   await page.goto('/wizard/');
   await unlock(page);
-  const popup = page.getByRole('dialog', { name: 'Update available' });
+  const popup = page.getByRole('dialog', { name: 'Update Available' });
   await popup.getByRole('button', { name: 'Later' }).click({ timeout: 15_000 });
   await expect(popup).toBeHidden();
   expect(await page.evaluate(() => sessionStorage.getItem('thsv.streambridge.wizard.update-later.v1'))).toBe(NEWER);
@@ -71,15 +71,15 @@ test('Update now prepares and starts the verified update through the existing in
   });
   await page.goto('/wizard/');
   await unlock(page);
-  const popup = page.getByRole('dialog', { name: 'Update available' });
-  await popup.getByRole('button', { name: 'Update now' }).click({ timeout: 15_000 });
+  const popup = page.getByRole('dialog', { name: 'Update Available' });
+  await popup.getByRole('button', { name: 'Update Now' }).click({ timeout: 15_000 });
   await expect(popup.locator('#update-prompt-state')).toHaveText('The verified updater started. StreamBridge will restart and reopen the wizard.');
   await expect(page.locator('#update-state')).toContainText('restart and reopen the wizard');
   expect(requests).toEqual([
     { path: 'stage', body: { version: NEWER, approvedByCreator: true } },
     { path: 'apply', body: { version: NEWER, approvedByCreator: true } },
   ]);
-  await expect(popup.getByRole('button', { name: 'Update now' })).toBeHidden();
+  await expect(popup.getByRole('button', { name: 'Update Now' })).toBeHidden();
   await popup.getByRole('button', { name: 'Close' }).click();
   await expect(popup).toBeHidden();
 });
@@ -126,7 +126,7 @@ test("after an update the Wizard shows What's new once, and a fresh install show
   await expect(dialog).toContainText(`StreamBridge ${STREAMBRIDGE_VERSION} is installed`);
   expect(await dialog.locator('#whats-new-list li').count()).toBeGreaterThan(0);
   await expect(dialog.locator('#whats-new-more')).toHaveAttribute('href', /releases\/tag\/v\d/);
-  await dialog.getByRole('button', { name: 'Got it' }).click();
+  await dialog.getByRole('button', { name: 'Got It' }).click();
   await expect(dialog).toBeHidden();
   expect(await page.evaluate(() => localStorage.getItem('thsv.streambridge.wizard.seen-version.v1'))).toBe(STREAMBRIDGE_VERSION);
   await page.reload(); await unlock(page);

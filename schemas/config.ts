@@ -91,6 +91,20 @@ const timedMessageGroupSchema = z.object({
   name: z.string().trim().min(1).max(80),
   messages: z.array(z.string().trim().min(1).max(500)).min(1).max(200),
 }).strict();
+// Editing groups for a per-platform rotation: each group keeps its own box for every platform. The rotation itself
+// still reads messagesByPlatform (every group's messages for that platform, in order); groups only bring the editor back.
+const platformMessageGroupListsSchema = z.object({
+  twitch: z.array(z.string().trim().min(1).max(TIMED_MESSAGE_CHARACTER_LIMITS.twitch)).max(200).optional(),
+  youtube: z.array(z.string().trim().min(1).max(TIMED_MESSAGE_CHARACTER_LIMITS.youtube)).max(200).optional(),
+  kick: z.array(z.string().trim().min(1).max(TIMED_MESSAGE_CHARACTER_LIMITS.kick)).max(200).optional(),
+  tiktok: z.array(z.string().trim().min(1).max(TIMED_MESSAGE_CHARACTER_LIMITS.tiktok)).max(200).optional(),
+  facebook: z.array(z.string().trim().min(1).max(TIMED_MESSAGE_CHARACTER_LIMITS.facebook)).max(200).optional(),
+}).strict();
+const platformMessageGroupSchema = z.object({
+  id: timedActionIdSchema,
+  name: z.string().trim().min(1).max(80),
+  messagesByPlatform: platformMessageGroupListsSchema,
+}).strict();
 const timedActionSelectionSchema = z.discriminatedUnion('mode', [
   z.object({ mode: z.literal('fixed') }).strict(),
   z.object({
@@ -98,7 +112,7 @@ const timedActionSelectionSchema = z.discriminatedUnion('mode', [
     messages: z.array(z.string().min(1).max(500)).min(2).max(200),
     groups: z.array(timedMessageGroupSchema).min(1).max(50).optional(),
   }).strict(),
-  z.object({ mode: z.literal('platform-shuffle'), messagesByPlatform: platformMessageListsSchema }).strict(),
+  z.object({ mode: z.literal('platform-shuffle'), messagesByPlatform: platformMessageListsSchema, groups: z.array(platformMessageGroupSchema).min(1).max(50).optional() }).strict(),
 ]);
 
 const PROTECTED_TIMED_ACTION_IDS = new Set([

@@ -47,7 +47,7 @@ test('every language word list loads and translates text that appears later', as
   await page.evaluate(() => {
     const note = document.createElement('p');
     note.id = 'late-text';
-    note.textContent = 'Check again';
+    note.textContent = 'Check Again';
     document.body.append(note);
   });
   await expect(page.locator('#late-text')).toHaveText('Erneut prüfen');

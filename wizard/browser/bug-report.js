@@ -1,12 +1,12 @@
 'use strict';
-// "Report a bug" for beta testers. It downloads the sanitized support bundle (passwords, tokens, webhook links and
+// "Report a Bug" for beta testers. It downloads the sanitized support bundle (passwords, tokens, webhook links and
 // keys are removed by the Bridge) and opens the project's beta-feedback form on GitHub with the version and the
 // tester's own words filled in. Nothing is sent anywhere by the Wizard itself: the tester attaches the file and submits.
 
 /* global byId, state, prepareAndDownloadSupportBundle */
 
 const BUG_REPORT_FORM = 'https://github.com/surakage/THSV-StreamBridge-Releases/issues/new';
-const BUG_REPORT_STAGES = ['Installing', 'First setup in the wizard', 'Streamer.bot import', 'Private test stream', 'Real stream', 'Something else'];
+const BUG_REPORT_STAGES = ['Installing', 'First setup in the wizard', 'Streamer.bot Import', 'Private test stream', 'Real stream', 'Something else'];
 
 function bugReportVersion() {
   return String(state.overview?.version || state.overview?.build?.version || '').trim();
@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
         : 'The GitHub page opened. Check the details, then press Submit.';
       copy.hidden = false;
     } catch (error) {
-      note.textContent = `The report could not be prepared: ${error.message}. Use Copy report instead.`;
+      note.textContent = `The report could not be prepared: ${error.message}. Use Copy Report instead.`;
       copy.hidden = false;
     } finally { button.disabled = false; }
   });

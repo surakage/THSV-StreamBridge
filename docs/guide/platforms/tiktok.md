@@ -46,7 +46,7 @@ TikTok LIVE -> TikFinity -> Streamer.bot WebSocket (127.0.0.1:8080) -> THSV TikT
 
 ### 1. Import the THSV TikTok actions
 
-1. In the wizard, open **Streamer.bot > One Streamer.bot import**.
+1. In the wizard, open **Streamer.bot > Import**.
 2. Select **Create & download one import**. The TikFinity intake is in **Always included**.
 3. In Streamer.bot, select **Import**, drag the file in, keep overwrite on and import.
 4. Check Streamer.bot now has a group **THSV StreamBridge - TikTok** with five actions: `THSV TikTok - Chat`, `THSV TikTok - Follow`, `THSV TikTok - Gift`, `THSV TikTok - Like` and `THSV TikTok - Subscription`.
@@ -84,13 +84,13 @@ In TikFinity, turn on **Allow Streamer.bot to push messages to TikFinity**. Then
 
 ### 6. Optional: start TikFinity with one button
 
-On the wizard's **Streamer.bot** page, under **Exact programs for one-button startup**, find **TikFinity**, select **Choose TikFinity executable** and tick **Start automatically**. **Start all streaming tools** then opens it for you.
+On the wizard's **Streamer.bot** page, under **Program List**, find **TikFinity**, select **Choose TikFinity executable** and tick **Start automatically**. **Start all streaming tools** then opens it for you.
 
 ## Set it up: TikTok LIVE Studio (going live)
 
 ### 1. Let StreamBridge start LIVE Studio
 
-1. On the wizard's **Streamer.bot** page, under **Exact programs for one-button startup**, find **TikTok LIVE Studio**.
+1. On the wizard's **Streamer.bot** page, under **Program List**, find **TikTok LIVE Studio**.
 2. Select **Choose TikTok LIVE Studio Launcher** and pick `TikTok LIVE Studio Launcher.exe` (normally in `Program Files\TikTok LIVE Studio`).
 3. Tick **Start automatically**.
 
@@ -153,7 +153,7 @@ TikTok viewers earn **StreamBridge points** from chat, follows, gifts and subscr
 - **The THSV TikTok actions are missing in TikFinity's list.** Import the one Streamer.bot import, then refresh TikFinity's action list.
 - **Empty chat lines are ignored.** TikFinity sometimes sends empty chat events when its connection changes. StreamBridge skips them on purpose.
 - **No replies in TikTok chat.** Turn on **Allow Streamer.bot to push messages to TikFinity** in TikFinity.
-- **Go LIVE was not pressed; I only got a reminder.** Open the last result under the checkbox. Usually LIVE Studio was closed, the Stream Deck plugin is not installed, OBS is not connected under **Direct scene connections**, or Virtual Camera could not start.
+- **Go LIVE was not pressed; I only got a reminder.** Open the last result under the checkbox. Usually LIVE Studio was closed, the Stream Deck plugin is not installed, OBS is not connected under **Connections**, or Virtual Camera could not start.
 - **LIVE Studio does not start with one button.** Approve the Windows permission prompt. If it keeps failing, the wizard pauses automatic startup for a while; select **Clear crash pause** after fixing the cause.
 
 Back to the [Platforms overview](../platforms.md).

@@ -2,6 +2,26 @@
 
 ## [Unreleased]
 
+- Changed: Save Right Away. A change is saved with a backup as soon as you press Save, and StreamBridge applies it after a 15-second countdown (Apply Now or Later). It waits while you are live. Turn it off under Start Here > Unsaved Changes to review changes first, as before.
+- Changed: pages that belong together share one menu item with a switch at the top: Platforms | Facebook, Streamer.bot Connection | Import, and Health's Checks | Live | Repair.
+- Changed: Chat Overlay keeps style, size and colours on screen; names, chat events and ignored names fold under More Options. The five style cards no longer squeeze their text, and fields line up by their titles.
+- Changed: help text points to the current page and button names (for example "Scene Connections", "Diagnostics", "Discord > Webhooks").
+- Fixed: timer names in the Timed Actions list were dark on dark.
+- Fixed: in Scene lights, lights found with Find My Lights could vanish a moment later when the saved list finished loading.
+- Fixed: release summary figures wrap instead of pushing the page sideways, and its labels use Title Case.
+- Fixed: switching tabs on a page no longer shows an "applied in this page" pop-up.
+- Fixed: long words (for example in German) wrap inside their card and the side menu instead of spilling past the edge.
+- Changed: dropdowns have their own arrow, set in from the rounded edge instead of pressed against it.
+- Changed: titles, tabs, buttons and field labels across the Setup Wizard use Title Case (for example "Setup Checklist", "Save Screenshot Settings", "What to Capture"). Translations are unchanged.
+- Changed: in Timed actions, every message group has its own box for each place you post to (Twitch, YouTube, Kick, TikTok, Facebook), with that place's character limit shown. Untick a place and its box goes away. "Copy Twitch to all" fills the other boxes in one click. Each place shuffles its own messages from every group with no repeats; older timers open with their messages already in each box.
+- Changed: the Setup Wizard uses SprigCast's colors: Night Canopy greens in Dark and Morning Canopy cream in Light, with SprigCast's green buttons and highlights. Timed actions' Save and Cancel no longer float over the fields, Health rows show their full text, and "1 platforms" now reads "1 platform".
+- Changed: Setup Wizard buttons are raised and color coded like SprigCast: Save is green, Delete and Remove are red, Test and Check are blue, the main action keeps the accent. Header icons are clean line icons on round raised buttons, the picked page tab is a raised green pill, and the open menu page has an accent bar.
+- Added: every widget and overlay card, plus the Alerts, Chat Overlay and Closed Captions sources, has Add to OBS (or SprigCast / Streamlabs Desktop): one click puts it, at its size, into the StreamBridge Overlays scene. Timed actions start from a ready-made timer (Socials, Community, Rules, Support, Schedule, Hydrate, Stretch or Blank) in one click.
+- Changed: page and card explanations are one short line (about 30 were cut down), and the user guide uses the new names.
+- Changed: card, section and step titles are one or two words (for example "Launcher", "Backups", "Connections").
+- Changed: long Setup Wizard pages split into tabs so only one part shows at a time (for example Start here: Today, Your StreamBridge, Backups; Scene connections: Connections, Scene lights; Discord: Webhooks, Screenshots). Your last tab on each page is remembered, and a button that jumps to a setting opens its tab. Settings most people never change (such as the credential reminder and latency warning, or the Discord screenshot name and picture) fold under More options. Nothing was removed.
+- Changed: the Setup Wizard header now shows the StreamBridge mark from the website (the circle with the bridge arch over stream waves) instead of the old app icon.
+
 ## [4.1.173] - 2026-12-03
 
 - Changed: the Setup Wizard has a new, calmer look. The header shows the StreamBridge logo and name, Restart, Control Panel, language, theme and a ⋯ menu (Guided setup and Report a bug moved there). The side menu has six groups (Home, Connections, Chat, On stream, Extensions, Health); only the open group lists its pages. Buttons and fields share one 40 px height, and cards, spacing and colors are the same on every page in dark and light themes. Nothing was removed.

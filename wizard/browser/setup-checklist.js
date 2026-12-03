@@ -161,7 +161,7 @@ function buildSetupChecklist(input = {}) {
   // is something the creator chose not to use, so it never shows up as a problem here.
   const enabled = (Array.isArray(input.addOns) ? input.addOns : []).filter((addOn) => addOn && addOn.enabled === true && addOn.health === 'installed' && !setupChecklistSwitchedOff(addOn));
   if (!Array.isArray(input.actions) && enabled.some((addOn) => (input.recommendedActionNames?.[addOn.moduleId] || []).length > 0)) {
-    general.push({ id: 'actions-unchecked', text: 'Streamer.bot actions could not be checked. Start Streamer.bot, then press Inspect actions so this list can confirm your feature actions.', action: { label: 'Open Streamer.bot', target: { kind: 'panel', panel: 'streamerbot', focus: '#inspect' } } });
+    general.push({ id: 'actions-unchecked', text: 'Streamer.bot actions could not be checked. Start Streamer.bot, then press Inspect Actions so this list can confirm your feature actions.', action: { label: 'Open Streamer.bot', target: { kind: 'panel', panel: 'streamerbot', focus: '#inspect' } } });
   }
 
   const features = enabled
@@ -180,7 +180,7 @@ let setupChecklistLoading = null;
 function renderSetupChecklistBadge(count) {
   const button = document.querySelector('[data-view="setup-checklist"]');
   if (!button) return;
-  // The count is drawn by CSS and announced as the button's description, so its name stays "Setup checklist".
+  // The count is drawn by CSS and announced as the button's description, so its name stays "Setup Checklist".
   if (Number.isInteger(count) && count > 0) {
     button.dataset.count = String(count);
     button.title = `${count} open item${count === 1 ? '' : 's'}`;
@@ -204,7 +204,7 @@ function renderSetupChecklist(result) {
   if (!content) return;
   setupChecklistTargets.length = 0;
   const general = result.general.length
-    ? `<article class="setup-checklist-card needs-attention" data-checklist-feature="general"><div class="setup-checklist-card-heading"><h3>Connections and saving</h3><span class="status-chip status-warning">${safe(String(result.general.length))} to do</span></div><ul>${result.general.map(renderSetupChecklistItem).join('')}</ul></article>`
+    ? `<article class="setup-checklist-card needs-attention" data-checklist-feature="general"><div class="setup-checklist-card-heading"><h3>Connections and Saving</h3><span class="status-chip status-warning">${safe(String(result.general.length))} to do</span></div><ul>${result.general.map(renderSetupChecklistItem).join('')}</ul></article>`
     : '';
   // Only features that still need something get a card. Ready ones are named once in a short line underneath.
   const features = result.features.filter((feature) => feature.items.length).map((feature) => `<article class="setup-checklist-card needs-attention" data-checklist-feature="${safe(feature.moduleId)}"><div class="setup-checklist-card-heading"><h3>${safe(feature.name)}</h3><span class="status-chip status-warning">${safe(String(feature.items.length))} to do</span></div><ul>${feature.items.map(renderSetupChecklistItem).join('')}</ul></article>`).join('');
@@ -260,7 +260,7 @@ async function loadSetupChecklist() {
     } catch (error) {
       renderSetupChecklistBadge(null);
       if (status) status.hidden = false;
-      if (status) status.textContent = `The checklist could not load: ${error.message}. Nothing was changed. Confirm StreamBridge is running, then press Check again.`;
+      if (status) status.textContent = `The checklist could not load: ${error.message}. Nothing was changed. Confirm StreamBridge is running, then press Check Again.`;
       return null;
     } finally {
       status?.removeAttribute('aria-busy');

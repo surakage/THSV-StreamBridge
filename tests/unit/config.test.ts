@@ -185,6 +185,11 @@ describe('bridge configuration', () => {
     expect(bridgeConfigSchema.safeParse({ ...config, timedActions: { ...config.timedActions, definitions: [tooLongYouTube] } }).success).toBe(false);
     const onlyOne = { ...definition, selection: { mode: 'platform-shuffle', messagesByPlatform: { kick: ['Only one'] } } };
     expect(bridgeConfigSchema.safeParse({ ...config, timedActions: { ...config.timedActions, definitions: [onlyOne] } }).success).toBe(false);
+     // Editing groups keep their own box for each platform; the rotation still reads messagesByPlatform.
+    const grouped = { ...definition, selection: { ...definition.selection, groups: [{ id: 'socials', name: 'Socials', messagesByPlatform: { twitch: ['Twitch one'], youtube: ['YouTube one'] } }, { id: 'links', name: 'Links', messagesByPlatform: { twitch: ['Twitch two'], youtube: ['YouTube two'], tiktok: ['TikTok one', 'TikTok two'] } }] } };
+    expect(bridgeConfigSchema.parse({ ...config, timedActions: { ...config.timedActions, definitions: [grouped] } }).timedActions.definitions[0]?.selection).toMatchObject({ groups: [{ name: 'Socials' }, { name: 'Links' }] });
+    const groupTooLong = { ...definition, selection: { ...definition.selection, groups: [{ id: 'socials', name: 'Socials', messagesByPlatform: { tiktok: ['x'.repeat(151)] } }] } };
+    expect(bridgeConfigSchema.safeParse({ ...config, timedActions: { ...config.timedActions, definitions: [groupTooLong] } }).success).toBe(false);
   });
 
   it('validates alert presentation templates, bounds, and gift-only aggregation', async () => {

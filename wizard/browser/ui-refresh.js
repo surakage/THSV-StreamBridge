@@ -169,7 +169,7 @@
   // separate steps instead of one long scroll. Pages with fewer than three titled parts are left alone.
   const sectionTitle = (section) => section.querySelector(':scope > .title-row h3, :scope > h3, :scope > summary strong, :scope > .title-row h4');
   const outlinePage = (panel) => {
-    if (panel.dataset.outline === 'off' || panel.querySelector(':scope > .page-sections')) return;
+    if (panel.dataset.outline === 'off' || PAGE_TABS[panel.dataset.panel] || panel.querySelector(':scope > .page-sections')) return;
     const parts = [...panel.querySelectorAll(':scope > section.transaction, :scope > details.transaction')].filter((section) => sectionTitle(section)?.textContent.trim());
     if (parts.length < 3) return;
     const bar = document.createElement('nav');
@@ -202,7 +202,309 @@
     const heading = panel.querySelector(':scope > .title-row, :scope > .page-header, :scope > h2');
     if (heading) heading.after(bar); else panel.prepend(bar);
   };
+  // Page tabs. Long pages split into a few tabs so only one part shows at a time. Each tab lists the
+  // page's own blocks by selector; blocks no tab names (headers, notices, save rows) stay on every tab.
+  // Nothing is removed: a hidden tab's blocks get data-tab-hidden, and focusing or scrolling to anything
+  // inside one switches to its tab first. html[data-all-tabs] shows every tab at once.
+  const PAGE_TABS = {
+    'overview': [
+      ['today', 'Today', ':scope > .streaming-app-strip, :scope > .update-strip, :scope > .connection-center, :scope > .go-live-check, :scope > #overview-cards'],
+      ['account', 'Your StreamBridge', ':scope > .start-group:not(.start-group-wide)'],
+      ['backups', 'Backups', ':scope > .start-group-wide'],
+    ],
+    'scene-connections': [
+      ['connections', 'Connections', ':scope > .direct-connections-card'],
+      ['lights', 'Scene Lights', ':scope > #key-lights'],
+    ],
+    'streamerbot-import': [
+      ['import', 'Import', ':scope > .universal-import-card'],
+      ['imported', 'Imported', ':scope > details.form-section'],
+    ],
+    'command-sync': [
+      ['viewers', 'Viewer Commands', ':scope > .command-directory-card:nth-of-type(1)'],
+      ['mods', 'Moderator Commands', ':scope > .command-directory-card:nth-of-type(2)'],
+    ],
+    'discord': [
+      ['webhooks', 'Webhooks', ':scope > #discord-webhooks'],
+      ['screenshots', 'Screenshots', ':scope > #discord-screenshots'],
+    ],
+    'chat-overlay': [
+      ['look', 'Chat Look', ':scope > #chat-overlay-form'],
+      ['source', 'Browser Source', ':scope > div.transaction'],
+    ],
+    'overlay-widgets': [
+      ['setup', 'Set Up', ':scope > #overlay-setup-assistant'],
+      ['theme', 'Theme', ':scope > #overlay-theme'],
+    ],
+    'live-captions': [
+      ['captions', 'Captions', ':scope > #live-captions-form'],
+      ['source', 'Browser Source', ':scope > div.transaction'],
+    ],
+    'alerts': [
+      ['alerts', 'Alerts', ':scope > .alert-platform-guide, :scope > .alert-editor'],
+      ['settings', 'Settings', ':scope > #alert-global-form, :scope > details.form-section'],
+    ],
+    'addons': [
+      ['extensions', 'Extensions', '#addon-list > .main-feature-hub'],
+      ['app', 'Streaming App', '#addon-list > .broadcast-app-compatibility'],
+    ],
+    'viewer-foundation': [
+      ['settings', 'Settings', '.viewer-foundation-integration > .addon-settings-shell'],
+      ['points', 'Points list', '.viewer-foundation-integration > .points-manager'],
+      ['advanced', 'Advanced', '.viewer-foundation-integration > details.form-section:not(.addon-step)'],
+    ],
+    'community-analytics': [
+      ['snapshot', 'Snapshot', '.community-analytics-integration > .analytics-admin'],
+      ['settings', 'Settings', '.community-analytics-integration > .addon-settings-shell'],
+      ['recaps', 'Monthly Recaps', ':scope > section.transaction'],
+    ],
+    'live-confidence': [
+      ['installed', 'Installed', '.operations-grid > section:nth-of-type(1)'],
+      ['health', 'Live Health', '.operations-grid > section:nth-of-type(2)'],
+      ['rehearsal', 'Rehearsal', '.operations-grid > section:nth-of-type(3)'],
+      ['timeline', 'Timeline', '.operations-grid > section:nth-of-type(4)'],
+      ['report', 'Report', '.operations-grid > section:nth-of-type(5)'],
+    ],
+    'troubleshooting': [
+      ['triggers', 'Triggers', ':scope > section.transaction:nth-of-type(1)'],
+      ['build', 'Build', ':scope > section.transaction:nth-of-type(2)'],
+      ['advanced', 'Advanced', ':scope > details.diagnostics-advanced'],
+      ['developer', 'Developer', ':scope > section.transaction:nth-of-type(3)'],
+    ],
+  };
+  const TAB_STORE = 'thsv.streambridge.wizard.page-tab.v1';
+  const savedTabs = (() => { try { return JSON.parse(sessionStorage.getItem(TAB_STORE) ?? '{}') ?? {}; } catch { return {}; } })();
+  const saveTab = (view, key) => { savedTabs[view] = key; try { sessionStorage.setItem(TAB_STORE, JSON.stringify(savedTabs)); } catch { /* Private window. */ } };
+  const absent = (element) => element.hidden || element.classList.contains('hidden') || element.classList.contains('mode-hidden');
+  const tabParts = (panel) => (PAGE_TABS[panel.dataset.panel] ?? [])
+    .map(([key, label, selector]) => ({ key, label, elements: [...panel.querySelectorAll(selector)].filter((element) => !absent(element)) }))
+    .filter((tab) => tab.elements.length);
+  const showTab = (panel, key, { opened = false } = {}) => {
+    const tabs = tabParts(panel);
+    for (const tab of tabs) {
+      const on = tab.key === key;
+      for (const element of tab.elements) {
+        element.dataset.tabPane = tab.key;
+        element.toggleAttribute('data-tab-hidden', !on);
+        if (on && opened && element.tagName === 'DETAILS') element.open = true;
+      }
+    }
+    for (const button of panel.querySelectorAll(':scope > .page-tabs [role="tab"]')) {
+      const on = button.dataset.tab === key;
+      button.setAttribute('aria-selected', String(on));
+      button.tabIndex = on ? 0 : -1;
+    }
+  };
+  const buildTabs = (panel) => {
+    if (!PAGE_TABS[panel.dataset.panel]) return;
+    const tabs = tabParts(panel);
+    let bar = panel.querySelector(':scope > .page-tabs');
+    if (tabs.length < 2) {
+      bar?.remove();
+      for (const element of panel.querySelectorAll('[data-tab-hidden]')) element.removeAttribute('data-tab-hidden');
+      return;
+    }
+    const signature = tabs.map((tab) => tab.key).join(' ');
+    if (!bar || bar.dataset.tabs !== signature) {
+      bar?.remove();
+      bar = document.createElement('div');
+      bar.className = 'page-tabs';
+      bar.setAttribute('role', 'tablist');
+      bar.setAttribute('aria-label', 'Page parts');
+      bar.dataset.tabs = signature;
+      for (const tab of tabs) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'page-tab';
+        button.dataset.feedbackSkip = '';
+        button.setAttribute('role', 'tab');
+        button.dataset.tab = tab.key;
+        button.textContent = tab.label;
+        button.addEventListener('click', () => { saveTab(panel.dataset.panel, tab.key); showTab(panel, tab.key, { opened: true }); });
+        bar.append(button);
+      }
+      bar.addEventListener('keydown', (event) => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        const buttons = [...bar.querySelectorAll('[role="tab"]')];
+        const index = buttons.indexOf(document.activeElement);
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length;
+        event.preventDefault();
+        buttons[next].focus();
+        buttons[next].click();
+      });
+      const heading = panel.querySelector(':scope > .page-header, :scope > .title-row');
+      if (heading) heading.after(bar); else panel.prepend(bar);
+    }
+    const picked = panel.querySelector(':scope > .page-tabs [aria-selected="true"]')?.dataset.tab ?? savedTabs[panel.dataset.panel];
+    showTab(panel, tabs.some((tab) => tab.key === picked) ? picked : tabs[0].key);
+  };
+  // Anything that jumps to a field (a Fix button, a search result, a test) lands on that field's tab first.
+  const revealTab = (element) => {
+    const pane = element instanceof Element ? element.closest('[data-tab-hidden]') : null;
+    const panel = pane?.closest('.view[data-panel]');
+    if (!pane || !panel) return;
+    showTab(panel, pane.dataset.tabPane);
+  };
+  for (const [prototype, name] of [[Element.prototype, 'scrollIntoView'], [HTMLElement.prototype, 'focus']]) {
+    const original = prototype[name];
+    prototype[name] = function (...args) { revealTab(this); return original.apply(this, args); };
+  }
+  let tabsQueued = false;
+  const queueTabs = () => {
+    if (tabsQueued) return;
+    tabsQueued = true;
+    requestAnimationFrame(() => { tabsQueued = false; for (const panel of document.querySelectorAll('.view[data-panel]')) buildTabs(panel); });
+  };
+  // More options. Settings most people never change fold away below the everyday ones. The fields stay in
+  // their form, so saving works as before, and an invalid folded field opens its fold on submit.
+  const FOLDS = [
+    { form: '#direct-connection-form', key: 'scene-connections', fields: ['[name="rotationReminderDays"]', '[name="latencyWarningMs"]', '[name="enabled"]'], before: ':scope > .button-row' },
+    { form: '#discord-screenshots-form', key: 'discord-screenshots', fields: ['#discord-screenshots-username', '#discord-screenshots-avatar', '#discord-screenshots-window', '#discord-screenshots-as-viewer'], before: ':scope > .screenshot-capture' },
+  ];
+  // Chat Overlay: style, size and colours stay on screen; names, events and ignored names fold under More Options.
+  const foldChatOverlay = () => {
+    const form = document.querySelector('#chat-overlay-form');
+    if (!form || form.querySelector(':scope > .more-options')) return;
+    const sections = [...form.querySelectorAll(':scope > details.form-section')];
+    const rare = sections.slice(2);
+    if (!rare.length) return;
+    const details = document.createElement('details');
+    details.className = 'more-options';
+    details.dataset.disclosureKey = 'fold:chat-overlay';
+    const summary = document.createElement('summary');
+    summary.textContent = 'More Options';
+    details.append(summary);
+    rare[0].before(details);
+    details.append(...rare);
+    details.addEventListener('invalid', (event) => { details.open = true; event.target.closest?.('details.form-section')?.setAttribute('open', ''); }, true);
+  };
+  const foldRareSettings = () => {
+    for (const fold of FOLDS) {
+      const form = document.querySelector(fold.form);
+      if (!form || form.querySelector(':scope > .more-options')) continue;
+      const rows = fold.fields.map((selector) => form.querySelector(selector)?.closest('label')).filter(Boolean);
+      if (!rows.length) continue;
+      const details = document.createElement('details');
+      details.className = 'more-options full-row facebook-full';
+      details.dataset.disclosureKey = `fold:${fold.key}`;
+      const summary = document.createElement('summary');
+      summary.textContent = 'More Options';
+      const grid = document.createElement('div');
+      grid.className = `${form.className} more-options-grid`;
+      details.append(summary, grid);
+      (form.querySelector(fold.before) ?? rows.at(-1).nextSibling)?.before(details);
+      if (!details.isConnected) form.append(details);
+      grid.append(...rows);
+      details.addEventListener('invalid', () => { details.open = true; }, true);
+    }
+  };
+  // Button colors, as in SprigCast: Save is green, Delete and Remove are red, Test and Check are blue, the
+  // page's main action keeps the accent and every other button is a plain raised one. Menus, tabs, chips and
+  // pickers draw their own buttons and are left alone.
+  const TONE_SKIP = '.workspace > nav, .page-tabs, .page-switch, .language-menu, .header-more-menu, .alert-tree, .extension-filter-bar, .segmented, .stepper, .header-actions, .wizard-feedback';
+  const TONE_SKIP_CLASS = /\b(nav|page-tab|page-switch-tab|entity-item|segmented-option|addon-tab|stepper-button|clamp-toggle|chip|link-button|tab)\b/;
+  const TONE_WORDS = [
+    ['danger', /^(delete|remove|clear|reset|uninstall|disconnect|revoke|forget|erase|discard|back up and repair)\b/i],
+    ['save', /^(save|keep)\b/i],
+    ['test', /^(test|check|preview|try|run|refresh|reload|find|detect|scan|send a test|verify)\b/i],
+  ];
+  const toneButtons = (root) => {
+    const buttons = root instanceof HTMLButtonElement ? [root] : root.querySelectorAll ? root.querySelectorAll('button:not([data-tone])') : [];
+    for (const button of buttons) {
+      if (button.dataset.tone || TONE_SKIP_CLASS.test(button.className) || button.closest(TONE_SKIP) || button.getAttribute('role') === 'tab' || button.getAttribute('role') === 'option') continue;
+      const words = button.textContent.trim();
+      const match = button.classList.contains('danger') ? 'danger' : TONE_WORDS.find(([, pattern]) => pattern.test(words))?.[0];
+      button.dataset.tone = match ?? (button.classList.contains('ghost') ? 'plain' : button.type === 'submit' ? 'save' : 'main');
+    }
+  };
+  // Header icons: one drawn line set (the menu's own style) instead of text symbols, and each icon-only button is
+  // SprigCast's raised round disc with a light icon in both themes.
+  const cleanIcons = () => {
+    const restart = document.querySelector('#restart-bridge > span[aria-hidden="true"]');
+    if (restart && !restart.querySelector('svg')) { restart.textContent = ''; restart.append(svgIcon('<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>', 'button-icon')); }
+    const theme = document.getElementById('theme-toggle');
+    if (theme && !theme.querySelector('svg')) {
+      theme.prepend(
+        svgIcon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>', 'button-icon theme-sun'),
+        svgIcon('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>', 'button-icon theme-moon'),
+      );
+    }
+  };
+  // Few-click setup. Each overlay and widget card gets "Add to OBS" (or SprigCast / Streamlabs Desktop): one click
+  // puts that one browser source, at its size, into the "StreamBridge Overlays" scene through the saved connection.
+  // Existing scenes and sources are never changed. Copy URL stays for anyone adding it by hand.
+  const addOneToApp = async (button) => {
+    const id = button.dataset.overlayAddApp;
+    const words = (text) => (typeof overlayToolWords === 'function' ? overlayToolWords(text) : text);
+    const source = (typeof overlaySourceCatalog === 'function' ? overlaySourceCatalog() : []).find((entry) => entry.id === id);
+    if (!source || typeof api !== 'function') return;
+    if (typeof streamerIsLive === 'function' && streamerIsLive()) { showWizardFeedback?.('Add it after your stream, not while you are live.', 'warning', button); return; }
+    button.disabled = true;
+    try {
+      const result = await api('/wizard/api/broadcast-connections/obs/add-overlays', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ app: overlayToolApp(), sceneName: 'StreamBridge Overlays', sources: [{ name: source.name, url: new URL(source.path, bridgeOrigin).href, width: source.width, height: source.height }] }) });
+      const setup = readOverlaySetupState(); setup.verified[source.id] = true; saveOverlaySetupState(setup); renderOverlaySetupAssistant();
+      showWizardFeedback(words((result.added || []).length ? `Added ${source.name} to the StreamBridge Overlays scene in OBS.` : `${source.name} is already in OBS. Nothing changed.`), 'success', button);
+    } catch (error) {
+      showWizardFeedback(`${error.message} ${words('Check Scene Connections, or use Copy URL.')}`, 'warning', button);
+    } finally { button.disabled = false; }
+  };
+  // The single-source cards (Alerts, Chat Overlay, Closed Captions) get the same button beside Copy Source URL.
+  const SOURCE_COPY_BUTTONS = [['[data-copy-overlay-url="alert-source-url"]', 'core-alerts'], ['[data-copy-overlay-url="chat-source-url"]', 'core-chat'], ['#copy-live-captions-url', 'core-live-captions']];
+  const addAppButton = (id) => {
+    const add = document.createElement('button');
+    add.type = 'button';
+    add.className = 'compact';
+    add.dataset.overlayAddApp = id;
+    add.dataset.tone = 'main';
+    add.textContent = typeof overlayToolWords === 'function' ? overlayToolWords('Add to OBS') : 'Add to OBS';
+    add.addEventListener('click', () => void addOneToApp(add));
+    return add;
+  };
+  const addAppButtons = (root) => {
+    if (typeof overlaySourceCatalog !== 'function' || !root.querySelectorAll) return;
+    for (const [selector, id] of SOURCE_COPY_BUTTONS) {
+      const copy = root.querySelector(selector);
+      if (copy && !copy.parentElement.querySelector(`[data-overlay-add-app="${id}"]`)) copy.before(addAppButton(id));
+    }
+    for (const actions of root.querySelectorAll('.overlay-card-actions')) {
+      const test = actions.querySelector('[data-overlay-test]');
+      if (!test || actions.querySelector('[data-overlay-add-app]')) continue;
+      actions.prepend(addAppButton(test.dataset.overlayTest));
+    }
+  };
+  // Timed actions start from a ready-made timer: one click fills the form, then edit the words and Save.
+  const TIMER_STARTS = [['social-rotation', 'Socials'], ['community-links', 'Community'], ['rules-help', 'Rules'], ['support', 'Support'], ['schedule', 'Schedule'], ['hydration', 'Hydrate'], ['stretch', 'Stretch'], ['custom', 'Blank']];
+  const timerQuickStarts = () => {
+    const empty = document.getElementById('timed-action-editor-empty');
+    if (!empty || empty.querySelector('.quick-starts')) return;
+    const box = document.createElement('div');
+    box.className = 'quick-starts';
+    const label = document.createElement('p');
+    label.className = 'quick-starts-label';
+    label.textContent = 'Start from';
+    box.append(label);
+    for (const [template, name] of TIMER_STARTS) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'ghost compact quick-start';
+      button.dataset.timerStart = template;
+      button.dataset.tone = template === 'custom' ? 'plain' : 'main';
+      button.textContent = name;
+      button.addEventListener('click', () => {
+        document.getElementById('new-timed-action-entry')?.click();
+        const form = document.getElementById('timed-action-form');
+        if (!form?.elements.template) return;
+        form.elements.template.value = template;
+        document.getElementById('apply-timer-template')?.click();
+        form.elements.name?.focus();
+      });
+      box.append(button);
+    }
+    empty.append(box);
+  };
   const enhance = (root) => {
+    addAppButtons(root);
+    toneButtons(root);
     for (const select of root.querySelectorAll('.addon-setting select:not([data-segmented]):not([data-scene-catalog-select])')) segment(select);
     for (const input of root.querySelectorAll('input[type="number"]:not([data-stepper])')) {
       input.dataset.stepper = 'true';
@@ -212,13 +514,69 @@
       wrapper.append(control(input, -1), input, control(input, 1));
     }
   };
+  // Pages that belong together share one menu item and a switch at the top (Platforms | Facebook, Connection | Import,
+  // Checks | Live | Repair). Each part keeps its own page underneath, so links and saved places still work.
+  const PAGE_GROUPS = [
+    [['platforms', 'Platforms'], ['facebook', 'Facebook']],
+    [['streamerbot', 'Connection'], ['streamerbot-import', 'Import']],
+    [['diagnostics', 'Checks'], ['live-confidence', 'Live'], ['troubleshooting', 'Repair']],
+  ];
+  const navFor = (view) => document.querySelector(`.workspace>nav [data-view="${view}"]`);
+  const syncPageGroups = () => {
+    for (const group of PAGE_GROUPS) {
+      const [leader] = group[0];
+      const leaderNav = navFor(leader);
+      if (!leaderNav) continue;
+      const current = group.find(([view]) => !document.querySelector(`.view[data-panel="${view}"]`)?.classList.contains('hidden'))?.[0];
+      for (const [view] of group.slice(1)) navFor(view)?.classList.add('nav-merged');
+      if (current && current !== leader) { leaderNav.classList.add('active'); leaderNav.setAttribute('aria-current', 'page'); }
+      for (const [view] of group) {
+        const panel = document.querySelector(`.view[data-panel="${view}"]`);
+        if (!panel) continue;
+        let bar = panel.querySelector(':scope > .page-switch');
+        if (!bar) {
+          bar = document.createElement('div');
+          bar.className = 'page-switch';
+          bar.setAttribute('role', 'tablist');
+          bar.setAttribute('aria-label', 'Page');
+          for (const [target, label] of group) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'page-switch-tab';
+            button.dataset.feedbackSkip = '';
+            button.dataset.switchView = target;
+            button.setAttribute('role', 'tab');
+            button.textContent = label;
+            const selected = target === view;
+            button.setAttribute('aria-selected', String(selected));
+            button.tabIndex = selected ? 0 : -1;
+            button.addEventListener('click', () => { if (target !== view) window.activatePanel?.(target); });
+            bar.append(button);
+          }
+          panel.prepend(bar);
+        }
+        // Only show a part the menu would show (developer pages and mode-hidden pages stay out).
+        for (const button of bar.querySelectorAll('[data-switch-view]')) {
+          const nav = navFor(button.dataset.switchView);
+          button.hidden = !nav || nav.classList.contains('mode-hidden') || (nav.classList.contains('hidden') && !nav.classList.contains('nav-merged'));
+        }
+      }
+    }
+  };
   const start = () => {
     enhance(document);
     buildHeaderMenu();
+    foldRareSettings();
+    foldChatOverlay();
+    cleanIcons();
+    timerQuickStarts();
     decorateNav(document);
-    for (const panel of document.querySelectorAll('.view[data-panel]')) outlinePage(panel);
+    syncPageGroups();
+    for (const panel of document.querySelectorAll('.view[data-panel]')) { buildTabs(panel); outlinePage(panel); }
+    for (const panel of document.querySelectorAll('.view[data-panel]')) new MutationObserver(syncPageGroups).observe(panel, { attributes: true, attributeFilter: ['class'] });
     new MutationObserver((records) => {
       decorateNav(document);
+      queueTabs();
       for (const record of records) for (const node of record.addedNodes) if (node instanceof Element) enhance(node.matches('input') ? node.parentElement ?? node : node);
     }).observe(document.body, { childList: true, subtree: true });
   };

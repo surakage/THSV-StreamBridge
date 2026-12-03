@@ -79,8 +79,8 @@ test('wizard prepares and starts a verified offline Bridge update without manual
   await page.getByLabel('Control token').fill('playwright-control-token-with-32-characters');
   await page.getByRole('button', { name: 'Unlock' }).click();
   // The same release also opens the update pop-up on unlock; postpone it to use the Overview buttons.
-  await page.getByRole('dialog', { name: 'Update available' }).getByRole('button', { name: 'Later' }).click({ timeout: 15_000 });
-  await page.getByRole('button', { name: 'Check for updates' }).click();
+  await page.getByRole('dialog', { name: 'Update Available' }).getByRole('button', { name: 'Later' }).click({ timeout: 15_000 });
+  await page.getByRole('button', { name: 'Check for Updates' }).click();
   await page.getByRole('button', { name: /Download & prepare/u }).click();
   await expect(page.getByRole('button', { name: 'Install verified update' })).toBeVisible();
   await page.getByRole('button', { name: 'Install verified update' }).click();
@@ -104,7 +104,7 @@ test('wizard explains extensions and configures declarative add-ons safely', asy
   await page.getByLabel('Control token').fill('playwright-control-token-with-32-characters');
   await page.getByRole('button', { name: 'Unlock' }).click();
   await expect(page.locator('#mode')).toContainText('Authenticated');
-  await expect(page.locator('.workspace > nav .nav-group')).toHaveText(['Home', 'Connections', 'Chat', 'On stream', 'Extensions', 'Health']);
+  await expect(page.locator('.workspace > nav .nav-group')).toHaveText(['Home', 'Connections', 'Chat', 'On Stream', 'Extensions', 'Health']);
   await expect(page.locator('[data-panel="overview"] .page-kicker')).toHaveText('Home');
   const versionCard = page.locator('#overview-cards .stat').filter({ hasText: 'Version' });
   await expect(versionCard).toContainText(STREAMBRIDGE_VERSION);
@@ -119,7 +119,7 @@ test('wizard explains extensions and configures declarative add-ons safely', asy
   await expect(page.locator('[data-panel="addons"] > .page-header')).toBeVisible();
   // Every feature is built in: there is no package upload, inbox, trusted-publisher or recovery section.
   for (const removed of ['#addon-install-form', '#addon-discovered-list', '#trusted-publisher-form', '#preview-addon-recovery', '[data-disclosure-key="panel:addons:package-tools"]']) await expect(page.locator(removed)).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Check official updates' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Check Official Updates' })).toBeVisible();
   await expect(page.locator('#addon-update-state')).not.toBeEmpty();
   await expect(page.getByRole('heading', { name: 'More extensions', exact: true })).toHaveCount(0);
 
@@ -245,9 +245,9 @@ test('wizard explains extensions and configures declarative add-ons safely', asy
   await expect(guidedSettings.getByLabel('Twitch')).toBeChecked();
   await expect(guidedSettings.getByLabel('YouTube')).not.toBeChecked();
   await expect(guidedSettings.getByLabel('Heading')).not.toBeVisible();
-  await guidedSettings.getByRole('button', { name: 'Expand all' }).click();
+  await guidedSettings.getByRole('button', { name: 'Expand All' }).click();
   await expect(guidedSettings.locator('.addon-settings-section[open]')).toHaveCount(3);
-  await guidedSettings.getByRole('button', { name: 'Collapse all' }).click();
+  await guidedSettings.getByRole('button', { name: 'Collapse All' }).click();
   await expect(guidedSettings.locator('.addon-settings-section[open]')).toHaveCount(0);
   await quickStart.click();
   await advanced.click();
@@ -434,7 +434,7 @@ test('wizard configures translation, alert, timer, and scene add-ons', async ({ 
   await expect(page.locator('.content').evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).resolves.toBe(true);
 
   await page.getByRole('button', { name: 'Alerts', exact: true }).click();
-  await page.locator('[data-panel="alerts"] summary').filter({ hasText: 'Donation provider setup' }).click();
+  await page.locator('[data-panel="alerts"] summary').filter({ hasText: 'Donations' }).click();
   const kofiIntegration = page.locator('#kofi-integration-content .kofi-donations-integration');
   await expect(kofiIntegration.getByText('Built-in donation provider', { exact: true })).toBeVisible();
   await expect(kofiIntegration.getByText('Installed and updated with THSV StreamBridge', { exact: true })).toBeVisible();
@@ -1025,7 +1025,7 @@ test('Soundboard adds a sound file from this PC into its row and Random Sound ta
   await expect(page.locator('#addon-state')).toContainText('air_horn.wav added. Save to keep it.');
   await expect(row.getByLabel('Name')).toHaveValue('air horn');
   await expect(row.locator('[data-row-list-sound-note]')).toHaveText('Sound file added (WAV).');
-  await row.getByLabel('Chat command').fill('airhorn');
+  await row.getByLabel('Chat Command').fill('airhorn');
   await expect(editor.locator('textarea[name="sounds"]')).toHaveValue(/^air horn \| \/overlay\/assets\/[a-f0-9]{64}\.wav \| {2}\| airhorn \| {2}\| $/u);
   await editor.screenshot({ path: testInfo.outputPath('soundboard-row.png') });
   await installPackagedAddOn(page, 'addons/random-sound', 'random-sound.thsv-addon', 'thsv.random-sound');

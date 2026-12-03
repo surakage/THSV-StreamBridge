@@ -1742,8 +1742,8 @@ textarea{border-radius:var(--radius-sm);padding:10px 12px}
 }
 /* The StreamBridge logo from the website sits beside the name. */
 .brand-title{display:flex;align-items:center;gap:12px}
-.brand-logo{width:36px;height:36px;flex:0 0 36px;border-radius:10px}
-@media(max-width:600px){.brand-logo{width:30px;height:30px;flex-basis:30px;border-radius:8px}}
+.brand-logo{width:34px;height:34px;flex:0 0 34px}
+@media(max-width:600px){.brand-logo{width:28px;height:28px;flex-basis:28px}}
 /* Phones: the name gets its own row and every header button fits on one row below it. */
 @media(max-width:600px){
   .wizard-header .wizard-brand{flex-basis:100%}
@@ -1850,3 +1850,120 @@ textarea{border-radius:var(--radius-sm);padding:10px 12px}
 .view>.notice[role="status"]:empty{display:none}
 /* Cards inside cards lose their extra frame so pages stop looking like nested boxes. */
 .transaction .transaction{border:0;padding:0;background:transparent}
+:root[data-theme="light"] .brand-logo{filter:brightness(.78) saturate(1.2)}
+
+/* ---------- SprigCast colors (2026-12): Night Canopy for Dark, Morning Canopy cream for Light ----------
+   Values come from SprigCast's own theme (app/theme.py palette "slothbloom" and "morning"), so both apps match. */
+:root:not([data-theme="light"]){
+  --page:#0a0e0c;--page-accent:#0a0e0c;--text:#e6ede8;--muted:#a2b0a8;--subtle:#a2b0a8;--small:#a2b0a8;
+  --surface:#1a241f;--panel:#1a241f;--section:#202c26;--code:#0b0f0d;--border:#465850;--section-rule:#2a3630;
+  --input:#0b0f0d;--input-border:#6f867a;--button:#4fd88f;--button-hover:#6be3a3;--button-text:#07130d;--accent:#4fd88f;
+  --raised:#2e3c35;--raised-hover:#384840;--raised-edge:#566860;
+  --active:#214030;--active-text:#bff3d6;--nav:#d2dcd6;--nav-hover:#26322c;--nav-picked:#214030;--nav-picked-text:#bff3d6;
+  --eyebrow:#4fd88f;--badge-bg:#214030;--badge-border:#3b7a55;--badge-text:#bff3d6;
+  --owned-bg:#214030;--owned-text:#bff3d6;--owned-border:#3b7a55;--notice:#202c26;--warn-text:#e6c55a;--bad-text:#f2665e
+}
+:root[data-theme="light"]{
+  --page:#ddc488;--page-accent:#ddc488;--text:#102817;--muted:#343b37;--subtle:#343b37;--small:#343b37;
+  --surface:#ecdfbe;--panel:#ecdfbe;--section:#f2e8d2;--code:#e5d3a6;--border:#c59c3a;--section-rule:#dac081;
+  --input:#fdfdfc;--input-border:#a1812f;--button:#1f7145;--button-hover:#1c7747;--button-text:#ffffff;--accent:#17603a;
+  --raised:#f8f5f0;--raised-hover:#f4f1e9;--raised-edge:#889b93;
+  --active:#b8e0cb;--active-text:#0b210f;--nav:#15281c;--nav-hover:#e5d3a6;--nav-picked:#216944;--nav-picked-text:#f6fbf8;
+  --eyebrow:#17603a;--badge-bg:#b8e0cb;--badge-border:#1f7145;--badge-text:#0b210f;
+  --owned-bg:#b8e0cb;--owned-text:#0b210f;--owned-border:#1f7145;--notice:#f2e8d2;--warn-text:#776118;--bad-text:#a21d16
+}
+button{background:var(--button);color:var(--button-text)}
+button:not(.ghost):not(.nav):not(.addon-tab):not(.segmented-option):hover{background:var(--button-hover)}
+button.ghost,.button-link.ghost{background:var(--raised);color:var(--text);border:1px solid var(--raised-edge)}
+button.ghost:hover,.button-link.ghost:hover{background:var(--raised-hover)}
+.view{background:var(--panel);border-color:var(--border)}
+.transaction,.form-section,.main-feature-hub .main-feature-grid,.timed-action-form,.entity-list,.entity-editor-panel{background:var(--section);border-color:var(--section-rule)}
+.notice{background:var(--notice);color:var(--text)}
+.workspace>nav .nav.active,.workspace>nav [data-nav-member].active{background:var(--nav-picked);color:var(--nav-picked-text)}
+.skip-link,a.button-link:not(.ghost),#licence-buy{color:var(--button-text)}
+.workspace>nav .nav-group.active .nav-icon{color:var(--accent)}
+/* The StreamBridge mark takes the accent color, so it matches SprigCast's green in both modes. */
+.brand-logo{background:var(--accent);-webkit-mask:url(/wizard/streambridge-logo.svg) center/contain no-repeat;mask:url(/wizard/streambridge-logo.svg) center/contain no-repeat;object-position:-9999px 0}
+:root[data-theme="light"] .brand-logo{filter:none}
+/* Timed actions: Save and Cancel sit at the end of the card, never floating over the fields. */
+#timed-action-form .timed-save-row{position:static;border-width:1px 0 0;border-radius:0;background:transparent;padding:16px 0 0}
+/* Health rows show their whole text: nothing cut to two lines. */
+.ready-row-copy small{display:block;-webkit-line-clamp:unset;overflow:visible}
+/* Page tabs (2026-12): long pages show one part at a time. */
+:root:not([data-all-tabs]) [data-tab-hidden]{display:none!important}
+.page-tabs{display:flex;gap:4px;margin:2px 0 18px;padding:4px;overflow-x:auto;scrollbar-width:thin;border:1px solid var(--border);border-radius:999px;background:var(--section,var(--panel));width:max-content;max-width:100%}
+.page-tabs .page-tab{flex:0 0 auto;min-height:34px;padding:6px 16px;border:0;border-radius:999px;background:transparent;box-shadow:none;color:var(--muted);font-size:.9rem;font-weight:800;white-space:nowrap}
+.page-tabs .page-tab:hover{background:var(--nav-hover);color:var(--text)}
+.page-tabs .page-tab[aria-selected="true"]{background:var(--nav-picked,var(--accent));color:var(--nav-picked-text,var(--button-text))}
+.page-tabs .page-tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.more-options{grid-column:1/-1;margin:4px 0 0;border:1px solid var(--border);border-radius:12px;padding:0 16px;background:transparent}
+.more-options>summary{min-height:46px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--text)}
+.more-options>.more-options-grid{margin:0;padding:4px 0 16px;border:0;background:transparent;box-shadow:none}
+.operations-grid>section[data-tab-pane]{grid-column:1/-1}
+/* ---------- Raised, color-coded buttons (2026-12), as SprigCast draws them ----------
+   Lit from above: a bright line on top, the color, then a darker lip at the foot, inside a darker edge.
+   Save green, Delete red, Test blue in both themes; the main action keeps the accent; the rest are plain. */
+:root:not([data-theme="light"]){--plain-fill:#2e3c35;--plain-ink:#e6ede8;--plain-rim:#1b2420}
+:root[data-theme="light"]{--plain-fill:#e6dfca;--plain-ink:#102817;--plain-rim:#8c8466;--raised:#e6dfca;--raised-hover:#ece6d4;--raised-edge:#8c8466}
+button[data-tone][data-tone],:root .header-actions button:not(.header-more-menu button){
+  --fill:var(--plain-fill);--ink:var(--plain-ink);--rim:var(--plain-rim);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--fill),#fff 22%) 0 6%,color-mix(in srgb,var(--fill),#fff 10%) 9%,color-mix(in srgb,var(--fill),#fff 3%) 50%,color-mix(in srgb,var(--fill),#000 5%) 92%,color-mix(in srgb,var(--fill),#000 14%) 95% 100%);
+  color:var(--ink);border:1px solid var(--rim);border-radius:13px;font-weight:800;box-shadow:0 1px 2px rgba(0,0,0,.22);transform:none}
+button[data-tone][data-tone]:hover:not(:disabled),:root .header-actions button:not(.header-more-menu button):hover{filter:brightness(1.07);transform:none}
+button[data-tone][data-tone]:active:not(:disabled),:root .header-actions button:not(.header-more-menu button):active{filter:brightness(.94);box-shadow:none}
+button[data-tone="main"][data-tone]{--fill:var(--button);--ink:var(--button-text);--rim:color-mix(in srgb,var(--button),#000 30%)}
+button[data-tone="save"][data-tone]{--fill:#5fdc99;--ink:#0c2b1a;--rim:#2a9a5c}
+button[data-tone="test"][data-tone]{--fill:#74bfec;--ink:#0b2236;--rim:#3a80b5}
+button[data-tone="danger"][data-tone]{--fill:#d4434b;--ink:#ffffff;--rim:#9c2229}
+/* Icon-only buttons: the raised dark disc with a light icon, in Dark and in Light. */
+:root .header-actions button:is(.theme-toggle,.header-more-toggle,.language-button):not(.header-more-menu button){--fill:#2e3c35;--ink:#eef5f0;--rim:#1b2420;width:40px;min-width:40px;height:40px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.theme-toggle .theme-icon{display:none}
+.theme-toggle .theme-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.button-icon{width:18px;height:18px;flex:none;stroke-linecap:round;stroke-linejoin:round}
+:root:not([data-theme="light"]) .theme-moon,:root[data-theme="light"] .theme-sun{display:none}
+#restart-bridge{display:inline-flex;align-items:center;gap:7px}
+#restart-bridge>span[aria-hidden="true"]{display:inline-flex}
+/* Page tabs: a raised strip; the picked tab is the accent, raised, so it pops. */
+.page-tabs{background:var(--page);border-color:var(--section-rule);box-shadow:inset 0 1px 3px rgba(0,0,0,.25)}
+.page-tabs .page-tab{color:var(--nav)}
+.page-tabs .page-tab[aria-selected="true"]{background:linear-gradient(180deg,color-mix(in srgb,var(--button),#fff 22%) 0 6%,color-mix(in srgb,var(--button),#fff 8%) 9%,var(--button) 55%,color-mix(in srgb,var(--button),#000 12%) 100%);color:var(--button-text);box-shadow:0 0 0 1px color-mix(in srgb,var(--button),#000 30%),0 2px 4px rgba(0,0,0,.25)}
+/* Side menu: the open page is a raised pill with an accent bar, group names stand out. */
+.workspace>nav .nav.active,.workspace>nav [data-nav-member].active{background:linear-gradient(180deg,color-mix(in srgb,var(--nav-picked),#fff 10%),var(--nav-picked));box-shadow:inset 3px 0 0 var(--accent),0 1px 3px rgba(0,0,0,.25);font-weight:800}
+.workspace>nav .nav-group,.workspace>nav [data-nav-group]{font-weight:800;color:var(--text)}
+.workspace>nav [data-nav-member]:hover:not(.active){background:var(--nav-hover)}
+.quick-starts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.quick-starts-label{flex-basis:100%;margin:0 0 2px;color:var(--text);font-weight:800}
+.overlay-card-actions [data-overlay-add-app]{grid-column:1/-1}
+/* Timer message groups: one box per place picked under Post in. */
+.timed-platform-boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.timed-platform-box{display:grid;gap:6px;margin:0}
+.timed-platform-box-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.timed-platform-box-head strong{color:var(--text);font-weight:800}
+.timed-platform-box-head small{color:var(--muted);font-weight:600}
+.timed-platform-box textarea{width:100%;min-height:84px}
+.timed-message-group-header label{flex:1 1 220px}
+/* Dropdowns: our own chevron, kept clear of the rounded edge (the browser's arrow sat against it). */
+select:not([multiple]):not([size]):not(.segmented-source){-webkit-appearance:none;appearance:none;padding-right:44px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat;text-overflow:ellipsis}
+select:not([multiple]):not([size]):not(.segmented-source):hover,select:not([multiple]):not([size]):not(.segmented-source):focus-visible{background-image:linear-gradient(45deg,transparent 50%,var(--text) 50%),linear-gradient(135deg,var(--text) 50%,transparent 50%)}
+/* Long words (German, for example) wrap instead of pushing out of their card or the menu. */
+.unlock-section+.unlock-section{margin-left:0}.unlock-section:first-child{padding-right:28px}
+@media (max-width:1100px){.unlock-section:first-child{padding-right:0}}
+.view :is(h2,h3,h4,legend,label,p,small),.view button:not(.page-tab){overflow-wrap:break-word}
+.workspace>nav>*,.workspace>nav .nav{flex-shrink:0}.workspace>nav [data-view]{overflow-wrap:break-word;white-space:normal;line-height:1.25}
+.stat{min-width:0}.stat strong{overflow-wrap:anywhere}
+/* Pages that share one menu item: the switch at the top of each part. */
+.workspace>nav [data-view].nav-merged{display:none!important}
+.page-switch{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 16px;padding:4px;border:1px solid var(--section-rule,var(--border));border-radius:999px;background:var(--page);box-shadow:inset 0 1px 3px rgba(0,0,0,.25);width:max-content;max-width:100%}
+.page-switch-tab{min-height:38px;padding:7px 20px;border:0;border-radius:999px;background:transparent;box-shadow:none;color:var(--nav);font-size:.95rem;font-weight:800}
+.page-switch-tab:hover{background:var(--nav-hover);color:var(--text)}
+.page-switch-tab[aria-selected="true"]{background:linear-gradient(180deg,color-mix(in srgb,var(--button),#fff 22%) 0 6%,color-mix(in srgb,var(--button),#fff 8%) 9%,var(--button) 55%,color-mix(in srgb,var(--button),#000 12%) 100%);color:var(--button-text);box-shadow:0 0 0 1px color-mix(in srgb,var(--button),#000 30%),0 2px 4px rgba(0,0,0,.25)}
+/* Fields line up by their titles, so a help line under one field no longer pushes its neighbour's box down. */
+.detail-grid{align-items:start}
+/* Chat Overlay style cards: icon on top, name, then one short line, so five fit across without squeezing. */
+.chat-layout-options{grid-template-columns:repeat(5,minmax(0,1fr))}
+.chat-layout-options label{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;align-items:start;align-content:start;gap:4px;min-height:0;padding:14px 12px}
+.chat-layout-options .chat-layout-icon{grid-row:auto;font-size:1.25rem;line-height:1}
+.chat-layout-options small{line-height:1.35}
+@media (max-width:1100px){.chat-layout-options{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+/* While the save bar is showing, pop-up messages sit above it so its buttons stay reachable. */
+body:has(#global-change-bar:not(.hidden)) .wizard-feedback{bottom:150px}

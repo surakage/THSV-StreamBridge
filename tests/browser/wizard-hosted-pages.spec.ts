@@ -22,11 +22,11 @@ test('SlothBloom pages can be turned on, show a pairing code and unpair a browse
   await page.evaluate(() => (window as unknown as { activatePanel: (id: string) => void }).activatePanel('overview'));
   const card = page.locator('#hosted-pages-card');
   await expect(card.locator('#hosted-pages-badge')).toHaveText('Off');
-  await expect(card.getByRole('button', { name: 'Pair a browser' })).toBeDisabled();
+  await expect(card.getByRole('button', { name: 'Pair a Browser' })).toBeDisabled();
   await card.getByLabel('Let the SlothBloom pages connect to StreamBridge on this PC').check();
   await expect(card.locator('#hosted-pages-badge')).toHaveText('Paired');
   expect(saved).toEqual({ enabled: true, approvedByCreator: true });
-  await card.getByRole('button', { name: 'Pair a browser' }).click();
+  await card.getByRole('button', { name: 'Pair a Browser' }).click();
   await expect(card.locator('#hosted-pages-code')).toHaveText('123 456');
   await expect(card.locator('.hosted-pages-row')).toContainText('Laptop');
   await card.getByRole('button', { name: 'Unpair this browser' }).click();
@@ -50,7 +50,7 @@ test('Phone Control Panel can be turned on, shows the address and a code, and re
   await page.evaluate(() => (window as unknown as { activatePanel: (id: string) => void }).activatePanel('overview'));
   const card = page.locator('#phone-remote-card');
   await expect(card.locator('#phone-remote-badge')).toHaveText('Off');
-  await expect(card.getByRole('button', { name: 'Pair a phone' })).toBeDisabled();
+  await expect(card.getByRole('button', { name: 'Pair a Phone' })).toBeDisabled();
   await card.getByLabel('Let phones on my home network use the Control Panel').check();
   await expect(card.locator('#phone-remote-badge')).toHaveText('Paired');
   expect(saved).toEqual({ enabled: true, approvedByCreator: true });
@@ -58,13 +58,13 @@ test('Phone Control Panel can be turned on, shows the address and a code, and re
   await expect(card.locator('#phone-remote-visit')).toContainText('A phone last reached this PC at');
   await expect(card.getByRole('img', { name: 'QR code for the phone address' })).toBeVisible();
   expect((await card.locator('#phone-remote-qr svg').boundingBox())?.width).toBeGreaterThan(100);
-  await card.getByRole('button', { name: 'Allow phones through Windows Firewall' }).click();
+  await card.getByRole('button', { name: 'Allow Phones Through Windows Firewall' }).click();
   await expect(card.locator('#phone-remote-state')).toHaveText('Done. Windows Firewall now lets phones on your home network connect.');
   await expect(card.locator('#phone-remote-firewall')).toBeHidden();
   // The address and the code sit on their own lines, not run into the text around them.
   const addressBox = await card.locator('#phone-remote-address').boundingBox(); const hintBox = await card.locator('#phone-remote-open small').first().boundingBox();
   expect(addressBox !== null && hintBox !== null && addressBox.y >= hintBox.y + hintBox.height - 1).toBe(true);
-  await card.getByRole('button', { name: 'Pair a phone' }).click();
+  await card.getByRole('button', { name: 'Pair a Phone' }).click();
   await expect(card.locator('#phone-remote-code')).toHaveText('654 321');
   await card.getByRole('button', { name: 'Remove this phone' }).click();
   await expect(card.locator('.hosted-pages-row')).toHaveCount(0);
