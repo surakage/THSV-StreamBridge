@@ -3,7 +3,7 @@
   "packageKind": "executable",
   "author": "THSV StreamBridge",
   "description": "Runs a wheel you control with equal slices, a natural spin, short winner messages on every platform, and a result card.",
-  "changelog": "4.1.171: aligned with THSV StreamBridge 4.1.171, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 2.5.1: initial release with two-to-ten equal choices, server-authoritative selection, studded wheel animation, moderator command control, platform-bounded winner messages, and cropped browser-source support.",
+  "changelog": "4.1.172: aligned with THSV StreamBridge 4.1.172, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 2.5.1: initial release with two-to-ten equal choices, server-authoritative selection, studded wheel animation, moderator command control, platform-bounded winner messages, and cropped browser-source support.",
   "permissions": [
     "events.subscribe",
     "state.private",
@@ -22,11 +22,11 @@
     "contractVersion": "2.0.0-preview.1",
     "moduleId": "thsv.prize-wheel",
     "name": "Prize Wheel",
-    "version": "4.1.171",
+    "version": "4.1.172",
     "minimumCoreVersion": "2.0.0-preview.1",
     "maximumTestedCoreVersion": "2.0.0-preview.1",
-    "minimumBridgeVersion": "4.1.171",
-    "maximumTestedBridgeVersion": "4.1.171",
+    "minimumBridgeVersion": "4.1.172",
+    "maximumTestedBridgeVersion": "4.1.172",
     "dependencies": [],
     "requiredCapabilities": [],
     "configurationSchema": "schemas/config.json",
@@ -67,7 +67,7 @@
     {
       "path": "dist/index.js",
       "size": 10724,
-      "sha256": "8204ac342561062911d5b4b4d0093f8ebf8d0eb81766f93e2f2d3073729a0dc3"
+      "sha256": "4b86193a787dca9f54a41784a3d04d49f3e40978342a8ce18184a571efbe5b48"
     },
     {
       "path": "schemas/config.json",
