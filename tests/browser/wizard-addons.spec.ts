@@ -434,7 +434,7 @@ test('wizard configures translation, alert, timer, and scene add-ons', async ({ 
   await expect(page.locator('.content').evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).resolves.toBe(true);
 
   await page.getByRole('button', { name: 'Alerts', exact: true }).click();
-  await page.locator('[data-panel="alerts"] summary').filter({ hasText: 'Donation provider setup' }).click();
+  await page.locator('[data-panel="alerts"] summary').filter({ hasText: 'Donations' }).click();
   const kofiIntegration = page.locator('#kofi-integration-content .kofi-donations-integration');
   await expect(kofiIntegration.getByText('Built-in donation provider', { exact: true })).toBeVisible();
   await expect(kofiIntegration.getByText('Installed and updated with THSV StreamBridge', { exact: true })).toBeVisible();

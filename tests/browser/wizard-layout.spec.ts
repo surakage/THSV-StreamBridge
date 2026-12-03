@@ -58,8 +58,8 @@ test('built-in live captions expose no-import setup, full styling, and unsaved p
   await expect(panel.getByLabel('Mask common profanity in captions')).toBeChecked();
   await panel.getByLabel('Accent corrections, one per line').fill('hidden slot village => Hidden Sloth Village');
   await panel.getByLabel('Additional words or phrases to mask').fill('heck no');
-  await panel.locator('summary').filter({ hasText: '2. Text appearance' }).click();
-  await panel.locator('summary').filter({ hasText: '3. Background and placement' }).click();
+  await panel.locator('summary').filter({ hasText: '2. Text' }).click();
+  await panel.locator('summary').filter({ hasText: '3. Placement' }).click();
   await panel.getByLabel('Font size (pixels)', { exact: true }).fill('72');
   await panel.locator('select[name="backgroundMode"]').selectOption('highlight');
   expect(await panel.locator(':invalid').evaluateAll((elements) => elements.map((element) => element.getAttribute('name')))).toEqual([]);
@@ -77,14 +77,14 @@ test('diagnostics exposes the seamless operations center and its safety boundari
   }));
   await unlock(page);
   await page.getByRole('button', { name: 'Live confidence', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Live confidence center' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Live Confidence', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Run safe rehearsal' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Back up and repair' })).toBeDisabled();
   await expect(page.locator('#operational-timeline-list')).toBeVisible();
   await expect(page.locator('#post-stream-report')).toBeVisible();
   await expect(page.locator('#operations-state')).toContainText(/Health (?:ready|needs attention).*installed-state.*redacted events retained/iu);
   await page.getByRole('button', { name: 'Troubleshooting', exact: true }).click();
-  await expect(page.getByText('Advanced log storage', { exact: true })).toBeVisible();
+  await expect(page.getByText('Log Storage', { exact: true })).toBeVisible();
   await expect(page.getByText('Set separate active and archive budgets, preview the result, then prune archives only.')).toBeVisible();
 });
 
@@ -168,7 +168,7 @@ test('direct scene profiles stay secret and identify native versus fallback test
   await page.route('**/wizard/api/broadcast-connections/export', async (route) => await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ format: 'thsv-broadcast-connections-metadata-v1', exportedAt: '2026-08-25T12:00:00.000Z', secretPolicy: 'Credentials are never exported.', connections: [{ id: profile.id, name: profile.name, provider: profile.provider, url: profile.url, enabled: true, credentialRequired: true }] }) }));
   await unlock(page);
   await page.getByRole('button', { name: 'Scene connections', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Direct scene connections' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Connections', exact: true })).toBeVisible();
   await expect(page.locator('#direct-provider-guidance')).toContainText('Tools → WebSocket Server Settings');
   // The form follows the chosen app: SprigCast pairs instead of taking a password, and switching clears a typed one.
   await page.route('**/wizard/api/broadcast-connections/sprigcast-address', async (route) => await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ found: true, url: 'ws://127.0.0.1:4456/sprigcast' }) }));
@@ -321,7 +321,7 @@ test('pre-stream check requires healthy local evidence and an automatically veri
   for (const row of await attention.all()) expect(await row.locator('button').count()).toBeLessThanOrEqual(1);
   const passedFold = grid.locator('details.ready-passed');
   await expect(passedFold).not.toHaveAttribute('open', '');
-  await expect(passedFold.locator('summary')).toHaveText(/^All passed checks \(\d+\)$/u);
+  await expect(passedFold.locator('summary')).toHaveText(/^Passed Checks \(\d+\)$/u);
   await expect(grid.locator('.ready-passed-list .ready-row').filter({ hasText: 'Streamer.bot inspection' })).toContainText('2 read-only inspection requests completed.');
   await passedFold.locator('summary').click();
   for (const group of ['Bridge & Streamer.bot', 'Platforms', 'Features', 'OBS & scenes']) await expect(passedFold.locator('h5', { hasText: group })).toBeVisible();
@@ -369,11 +369,11 @@ test('diagnostics explains periodic acceptance, OBS reconciliation, and report r
   await page.getByRole('button', { name: 'Resume reminders' }).click();
   await expect(page.locator('#live-acceptance-reminder-state')).toHaveText('Notifications are active.');
   await page.getByRole('button', { name: 'Overlays', exact: true }).click();
-  await page.getByText('Expected OBS sources by scene', { exact: true }).click();
+  await page.getByText('Expected Sources', { exact: true }).click();
   await expect(page.getByRole('button', { name: 'Use detected replacement' })).toBeVisible();
   await page.getByRole('button', { name: 'Diagnostics', exact: true }).click();
   await expect(page.locator('[data-panel="diagnostics"] .ready-reports')).not.toHaveAttribute('open', '');
-  await page.getByText('Reports and history', { exact: true }).click();
+  await page.getByText('Reports', { exact: true }).click();
   await page.locator('#pre-stream-baseline-file').setInputFiles({ name: 'earlier.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ schemaVersion: 1 })) });
   await expect(page.locator('#pre-stream-comparison')).toContainText('1 regression requires attention.');
   await expect(page.locator('#pre-stream-comparison')).toContainText('Bridge readiness');
@@ -394,7 +394,7 @@ test('local report history shows the newest three and folds the rest under Show 
   }, reports);
   await unlock(page);
   await page.getByRole('button', { name: 'Diagnostics', exact: true }).click();
-  await page.getByText('Reports and history', { exact: true }).click();
+  await page.getByText('Reports', { exact: true }).click();
   const history = page.locator('#pre-stream-history');
   // The stored history is capped at five; three show as one-line rows and two wait under Show older.
   await expect(history.locator(':scope > .ready-history-list > .ready-history-row')).toHaveCount(3);
@@ -420,9 +420,9 @@ test('the overlay check lives on Overlays with numbered setup steps', async ({ p
 
   await page.getByRole('button', { name: 'Overlays', exact: true }).click();
   const panel = page.locator('[data-panel="overlay-widgets"]');
-  await expect(panel.locator('.overlay-flow > .overlay-flow-step :is(.overlay-flow-body > h4, .overlay-check-head h4)')).toHaveText(['Pick your streaming app', 'Add each overlay', 'Check for overlaps']);
+  await expect(panel.locator('.overlay-flow > .overlay-flow-step :is(.overlay-flow-body > h4, .overlay-check-head h4)')).toHaveText(['Streaming App', 'Add Overlays', 'Overlap Check']);
   await expect(panel.locator('.page-sections')).toHaveCount(0);
-  await expect(panel.getByText('Expected OBS sources by scene', { exact: true })).toBeVisible();
+  await expect(panel.getByText('Expected Sources', { exact: true })).toBeVisible();
   await panel.getByRole('button', { name: 'Check layout' }).click();
   await expect(page.locator('#overlay-layout-summary')).toHaveText('1 overlap found in 1 scene(s).');
   await expect(page.locator('#overlay-layout-summary')).toHaveAttribute('data-state', 'warning');
@@ -483,7 +483,7 @@ test('every sidebar destination opens exactly one matching Wizard panel', async 
     ['Viewer Foundation', 'viewer-foundation', 'Viewer Foundation'],
     ['Community Analytics', 'community-analytics', 'Community Analytics'],
     ['All extensions', 'addons', 'Extensions'],
-    ['Blockers', 'blockers', 'Advanced scoped blockers'],
+    ['Blockers', 'blockers', 'Blockers'],
     ['Ownership', 'ownership', 'Ownership registry'],
     ['Release Readiness', 'release-readiness', 'Release readiness'],
     ['Overlays', 'overlay-widgets', 'Overlays'],
@@ -618,7 +618,7 @@ test('Your data backs up everything, exports one extension and stages a restore'
   });
   await unlock(page);
   const card = page.locator('#your-data');
-  await expect(card).toContainText('Points, quotes, giveaways and more');
+  await expect(card).toContainText('Extension Data');
   await expect(card.getByRole('button', { name: 'Download backup' })).toBeVisible();
   const download = page.waitForEvent('download');
   await card.getByRole('button', { name: 'Download backup' }).click();
@@ -690,7 +690,7 @@ test('standard tablet and mobile widths keep every revised page inside the viewp
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);
 
   await page.getByRole('button', { name: 'Alerts', exact: true }).click();
-  await page.getByText('Donation provider setup', { exact: true }).click();
+  await page.locator('[data-panel="alerts"] summary').getByText('Donations', { exact: true }).click();
   const donationBounds = await page.locator('#kofi-integration-content').evaluate((element) => {
     const box = element.getBoundingClientRect();
     return { left: box.left, right: box.right, width: box.width, viewport: document.documentElement.clientWidth };
@@ -717,11 +717,11 @@ test('wizard does not bleed horizontally at a narrow dock-like width', async ({ 
   expect(clipped).toEqual([]);
 });
 
-test('Ready to go live? on Start here runs the read-only check and shows its headline', async ({ page }) => {
+test('Go-Live Check on Start here runs the read-only check and shows its headline', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await unlock(page);
   const card = page.locator('#go-live-check');
-  await expect(card.getByRole('heading', { name: 'Ready to go live?' })).toBeVisible();
+  await expect(card.getByRole('heading', { name: 'Go-Live Check' })).toBeVisible();
   await expect(page.locator('#go-live-badge')).toHaveText('Not checked');
   await card.getByRole('button', { name: 'Check now' }).click();
   await expect(page.locator('#go-live-badge')).not.toHaveText(/Not checked|Checking/u);
@@ -734,7 +734,7 @@ test('fresh setup creates one selective Streamer.bot import and exposes its trig
   await page.setViewportSize({ width: 1440, height: 1000 });
   await unlock(page);
   await page.getByRole('button', { name: 'Streamer.bot import', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'One Streamer.bot import' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Import', exact: true })).toBeVisible();
   await expect(page.locator('[data-import-kind="core"] input')).toHaveCount(13);
   await expect(page.locator('[data-import-kind="core"] input:checked')).toHaveCount(13);
   // Every feature ships built in; only built-in integrations such as Ko-fi wait until they are turned on.
@@ -822,7 +822,7 @@ test('Restart Bridge restarts from the header and reconnects the same tab', asyn
   expect(page.context().pages()).toHaveLength(1);
 });
 
-test('Get ready to stream lists Facebook like Main platform, and Bridge updates shows the running version and app', async ({ page }) => {
+test('Stream Setup lists Facebook like Main platform, and Bridge updates shows the running version and app', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.route('**/wizard/api/facebook', async (route) => await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ configured: true, enabled: true, state: 'connected' }) }));
   await page.route('**/wizard/api/updates/install-when-idle', async (route) => await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ enabled: true, streamingApp: 'sprigcast', installed: { version: '4.1.117', at: '2026-11-17T05:00:00.000Z', automatic: false }, lastInstalled: { version: '4.1.108', at: '2026-11-16T11:00:00.000Z' } }) }));

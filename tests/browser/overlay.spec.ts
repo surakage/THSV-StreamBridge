@@ -73,14 +73,14 @@ test('wizard presents the safe Streamer.bot launcher as a guided connection work
   await page.getByLabel('Control token').fill(token);
   await page.locator('#login-form button').click();
   await page.locator('[data-view="streamerbot"]').click();
-  await expect(page.getByRole('heading', { name: 'Safe Streamer.bot launcher' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Launcher' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Detect automatically' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Choose Streamer.bot.exe' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Start all streaming tools' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Start Streamer.bot only' })).toBeVisible();
   // The start-up programs sit in a folded section so the launcher part stays short.
   await page.locator('[data-disclosure-key="panel:streamerbot:launch-apps"] > summary').click();
-  await expect(page.getByRole('heading', { name: 'Exact programs for one-button startup' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Program List' })).toBeVisible();
   await expect(page.getByLabel('OBS executable')).toBeVisible();
   await expect(page.getByLabel('Speaker.bot executable')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Review paths & create desktop shortcut' })).toBeVisible();
@@ -430,7 +430,7 @@ test('wizard applies editable chat and alert wording presets without changing ot
   await page.locator('#token').fill(token);
   await page.locator('#login-form button').click();
   await page.locator('[data-view="chat-overlay"]').click();
-  await page.locator('#chat-overlay-form details.form-section').filter({ hasText: 'Events shown in chat' }).locator('summary').click();
+  await page.locator('#chat-overlay-form details.form-section').filter({ hasText: '4. Events' }).locator('summary').click();
 
   await page.locator('#chat-event-platform').selectOption('youtube');
   await page.locator('#chat-event-style').selectOption('hype');
@@ -461,7 +461,7 @@ test('wizard remembers collapsed sections after a page reload', async ({ page })
   await page.locator('#login-form button').click();
   await page.locator('[data-view="chat-overlay"]').click();
 
-  const layoutSection = page.locator('#chat-overlay-form details.form-section').filter({ hasText: '1. Layout and text' });
+  const layoutSection = page.locator('#chat-overlay-form details.form-section').filter({ hasText: '1. Layout' });
   await expect(layoutSection).toHaveAttribute('open', '');
   await layoutSection.locator('summary').click();
   await expect(layoutSection).not.toHaveAttribute('open', '');
@@ -470,7 +470,7 @@ test('wizard remembers collapsed sections after a page reload', async ({ page })
   await page.locator('#token').fill(token);
   await page.locator('#login-form button').click();
   await page.locator('[data-view="chat-overlay"]').click();
-  await expect(page.locator('#chat-overlay-form details.form-section').filter({ hasText: '1. Layout and text' })).not.toHaveAttribute('open', '');
+  await expect(page.locator('#chat-overlay-form details.form-section').filter({ hasText: '1. Layout' })).not.toHaveAttribute('open', '');
 });
 
 test('wizard progressively reveals advanced blocker, alert, and add-on controls', async ({ page }) => {
@@ -595,11 +595,11 @@ test('wizard shows only the selected platform events and exposes platform color 
   await expect(page.locator('#chat-preview-list')).toHaveAttribute('data-new-message-position', 'start');
   await expect(page.locator('#chat-preview-list')).toHaveAttribute('data-animation', 'fade');
   await expect(page.locator('#chat-preview-list')).toHaveAttribute('data-text-align', 'center');
-  await form.locator('summary').filter({ hasText: '3. Names, badges, and profile pictures' }).click();
+  await form.locator('summary').filter({ hasText: '3. Names' }).click();
   await form.locator('[name="showProfilePictures"]').uncheck();
   await expect(page.locator('#chat-preview-list .preview-chat-avatar')).toHaveCount(0);
 
-  await form.locator('summary').filter({ hasText: '4. Events shown in chat' }).click();
+  await form.locator('summary').filter({ hasText: '4. Events' }).click();
   await form.locator('[name="showEvents"]').uncheck();
   await expect(page.locator('#chat-preview-list .preview-chat-message')).toHaveCount(5);
   await page.locator('#chat-event-platform').selectOption('youtube');
