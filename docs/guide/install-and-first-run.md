@@ -69,7 +69,7 @@ The **Overview** page shows a **First-time setup** list with six steps. Work thr
 
 If the menu only shows a few pages (guided mode), select **Finish setup** or **Show all settings** to see every wizard page.
 
-**How saving works.** Most changes are first held as a draft. A bar appears at the top saying how many sections are waiting. Select **Save with backup**, then **Restart safely**. StreamBridge restarts and opens a fresh wizard window. Add-on and extension settings use **Save all settings** and also need a restart.
+**How saving works.** Most changes are first held as a draft. A bar appears at the top saying how many sections are waiting. Select **Save**, then **Restart safely**. StreamBridge restarts and opens a fresh wizard window. Add-on and extension settings use **Save all settings** and also need a restart.
 
 ## See what is still missing
 

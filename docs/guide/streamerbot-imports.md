@@ -24,8 +24,8 @@ This page shows where both are, how to import them in Streamer.bot, and what to 
    - **Always included**: the connection, receiver, platform intake and launcher actions. These are ticked and greyed out, because StreamBridge always needs them. This part includes the Twitch, YouTube and Kick intake and the TikTok (TikFinity) intake.
    - **Included features**: the built-in extensions. Only tick what you plan to use.
    - **Integrations**: built-in integrations such as Ko-fi. They can be ticked once the integration is turned on.
-3. Select **Select enabled features** to tick everything you have turned on. Or select **Clear optional selections** and tick features by hand. The line next to the buttons shows how many packages and actions you picked.
-4. Select **Create & download one import**.
+3. Select **Match Enabled** to tick everything you have turned on. Or select **Clear Optional** and tick features by hand. The line next to the buttons shows how many packages and actions you picked.
+4. Select **Download Import**.
 5. Your browser downloads one file called `THSV-StreamBridge-Universal-Setup-<version>.sb` (for example `THSV-StreamBridge-Universal-Setup-4.1.173.sb`). It goes to your browser's normal download folder, usually **Downloads**. The wizard shows "Downloaded ... : N actions" when it is done.
 
 The file is built on your own PC from the checked files in your StreamBridge install. It keeps the same action IDs every time, so importing a newer one upgrades your actions instead of making copies.
@@ -67,7 +67,7 @@ For example:
 To get there quickly:
 
 1. In the wizard, open **Streamer.bot**.
-2. Under **Launcher**, select **Open installed folder**. (The **Installed StreamBridge folder** box above it shows the same path.)
+2. Under **Launcher**, select **Open Folder**. (The **Installed StreamBridge folder** box above it shows the same path.)
 3. Open `app`, then the folder with your current version number, then `packages\streamerbot`.
 
 You can also paste `%LOCALAPPDATA%\THSV StreamBridge` into the Windows File Explorer address bar.
@@ -129,7 +129,7 @@ The import already puts these triggers on the right actions. **Do not add them a
 - **Scene Actions** (if included): Scene Changed for OBS Studio, Streamlabs Desktop and Meld Studio.
 - **Ad Break Companion** (if included): Twitch Upcoming Ad and Ad Run.
 
-The exact list for your file is in the wizard: select **Review trigger contract** to open the **Trigger Checklist**.
+The exact list for your file is in the wizard: select **Trigger Contract** to open the **Trigger Checklist**.
 
 ### Triggers you add yourself (setup-dependent)
 
@@ -166,7 +166,7 @@ The pre-stream check compares the code inside each THSV action with this release
 
 Re-importing resets triggers you added and settings such as `thsvBridgeInstallPath` (for example on **Bridge Launcher**: the **Streamer.bot Started** trigger on Launch Bridge, the health timer on Monitor Connections, and the install folder). When that applies, the notice lists exactly what to put back, with the value you had, so auto-launch keeps working.
 
-Steps: **Streamer.bot > Import**, tick the same features, **Create & download one import**, import it in Streamer.bot with **overwrite** on, then **I finished importing — verify now**.
+Steps: **Streamer.bot > Import**, tick the same features, **Download Import**, import it in Streamer.bot with **overwrite** on, then **I finished importing — verify now**.
 
 What overwriting keeps and what it replaces:
 
@@ -177,7 +177,7 @@ What overwriting keeps and what it replaces:
 | All StreamBridge settings, points and feature data (they live in StreamBridge, not Streamer.bot) | |
 | Your own non-THSV actions in Streamer.bot | |
 
-So after a re-import, open **Review trigger contract** and put back only your setup-dependent triggers. Then select **verify now**.
+So after a re-import, open **Trigger Contract** and put back only your setup-dependent triggers. Then select **verify now**.
 
 ## Check it works
 
@@ -187,7 +187,7 @@ So after a re-import, open **Review trigger contract** and put back only your se
 
 ## Common problems
 
-- **The download button is greyed out.** Nothing is ticked yet. Select **Select enabled features**.
+- **The download button is greyed out.** Nothing is ticked yet. Select **Match Enabled**.
 - **"Import was not created: ... is an optional add-on."** Install that add-on on the **Extensions** page first, then build the import again.
 - **"Universal import unavailable".** The package list in your install is missing or damaged. Repair or reinstall StreamBridge, or install the latest update.
 - **Events arrive twice.** A platform trigger was added by hand as well as by the import. Select **verify now**; if it offers **Back up, repair, restart & verify**, save and close Streamer.bot first, then select it. StreamBridge backs up Streamer.bot's data before it changes anything.

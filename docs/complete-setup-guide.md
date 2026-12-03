@@ -114,13 +114,13 @@ Every feature is built into StreamBridge; there are no separate add-on packages 
 
 ### Save the setup
 
-Changed settings are staged first. Select **Save with backup** in the **Unsaved changes** bar (or **Commit with backup** on **Overview**). Restart StreamBridge when the wizard says a restart is required. A success message should appear; do not assume a silent button press saved anything.
+Changed settings are staged first. Select **Save** in the **Unsaved changes** bar (or **Commit with backup** on **Overview**). Restart StreamBridge when the wizard says a restart is required. A success message should appear; do not assume a silent button press saved anything.
 
 ## 5. Generate one Streamer.bot import
 
 1. Open the wizard's **Streamer.bot** page.
 2. Find **One Streamer.bot import**.
-3. Select **Select enabled features** to match the extensions and add-ons currently enabled in the wizard.
+3. Select **Match Enabled** to match the extensions and add-ons currently enabled in the wizard.
 4. Review the three sections:
 
    - **Always included** contains the required connection, receiver, delivery, administration, and setup actions.
@@ -128,7 +128,7 @@ Changed settings are staged first. Select **Save with backup** in the **Unsaved 
    - **Installed optional add-ons** contains eligible actions for add-ons already installed and enabled.
 
 5. Clear any optional package you do not intend to use.
-6. Select **Create & download one import**.
+6. Select **Download Import**.
 7. Wait for the success message. Windows downloads one version-matched `.sb` file and the wizard creates an exact **Recommended trigger checklist** for that selection.
 
 Keep the downloaded import with the matching StreamBridge release. Do not combine it manually with older `.sb` files.
@@ -152,7 +152,7 @@ Streamer.bot's official import instructions are available in its [Import & Expor
 
 The import already contains every trigger that is the same for everyone, including all Twitch, YouTube, and Kick intake triggers (chat, follows, subs, cheers, raids, reward redemptions, stream online/offline). **Do not add those again by hand**, or events arrive twice. See [Streamer.bot import and approval](guide/streamerbot-import-and-approval.md).
 
-Return to **THSV Setup Wizard > Streamer.bot** and select **Review trigger contract** to open the **Recommended trigger checklist**. This generated checklist is authoritative for the exact import you created. Add only the setup-dependent triggers it lists, such as hotkeys or Stream Deck buttons, a Ko-fi donation trigger, or **Streamer.bot Started** on the Launch Bridge action. An overwrite import removes these setup-dependent triggers, so reattach them after each re-import.
+Return to **THSV Setup Wizard > Streamer.bot** and select **Trigger Contract** to open the **Recommended trigger checklist**. This generated checklist is authoritative for the exact import you created. Add only the setup-dependent triggers it lists, such as hotkeys or Stream Deck buttons, a Ko-fi donation trigger, or **Streamer.bot Started** on the Launch Bridge action. An overwrite import removes these setup-dependent triggers, so reattach them after each re-import.
 
 To add a trigger in Streamer.bot:
 
@@ -193,7 +193,7 @@ Streamer.bot's [Triggers guide](https://docs.streamer.bot/guide/core/triggers) e
 6. Confirm Streamer.bot Action History shows one intake execution and the expected downstream action once.
 7. Confirm the wizard reports the event as accepted rather than duplicated, offline-suppressed, or missing provider identity.
 
-Reopen **Review trigger contract** if an expected action does not run, or select **I finished importing — verify now** to detect missing, disabled, or duplicate triggers. Adding extra triggers usually creates duplicates and makes diagnosis harder.
+Reopen **Trigger Contract** if an expected action does not run, or select **I finished importing — verify now** to detect missing, disabled, or duplicate triggers. Adding extra triggers usually creates duplicates and makes diagnosis harder.
 
 ## 9. Add overlays to your broadcast application
 
@@ -246,6 +246,6 @@ Use the wizard's **Diagnostics** page before adding or duplicating actions. For 
 
 ## Updating later
 
-Use **Overview > Check for updates** in the authenticated wizard. Download and prepare the verified update, make sure every platform is offline, and then select **Install verified update**. Settings, secrets, uploads, logs, backups, and add-on private state are preserved.
+Use **Overview > Check Updates** in the authenticated wizard. Download and prepare the verified update, make sure every platform is offline, and then select **Install verified update**. Settings, secrets, uploads, logs, backups, and add-on private state are preserved.
 
 After an update, generate a new universal import using the same feature selections and import it with overwrite enabled. Review its newly generated trigger checklist before changing existing triggers.

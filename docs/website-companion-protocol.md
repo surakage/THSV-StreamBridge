@@ -92,7 +92,7 @@ The paired Bridge uses the same device headers to fetch a website draft. `204 No
 
 The paired browser uses an essential HttpOnly, SameSite=Strict session cookie. `GET` returns only the device summary, portable configuration, and current draft. `PUT` validates and saves a new draft; it cannot commit local settings or invoke Streamer.bot.
 
-The Bridge never opens an inbound port. A local **Review website draft** action imports the selected revision into the existing protected-draft workflow. An existing local draft blocks website staging, and conflicts never overwrite it. The creator must still choose **Save with backup** locally.
+The Bridge never opens an inbound port. A local **Review website draft** action imports the selected revision into the existing protected-draft workflow. An existing local draft blocks website staging, and conflicts never overwrite it. The creator must still choose **Save** locally.
 
 The website editor should expose only portable settings. Machine-specific setup remains in the local Wizard.
 

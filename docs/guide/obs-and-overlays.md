@@ -24,7 +24,7 @@ StreamBridge connects to your streaming app in two ways:
 3. **OBS:** select **Connect OBS for me** and you are done. **Other apps:** choose the **Application**, give it a **Connection name**, check the **Local WebSocket URL**, and paste the **Password or token** (Streamlabs only).
 4. Tick **Protect and save this connection on this computer**, then select **Save connection**.
 
-If you are not sure of the port, select **Discover local endpoints**. Without a direct connection, StreamBridge falls back to scene changes reported by Streamer.bot.
+If you are not sure of the port, select **Find Apps**. Without a direct connection, StreamBridge falls back to scene changes reported by Streamer.bot.
 
 With OBS, Streamer Punishments switches filters **through Streamer.bot**, so connect OBS inside Streamer.bot too. With Meld Studio and Streamlabs Desktop it works through the scene connection.
 
@@ -48,7 +48,7 @@ The main addresses (port `8787` is the default):
 | Emote & GIF wall | copy it from **Chat Overlay > Emote Wall** |
 | Viewer counter | copy it from **Chat Overlay > Viewer counter** |
 
-The dock is not for your scene. Add it in OBS as a **Custom Browser Dock**. Use **Copy dock URL** on the **Chat Overlay** page.
+The dock is not for your scene. Add it in OBS as a **Custom Browser Dock**. Use **Copy Dock** on the **Chat Overlay** page.
 
 The **Emote Wall** makes every emote posted in chat (Twitch, YouTube and Kick, plus BTTV, FFZ and 7TV emotes) float across the screen. Open **Chat Overlay > Emote Wall**, pick how many emotes, their size, speed and movements, and which chats feed it. The preview shows sample faces as you change things. Copy the URL and add it as a 1920 × 1080 browser source below your chat and alerts. The settings live in the URL, so copy it again after a change.
 
@@ -76,7 +76,7 @@ In **Overlay Setup** on the **Overlays** page, open **Source Options** on a sour
 
 ## Check it works
 
-1. In **Overlay Setup** on the **Overlays** page, select **Open design preview** (core sources) or **Send safe preview** (feature sources). The sample should appear once in your streaming app.
+1. In **Overlay Setup** on the **Overlays** page, select **Preview** (core sources) or **Send safe preview** (feature sources). The sample should appear once in your streaming app.
 2. On a feature's **Overlay** tab, select **Show exact template**.
 3. On **Scene connections**, your saved connection should show as connected.
 

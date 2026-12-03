@@ -33,7 +33,7 @@ Open a new issue with the **Beta feedback** form: [Report beta feedback](https:/
 
 The easiest way is **Report a bug** at the top of the Setup Wizard: describe what happened, and it downloads the support file (with your keys and tokens removed) and opens this form already filled in. Drag the file into **Support bundle** and submit.
 
-You can also make the support file yourself: in the wizard open **Diagnostics > Preview support bundle**, check what it contains, then download it and attach the file.
+You can also make the support file yourself: in the wizard open **Diagnostics > Preview Bundle**, check what it contains, then download it and attach the file.
 
 ## Never share these
 

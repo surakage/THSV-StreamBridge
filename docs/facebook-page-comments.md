@@ -6,7 +6,7 @@ This first implementation connects a creator-owned Meta app and Page to the exis
 
 1. Unlock the local wizard and open Platforms → Facebook Page live comments.
 2. Use your Meta app to obtain an access token for the Page you administer. Enter the Page ID, the Graph API version supported by your app, and the Page access token in the wizard's password field. A username lookup is attempted if a numeric ID is not supplied; use the numeric Page ID if that lookup is unavailable.
-3. Verify and save. The connection checks that the token belongs to the selected Page and can list its live broadcasts. Saving leaves collection disabled.
+3. Select **Verify & Save**. The connection checks that the token belongs to the selected Page and can list its live broadcasts. Saving leaves collection disabled.
 4. During a live broadcast, choose Test read access to confirm live-comment access. The test does not publish comments or invoke commands.
 5. Enable live comments, then post a new comment after the first poll. The initial batch is a baseline, so old comments do not execute as new commands.
 

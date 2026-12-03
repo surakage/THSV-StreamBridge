@@ -47,7 +47,7 @@ Twitch -> Streamer.bot (your Twitch login) -> THSV Twitch - Intake -> StreamBrid
 ### 2. Import the THSV actions
 
 1. In the wizard, open **Streamer.bot > Import**.
-2. Select **Create & download one import**. The Twitch intake is in **Always included**.
+2. Select **Download Import**. The Twitch intake is in **Always included**.
 3. In Streamer.bot, select **Import**, drag the file in, keep overwrite on and import.
 4. Back in the wizard, select **I finished importing — verify now**.
 
@@ -57,7 +57,7 @@ Full steps: [Where to find the Streamer.bot imports](../streamerbot-imports.md).
 
 1. In the wizard, open **Platforms**.
 2. On the **twitch** card, tick **Platform enabled** and **Input enabled**. The card shows the adapter `streamerbot-native`.
-3. Select **Save with backup** in the bar at the top, then **Restart safely**.
+3. Select **Save** in the bar at the top, then **Restart safely**.
 
 ## Rewards
 

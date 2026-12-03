@@ -29,7 +29,7 @@ StreamBridge never asks for your platform passwords. Those logins stay in Stream
 1. Connect the platform where its page says (Streamer.bot, TikFinity, or the wizard for Facebook).
 2. In the wizard, open **Platforms**.
 3. On each platform card, tick **Platform enabled** and **Input enabled** only for platforms you use. Leave the rest off.
-4. Select **Save with backup** in the bar at the top, then **Restart safely**.
+4. Select **Save** in the bar at the top, then **Restart safely**.
 5. Turn on one platform, test it, then do the next.
 
 Each card lists what that platform supports and its known limits. **Output enabled** is saved but no current feature uses it yet. Facebook is not a card: it has its own **Facebook Page** section lower on the same page, with its own **Enable Facebook** button that needs no restart.

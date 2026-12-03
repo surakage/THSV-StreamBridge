@@ -44,7 +44,7 @@ Kick -> Streamer.bot (your Kick login) -> THSV Kick - Intake -> StreamBridge
 ### 2. Import the THSV actions
 
 1. In the wizard, open **Streamer.bot > Import**.
-2. Select **Create & download one import**. The Kick intake is in **Always included**.
+2. Select **Download Import**. The Kick intake is in **Always included**.
 3. In Streamer.bot, select **Import**, drag the file in, keep overwrite on and import.
 4. Back in the wizard, select **I finished importing — verify now**.
 
@@ -52,7 +52,7 @@ Kick -> Streamer.bot (your Kick login) -> THSV Kick - Intake -> StreamBridge
 
 1. In the wizard, open **Platforms**.
 2. On the **kick** card, tick **Platform enabled** and **Input enabled**.
-3. Select **Save with backup**, then **Restart safely**.
+3. Select **Save**, then **Restart safely**.
 
 ## Rewards (how Kick is different)
 

@@ -42,4 +42,4 @@ For viewers who listen rather than read, **Voice Relay** can read alerts and vie
 
 - Put captions where they don't cover your face, chat or the game's own subtitles.
 - Use high contrast for captions: light text on a solid dark background is easiest to read.
-- Test captions with your real microphone before going live: the wizard's **Closed Captions** page has **Send preview caption**.
+- Test captions with your real microphone before going live: the wizard's **Closed Captions** page has **Preview**.

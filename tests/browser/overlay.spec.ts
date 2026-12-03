@@ -76,23 +76,25 @@ test('wizard presents the safe Streamer.bot launcher as a guided connection work
   await expect(page.getByRole('heading', { name: 'Launcher' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Detect Automatically' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Choose Streamer.bot.exe' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Start All Streaming Tools' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Start Streamer.bot Only' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Start All' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Start Streamer.bot' })).toBeVisible();
   // The start-up programs sit in a folded section so the launcher part stays short.
   await page.locator('[data-disclosure-key="panel:streamerbot:launch-apps"] > summary').click();
   await expect(page.getByRole('heading', { name: 'Program List' })).toBeVisible();
   await expect(page.getByLabel('OBS Executable')).toBeVisible();
   await expect(page.getByLabel('Speaker.bot Executable')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Review Paths & Create Desktop Shortcut' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Open Installed Folder' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Copy Stream Deck Target' })).toBeVisible();
+  // Folders and shortcuts fold under More Options so the launcher shows only what setup needs.
+  await page.locator('details.launcher-extra > summary').click();
+  await expect(page.getByRole('button', { name: 'Desktop Shortcut' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Open Folder' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Copy Target' })).toBeVisible();
   await expect(page.getByLabel('Stream Deck One-Button Target')).toHaveAttribute('readonly', '');
   await expect(page.locator('#streamerbot-launcher-state')).toContainText(/Safe launcher|Streamer\.bot/u);
   await page.locator('[data-view="overview"]').click();
-  await expect(page.getByRole('button', { name: 'Download Recovery Key' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Copy Control Token' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Download Key' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Copy Token' })).toBeVisible();
   const downloadPromise = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Download Recovery Key' }).click();
+  await page.getByRole('button', { name: 'Download Key' }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe('THSV StreamBridge Recovery Key.txt');
   const downloadPath = await download.path();
@@ -687,7 +689,7 @@ test('wizard automatically stages safe configuration imports and provides a real
   await expect(page.locator('#global-change-bar')).toBeVisible();
   await expect(page.locator('#global-change-bar')).toHaveAttribute('data-state', 'pending');
   await expect(page.locator('#global-change-bar')).toContainText('Unsaved Changes');
-  await expect(page.locator('#global-change-bar')).toContainText('Save with Backup');
+  await expect(page.locator('#global-change-bar')).toContainText('Save');
 
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1)).toBe(true);

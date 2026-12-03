@@ -418,7 +418,7 @@
   const TONE_SKIP = '.workspace > nav, .page-tabs, .page-switch, .language-menu, .header-more-menu, .alert-tree, .extension-filter-bar, .segmented, .stepper, .header-actions, .wizard-feedback';
   const TONE_SKIP_CLASS = /\b(nav|page-tab|page-switch-tab|entity-item|segmented-option|addon-tab|stepper-button|clamp-toggle|chip|link-button|tab)\b/;
   const TONE_WORDS = [
-    ['danger', /^(delete|remove|clear|reset|uninstall|disconnect|revoke|forget|erase|discard|back up and repair)\b/i],
+    ['danger', /^(delete|remove|clear|reset|uninstall|disconnect|revoke|forget|erase|discard|back up and repair|repair|apply repair|unpublish|prune)\b/i],
     ['save', /^(save|keep)\b/i],
     ['test', /^(test|check|preview|try|run|refresh|reload|find|detect|scan|send a test|verify)\b/i],
   ];
@@ -478,7 +478,11 @@
     if (typeof overlaySourceCatalog !== 'function' || !root.querySelectorAll) return;
     for (const [selector, id] of SOURCE_COPY_BUTTONS) {
       const copy = root.querySelector(selector);
-      if (copy && !copy.parentElement.querySelector(`[data-overlay-add-app="${id}"]`)) copy.before(addAppButton(id));
+      if (!copy || copy.parentElement.querySelector(`[data-overlay-add-app="${id}"]`)) continue;
+      // Keep the pair in a spaced button row; a bare copy button sits in a plain block where they would touch.
+      let row = copy.parentElement;
+      if (!row.matches('.button-row')) { row = document.createElement('div'); row.className = 'button-row source-actions'; copy.before(row); row.append(copy); }
+      copy.before(addAppButton(id));
     }
     for (const actions of root.querySelectorAll('.overlay-card-actions')) {
       const test = actions.querySelector('[data-overlay-test]');
@@ -516,9 +520,18 @@
     }
     empty.append(box);
   };
+  // Buttons side by side outside a flex or grid row would touch; give them the same gap a button row has.
+  const spaceLooseButtons = (root) => {
+    if (!root.querySelectorAll) return;
+    for (const button of root.querySelectorAll(':is(button, a.button-link) + :is(button, a.button-link)')) {
+      const parent = button.parentElement;
+      if (parent && !/flex|grid/u.test(getComputedStyle(parent).display)) button.classList.add('loose-gap');
+    }
+  };
   const enhance = (root) => {
     addAppButtons(root);
     toneButtons(root);
+    spaceLooseButtons(root);
     for (const select of root.querySelectorAll('.addon-setting select:not([data-segmented]):not([data-scene-catalog-select])')) segment(select);
     for (const input of root.querySelectorAll('input[type="number"]:not([data-stepper])')) {
       input.dataset.stepper = 'true';
