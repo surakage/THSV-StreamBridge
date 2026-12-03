@@ -45,8 +45,8 @@
       "data/addons/.state/thsv.live-beacon/"
     ],
     "installationSteps": [
-      "Add your Discord webhook under Platforms > Discord webhooks and choose it in Live Beacon settings. A platform can use a different webhook when it posts to a different channel or forum.",
-      "Choose Create for me or Use existing posts. Create for me makes and remembers each permanent post on its first genuine live event; existing mode uses copied Discord Channel IDs.",
+      "Add your Discord webhook under Platforms > Discord Webhooks, then pick it here. Each platform can use its own.",
+      "Pick Create for Me or Use Existing Posts. Create for Me makes one post per platform on its first live start.",
       "OBS, Meld or Streamlabs only: Only when selected platforms need a broadcast-app fallback, import the Live Beacon Streamer.bot package and attach OBS, Meld, or Streamlabs Desktop Streaming Started to Broadcast Started.",
       "SprigCast only: Only when selected platforms need a broadcast-app fallback, import the Live Beacon Streamer.bot package and attach the OBS Streaming Started trigger to Broadcast Started (Streamer.bot reaches SprigCast through its OBS door).",
       "Configure platform links and templates, then enable the add-on."
@@ -69,18 +69,18 @@
   "files": [
     {
       "path": "dist/index.js",
-      "size": 21716,
-      "sha256": "6fb7aaa1930e43652e70b131b4d97a087aaa07d5329c3b650ce55f9c4b12a678"
+      "size": 21573,
+      "sha256": "f09c64478d16a597c42fede35a52d316320a6a77a95314fbdfdb7314d0b1d090"
     },
     {
       "path": "schemas/config.json",
-      "size": 12843,
-      "sha256": "773e93b5365623db1caf6bed2d248635f1758976a55f37bc93ceb98e5d7d2ce4"
+      "size": 12712,
+      "sha256": "d6569eb25b6e0d8b2f1dde0017b06c734309b510755b1562289bc7a6ac00170c"
     },
     {
       "path": "ui/settings.json",
-      "size": 8618,
-      "sha256": "9321ed1773e09f76dd9adfb2de9367fb99e2b210d236547ff5b1f6b51a44c528"
+      "size": 8051,
+      "sha256": "49234ad42bc6be00bb8ea717b72e4a7f57e822c129cf53f791534f6f26488f73"
     },
     {
       "path": "README.md",

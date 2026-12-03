@@ -100,7 +100,7 @@ Change these in the wizard. Defaults are what a fresh install uses.
 | Facebook first welcome message |  | `Welcome to the official Facebook live notifications thread! Whenever {channel} goes live on Facebook, an automatic notification will be posted here with: 🎮 Game or category 📝 Stream title 🔗 Direct link to the video ⏰ Stream start time See you in chat! 🌿` |
 | Facebook Page live URL fallback | Optional HTTPS Facebook Page /live URL. A genuine Facebook live event uses its associated video link first. Facebook announcements require selecting Facebook above; the Page integration supplies real online events. | (blank) |
 | Facebook post setup (optional override) | Use the shared post setup, or create a Facebook post automatically while retaining existing posts for the other platforms. A supplied Facebook post ID always takes priority. | `inherit` |
-| Fill missing details from other live platforms | During a multistream, fill missing title/category from an active platform, preferring Twitch. Each platform keeps its own link and start time. The delivery action can also read current Twitch metadata; offline streams are not used. | On |
+| Fill missing details from other live platforms | When multistreaming, a missing title or category is filled from another live platform, Twitch first. | On |
 | Show category art, profile picture and stream preview | Adds available creator profile imagery, category cover art and a large stream preview. Missing images or failed lookups never prevent the notification. | On |
 
 ## Health checks

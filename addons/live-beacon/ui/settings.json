@@ -1,5 +1,5 @@
 {
-  "intro": "Live Beacon combines verified platform start events into one Discord notification. It posts through the webhooks you saved under Platforms > Discord webhooks, which stay encrypted and are never shown, logged, or exported.",
+  "intro": "Live Beacon posts one Discord message when you go live, through your saved webhooks. Webhooks stay encrypted and are never shown.",
   "order": [
     "enabled",
     "platforms",
@@ -50,7 +50,7 @@
         "platforms",
         "webhookId"
       ],
-      "notice": "Create a webhook in the Discord channel or forum you want, add it under Platforms > Discord webhooks, and choose it here. A genuine platform start performs the live test."
+      "notice": "Create a webhook in your Discord channel or forum, add it under Platforms > Discord Webhooks, and pick it here."
     },
     {
       "id": "destinations",
@@ -70,7 +70,7 @@
         "tiktokDestinationMode",
         "facebookDestinationMode"
       ],
-      "notice": "Discord webhooks are tied to one destination. Only pick a platform webhook and destination type when that platform posts somewhere else; otherwise leave both on the main webhook and Use shared fallback."
+      "notice": "Only change a platform's webhook if it posts somewhere else. Otherwise leave it on the main webhook."
     },
     {
       "id": "forum-post-setup",
@@ -86,7 +86,7 @@
         "facebookForumThreadId",
         "facebookForumPostSetupMode"
       ],
-      "notice": "Create for me: leave the IDs blank. On each platform's first genuine live event, Live Beacon creates one permanent post and remembers it. Use existing posts: enable Discord Developer Mode, right-click each post, choose Copy Channel ID, and paste IDs for your selected platforms here."
+      "notice": "Create for Me: leave the IDs blank and Live Beacon makes one post per platform. Use Existing Posts: paste each post's Channel ID (Developer Mode, right-click, Copy Channel ID)."
     },
     {
       "id": "forum-welcomes",
@@ -117,7 +117,7 @@
       "fields": [
         "fallbackPlatforms"
       ],
-      "notice": "Recommended: select only TikTok. In Streamer.bot, attach your active broadcast app's Streaming Started trigger to THSV Addon - Live Beacon - Broadcast Started. Fallback events know the start time and direct link, but cannot automatically know the stream title or game/category."
+      "notice": "Recommended: select only TikTok, and attach your app's Streaming Started trigger to THSV Addon - Live Beacon - Broadcast Started. These posts can't include the title or game."
     },
     {
       "id": "message",
@@ -138,7 +138,7 @@
         "tiktokLogin",
         "facebookPageUrl"
       ],
-      "notice": "YouTube Broadcast Started supplies the exact video ID, so its Discord embed goes straight to youtube.com/watch?v=.... The saved YouTube channel URL is only a fallback and becomes .../live. TikTok uses @handle/live."
+      "notice": "YouTube posts link straight to the video. The saved channel link is only a fallback. TikTok uses @handle/live."
     },
     {
       "id": "rich-embeds",
