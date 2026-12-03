@@ -2,7 +2,7 @@
   "packageFormat": "thsv-addon-v2",
   "packageKind": "executable",
   "author": "THSV StreamBridge",
-  "description": "Sends chosen alerts and viewer TTS requests from every platform through one Speaker.bot queue, with an optional avatar and an overlay that shows the words as they are spoken.",
+  "description": "Speaks chosen alerts and viewer TTS from every platform through one Speaker.bot queue, with an optional avatar and word-by-word overlay.",
   "changelog": "4.1.173: aligned with THSV StreamBridge 4.1.173, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 2.4.2: initial safe rebuild with alert-first allowlist, role-gated chat, local filtering, bounded queue, link stripping, and creator pause/resume/stop controls.",
   "permissions": [
     "events.subscribe",
@@ -61,7 +61,7 @@
       "data/addons/.state/thsv.voice-relay/"
     ],
     "installationSteps": [
-      "Install Speaker.bot and check the port under Settings > WebSocket Server. In Streamer.bot, open Integrations > Speaker.bot, enter 127.0.0.1 as the Address and the same port, tick Auto Connect and Auto Reconnect, and connect. Then create a Voice Alias in Speaker.bot.",
+      "Install Speaker.bot and note its WebSocket Server port. In Streamer.bot, open Integrations > Speaker.bot, enter 127.0.0.1 and that port, tick Auto Connect and Auto Reconnect, and connect. Then make a Voice Alias.",
       "Import Voice Relay, approve only Speak, and test a harmless phrase.",
       "For Twitch and Kick, attach the matching Reward Redemption trigger to your existing main platform action.",
       "For YouTube and TikTok, choose the request command and enable Viewer Foundation points. The command registers automatically after restart.",
@@ -85,8 +85,8 @@
   "files": [
     {
       "path": "dist/index.js",
-      "size": 23029,
-      "sha256": "08a69536b3bbe772e6d5f92d850e00996a9cd0d316efa0484d875fc544cd556c"
+      "size": 22975,
+      "sha256": "16e150a8417c13c06a0996c03e5cb4ca55e544c9648c163d7066003e6b16dd64"
     },
     {
       "path": "schemas/config.json",
@@ -95,8 +95,8 @@
     },
     {
       "path": "ui/settings.json",
-      "size": 5750,
-      "sha256": "aa80209da1892d62734d1c24e8c54fec8bde40309eb6bb8acf1b56d7d02f79d9"
+      "size": 5203,
+      "sha256": "c3ba6009ac0767825eb782508380c057fc789a989e706bc981fa7a274e432ab8"
     },
     {
       "path": "README.md",

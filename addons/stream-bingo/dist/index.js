@@ -798,7 +798,7 @@ const manifest = {
     'Enable the extension, restart StreamBridge, and press New card in the Control Panel.',
   ],
   uninstallationSteps: ['Disable the extension and remove its browser source. Monthly and all-time wins are kept until you delete its data.'], migrations: [],
-  healthChecks: [{ id: `${MODULE_ID}.runtime`, description: 'Confirms squares tick from stream events and moderators, viewers can join, wins are drawn fairly and paid once, and monthly stats reset on the 1st.' }],
+  healthChecks: [{ id: `${MODULE_ID}.runtime`, description: 'Checks squares tick from events and mods, viewers can join, wins are fair and paid once, and stats reset monthly.' }],
 };
 
 export { manifest };

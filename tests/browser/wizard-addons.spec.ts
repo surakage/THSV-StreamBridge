@@ -309,7 +309,7 @@ test('wizard configures translation, alert, timer, and scene add-ons', async ({ 
   await expect(page.locator('#addon-state')).toContainText('Settings saved for thsv.user-translate');
   await expect(page.locator('[data-addon-settings="thsv.user-translate"] .addon-settings-section').filter({ hasText: 'Choose how translation works' })).not.toHaveAttribute('open', '');
   await userTranslateSettings.locator('summary').filter({ hasText: 'Privacy review' }).click();
-  await expect(userTranslateSettings.getByText('Only eligible public chat text', { exact: false })).toBeVisible();
+  await expect(userTranslateSettings.getByText('Only public chat text is sent', { exact: false })).toBeVisible();
   const providerTerms = userTranslateSettings.getByRole('link', { name: 'MyMemory terms' });
   await expect(providerTerms).toHaveAttribute('href', 'https://mymemory.translated.net/terms-and-conditions');
   await expect(providerTerms).toHaveAttribute('rel', 'noreferrer noopener');

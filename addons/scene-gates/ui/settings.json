@@ -1,5 +1,5 @@
 {
-  "intro": "Keep Streamer.bot commands and Twitch rewards usable only on the scenes you choose. On the wrong scene a command is turned off and a Twitch reward is hidden; when the stream ends everything is turned back on.",
+  "intro": "Keep commands and Twitch rewards usable only on the scenes you choose. On other scenes they turn off, and everything turns back on when the stream ends.",
   "order": ["enabled", "gates", "onlyWhileLive", "defaultMessage"],
   "sections": [
     {
@@ -8,7 +8,7 @@
       "description": "One row per command or reward, with the scenes where it may be used.",
       "open": true,
       "fields": ["enabled", "gates"],
-      "notice": "Pick a Streamer.bot command (refresh the Streamer.bot list first) or paste a Twitch reward ID (right-click the reward in Streamer.bot and choose Copy Reward Id). Kick rewards cannot be turned off by Streamer.bot: add a Check only row, then put Set Argument gateId (the gate name) and Run Action THSV Scene Gate - Check at the top of the Kick action. Separate scenes with commas."
+      "notice": "Pick a Streamer.bot command or paste a Twitch reward ID (right-click it in Streamer.bot > Copy Reward Id). For Kick, add a Check only row (see the setup steps). Separate scenes with commas."
     },
     {
       "id": "behaviour",

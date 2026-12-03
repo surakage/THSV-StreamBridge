@@ -352,7 +352,7 @@ const manifest = {
     'OBS only: Connect OBS Studio under Scene connections, then pick the OBS source Snap takes the picture of (usually your camera).',
     'SprigCast only: Add SprigCast under Scene connections, then pick the SprigCast source Snap takes the picture of (usually your camera).',
     'Name the rewards that take a snap, and pick a folder for the pictures.',
-    'Add the overlay as a browser source in the scenes where snaps should show, then press Take a snap in the Control Panel.',
+    'Add the overlay as a browser source where snaps should show, then press Take a snap in the Control Panel.',
   ],
   uninstallationSteps: ['Disable the extension and remove its browser source. Your saved pictures stay in your folder.'], migrations: [],
   healthChecks: [{ id: `${MODULE_ID}.runtime`, description: 'Confirms rewards, alerts and the Control Panel take one snap at a time, cooldowns and paused scenes are respected, and skipped rewards are given back.' }],

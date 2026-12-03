@@ -25,9 +25,9 @@ const manifest = {
   actionsProvided: [{ id: 'scene-gates.apply', name: 'THSV Scene Gate - Apply' }, { id: 'scene-gates.check', name: 'THSV Scene Gate - Check' }], browserSourcesProvided: [],
   dataStorageOwned: ['data/addons/thsv.scene-gates/', 'data/addons/.state/thsv.scene-gates/'],
   installationSteps: [
-    'Import the Scene Gates Streamer.bot package. Keep THSV Scene Gate - Apply and THSV Scene Gate - Check triggerless, and approve Apply for Scene Gates in the wizard.',
-    'Add one gate per Streamer.bot command or Twitch reward: pick the command (or paste the Twitch reward ID) and list the scenes where it may be used, such as role:live or an exact scene name.',
-    'For Kick rewards and commands, add a Check only gate and put Set Argument gateId plus Run Action THSV Scene Gate - Check at the top of the Kick action.',
+    'Import the Scene Gates Streamer.bot package. Keep its Apply and Check actions triggerless, and approve Apply in the wizard.',
+    'Add one gate per Streamer.bot command or Twitch reward, and list the scenes where it may be used (such as role:live or a scene name).',
+    'For Kick, add a Check only gate, then put Set Argument gateId and Run Action THSV Scene Gate - Check at the top of the Kick action.',
     'Enable Scene Gates and restart StreamBridge.',
   ],
   uninstallationSteps: ['Turn Scene Gates off and restart StreamBridge before removing it, so every gated command and reward is turned back on.'],

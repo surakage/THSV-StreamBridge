@@ -67,7 +67,7 @@
       "OBS only: Connect OBS Studio under Scene connections, then pick the OBS source Snap takes the picture of (usually your camera).",
       "SprigCast only: Add SprigCast under Scene connections, then pick the SprigCast source Snap takes the picture of (usually your camera).",
       "Name the rewards that take a snap, and pick a folder for the pictures.",
-      "Add the overlay as a browser source in the scenes where snaps should show, then press Take a snap in the Control Panel."
+      "Add the overlay as a browser source where snaps should show, then press Take a snap in the Control Panel."
     ],
     "uninstallationSteps": [
       "Disable the extension and remove its browser source. Your saved pictures stay in your folder."
@@ -85,8 +85,8 @@
   "files": [
     {
       "path": "dist/index.js",
-      "size": 24196,
-      "sha256": "1036942fd928a023d863e32f792392ad315ee248026ec367014962b553fa3eb6"
+      "size": 24182,
+      "sha256": "62a3d609b628ff50d63b788101b62c1ad3886b0947c0a81fc75eb118aa5e5a85"
     },
     {
       "path": "schemas/config.json",

@@ -1,5 +1,5 @@
 {
-  "intro": "Plan breaks and the final five-minute warning. Choose a warning scene, then switch to Ending automatically at zero or use your Stream Deck button when ready.",
+  "intro": "Plan breaks and the five-minute warning. Pick a warning scene, then switch to Ending at zero or with your Stream Deck button.",
   "order": [
     "enabled",
     "provider",
@@ -281,7 +281,7 @@
       "id": "ending",
       "title": "2. Plan the stream length",
       "description": "Choose the stream length and warning scene. At zero, switch automatically or keep the warning scene until you start Ending yourself.",
-      "notice": "The ending scene is a reminder and handoff point; the extension deliberately leaves the broadcast running for your raid or manual ending flow.",
+      "notice": "The ending scene is a handoff point; the stream keeps running for your raid or manual ending.",
       "fields": [
         "streamLimitEnabled",
         "maximumStreamMinutes",
@@ -313,7 +313,7 @@
       "id": "alerts",
       "title": "4. Chat and sound alerts",
       "description": "Let viewers know a mandatory break or the end of the stream is coming, and hear it yourself.",
-      "notice": "The chat message is posted once, when the warning countdown starts. A sound plays at that moment and again just before the break or end.",
+      "notice": "The chat message posts once, when the warning starts. A sound plays then and again just before the break or end.",
       "fields": [
         "chatAnnouncementsEnabled",
         "breakChatMessage",
@@ -346,7 +346,7 @@
       "id": "helper",
       "title": "6. Connect the built-in scene helper",
       "description": "Import the included Streamer.bot package and approve its one triggerless Scene Controller action.",
-      "notice": "Do not attach a trigger to Scene Controller. StreamBridge calls it with a one-use authorization token and exact validated provider, connection, and scene values.",
+      "notice": "Don't attach a trigger to Scene Controller. StreamBridge calls it with a one-time token.",
       "fields": []
     }
   ]

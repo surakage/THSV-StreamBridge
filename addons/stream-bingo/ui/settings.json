@@ -1,5 +1,5 @@
 {
-  "intro": "One shared bingo card on stream for your whole community. Squares tick by themselves when things happen (follows, subs, Bits, gifts, tips, raids, rewards, chat words) or when a moderator marks them. Viewers type !bingo to join, and each bingo draws one fair winner from everyone who joined. No Streamer.bot import is needed.",
+  "intro": "One shared bingo card for your community. Squares tick when things happen or when a mod marks them. Viewers type !bingo to join, and each bingo draws one fair winner. No Streamer.bot import needed.",
   "order": [
     "enabled",
     "platforms",
@@ -64,7 +64,7 @@
         "platforms",
         "bingoCommand"
       ],
-      "notice": "Viewers type !bingo to join. Moderators type !bingo mark 7 (or unmark, new, end). You can also press the buttons in the Control Panel, or point a Stream Deck button at a Streamer.bot action that sends !bingo mark 7 from your own account."
+      "notice": "Viewers type !bingo to join. Mods type !bingo mark 7 (or unmark, new, end), or use the Control Panel buttons."
     },
     {
       "id": "squares",
@@ -75,7 +75,7 @@
         "gamingPack",
         "chattingPack"
       ],
-      "notice": "Squares tick only on a running card. Simulated test events never tick a square; use Mark in the Control Panel to try it out."
+      "notice": "Squares tick only on a running card. Test events never tick; use Mark in the Control Panel to try it."
     },
     {
       "id": "rules",
@@ -147,7 +147,7 @@
       "fields": [
         "timeZone"
       ],
-      "notice": "Wins count per month and reset on the 1st; last month's top three move to the hall of fame. All-time wins never reset. Viewers type !bingo stats or !bingo top."
+      "notice": "Wins reset on the 1st of each month, and the top three join the hall of fame. All-time wins never reset. Viewers type !bingo stats or !bingo top."
     },
     {
       "id": "ideas",
