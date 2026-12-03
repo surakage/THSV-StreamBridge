@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Fixed: switching tabs on a page no longer shows an "applied in this page" pop-up.
+- Fixed: long words (for example in German) wrap inside their card and the side menu instead of spilling past the edge.
 - Changed: dropdowns have their own arrow, set in from the rounded edge instead of pressed against it.
 - Changed: titles, tabs, buttons and field labels across the Setup Wizard use Title Case (for example "Setup Checklist", "Save Screenshot Settings", "What to Capture"). Translations are unchanged.
 - Changed: in Timed actions, every message group has its own box for each place you post to (Twitch, YouTube, Kick, TikTok, Facebook), with that place's character limit shown. Untick a place and its box goes away. "Copy Twitch to all" fills the other boxes in one click. Each place shuffles its own messages from every group with no repeats; older timers open with their messages already in each box.

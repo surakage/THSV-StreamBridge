@@ -316,6 +316,7 @@
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'page-tab';
+        button.dataset.feedbackSkip = '';
         button.setAttribute('role', 'tab');
         button.dataset.tab = tab.key;
         button.textContent = tab.label;
