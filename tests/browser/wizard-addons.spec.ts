@@ -213,7 +213,7 @@ test('wizard explains extensions and configures declarative add-ons safely', asy
   const addOnHeading = page.locator('[data-addon-settings] [name="heading"]');
   await addOnHeading.fill('My private add-on setting');
   await page.locator('[data-addon-settings] select[name="accent"]').selectOption('green');
-  await page.getByRole('button', { name: 'Save all settings' }).click();
+  await page.getByRole('button', { name: 'Save All' }).click();
   await expect(page.locator('#wizard-feedback')).toContainText('Settings saved for sample.declarative-settings');
   await expect(page.locator('#wizard-feedback')).toHaveAttribute('data-kind', 'success');
   await expect(page.locator('#addon-state')).toContainText('Restart StreamBridge');
@@ -305,7 +305,7 @@ test('wizard configures translation, alert, timer, and scene add-ons', async ({ 
   await expect(quickStartSection).toHaveAttribute('open', '');
   await quickStartSection.locator('summary').click();
   await expect(quickStartSection).not.toHaveAttribute('open', '');
-  await userTranslateSettings.getByRole('button', { name: 'Save all settings' }).click();
+  await userTranslateSettings.getByRole('button', { name: 'Save All' }).click();
   await expect(page.locator('#addon-state')).toContainText('Settings saved for thsv.user-translate');
   await expect(page.locator('[data-addon-settings="thsv.user-translate"] .addon-settings-section').filter({ hasText: 'Choose how translation works' })).not.toHaveAttribute('open', '');
   await userTranslateSettings.locator('summary').filter({ hasText: 'Privacy review' }).click();
@@ -423,13 +423,13 @@ test('wizard configures translation, alert, timer, and scene add-ons', async ({ 
   await expect(sceneSettings.locator('[data-scene-mapping-row]')).toHaveCount(4);
   await expect(sceneSettings.locator('[data-scene-mapping-field="sceneName"]').first()).toHaveValue('role:starting');
   await expect(sceneSettings.locator('[data-scene-mapping-field="actionId"]').first()).toHaveValue('68fa3646-8b6c-4ef0-bf96-19474de8b620');
-  await sceneSettings.getByRole('button', { name: 'Add scene mapping' }).click();
+  await sceneSettings.getByRole('button', { name: 'Add Mapping' }).click();
   await expect(sceneSettings.locator('[data-scene-mapping-row]')).toHaveCount(5);
   const addedMapping = sceneSettings.locator('[data-scene-mapping-row]').last();
   await addedMapping.locator('[data-scene-mapping-field="provider"]').selectOption('meld');
   await addedMapping.locator('[data-scene-mapping-field="sceneName"]').fill('Intermission');
   await addedMapping.locator('[data-scene-mapping-field="actionId"]').selectOption({ index: 1 });
-  await page.getByRole('button', { name: 'Save all settings' }).click();
+  await page.getByRole('button', { name: 'Save All' }).click();
   await expect(page.locator('[data-addon-settings="thsv.scene-actions"] [data-scene-mapping-row]')).toHaveCount(5);
   await expect(page.locator('.content').evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).resolves.toBe(true);
 
@@ -564,7 +564,7 @@ test('wizard configures raid scouting and chat safety add-ons', async ({ page })
   await expect(moderationFilters.getByLabel('Matched rule')).toHaveValue('');
   await expect(moderationFilters.getByLabel('Review')).toHaveValue('');
   await expect(moderationFilters.getByLabel('Action outcome')).toHaveValue('');
-  await expect(page.getByRole('button', { name: 'Download bounded report' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Download Report' })).toBeVisible();
   await page.getByText('Test current rules safely', { exact: true }).click();
   await expect(page.getByLabel('Sample public-chat message')).toBeVisible();
   await expect(page.getByLabel('Prior matching messages')).toHaveValue('0');
@@ -651,10 +651,10 @@ test('wizard configures clip, executable, and hydration add-ons', async ({ page,
   await page.evaluate(`state.addOns.find((addOn) => addOn.moduleId === 'thsv.village-draw').enabled = true; renderAddOns();`);
   await openAddOnTab(page, 'thsv.village-draw', 'data');
   await expect(page.getByText('Run the giveaway', { exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Start giveaway' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Not here, draw again' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Open the Control Panel' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Cancel and refund' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Start Giveaway' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Redraw' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Open Panel' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Refund' })).toBeVisible();
   expect(await page.locator('.content').evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
 
   const executableRoot = 'examples/addons/no-op';
@@ -702,7 +702,7 @@ test('wizard configures clip, executable, and hydration add-ons', async ({ page,
   await page.evaluate('state.liveActions = []; renderAddOns();');
   await expect(page.locator('.addon-approved-actions')).toContainText('THSV Addon - Random Clip Player - Get Clips');
   await expect(page.locator('.addon-approved-actions')).toContainText('saved grant remains active; status not checked this session');
-  await expect(page.getByRole('button', { name: 'Refresh action names' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Refresh Actions' })).toBeVisible();
   await page.evaluate(`state.liveActions = [{
     id: 'f89e397b-7106-5101-a620-b0f5da4facf9', name: 'My Clip Lookup',
     group: 'Creator Clip Tools', enabled: true
@@ -711,7 +711,7 @@ test('wizard configures clip, executable, and hydration add-ons', async ({ page,
   await expect(page.locator('.addon-approved-actions')).toContainText('renamed from THSV Addon - Random Clip Player - Get Clips');
   await expect(page.locator('.addon-approved-actions')).toContainText('moved from THSV Addon - Random Clip Player');
   page.once('dialog', (dialog) => dialog.accept());
-  await page.getByRole('button', { name: 'Save action grants' }).click();
+  await page.getByRole('button', { name: 'Save Grants' }).click();
   await expect(page.locator('#wizard-feedback')).toContainText('Action grants saved for sample.no-op', { timeout: 15_000 });
   await openAddOnTab(page, 'sample.no-op', 'overlay');
   await page.getByText('Open overlay & test', { exact: true }).click();
@@ -720,7 +720,7 @@ test('wizard configures clip, executable, and hydration add-ons', async ({ page,
   const overlay = await context.newPage();
   await overlay.goto(overlayUrl);
   await expect(overlay.getByText('LIVE', { exact: true })).toBeAttached();
-  await page.getByRole('button', { name: 'Show exact template' }).click();
+  await page.getByRole('button', { name: 'Show Template' }).click();
   await expect(page.locator('#addon-state')).toContainText('Exact-template preview sent for sample.no-op');
   await expect(overlay.getByText('Overlay connection and scoped publication are working.')).toBeVisible();
   await overlay.close();
@@ -746,7 +746,7 @@ test('wizard configures clip, executable, and hydration add-ons', async ({ page,
   await hydrationCard.getByText('Open overlay & test', { exact: true }).click();
   const hydrationOverlay = await context.newPage();
   await hydrationOverlay.goto(`${origin}/overlay/addons/thsv.village-hydration-station`);
-  await hydrationCard.getByRole('button', { name: 'Show exact template' }).click();
+  await hydrationCard.getByRole('button', { name: 'Show Template' }).click();
   await expect(hydrationOverlay.locator('#hydration-shell')).toBeVisible();
   await expect(hydrationOverlay.locator('#hydration-progress')).toHaveAttribute('style', /width:\s*50%/u);
   await hydrationOverlay.close();
@@ -813,7 +813,7 @@ test('Quote Vault exposes a responsive creator-managed quote library', async ({ 
   await card.getByRole('tab', { name: /Approved/u }).click();
   await card.locator('[data-quote-vault-add-form] [name="quotedName"]').fill('Creator');
   await card.locator('[data-quote-vault-add-form] [name="text"]').fill('Added from the wizard');
-  await card.getByRole('button', { name: 'Add approved quote' }).click();
+  await card.getByRole('button', { name: 'Add Quote' }).click();
   await expect.poll(() => requests.some((request) => request.operation === 'add' && request.text === 'Added from the wizard')).toBe(true);
   await card.getByText('Export or import quotes', { exact: true }).click();
   const download = page.waitForEvent('download');
@@ -821,7 +821,7 @@ test('Quote Vault exposes a responsive creator-managed quote library', async ({ 
   expect((await download).suggestedFilename()).toMatch(/^streambridge-quotes-\d{4}-\d{2}-\d{2}\.csv$/u);
   await card.locator('[data-quote-vault-import-form] input[type="file"]').setInputFiles({ name: 'quotes.csv', mimeType: 'text/csv', buffer: Buffer.from('Quote,Author,Date\n"Hello, village",@Sloth,2025-03-01\nSecond line,Owl,\n') });
   page.once('dialog', (dialog) => void dialog.accept());
-  await card.getByRole('button', { name: 'Import quotes' }).click();
+  await card.getByRole('button', { name: 'Import Quotes' }).click();
   await expect.poll(() => requests.find((request) => request.operation === 'import')?.['quotes']).toEqual([{ text: 'Hello, village', quotedName: 'Sloth', submittedAt: '2025-03-01T00:00:00.000Z' }, { text: 'Second line', quotedName: 'Owl' }]);
   await page.setViewportSize({ width: 520, height: 900 });
   await expect(page.locator('.content').evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).resolves.toBe(true);
@@ -883,10 +883,10 @@ test('Scene Gates rows use dropdowns and pick Streamer.bot commands by name', as
   await installPackagedAddOn(page, 'addons/scene-gates', 'scene-gates.thsv-addon', 'thsv.scene-gates');
   await openAddOnTab(page, 'thsv.scene-gates', 'settings');
   const editor = page.locator('[data-addon-settings="thsv.scene-gates"] [data-row-list-editor]');
-  await editor.getByRole('button', { name: 'Refresh Streamer.bot commands' }).click();
+  await editor.getByRole('button', { name: 'Refresh Commands' }).click();
   await expect(editor.locator('[data-row-list-commands-status]')).toContainText('1 Streamer.bot commands to pick from.');
   await expect(editor.locator('#row-list-streamerbot-commands option')).toHaveAttribute('label', '!hydrate');
-  await editor.getByRole('button', { name: 'Add gate' }).click();
+  await editor.getByRole('button', { name: 'Add Gate' }).click();
   const row = editor.locator('[data-row-list-row]').first();
   await expect(row.locator('select')).toHaveCount(2);
   await row.getByLabel('Name').fill('Hydrate');
@@ -905,7 +905,7 @@ test('wizard saves an extension whose layout hides some settings (Prize Wheel)',
   const wheelSettings = page.locator('[data-addon-settings="thsv.prize-wheel"]');
   await expect(wheelSettings.locator('[name="wheelTitle"]')).toHaveCount(0);
   await wheelSettings.locator('input[name="deliveryPlatforms"][value="facebook"]').check();
-  await wheelSettings.getByRole('button', { name: 'Save all settings' }).click();
+  await wheelSettings.getByRole('button', { name: 'Save All' }).click();
   await expect(page.locator('#addon-state')).toContainText('Settings saved for thsv.prize-wheel');
 });
 
@@ -970,11 +970,11 @@ test('extension setup follows the picked streaming app (Streamer Punishments in 
   const editor = page.locator('[data-addon-settings="thsv.streamer-punishments"] [data-row-list-editor]').first();
   await expect(editor.locator('.row-list-head')).toContainText('Meld layer');
   await expect(editor.locator('.row-list-head')).toContainText('Meld effect');
-  // The list starts empty; Add examples fills in three ideas, once.
+  // The list starts empty; Add Examples fills in three ideas, once.
   await expect(editor.locator('[data-row-list-row]')).toHaveCount(0);
-  await editor.getByRole('button', { name: 'Add examples' }).click();
+  await editor.getByRole('button', { name: 'Add Examples' }).click();
   await expect(editor.locator('[data-row-list-row]')).toHaveCount(3);
-  await editor.getByRole('button', { name: 'Add examples' }).click();
+  await editor.getByRole('button', { name: 'Add Examples' }).click();
   await expect(editor.locator('[data-row-list-row]')).toHaveCount(3);
   // Only Meld's steps are listed, without their "Meld only:" prefix.
   const steps = card.locator('.setup-checklist li');
@@ -1027,7 +1027,7 @@ test('Soundboard adds a sound file from this PC into its row and Random Sound ta
   await openAddOnTab(page, 'thsv.soundboard', 'settings');
   const editor = page.locator('[data-addon-settings="thsv.soundboard"] [data-row-list-editor]');
   await expect(editor.locator('[data-row-list-row]')).toHaveCount(0);
-  await editor.getByRole('button', { name: 'Add sound' }).click();
+  await editor.getByRole('button', { name: 'Add Sound' }).click();
   const row = editor.locator('[data-row-list-row]').first();
   const wav = Buffer.alloc(44 + 800); wav.write('RIFF', 0); wav.writeUInt32LE(36 + 800, 4); wav.write('WAVEfmt ', 8); wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22); wav.writeUInt32LE(8_000, 24); wav.writeUInt32LE(8_000, 28); wav.writeUInt16LE(1, 32); wav.writeUInt16LE(8, 34); wav.write('data', 36); wav.writeUInt32LE(800, 40); wav.fill(128, 44);
   await row.locator('[data-row-list-sound-file]').setInputFiles({ name: 'air_horn.wav', mimeType: 'audio/wav', buffer: wav });
@@ -1040,7 +1040,7 @@ test('Soundboard adds a sound file from this PC into its row and Random Sound ta
   await installPackagedAddOn(page, 'addons/random-sound', 'random-sound.thsv-addon', 'thsv.random-sound');
   await openAddOnTab(page, 'thsv.random-sound', 'settings');
   const folders = page.locator('[data-addon-settings="thsv.random-sound"] [data-row-list-editor]');
-  await folders.getByRole('button', { name: 'Add folder' }).click();
+  await folders.getByRole('button', { name: 'Add Folder' }).click();
   const folderRow = folders.locator('[data-row-list-row]').first();
   await folderRow.getByLabel('Name').fill('Funny');
   await folderRow.getByLabel('Folder', { exact: true }).fill('C:\\Sounds\\Funny');

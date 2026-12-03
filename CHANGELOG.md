@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Changed: every extension's buttons are one or two words in Title Case (for example Save All, Show Template, Copy URL, Save Grants, Refresh Actions, Start Giveaway, Draw Winner, Redraw, Refund, Jukebox Remote). Add buttons in lists read Add Sound, Add Gate, Add Timer. Guides use the new names.
+- Fixed: extension overlay links put Copy beside each link with space between rows, so a Copy button no longer presses against the next link's name.
+- Fixed: on Widgets and Overlays, More Options opens below the card instead of covering its description and Add to OBS buttons. Open Live Source is now Live View, and Added and Sized is a switch.
+- Changed: Viewer Counter's Show Zero Counts switch has its own row instead of squeezing in beside the platforms.
 - Fixed: Scene Roles shows its scene pickers even when you open it before Extensions; it was blank until then.
 - Changed: Add Webhook on Discord saves straight away; no second Save Webhooks press.
 - Changed: Commands drops the four-step strip (commands set themselves up) and folds sharing under Share List. Counts read "1 command" and "4 commands" instead of "command(s)".

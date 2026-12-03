@@ -19,7 +19,7 @@ Chat Play Pack adds quick chat games for Twitch, YouTube, Kick and TikTok: Coin 
 6. Keep the default points, cooldowns and hourly limit for now.
 7. Save and restart StreamBridge so the commands register.
 8. If you use the online sources, import the `.sb` file and approve the fetch action(s).
-9. Test it: in your own chat, type `!coinflip heads` (if Coin Flip is on) or `!play number` as the broadcaster. Add the browser source and use **Show exact template** in the wizard to check the card.
+9. Test it: in your own chat, type `!coinflip heads` (if Coin Flip is on) or `!play number` as the broadcaster. Add the browser source and use **Show Template** in the wizard to check the card.
 
 ## Chat commands
 | Command | Who can use it | What it does |

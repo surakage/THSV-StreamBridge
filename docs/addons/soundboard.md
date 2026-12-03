@@ -10,7 +10,7 @@ It ships empty. No Streamer.bot import is needed.
 
 ## Set it up
 1. Open Setup Wizard > Extensions > Community Play > Soundboard.
-2. Press **Add sound**, give it a name, press **Choose file** and pick an MP3, WAV or OGG file. Press **Test** to hear it. Set its volume (0 to 100).
+2. Press **Add Sound**, give it a name, press **Choose file** and pick an MP3, WAV or OGG file. Press **Test** to hear it. Set its volume (0 to 100).
 3. Optional: give the sound a **Chat command** (without the `!`), or paste a **Twitch reward ID** or **Kick reward ID** (right-click the reward in Streamer.bot and choose Copy Reward Id).
 4. Add `http://127.0.0.1:8787/overlay/addons/thsv.soundboard` as a browser source in every scene where sounds should be heard (a small 320 x 120 source is enough; it draws nothing). Keep it running when hidden.
 5. Turn on **Enable Soundboard** and restart StreamBridge.

@@ -61,8 +61,8 @@ Most features use the pattern `http://127.0.0.1:8787/overlay/addons/<module id>`
 1. Open the feature's card on **Extensions**.
 2. Open its **Overlay** tab, then **Open overlay & test**.
 3. Pick a **Card position** and **Card size**. Choose a corner or edge that is free in your layout, so the card stays off your webcam, chat and gameplay. The URL updates as you pick.
-4. Select **Copy overlay URL** and add it as a full-canvas browser source (1920 × 1080, or 1080 × 1920 on a vertical canvas).
-5. With the feature enabled, select **Show exact template** to see a sample and size your source.
+4. Select **Copy URL** and add it as a full-canvas browser source (1920 × 1080, or 1080 × 1920 on a vertical canvas).
+5. With the feature enabled, select **Show Template** to see a sample and size your source.
 
 Reward-card features (Fan Crown, First Five, Viewer Spotlight, Roll Call, Chat Play Pack) offer four sizes: compact and regular, each in landscape or vertical.
 
@@ -77,7 +77,7 @@ In **Overlay Setup** on the **Overlays** page, open **Source Options** on a sour
 ## Check it works
 
 1. In **Overlay Setup** on the **Overlays** page, select **Preview** (core sources) or **Send safe preview** (feature sources). The sample should appear once in your streaming app.
-2. On a feature's **Overlay** tab, select **Show exact template**.
+2. On a feature's **Overlay** tab, select **Show Template**.
 3. On **Scene connections**, your saved connection should show as connected.
 
 ## Common problems

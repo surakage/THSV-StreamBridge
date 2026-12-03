@@ -27,7 +27,7 @@ Fan Crown is a "king of the hill" crown your viewers compete for. On Twitch and 
 7. **Viewer rules and resets**: decide whether the holder must wait for someone else to take it (on by default), any per-viewer cooldown, and whether the crown resets each time Twitch goes live.
 8. **Platform chat messages** and **Crown overlay**: edit the messages and the card colors and font.
 9. Approve **Controller**, save and restart StreamBridge so the command registers.
-10. Copy the overlay URL into OBS and use **Show exact template** to check the card. Test a real claim with a harmless Streamer.bot-owned reward first. Test events never change the real reward.
+10. Copy the overlay URL into OBS and use **Show Template** to check the card. Test a real claim with a harmless Streamer.bot-owned reward first. Test events never change the real reward.
 
 ## Chat commands
 | Command | Who can use it | What it does |

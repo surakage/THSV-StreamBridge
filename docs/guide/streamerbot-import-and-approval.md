@@ -44,13 +44,13 @@ If **verify now** finds missing, disabled or duplicate triggers, it offers **Bac
 2. Open its **Streamer.bot** tab, then the **Approve Streamer.bot actions** step. (Features that never run an action do not have this step.)
 3. StreamBridge checks Streamer.bot for the actions this feature needs. Under **Recommended for this add-on**, each action shows `found in Streamer.bot`, `not found` or `approved`.
 4. Select **Approve recommended (N)** to approve all of the found actions in one click.
-5. If an action is `not found`, import the feature first (Part 1). Or open **Choose an action manually**, pick the **Streamer.bot group**, pick the **Action**, then select **Add selected action** and **Save action grants**.
+5. If an action is `not found`, import the feature first (Part 1). Or open **Choose an action manually**, pick the **Streamer.bot group**, pick the **Action**, then select **Add selected action** and **Save Grants**.
 6. Confirm the prompt.
 7. **No restart needed.** Approvals and removals take effect straight away, even while you are live. The wizard only asks for a restart when the feature was just installed and is not running yet.
 
-If the action list looks empty, select **Refresh action names**, or select **Inspect actions** at the top of the **Streamer.bot** page.
+If the action list looks empty, select **Refresh Actions**, or select **Inspect actions** at the top of the **Streamer.bot** page.
 
-StreamBridge saves the action's ID, not its name, so renaming an approved action in Streamer.bot does not break it. You can remove an approval with the **✕** next to it, then **Save action grants**.
+StreamBridge saves the action's ID, not its name, so renaming an approved action in Streamer.bot does not break it. You can remove an approval with the **✕** next to it, then **Save Grants**.
 
 ## Check it works
 

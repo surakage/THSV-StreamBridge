@@ -173,8 +173,8 @@ describe('wizard launcher package', () => {
     expect(addOnScript).toContain('Last attempt:');
     expect(addOnScript).toContain('Next check:');
     expect(addOnScript).toContain('pollFollowerPulseUntilIdle');
-    expect(addOnScript).toContain('Show exact template');
-    expect(addOnScript).toContain('Hide preview');
+    expect(addOnScript).toContain('Show Template');
+    expect(addOnScript).toContain('Hide Preview');
     expect(addOnScript).toContain("action: 'hide'");
     expect(addOnScript).toContain('No separate Streamer.bot commands or poll triggers are needed');
     expect(addOnScript).toContain('Chat Polls reads normalized chat directly');
@@ -243,7 +243,7 @@ describe('wizard launcher package', () => {
     expect(addOnScript).toContain('!guardtrust');
     expect(addOnScript).toContain('data-chat-guard-incident-filters');
     expect(addOnScript).toContain('data-chat-guard-inline-review');
-    expect(addOnScript).toContain('Download bounded report');
+    expect(addOnScript).toContain('Download Report');
     expect(addOnScript).toContain('Chat text, names, and raw account IDs are never retained.');
     expect(addOnScript).toContain('addon-settings-section');
     expect(addOnScript).toContain('data-addon-enum-list');

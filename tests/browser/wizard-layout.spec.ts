@@ -892,7 +892,7 @@ test('scene pickers list SprigCast blooms tidily: main blooms first, sections A 
   expect(groups.obs.flatMap(([, scenes]) => scenes)).not.toContain('━━━━');
 });
 
-test('a scene list picker keeps the picked scene so Add scene adds it', async ({ page }) => {
+test('a scene list picker keeps the picked scene so Add Scene adds it', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await unlock(page);
   await page.evaluate(`state.sceneCatalog = ${JSON.stringify({ providers: { obs: { scenes: ['🔴 Gameplay', 'BRB'] } } })};

@@ -19,7 +19,7 @@ Giveaway Draw runs community giveaways across Twitch, YouTube, Kick and TikTok. 
 5. **How does it run?** Optional timers: close entries by themselves after a number of minutes, a reminder message every few minutes (5 by default), and how long a winner has to answer (60 seconds by default). Choose whether the winner answers by saying anything or by typing `!claim`, and whether someone else is drawn right away when they do not answer.
 6. Change any chat message you like, and pick which chats get them.
 7. Save and restart StreamBridge, then send an overlay preview from the wizard and add the overlay URL to an OBS browser source.
-8. Run the giveaway from the **Control Panel** (Giveaway Draw tab): Start giveaway, Close entries, Draw a winner, Winner confirmed or Not here, draw again, End giveaway.
+8. Run the giveaway from the **Control Panel** (Giveaway Draw tab): Start Giveaway, Close Entries, Draw Winner, Winner confirmed or Redraw, End Giveaway.
 
 ## Chat commands
 | Command | Who can use it | What it does |
