@@ -36,7 +36,7 @@ What each tester does:
 What you do:
 
 - Check the feedback once a day. Answer setup questions the same day; each one is a guide fix.
-- Ask for the support bundle (**Diagnostics > Preview support bundle**) for any bug. It removes tokens and keys.
+- Ask for the support bundle (**Diagnostics > Preview Bundle**) for any bug. It removes tokens and keys.
 - Ship fixes as normal updates. Testers get them through the wizard's update check.
 
 To move on, all of these must be true:

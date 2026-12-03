@@ -16,7 +16,7 @@
 StreamBridge checks for new versions when Streamer.bot connects, and then at most every six hours. To check yourself:
 
 1. Open **Overview** and find **Bridge updates**.
-2. Select **Check for updates**.
+2. Select **Check Updates**.
 3. If a version is available, read **View release notes**, then select **Download & prepare**. The wizard downloads the file and checks it before preparing it. Nothing stops yet.
 4. When you are offline on every platform, select **Install verified update**.
 5. StreamBridge stops, installs the new version, restarts and reopens the wizard. If the new version does not start properly, the old one is put back.
@@ -30,18 +30,18 @@ You can also update by hand at any time: download the newer ZIP, extract it and 
 
 ## Set it up: update add-ons
 
-1. Open **Extensions** and select **Check official updates**.
+1. Open **Extensions** and select **Check Updates**.
 2. For one add-on, select **Update safely**. For all of them, select **Update all compatible**.
 3. Restart StreamBridge once at the end.
 4. If the wizard says the add-on's Streamer.bot actions changed, make a new one import and import it again. StreamBridge never changes Streamer.bot by itself.
 
 ## Set it up: backups
 
-Every **Save with backup** makes a local backup automatically.
+Every **Save** makes a local backup automatically.
 
 - **Go back to an earlier setup:** on **Overview**, under **Safe configuration backup**, select **Load backups** and pick one from **Last-known-good local backups**. Restoring needs your approval and a restart while offline.
 - **Keep a copy of your settings:** select **Download JSON**. This file holds platform switches, blockers, timed actions, chat overlay and alert settings, and your community name. It does **not** hold tokens, passwords, uploaded media or history. To load it again, select **Choose JSON file**, then **Stage import**, then save.
-- **Keep your recovery key safe:** under **Wizard recovery key**, select **Download recovery key**. Never show it on stream.
+- **Keep your recovery key safe:** under **Wizard recovery key**, select **Download Key**. Never show it on stream.
 
 ## Set it up: recovery bundles
 
@@ -63,14 +63,14 @@ Run **Uninstall THSV StreamBridge.cmd** in `%LOCALAPPDATA%\THSV StreamBridge\lau
 
 ## Check it works
 
-1. After an update, **Check for updates** says "You are up to date".
+1. After an update, **Check Updates** says "You are up to date".
 2. On **Diagnostics**, select **Run check** under **Pre-stream check**.
 3. After a restore, open the wizard and check your platforms and overlays.
 
 ## Common problems
 
 - **Install verified update is refused.** A platform is still live. End the stream first.
-- **"Update check unavailable".** You may be offline. Try **Check for updates** again later or update by hand.
+- **"Update check unavailable".** You may be offline. Try **Check Updates** again later or update by hand.
 - **Features stopped working after an update.** Make and import a new one Streamer.bot import, then restart StreamBridge.
 - **Windows says a file is in use during an update.** Close File Explorer windows in the install folder and run the installer again.
 

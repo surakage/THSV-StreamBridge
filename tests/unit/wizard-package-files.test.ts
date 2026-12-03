@@ -77,7 +77,7 @@ describe('wizard launcher package', () => {
     expect(shell).toContain('Canary Checks');
     expect(script).toContain('renderReleaseCanaryFreshness');
     expect(shell).toContain('Expected Sources');
-    expect(shell).toContain('Review Paths &amp; Create Desktop Shortcut');
+    expect(shell).toContain('Desktop Shortcut');
     expect(shell).toContain('id="refresh-config-backups"');
     expect(shell).toContain('Earlier Saves');
     expect(script).toContain("api('/wizard/api/configuration/backups')");
@@ -89,10 +89,10 @@ describe('wizard launcher package', () => {
     expect(script).toContain('broadcastAutomation');
     expect(script).toContain('Choose exact program files');
     expect(script).toContain('Create the desktop shortcut with these exact programs?');
-    expect(shell).toContain('Export Sanitized Pre-Stream Report');
-    expect(shell).toContain('Compare with Earlier Report');
+    expect(shell).toContain('>Export Report<');
+    expect(shell).toContain('>Compare<');
     expect(shell).toContain('Keep up to five sanitized reports in this browser');
-    expect(shell).toContain('Download Reviewed Bundle');
+    expect(shell).toContain('>Download Reviewed<');
     expect(script).toContain('OBS source visibility');
     expect(script).toContain("fetch('/wizard/api/unlock'");
     expect(script).toContain("history.replaceState(null,'',`${location.pathname}${location.search}`)");

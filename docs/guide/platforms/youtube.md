@@ -49,7 +49,7 @@ YouTube -> Streamer.bot (your YouTube login) -> THSV YouTube - Intake -> StreamB
 ### 2. Import the THSV actions
 
 1. In the wizard, open **Streamer.bot > Import**.
-2. Select **Create & download one import**. The YouTube intake is in **Always included**.
+2. Select **Download Import**. The YouTube intake is in **Always included**.
 3. In Streamer.bot, select **Import**, drag the file in, keep overwrite on and import.
 4. Back in the wizard, select **I finished importing — verify now**.
 
@@ -57,11 +57,11 @@ YouTube -> Streamer.bot (your YouTube login) -> THSV YouTube - Intake -> StreamB
 
 1. In the wizard, open **Platforms**.
 2. On the **youtube** card, tick **Platform enabled** and **Input enabled**.
-3. Select **Save with backup**, then **Restart safely**.
+3. Select **Save**, then **Restart safely**.
 
 ### 4. Start Streamer.bot through StreamBridge
 
-Start Streamer.bot with **Start all streaming tools** or **Start Streamer.bot only** on the wizard's **Streamer.bot** page, the **Start THSV Streaming Tools** shortcut, or your Stream Deck button. That way the YouTube chat repair below runs first.
+Start Streamer.bot with **Start All** or **Start Streamer.bot** on the wizard's **Streamer.bot** page, the **Start THSV Streaming Tools** shortcut, or your Stream Deck button. That way the YouTube chat repair below runs first.
 
 ## Automatic YouTube chat repair
 

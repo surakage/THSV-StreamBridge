@@ -75,7 +75,7 @@ Keep the token private. Never paste it into chat, support messages or on stream.
 3. **Page ID or username**: paste the Page `id` from step 12. A numeric ID is the safest; a username is looked up for you if it works.
 4. **API version**: leave what the wizard shows (it must look like `v26.0`) unless your Meta app needs another version.
 5. **Page access token**: click the box and paste the Page token.
-6. Select **Verify and save**. StreamBridge checks that the token belongs to **this Page** (not your user account or another Page) and that it can read the Page's live videos. Saving leaves collection off.
+6. Select **Verify & Save**. StreamBridge checks that the token belongs to **this Page** (not your user account or another Page) and that it can read the Page's live videos. Saving leaves collection off.
 7. Select **Enable Facebook** at the top of the Facebook card. No restart is needed.
 
 ### 3. Optional: follower and Page-like alerts
@@ -116,7 +116,7 @@ Facebook has no channel rewards in StreamBridge. Facebook viewers earn **StreamB
 
 ## Check it works
 
-1. After **Verify and save**, the status line under **Facebook Page** shows your Page name.
+1. After **Verify & Save**, the status line under **Facebook Page** shows your Page name.
 2. Go live on your Page (a test broadcast is fine). Select **Test connection** in **Page connection**. You want "Live comments read succeeded. No comments were published by this test." If you are not live yet, it says "Page and broadcast access succeeded. Go live to verify comment access."
 3. Post a **new** comment on the live video from another account. Within a few seconds it appears in the chat overlay preview on **Chat Overlay**.
 4. The status line counts "new comments received". Select **Refresh** to update it.

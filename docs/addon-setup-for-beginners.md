@@ -18,9 +18,9 @@ Every StreamBridge feature is built in. Open **Extensions** for Broadcast Direct
 ## Add its Streamer.bot actions
 
 1. Open **Streamer.bot → One Streamer.bot import** in the wizard.
-2. Choose **Select enabled features**.
+2. Choose **Match Enabled**.
 3. Confirm the newly enabled feature is selected alongside the other extension groups you use.
-4. Choose **Create & download one import** and import that one `.sb` file into Streamer.bot.
+4. Choose **Download Import** and import that one `.sb` file into Streamer.bot.
 5. Enable overwrite for matching THSV actions so stable IDs upgrade instead of creating duplicate groups.
 6. Follow the generated **Recommended trigger checklist**. Leave receivers, controllers, and delivery helpers triggerless unless the checklist explicitly names a trigger.
 

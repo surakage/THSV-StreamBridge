@@ -27,7 +27,7 @@ StreamBridge never needs your platform passwords. Streamer.bot and TikFinity rem
 
 1. In the wizard, open **Streamer.bot** and confirm the selected executable and WebSocket connection.
 2. In **One Streamer.bot import**, select the features you plan to use. Required framework actions are included automatically.
-3. Select **Create & download one import**, then import that single versioned `.sb` package into Streamer.bot.
+3. Select **Download Import**, then import that single versioned `.sb` package into Streamer.bot.
 4. Accept the custom C# warning only for the reviewed THSV package from the official release.
 5. Leave framework actions in their generated THSV groups.
 6. Select **I finished importing — verify now**, then open **Recommended trigger checklist**, add only the setup-dependent triggers it lists, and press **Inspect actions**. A previously inspected action still works; inspection only refreshes the displayed name and drift status.
@@ -67,7 +67,7 @@ Get core chat and alerts working first. Every feature is built in, so there is n
 
 ## Saving Wizard changes
 
-When a page stages configuration, a persistent **Unsaved changes** bar appears at the bottom of every Wizard page. You do not need to remember to return to Overview. Review the affected sections and choose **Save with backup**. **Discard** removes only the protected draft; it does not undo settings that were already saved.
+When a page stages configuration, a persistent **Unsaved changes** bar appears at the bottom of every Wizard page. You do not need to remember to return to Overview. Review the affected sections and choose **Save**. **Discard** removes only the protected draft; it does not undo settings that were already saved.
 
 If the Wizard tab closes or refreshes before you decide, it warns you when the browser allows it. The protected draft remains safe even if you continue: unlock the Wizard again and the draft is restored automatically, including the exact pending values in each affected editor. Locking the Wizard also preserves pending work and explains how to recover it. Select an affected-section chip in the bottom bar to review that editor directly, then save or discard the recovered work before editing more settings. Keep only one Wizard tab open for configuration changes. The Bridge refuses to create a competing draft, binds the protected draft to the tab that created it, and prevents another tab from editing, saving, or discarding that work.
 

@@ -54,7 +54,7 @@ Then work through the list in order:
 1. **Choose exact program files.** On the **Streamer.bot** page, select **Detect automatically**. You can also pick OBS and other apps you want StreamBridge to open for you.
 2. **Check platforms.** On **Platforms**, **Platform enabled** should be ticked only for the platforms you stream on. See [Platforms](platforms.md) for TikTok and Facebook.
 3. **Check features.** On **Extensions**, the groups from **Start with** are on. Select **Enable group** for any others you want.
-4. **Save.** Select **Save with backup**, then **Restart safely**. A fresh wizard window opens.
+4. **Save.** Select **Save**, then **Restart safely**. A fresh wizard window opens.
 
 Lost the wizard? Double-click the tray icon, or open `http://127.0.0.1:8787/wizard/`.
 
@@ -63,7 +63,7 @@ Lost the wizard? Double-click the tray icon, or open `http://127.0.0.1:8787/wiza
 ## Step 4. Import into Streamer.bot (once)
 
 1. In the wizard, open **Streamer.bot** and scroll to **Import**.
-2. Select **Select enabled features**, then **Create & download one import**. One `.sb` file downloads.
+2. Select **Match Enabled**, then **Download Import**. One `.sb` file downloads.
 3. In Streamer.bot, select **Import** and drag the `.sb` file in. Accept the custom code warning only for files from your own wizard or the official release.
 4. Close and reopen Streamer.bot once, so it saves the imported actions to disk.
 5. Back in the wizard, select **I finished importing — verify now**.
@@ -97,7 +97,7 @@ First let StreamBridge talk to your streaming app, so break timers, clips and sc
 
 Then open **Overlays**. Under **Overlay Setup**, pick your streaming app.
 
-- **OBS and Streamlabs Desktop:** select **Add all to …** to put every overlay into one new scene called StreamBridge Overlays, or **Make starter scenes** for four ready-made scenes (Starting Soon, Live, Be Right Back and Ending). Your own scenes are never changed.
+- **OBS and Streamlabs Desktop:** select **Add all to …** to put every overlay into one new scene called StreamBridge Overlays, or **Make Scenes** for four ready-made scenes (Starting Soon, Live, Be Right Back and Ending). Your own scenes are never changed.
 - **Meld Studio:** select **Let Meld show overlays** once and choose **Yes** on the Windows prompt. Windows blocks Store apps such as Meld from showing pages on the same PC until you do. Then add a Browser layer for each overlay, paste its link and use the size shown.
 - **By hand, in any app:** copy each overlay's link into a browser source and use the width and height shown. In OBS that is **Sources > + > Browser**; leave **Shutdown source when not visible** off.
 

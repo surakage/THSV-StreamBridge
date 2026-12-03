@@ -20,7 +20,7 @@ For every genuine check, record the date, platform, upstream event ID, expected 
 - [ ] The shared/nested THSV overlay scene is present in every intended broadcast scene.
 - [ ] Custom Counter increments, decrements, resets, survives refresh, and enforces moderator/broadcaster permissions.
 - [ ] An exclusive overlay queues behind another exclusive overlay while independent counters, timers, statistics, and chat continue.
-- [ ] **Emergency add-on reset** clears a deliberately held test lease without erasing configuration or persistent add-on state.
+- [ ] **Reset Extensions** clears a deliberately held test lease without erasing configuration or persistent add-on state.
 - [ ] Restarting StreamBridge restores persistent state without duplicate Streamer.bot connections or deliveries.
 
 ## Genuine provider checks
@@ -62,7 +62,7 @@ The original incident evidence is preserved in the August 9 Streamer.bot and Str
 
 ## Emergency procedure
 
-1. In Wizard diagnostics, select **Emergency add-on reset**.
+1. In Wizard diagnostics, select **Reset Extensions**.
 2. Confirm creator approval. This clears coordination leases, queued coordination work, cooldowns, and the legacy media slot; it does not delete configuration or persistent add-on state.
 3. If output remains stuck, disable the affected add-on, stop its Streamer.bot action, and restart StreamBridge.
 4. Preserve the logs and acceptance record. Do not repeatedly trigger financial, reward, moderation, raid, Discord, chat-output, TTS, or scene-changing actions while diagnosing the issue.

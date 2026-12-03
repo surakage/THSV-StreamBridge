@@ -80,7 +80,7 @@ test('wizard prepares and starts a verified offline Bridge update without manual
   await page.getByRole('button', { name: 'Unlock' }).click();
   // The same release also opens the update pop-up on unlock; postpone it to use the Overview buttons.
   await page.getByRole('dialog', { name: 'Update Available' }).getByRole('button', { name: 'Later' }).click({ timeout: 15_000 });
-  await page.getByRole('button', { name: 'Check for Updates' }).click();
+  await page.getByRole('button', { name: 'Check Updates' }).click();
   await page.getByRole('button', { name: /Download & prepare/u }).click();
   await expect(page.getByRole('button', { name: 'Install verified update' })).toBeVisible();
   await page.getByRole('button', { name: 'Install verified update' }).click();
@@ -119,7 +119,7 @@ test('wizard explains extensions and configures declarative add-ons safely', asy
   await expect(page.locator('[data-panel="addons"] > .page-header')).toBeVisible();
   // Every feature is built in: there is no package upload, inbox, trusted-publisher or recovery section.
   for (const removed of ['#addon-install-form', '#addon-discovered-list', '#trusted-publisher-form', '#preview-addon-recovery', '[data-disclosure-key="panel:addons:package-tools"]']) await expect(page.locator(removed)).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Check Official Updates' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Check Updates' })).toBeVisible();
   await expect(page.locator('#addon-update-state')).not.toBeEmpty();
   await expect(page.getByRole('heading', { name: 'More extensions', exact: true })).toHaveCount(0);
 
@@ -1016,7 +1016,7 @@ test('streaming-app setup is translated and reworded in other languages (German,
   // The overlay tools speak of SprigCast blooms, in German too.
   await page.locator('[data-view="overlay-widgets"]').first().click();
   await expect(page.locator('#overlay-add-all-obs')).toHaveText('Alle zu SprigCast hinzufügen');
-  await expect(page.locator('#overlay-starter-scenes-obs')).toHaveText('Start-Blooms erstellen');
+  await expect(page.locator('#overlay-starter-scenes-obs')).toHaveText('Blooms erstellen');
 });
 
 test('Soundboard adds a sound file from this PC into its row and Random Sound takes a folder path', async ({ page }, testInfo) => {

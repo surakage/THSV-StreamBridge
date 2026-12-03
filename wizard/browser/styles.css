@@ -1970,3 +1970,23 @@ body:has(#global-change-bar:not(.hidden)) .wizard-feedback{bottom:150px}
 /* Repair buttons appear only when a check finds something to repair. */
 .universal-import-card .button-row:has(> #repair-universal-import-triggers:disabled):has(> #repair-universal-import-grants:disabled){display:none}
 .universal-import-choose>summary small{margin-left:8px;color:var(--muted);font-weight:600}
+
+/* Spacing (2026-12-03): buttons never touch each other or the text under them. */
+:root :is(button,a).loose-gap{margin-left:8px}
+.view :is(h3,h4) + :is(button,.button-row){margin-top:8px}
+.view :is(button,.button-row) + .item-list:not(:empty){margin-top:10px}
+.view .button-row ~ p:is(.notice,.hint,[role="status"]){margin-top:10px}
+.view :is(button,.button-row,.button-link):not(.loose-gap) + :is(p,small,.notice,.hint,[role="status"]),.view .button-row + :is(p,small,.notice,.hint,[role="status"]){margin-top:10px}
+.source-actions{margin-top:8px}
+.optional-launcher-app button{white-space:normal;max-width:100%}
+/* Button colors by importance (2026-12-03), clear in Dark and Light:
+   main = the page's key action (accent), save = green, test/check = sky blue, danger = red, plain = everything else.
+   Plain buttons get their own fill and a visible edge so they never melt into the card behind them. */
+:root:not([data-theme="light"]){--plain-fill:#3a4b42;--plain-ink:#f1f6f2;--plain-rim:#5d7166}
+:root[data-theme="light"]{--plain-fill:#fffaf0;--plain-ink:#102817;--plain-rim:#7d7356}
+button[data-tone][data-tone]{box-shadow:0 2px 4px rgba(0,0,0,.28)}
+:root[data-theme="light"] button[data-tone][data-tone]{box-shadow:0 2px 4px rgba(70,52,12,.3)}
+:root[data-theme="light"] button[data-tone="save"][data-tone]{--fill:#4fcf8a;--ink:#08281a;--rim:#1d7a47}
+:root[data-theme="light"] button[data-tone="test"][data-tone]{--fill:#5fb4e8;--ink:#071d30;--rim:#2a6e9f}
+:root[data-theme="light"] button[data-tone="danger"][data-tone]{--fill:#c9343d;--rim:#8a1c22}
+button[data-tone][data-tone]:disabled{filter:saturate(.45);opacity:.62;box-shadow:none}

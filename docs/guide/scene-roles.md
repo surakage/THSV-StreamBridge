@@ -25,8 +25,8 @@ Feature settings can then say `role:break` (or another role) instead of a scene 
 3. For each role, pick a scene from the list, or type its exact name. Leave a role blank if you do not use it.
 4. Optional: fill in **Nested scene (ignored)** for a role (see below).
 5. Optional: fill in **Also ignore any scene that starts with** (see below).
-6. Select **Save scene roles to pending changes**.
-7. Select **Save with backup** in the bar at the top, then **Restart safely**. Scene roles apply after the restart.
+6. Select **Save Roles**.
+7. Select **Save** in the bar at the top, then **Restart safely**. Scene roles apply after the restart.
 
 ### How names are matched
 
@@ -59,7 +59,7 @@ What "ignored" means:
 
 - **A feature does not react to my scene.** Check the role name and the emoji. Pick the scene from the list instead of typing it.
 - **The scene list is empty.** Save a direct scene connection first, then select **Refresh scenes**. Or type the exact name.
-- **Changes did nothing.** Scene roles need **Save with backup** and a restart.
+- **Changes did nothing.** Scene roles need **Save** and a restart.
 - **Too many scenes are ignored.** Your prefix is too short or too common. Use a unique emoji or symbol for nested scenes.
 
 For depth, read [Scene Actions](../addons/scene-actions.md) and [Stream Break & End Guard](../addons/stream-session-guard.md).

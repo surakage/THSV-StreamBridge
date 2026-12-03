@@ -63,7 +63,7 @@ test('built-in live captions expose no-import setup, full styling, and unsaved p
   await panel.getByLabel('Font Size (pixels)', { exact: true }).fill('72');
   await panel.locator('select[name="backgroundMode"]').selectOption('highlight');
   expect(await panel.locator(':invalid').evaluateAll((elements) => elements.map((element) => element.getAttribute('name')))).toEqual([]);
-  await page.getByRole('button', { name: 'Send Preview Caption' }).click();
+  await page.getByRole('button', { name: 'Preview' }).click();
   await expect(page.locator('#live-captions-state')).toContainText('including unsaved design changes');
   await panel.getByLabel('Accent Corrections, One per Line').fill('missing separator');
   await page.getByRole('button', { name: 'Save Captions' }).click();
@@ -78,8 +78,8 @@ test('diagnostics exposes the seamless operations center and its safety boundari
   await unlock(page);
   await page.getByRole('button', { name: 'Live Confidence', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Live Confidence', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Run Safe Rehearsal' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Back Up and Repair' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Rehearse' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Repair' })).toBeDisabled();
   await expect(page.locator('#operational-timeline-list')).toBeVisible();
   await expect(page.locator('#post-stream-report')).toBeVisible();
   await expect(page.locator('#operations-state')).toContainText(/Health (?:ready|needs attention).*installed-state.*redacted events retained/iu);
@@ -145,7 +145,7 @@ test('connection center explains a stopped Streamer.bot session and offers safe 
   await expect(page.locator('#connection-center-summary')).toHaveText('StreamBridge is running, but Streamer.bot delivery is disconnected.');
   await expect(page.locator('#connection-streamerbot-detail')).toContainText('port 8081');
   await expect(page.getByRole('button', { name: 'Start Streamer.bot', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Open Connection Settings' }).click();
+  await page.getByRole('button', { name: 'Open Settings' }).click();
   await expect(page.locator('[data-panel="streamerbot"]')).toBeVisible();
 });
 
@@ -193,14 +193,14 @@ test('direct scene profiles stay secret and identify native versus fallback test
   // Discovery, checks and backups sit together under one Advanced fold.
   await page.locator('details.connection-tools > summary').click();
   await page.locator('[data-disclosure-key="panel:streamerbot:find"] > summary').click();
-  await page.getByRole('button', { name: 'Discover Local Endpoints' }).click();
+  await page.getByRole('button', { name: 'Find Apps' }).click();
   await expect(page.locator('#direct-connection-discovery')).toContainText('exact configured process PID 44');
   await page.getByRole('button', { name: 'Prefill only' }).click();
   await expect(page.locator('#direct-connection-form input[name="url"]')).toHaveValue('ws://127.0.0.1:4455');
   await page.locator('#custom-direct-discovery-form input[name="port"]').fill('4457');
-  await page.getByRole('button', { name: 'Check This One Port' }).click();
+  await page.getByRole('button', { name: 'Check Port' }).click();
   await expect(page.locator('#direct-connection-discovery')).toContainText('ws://127.0.0.1:4457');
-  await page.getByRole('button', { name: 'Run Installed-App Acceptance' }).click();
+  await page.getByRole('button', { name: 'Test Apps' }).click();
   await expect(page.locator('#broadcast-vendor-acceptance')).toContainText('obs64.exe · PID 44');
   await page.getByRole('button', { name: 'Test direct' }).click();
   await expect(page.locator('#direct-connections-state')).toContainText('Native direct connection');
@@ -208,7 +208,7 @@ test('direct scene profiles stay secret and identify native versus fallback test
   await expect(page.locator('#direct-connection-form input[name="credential"]')).toHaveValue('');
   await expect(page.locator('#direct-connection-form select[name="rotationReminderDays"]')).toHaveValue('90');
   await expect(page.locator('#direct-connection-form input[name="latencyWarningMs"]')).toHaveValue('1500');
-  await page.locator('[data-disclosure-key="panel:streamerbot:backup"] > summary').click(); const downloadPromise = page.waitForEvent('download'); await page.getByRole('button', { name: 'Export Profile Names and URLs' }).click(); const download = await downloadPromise; const exported = await readFile(await download.path(), 'utf8'); expect(exported).toContain('thsv-broadcast-connections-metadata-v1'); expect(exported).not.toContain('token-value'); expect(exported).not.toContain('never-plain');
+  await page.locator('[data-disclosure-key="panel:streamerbot:backup"] > summary').click(); const downloadPromise = page.waitForEvent('download'); await page.getByRole('button', { name: 'Export Profiles' }).click(); const download = await downloadPromise; const exported = await readFile(await download.path(), 'utf8'); expect(exported).toContain('thsv-broadcast-connections-metadata-v1'); expect(exported).not.toContain('token-value'); expect(exported).not.toContain('never-plain');
   await page.locator('#direct-connections-import-file').setInputFiles({ name: 'connections.json', mimeType: 'application/json', buffer: Buffer.from(exported) });
   await expect(page.locator('#direct-connections-import-form')).toBeVisible();
   await page.locator(`[data-import-credential="${profile.id}"]`).fill('replacement-secret');
@@ -246,7 +246,7 @@ test('overlay setup assistant gives host-specific sources and remembers checked 
   await expect(page.locator('.overlay-add-all')).toBeVisible();
   await expect(page.locator('#overlay-add-all-obs')).toHaveText('Add All to SprigCast');
   await expect(page.locator('#overlay-starter-scenes-hint')).toContainText('Ending SprigCast blooms');
-  await expect(page.locator('#overlay-save-power-obs')).toHaveText('Save Power in SprigCast');
+  await expect(page.locator('#overlay-save-power-obs')).toHaveText('Save Power');
   await page.locator('#overlay-host').selectOption('meld');
   await expect(page.locator('#overlay-host-instructions')).toContainText('add a Browser layer');
   await expect(page.locator('.overlay-add-all')).toBeHidden();
@@ -366,7 +366,7 @@ test('diagnostics explains periodic acceptance, OBS reconciliation, and report r
     await expect(page.locator('#live-acceptance-list')).toContainText('Periodic recheck due');
     await expect(page.locator('#live-acceptance-list')).toContainText('Recheck due soon');
   await expect(page.locator('#live-acceptance-audit')).toContainText('binding migrated');
-  await page.getByRole('button', { name: 'Snooze 1 Hour' }).click();
+  await page.getByRole('button', { name: 'Snooze 1h' }).click();
   await expect(page.locator('#live-acceptance-reminder-state')).toContainText('Snoozed until');
   await page.getByRole('button', { name: 'Resume Reminders' }).click();
   await expect(page.locator('#live-acceptance-reminder-state')).toHaveText('Notifications are active.');
@@ -381,7 +381,7 @@ test('diagnostics explains periodic acceptance, OBS reconciliation, and report r
   await expect(page.locator('#pre-stream-comparison')).toContainText('Bridge readiness');
   await page.getByLabel('Keep up to five sanitized reports in this browser').check();
   const downloadPromise = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Export Sanitized Pre-Stream Report' }).click();
+  await page.getByRole('button', { name: 'Export Report' }).click();
   await downloadPromise;
   await expect(page.locator('#pre-stream-history')).toContainText('StreamBridge 4.0.2');
   await page.getByRole('button', { name: 'Compare now' }).click();
@@ -443,7 +443,7 @@ test('guided Overlays opens the overlay setup steps and ticking every source com
   await expect(page.locator('[data-view="overlay-widgets"]')).toHaveText('Overlays');
   await expect(page.locator('#overlay-source-checklist [data-overlay-source]').first()).toBeVisible();
   for (const checkbox of await page.locator('#overlay-source-checklist [data-overlay-verified]').all()) await checkbox.check();
-  await page.getByRole('button', { name: 'Go to Widgets' }).click();
+  await page.getByRole('button', { name: 'Open Widgets' }).click();
   for (const checkbox of await page.locator('#widget-source-checklist [data-overlay-verified]').all()) await checkbox.check();
   await page.getByRole('button', { name: 'Overlays', exact: true }).click();
   await expect(page.locator('[data-overlay-step="sources"]')).toHaveClass(/is-done/u);
@@ -513,7 +513,7 @@ test('release readiness combines lifecycle, PR checks, post-release evidence, an
   await page.getByRole('button', { name: 'Release Readiness', exact: true }).click();
   await expect(page.locator('#release-readiness-summary')).toContainText('Needs review');
   await expect(page.locator('#release-readiness-state')).toContainText('last successful GitHub status');
-  await page.getByRole('button', { name: 'Refresh GitHub Status' }).click();
+  await page.getByRole('button', { name: 'Refresh' }).click();
   await expect(page.locator('#release-readiness-checks')).toContainText('PR #9');
   await expect(page.locator('#release-readiness-summary')).toContainText('Ready for creator');
   await expect(page.locator('#release-readiness-summary')).toContainText('Verified');
@@ -743,15 +743,15 @@ test('fresh setup creates one selective Streamer.bot import and exposes its trig
   await expect(page.locator('[data-import-kind="addon"] input')).toHaveCount(1);
   expect(await page.locator('[data-import-kind="addon"] input:disabled').count()).toBeGreaterThan(0);
   // The trigger checklist is readable before downloading, for creators re-importing a single package.
-  await expect(page.getByRole('button', { name: 'Review Trigger Contract' })).toBeEnabled();
+  await expect(page.getByRole('button', { name: 'Trigger Contract' })).toBeEnabled();
   await expect(page.locator('#universal-trigger-list')).toContainText('After every import, add these triggers again');
   const downloadPromise = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Create & Download One Import' }).click();
+  await page.getByRole('button', { name: 'Download Import' }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toBe(`THSV-StreamBridge-Universal-Setup-${STREAMBRIDGE_VERSION}.sb`);
   await expect(page.locator('#universal-import-state')).toContainText('Import it, save Streamer.bot, then verify here');
   await expect(page.getByRole('button', { name: 'Verify Import' })).toBeEnabled();
-  await page.getByRole('button', { name: 'Review Trigger Contract' }).click();
+  await page.getByRole('button', { name: 'Trigger Contract' }).click();
   await expect(page.locator('#universal-trigger-guide')).toHaveAttribute('open', '');
   await expect(page.locator('#universal-trigger-list')).toContainText('Native Platform Intake');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
@@ -779,7 +779,7 @@ test('universal import recovery previews, repairs, restarts, and verifies the tr
   await unlock(page);
   await page.getByRole('button', { name: 'Streamer.bot Import', exact: true }).click();
   const downloadPromise = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Create & Download One Import' }).click();
+  await page.getByRole('button', { name: 'Download Import' }).click();
   await downloadPromise;
   await page.getByRole('button', { name: 'Verify Import' }).click();
   await expect(page.locator('#universal-import-recovery')).toContainText('29 previewed changes');

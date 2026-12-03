@@ -47,7 +47,7 @@ TikTok LIVE -> TikFinity -> Streamer.bot WebSocket (127.0.0.1:8080) -> THSV TikT
 ### 1. Import the THSV TikTok actions
 
 1. In the wizard, open **Streamer.bot > Import**.
-2. Select **Create & download one import**. The TikFinity intake is in **Always included**.
+2. Select **Download Import**. The TikFinity intake is in **Always included**.
 3. In Streamer.bot, select **Import**, drag the file in, keep overwrite on and import.
 4. Check Streamer.bot now has a group **THSV StreamBridge - TikTok** with five actions: `THSV TikTok - Chat`, `THSV TikTok - Follow`, `THSV TikTok - Gift`, `THSV TikTok - Like` and `THSV TikTok - Subscription`.
 5. Do **not** add Streamer.bot triggers to them.
@@ -80,18 +80,18 @@ In TikFinity, turn on **Allow Streamer.bot to push messages to TikFinity**. Then
 
 1. In the wizard, open **Platforms**.
 2. On the **tiktok** card (adapter `tikfinity-streamerbot`), tick **Platform enabled** and **Input enabled**.
-3. Select **Save with backup**, then **Restart safely**.
+3. Select **Save**, then **Restart safely**.
 
 ### 6. Optional: start TikFinity with one button
 
-On the wizard's **Streamer.bot** page, under **Program List**, find **TikFinity**, select **Choose TikFinity executable** and tick **Start automatically**. **Start all streaming tools** then opens it for you.
+On the wizard's **Streamer.bot** page, under **Program List**, find **TikFinity**, select **Choose TikFinity** and tick **Start automatically**. **Start All** then opens it for you.
 
 ## Set it up: TikTok LIVE Studio (going live)
 
 ### 1. Let StreamBridge start LIVE Studio
 
 1. On the wizard's **Streamer.bot** page, under **Program List**, find **TikTok LIVE Studio**.
-2. Select **Choose TikTok LIVE Studio Launcher** and pick `TikTok LIVE Studio Launcher.exe` (normally in `Program Files\TikTok LIVE Studio`).
+2. Select **Choose TikTok** and pick `TikTok LIVE Studio Launcher.exe` (normally in `Program Files\TikTok LIVE Studio`).
 3. Tick **Start automatically**.
 
 LIVE Studio runs as administrator. When StreamBridge starts it, it opens it the way a double-click does, so Windows may show a permission prompt: approve it there. If LIVE Studio is already running as administrator, StreamBridge sees that and does not start a second copy.

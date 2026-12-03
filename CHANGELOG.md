@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Changed: button names are one or two words across the Setup Wizard (for example Save, Copy URL, Download Import, Pair Phone, Check Updates, Export Report). Help guides use the new names.
+- Changed: button colors show importance and stand out in Dark and Light: the page's main action in the accent, Save in green, Test and Check in sky blue, Delete, Remove and Repair in red, and the rest as raised buttons with a clear edge.
+- Fixed: buttons no longer touch each other or the text under them (for example Add to OBS and Copy URL on Alerts, Save and Discard, Make and Remove Scenes).
 - Changed: on/off choices use switches in more places: Alerts events, Streamer.bot Import features, first-time platform picks and Use This Theme on All Overlays. Tick boxes stay only for checklists and confirmations.
 - Changed: Streamer.bot Connection shows the launcher essentials; the StreamBridge folder, Stream Deck target and desktop shortcut sit under More Options.
 - Changed: Alerts replaces the long Speaker.bot note with one line pointing to Voice Relay.

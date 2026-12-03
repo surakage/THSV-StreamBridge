@@ -221,7 +221,7 @@ Boozled wheel and subathon timers.
 can post timed messages. Paste a long-lived **Page access token** (create it in Meta's Graph API
 Explorer with `pages_show_list`, `pages_read_engagement`, `pages_read_user_content`, and
 `pages_manage_engagement`, extend it in the Access Token Debugger, then copy the Page's token from
-`me/accounts`). Verify and save, then **Enable Facebook**. If it later says the authorization expired,
+`me/accounts`). Select **Verify & Save**, then **Enable Facebook**. If it later says the authorization expired,
 paste a new token the same way. Step-by-step: [Facebook Page setup](guide/platforms/facebook.md).
 
 ### Discord webhooks
@@ -275,7 +275,7 @@ URL at the size you want. Each extension's setup page lists its overlay and the 
 | "Approve the … action in the wizard first" right after approving | Open **Setup checklist**: the action may be missing from Streamer.bot (import again), or a just-installed feature still needs one restart. |
 | A command does nothing | Check the extension is enabled, the command name in its settings, and restart after changing commands. |
 | A reward does nothing | Paste the reward's **ID** (not its name) into the matching Twitch or Kick box. |
-| "GitHub's hourly limit … was reached" | Wait for the time shown, then **Check for updates** again. |
+| "GitHub's hourly limit … was reached" | Wait for the time shown, then **Check Updates** again. |
 | Facebook "authorization expired" | Paste a new Page access token ([Facebook Page](#facebook-page)). |
 | The ending scene or raid didn't start | Stream Break & End Guard → **At the end of the countdown** must be *Automatic*. |
 | OBS stays open in Task Manager after closing | Use the Streamfog virtual camera instead of a Streamfog browser source. |

@@ -45,7 +45,7 @@ export class LogLifecycleStatusService {
     const budgets = validateBudgets(input);
     const suppliedToken = input !== null && typeof input === 'object' && !Array.isArray(input) ? (input as Record<string, unknown>)['previewToken'] : undefined;
     const currentPreview = await this.preview(budgets);
-    if (typeof suppliedToken !== 'string' || suppliedToken !== currentPreview['previewToken']) throw new Error('Log archives changed or were not previewed. Run Preview archive prune again before approving deletion.');
+    if (typeof suppliedToken !== 'string' || suppliedToken !== currentPreview['previewToken']) throw new Error('Log archives changed or were not previewed. Run Preview Prune again before approving deletion.');
     if (this.policyPath === undefined) throw new Error('Persistent log-storage policy is unavailable.');
     await writeCrashSafeText(this.policyPath, `${JSON.stringify({ schemaVersion: 1, ...budgets }, null, 2)}\n`);
     this.configuredBudgets = budgets;

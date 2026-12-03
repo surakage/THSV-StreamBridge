@@ -27,16 +27,16 @@ Apps you do not choose are skipped. StreamBridge never downloads, updates or clo
 
 Use any of these:
 
-- **Start all streaming tools** on the wizard's **Streamer.bot** page;
+- **Start All** on the wizard's **Streamer.bot** page;
 - **Start streaming tools** in the tray menu;
 - **Start THSV Streaming Tools.cmd** in the install folder; or
-- a desktop shortcut. Select **Review paths & create desktop shortcut** to make one.
+- a desktop shortcut. Select **Desktop Shortcut** to make one.
 
 The start order is: tray icon, Voicemod, Streamer.bot, Speaker.bot, StreamBridge, then OBS/Meld/Streamlabs, TikFinity, TikTok LIVE Studio and Streamfog. Anything already running and healthy is left alone. If an optional app fails, you get a warning and the rest still start. The window closes by itself on success and stays open if something failed.
 
 ### 3. Add it to Stream Deck
 
-1. On the wizard's **Streamer.bot** page, select **Copy Stream Deck target**.
+1. On the wizard's **Streamer.bot** page, select **Copy Target**.
 2. In the Stream Deck app, add a **System > Open** action.
 3. Paste or browse to that file (`Start THSV Streaming Tools.cmd` in the install folder).
 
@@ -84,7 +84,7 @@ To have the tray icon and StreamBridge start by themselves, open the Wizard, go 
 
 ## How StreamBridge restarts
 
-Many settings say "restart StreamBridge". Use **Restart safely** in the bar at the top of the wizard after **Save with backup**. StreamBridge restarts and opens a fresh, unlocked wizard window.
+Many settings say "restart StreamBridge". Use **Restart safely** in the bar at the top of the wizard after **Save**. StreamBridge restarts and opens a fresh, unlocked wizard window.
 
 **Restart is refused while any platform is live.** You will see "StreamBridge will not restart while a platform is live." Finish the stream, then restart. Your saved changes wait until then.
 

@@ -57,6 +57,6 @@ describe('LogLifecycleStatusService', () => {
   it('rejects an unpreviewed archive deletion approval', async () => {
     const root = await mkdtemp(join(tmpdir(), 'thsv-log-stale-preview-')); const policy = join(root, 'configuration', 'log-storage-policy.json');
     const service = new LogLifecycleStatusService(root, 5 * 1024 * 1024, 3, undefined, policy);
-    await expect(service.applyAndPrune({ activeBytes: 16 * 1024 * 1024, archiveBytes: 48 * 1024 * 1024 })).rejects.toThrow('Run Preview archive prune again');
+    await expect(service.applyAndPrune({ activeBytes: 16 * 1024 * 1024, archiveBytes: 48 * 1024 * 1024 })).rejects.toThrow('Run Preview Prune again');
   });
 });
