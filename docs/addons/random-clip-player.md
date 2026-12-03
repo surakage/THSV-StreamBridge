@@ -2,7 +2,7 @@
 
 **Module:** `thsv.random-clip-player` · **Version:** `4.1.173` · **Built in (extension)**
 
-Plays a random clip from the broadcaster's own Twitch clip library on a timer, using a creator-approved Streamer.bot action to fetch clips and resolve playable download URLs.
+Plays a random clip from your own Twitch clips on a timer, fetched through an approved Streamer.bot action.
 
 Random Clip Player plays random clips from your own Twitch clip library on your stream. It is made for scenes like Be Right Back, Starting Soon and Ending: clips start when you switch to one of those scenes while your streaming app (OBS, SprigCast, Streamlabs or Meld) is streaming, and stop when you leave. While the app is offline or closed, a clip scene does nothing; if you go live while already on a clip scene, clips start then. Viewers see one clip at a time, with a short pause and fade between clips.
 
@@ -75,7 +75,7 @@ Change these in the wizard. Defaults are what a fresh install uses.
 | Maximum clip length (seconds) |  | 60 |
 | Mute clip audio | Disable clip audio. Leave this off to play the clip's original sound in OBS, Meld, or Streamlabs. | Off |
 | Clip volume | Playback volume from 0 (silent) through 1 (full volume). | 1 |
-| Prefetch clip video locally | Recommended. Fully downloads the chosen Twitch clip before playback so OBS can play it smoothly from a private copy on this computer. Cached video expires automatically and is never shared outside the overlay server. | On |
+| Prefetch clip video locally | Recommended. Downloads the clip first so it plays smoothly from a private copy on this PC. The copy expires by itself and is never shared. | On |
 | Play clips in a SprigCast video source | For SprigCast builds whose Web pages can't play Twitch clips. The clip then plays in a SprigCast video source placed under the clips page, and the page draws its frame and title around it (use Set it up for me once). Newer SprigCast builds play clips right in the page and don't need this. | On |
 | Cache lifetime (hours) |  | 12 |
 | Maximum cached clip size (MB) |  | 40 |

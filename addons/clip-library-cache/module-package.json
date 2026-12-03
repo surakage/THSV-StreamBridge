@@ -2,7 +2,7 @@
   "packageFormat": "thsv-addon-v2",
   "packageKind": "executable",
   "author": "THSV StreamBridge",
-  "description": "Clip Engine library that fetches one limited list of your Twitch clip details for Random Clip Player, Clip Courier, Raid Scout, and other approved clip tools.",
+  "description": "The Clip Engine library: one short list of your Twitch clips for Random Clip Player, Clip Courier, Raid Scout and other approved clip tools.",
   "changelog": "4.1.173: aligned with THSV StreamBridge 4.1.173, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 2.4.3: initial shared cache release.",
   "permissions": [
     "events.subscribe",
@@ -47,8 +47,8 @@
       "data/addons/.state/thsv.clip-library-cache/"
     ],
     "installationSteps": [
-      "Install the Clip Engine library once when Random Clip Player, Clip Courier, Raid Scout, or another installed component declares thsv.clip-library-cache as a dependency.",
-      "Import the matching Clip Library Cache Streamer.bot package. Keep Refresh enabled but triggerless; StreamBridge runs it on a schedule using the approved action ID.",
+      "Install once when Random Clip Player, Clip Courier, Raid Scout or another component needs it.",
+      "Import the Clip Library Cache Streamer.bot package. Keep Refresh on but triggerless; StreamBridge runs it on a schedule.",
       "In the wizard, approve only THSV Addon - Clip Library Cache - Refresh, enable the shared clip list, save, and restart StreamBridge.",
       "Return to the consuming add-on. Clip Library Cache has no overlay and never plays, posts, or downloads a clip by itself."
     ],
@@ -68,8 +68,8 @@
   "files": [
     {
       "path": "dist/index.js",
-      "size": 5920,
-      "sha256": "e1ddabff139dc23e6688584b87b8781e086cfc3b238ce4ee1efef2f7c59a3477"
+      "size": 5802,
+      "sha256": "d1aaa2bd13cc85328b3301c0658d75f51c96d29db348235a99bb42f83c6d852e"
     },
     {
       "path": "schemas/config.json",
@@ -78,8 +78,8 @@
     },
     {
       "path": "ui/settings.json",
-      "size": 1494,
-      "sha256": "d9497b0c92ddc5e8288f0e6dcd51ad571116e39e2e3423673f2a49bfa8e7ca59"
+      "size": 1303,
+      "sha256": "c9d82bd563a54d1da068230e584c8e6dcc86d64e845a501f84ae812143dc9498"
     },
     {
       "path": "README.md",

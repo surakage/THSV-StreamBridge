@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema", "title": "Random Sound", "type": "object", "additionalProperties": false,
   "properties": {
     "enabled": { "type": "boolean", "title": "Enable Random Sound", "default": false },
-    "folders": { "type": "array", "title": "Sound folders", "description": "One row per folder. Each time it is triggered, one sound from that folder plays at random. Sounds you add to the folder later are picked up by themselves.", "items": { "type": "string", "minLength": 1, "maxLength": 1200 }, "maxItems": 20, "default": [] },
+    "folders": { "type": "array", "title": "Sound folders", "description": "One row per folder. Each trigger plays one sound from it at random. Sounds added later are picked up by themselves.", "items": { "type": "string", "minLength": 1, "maxLength": 1200 }, "maxItems": 20, "default": [] },
     "noRepeats": { "type": "boolean", "title": "Play every sound once before any repeats", "description": "Off: any sound can come up again, but never twice in a row.", "default": true },
     "volume": { "type": "integer", "title": "Overall volume (%)", "description": "Multiplied with each folder's own volume.", "minimum": 0, "maximum": 100, "default": 80 },
     "letSoundsOverlap": { "type": "boolean", "title": "Let sounds play over each other", "description": "Off: a new sound stops the one playing.", "default": false },

@@ -132,7 +132,7 @@ Change these in the wizard. Defaults are what a fresh install uses.
 
 ## Health checks
 
-- **thsv.chat-play-pack.runtime:** Checks that rounds run one at a time, cooldowns work, duel players stay matched, trivia has a backup, and Viewer Foundation points are never awarded twice.
+- **thsv.chat-play-pack.runtime:** Checks rounds run one at a time, cooldowns work, duels stay matched, trivia has a backup, and points are never paid twice.
 
 ## Data and permissions
 

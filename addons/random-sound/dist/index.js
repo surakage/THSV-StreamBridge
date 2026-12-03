@@ -22,8 +22,8 @@ const manifest = {
   dataStorageOwned: [`data/addons/${MODULE_ID}/`, `data/addons/.state/${MODULE_ID}/`],
   installationSteps: [
     'Put your sounds (MP3, WAV, OGG, OPUS, FLAC, M4A or WEBM) in a folder on this PC.',
-    'Add a row: a name, the full path of the folder, and optionally a chat command or a Twitch or Kick channel point reward ID.',
-    'Add http://127.0.0.1:8787/overlay/addons/thsv.random-sound as a browser source in each scene where sounds should be heard. Add it on one canvas only, so each sound is heard once.',
+    'Add a row: a name, the folder\'s full path, and optionally a chat command or a Twitch or Kick reward ID.',
+    'Add http://127.0.0.1:8787/overlay/addons/thsv.random-sound as a browser source where sounds should be heard, on one canvas only so each plays once.',
     'Enable the extension and restart StreamBridge. The Control Panel shows how many sounds each folder has.',
   ],
   uninstallationSteps: ['Disable the extension and remove its browser source. Your sound folders are never changed.'], migrations: [],

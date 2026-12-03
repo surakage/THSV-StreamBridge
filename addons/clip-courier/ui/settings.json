@@ -1,5 +1,5 @@
 {
-  "intro": "Clip Courier is Twitch-only. Its main path is simple: a viewer uses !clip, Streamer.bot creates the last 30 or 60 seconds, and Clip Courier posts that one clip to Discord. Automatic discovery is optional and accepts only clips made during the observed current stream.",
+  "intro": "Twitch only. A viewer types !clip, Streamer.bot clips the last 30 or 60 seconds, and Clip Courier posts it to Discord. Auto discovery is optional and only takes clips from this stream.",
   "order": [
     "enabled",
     "webhookId",
@@ -21,7 +21,7 @@
         "webhookId",
         "destinationMode"
       ],
-      "notice": "StreamBridge answers !clip on Twitch automatically. Choose 30 or 60 seconds in the triggerless Create Clip helper, approve Create Clip below, and disable any older Streamer.bot !clip Command object."
+      "notice": "StreamBridge answers !clip on Twitch. Pick 30 or 60 seconds in the Create Clip helper, approve Create Clip below, and turn off any older Streamer.bot !clip command."
     },
     {
       "id": "discovery",
@@ -31,7 +31,7 @@
         "automaticCurrentStreamClips",
         "maximumHistory"
       ],
-      "notice": "Recommended first setup: leave this off and test !clip. When enabled, Clip Library Cache checks public clip metadata, but Clip Courier accepts only timestamps inside the observed Twitch stream session. It never posts older library clips."
+      "notice": "First time, leave this off and test !clip. When on, only clips made during the current Twitch stream are posted, never older ones."
     },
     {
       "id": "appearance",
@@ -41,7 +41,7 @@
         "webhookName",
         "messageTemplate"
       ],
-      "notice": "Available tokens: {title}, {creator}, and {url}. For !clip, creator is the viewer who used the command. Discord mentions are disabled even if a clip title contains mention text."
+      "notice": "Tokens: {title}, {creator} and {url}. For !clip, creator is the viewer who used it. Discord mentions are always off."
     },
     {
       "id": "forum",

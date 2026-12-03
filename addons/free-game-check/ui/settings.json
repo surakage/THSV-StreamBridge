@@ -1,5 +1,5 @@
 {
-  "intro": "Checks the public GamerPower feed only after a valid viewer redemption. Twitch and Kick use rewards; YouTube and TikTok spend Viewer Foundation points.",
+  "intro": "Checks the public GamerPower feed only after a valid redemption. Twitch and Kick use rewards; YouTube and TikTok use points.",
   "order": [
     "enabled",
     "listenPlatforms",
@@ -32,7 +32,7 @@
         "commandName",
         "pointsCost"
       ],
-      "notice": "There is no timer. A matching live Twitch or Kick reward, or YouTube or TikTok points command, starts one lookup. Twitch can refund pending rewards; Kick currently cannot. YouTube and TikTok use Viewer Foundation points."
+      "notice": "No timer: each Twitch or Kick reward, or YouTube or TikTok points command, starts one lookup. Twitch can refund pending rewards; Kick can't yet."
     },
     {
       "id": "responses",
@@ -44,7 +44,7 @@
         "noGamesMessage",
         "unavailableMessage"
       ],
-      "notice": "When games exist, only the source chat receives the short Discord guide. When none exist or lookup fails, the source chat receives the matching message and supported points are refunded automatically."
+      "notice": "If games are found, the chat that asked gets a short Discord pointer. If none are found or the lookup fails, it gets a message and points are refunded where possible."
     },
     {
       "id": "discord",
@@ -58,7 +58,7 @@
         "discordThreadName",
         "discordWebhookName"
       ],
-      "notice": "Each redemption can add a limited number of newly found games to Discord. Already confirmed games are not posted again. Add the webhook under Platforms > Discord webhooks first, then choose it here."
+      "notice": "Each redemption posts a few newly found games to Discord, never repeats. Add the webhook under Platforms > Discord Webhooks first, then pick it here."
     }
   ],
   "fields": {

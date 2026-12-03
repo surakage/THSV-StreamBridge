@@ -103,9 +103,9 @@ const manifest = {
   dataStorageOwned: ['data/addons/thsv.random-clip-player/', 'data/addons/.state/thsv.random-clip-player/'],
   installationSteps: [
     'Import the bundled Streamer.bot/THSV-StreamBridge-Random-Clip-Player-4.1.173.sb into Streamer.bot.',
-    'In the wizard, install this add-on, then under its Approved Streamer.bot actions grant BOTH imported fetch actions: "Get Clips" and "Get Clip Download". Neither fetch action has a chat/event trigger by design.',
+    'Install this add-on, then approve both fetch actions under Approved Streamer.bot actions: Get Clips and Get Clip Download. Neither needs a trigger.',
     'Enter the exact OBS, Meld, or Streamlabs program-scene names that should play clips, or bind the imported Enable and Disable actions for manual control.',
-    'OBS only: Add the /overlay/clips browser source in OBS/Meld/Streamlabs to render playback. In OBS, leave Browser Source hardware acceleration enabled and turn off Shutdown source when not visible so the clip renderer stays warm between scene changes.',
+    'OBS only: Add the /overlay/clips browser source in OBS/Meld/Streamlabs. In OBS, leave Browser Source hardware acceleration enabled and turn off Shutdown source when not visible.',
     'SprigCast only: Add the /overlay/clips web page source in SprigCast to render playback, and turn on Keep running when hidden so the clip renderer stays warm between scene changes.',
     'Meld only: Add the /overlay/clips browser layer in Meld to render playback, and keep it in the scenes that play clips so the clip renderer stays warm between scene changes.',
     'Streamlabs only: Add the /overlay/clips browser source in Streamlabs to render playback, and turn off Shutdown source when not visible so the clip renderer stays warm between scene changes.',

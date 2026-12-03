@@ -1,5 +1,5 @@
 {
-  "intro": "Point it at a folder of sounds on this PC. Each time a viewer uses its chat command or reward, or you press its Control Panel button, one sound from the folder plays at random. Sounds play on one browser page, in OBS, SprigCast, Streamlabs and Meld. No Streamer.bot import is needed.",
+  "intro": "Point it at a folder of sounds on this PC. Each command, reward or Control Panel press plays one at random, on one browser page. No Streamer.bot import needed.",
   "order": [
     "enabled",
     "folders",
@@ -38,7 +38,7 @@
         "maximumAtOnce",
         "longestSoundSeconds"
       ],
-      "notice": "Add http://127.0.0.1:8787/overlay/addons/thsv.random-sound as a browser source in every scene where sounds should be heard. It shows nothing. Add it on one canvas only (your horizontal one), so each sound is heard once, and keep it running when hidden. SprigCast pages can't play MP3 or M4A files, so use WAV, OGG or OPUS there."
+      "notice": "Add http://127.0.0.1:8787/overlay/addons/thsv.random-sound as a browser source where sounds should be heard (it shows nothing). Use one canvas only and keep it running when hidden. SprigCast pages can't play MP3 or M4A, so use WAV, OGG or OPUS there."
     },
     {
       "id": "chat",

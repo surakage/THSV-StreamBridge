@@ -2,7 +2,7 @@
 
 **Module:** `thsv.random-sound` · **Version:** `4.1.173` · **Built in (extension)**
 
-Point it at a folder of sounds on this PC; each chat command, channel point reward or Control Panel press plays one of them at random.
+Point it at a folder of sounds on this PC. Each command, reward or Control Panel press plays one at random.
 
 Point it at a folder of sounds on your PC. Each time a viewer uses its chat command or channel point reward, or you press its button in the Control Panel, one sound from that folder plays at random. Sounds you drop into the folder later are picked up by themselves. You can add up to 20 folders, each with its own command, reward and volume.
 
@@ -48,7 +48,7 @@ Change these in the wizard. Defaults are what a fresh install uses.
 | Setting | What it does | Default |
 | --- | --- | --- |
 | Enable Random Sound |  | Off |
-| Sound folders | One row per folder. Each time it is triggered, one sound from that folder plays at random. Sounds you add to the folder later are picked up by themselves. | (none) |
+| Sound folders | One row per folder. Each trigger plays one sound from it at random. Sounds added later are picked up by themselves. | (none) |
 | Play every sound once before any repeats | Off: any sound can come up again, but never twice in a row. | On |
 | Overall volume (%) | Multiplied with each folder's own volume. | 80 |
 | Let sounds play over each other | Off: a new sound stops the one playing. | Off |

@@ -2,7 +2,7 @@
   "packageFormat": "thsv-addon-v2",
   "packageKind": "executable",
   "author": "THSV StreamBridge",
-  "description": "Point it at a folder of sounds on this PC; each chat command, channel point reward or Control Panel press plays one of them at random.",
+  "description": "Point it at a folder of sounds on this PC. Each command, reward or Control Panel press plays one at random.",
   "changelog": "4.1.173: aligned with THSV StreamBridge 4.1.173, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. Initial release.",
   "permissions": [
     "events.subscribe",
@@ -42,8 +42,8 @@
     ],
     "installationSteps": [
       "Put your sounds (MP3, WAV, OGG, OPUS, FLAC, M4A or WEBM) in a folder on this PC.",
-      "Add a row: a name, the full path of the folder, and optionally a chat command or a Twitch or Kick channel point reward ID.",
-      "Add http://127.0.0.1:8787/overlay/addons/thsv.random-sound as a browser source in each scene where sounds should be heard. Add it on one canvas only, so each sound is heard once.",
+      "Add a row: a name, the folder's full path, and optionally a chat command or a Twitch or Kick reward ID.",
+      "Add http://127.0.0.1:8787/overlay/addons/thsv.random-sound as a browser source where sounds should be heard, on one canvas only so each plays once.",
       "Enable the extension and restart StreamBridge. The Control Panel shows how many sounds each folder has."
     ],
     "uninstallationSteps": [
@@ -62,18 +62,18 @@
   "files": [
     {
       "path": "dist/index.js",
-      "size": 14439,
-      "sha256": "3627946d4a368b3c0626db1d1a3122e576f577a839fd0d77f5e38ef0904cf423"
+      "size": 14390,
+      "sha256": "a3fb8bfd2008a2ca94d4f7892a23a563ce6f7fbc05a8ebac68b01f4da7da8693"
     },
     {
       "path": "schemas/config.json",
-      "size": 2937,
-      "sha256": "d6b1e94d3ae7d1beb3fe3f73145d745c4b4f5221fa5c463c973e7efdc6935715"
+      "size": 2898,
+      "sha256": "31a7114cc38fb85823ec78a9e01c3431e18567be0dc41b4b75c3b1dbc787d088"
     },
     {
       "path": "ui/settings.json",
-      "size": 3726,
-      "sha256": "723fbdde0001c3725b19bf13ef27120e76f018f14f86f11b8f05ffc0a2e8fea9"
+      "size": 3524,
+      "sha256": "0b556bd9d6150816835607e1aa074d2a642ff303c6301bf5e6fe7547c99dce31"
     },
     {
       "path": "README.md",

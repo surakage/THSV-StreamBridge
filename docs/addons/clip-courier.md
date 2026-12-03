@@ -2,7 +2,7 @@
 
 **Module:** `thsv.clip-courier` · **Version:** `4.1.173` · **Built in (extension)**
 
-Creates Twitch clips from !clip and optionally publishes other clips made during the observed current stream to a Discord channel or forum chosen from your Discord webhooks.
+Makes Twitch clips from !clip and can post other clips from the current stream to a Discord channel or forum.
 
 Clip Courier posts Twitch clips to a Discord channel or forum. When a viewer types `!clip` in Twitch chat, Streamer.bot clips the last 30 or 60 seconds and Clip Courier posts that clip to Discord straight away. Optionally, it can also post other clips people make during the current stream. Nothing appears on your stream overlay. Discord is the only output.
 

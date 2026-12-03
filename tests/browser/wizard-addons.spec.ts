@@ -615,7 +615,7 @@ test('wizard configures clip, executable, and hydration add-ons', async ({ page,
   await expect(page.locator('[data-main-feature="clip-engine"]')).toContainText('Clip Library Cache');
   await expect(page.getByLabel('Manage a built-in extension component').locator('optgroup[label="Clip Engine"]')).toHaveCount(1);
   await expect(page.locator('[data-addon-id="thsv.clip-library-cache"] .addon-trigger-readiness')).toContainText('Clip Engine foundation');
-  await expect(page.locator('[data-addon-settings="thsv.clip-library-cache"]')).toContainText('shared library inside the Clip Engine');
+  await expect(page.locator('[data-addon-settings="thsv.clip-library-cache"]')).toContainText('The shared clip list for Random Clip Player');
   await expect(page.locator('[data-addon-settings="thsv.clip-library-cache"]')).toContainText('Nothing appears on stream');
 
   await installPackagedAddOn(page, 'addons/clip-courier', 'clip-courier.thsv-addon', 'thsv.clip-courier');
@@ -628,7 +628,7 @@ test('wizard configures clip, executable, and hydration add-ons', async ({ page,
   // Webhook pickers stay a dropdown (not a row of pill buttons), so a long webhook list scrolls instead of wrapping.
   await expect(page.locator('[data-addon-settings="thsv.clip-courier"] select[name="webhookId"]')).not.toHaveAttribute('data-segmented', 'true');
   await expect(page.locator('[data-addon-settings="thsv.clip-courier"] select[name="webhookId"]')).toBeVisible();
-  await expect(page.locator('[data-addon-settings="thsv.clip-courier"]')).toContainText('viewer uses !clip');
+  await expect(page.locator('[data-addon-settings="thsv.clip-courier"]')).toContainText('viewer types !clip');
   await expect(page.locator('[data-addon-settings="thsv.clip-courier"]')).not.toContainText('Publish an existing clip');
 
   await installPackagedAddOn(page, 'addons/village-draw', 'village-draw.thsv-addon', 'thsv.village-draw');
