@@ -3,7 +3,7 @@
   "packageKind": "executable",
   "author": "THSV StreamBridge",
   "description": "The Clip Engine library: one short list of your Twitch clips for Random Clip Player, Clip Courier, Raid Scout and other approved clip tools.",
-  "changelog": "4.1.173: aligned with THSV StreamBridge 4.1.173, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 2.4.3: initial shared cache release.",
+  "changelog": "4.1.174: aligned with THSV StreamBridge 4.1.174, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 2.4.3: initial shared cache release.",
   "permissions": [
     "events.subscribe",
     "state.private",
@@ -21,11 +21,11 @@
     "contractVersion": "2.0.0-preview.1",
     "moduleId": "thsv.clip-library-cache",
     "name": "Clip Library Cache",
-    "version": "4.1.173",
+    "version": "4.1.174",
     "minimumCoreVersion": "2.0.0-preview.1",
     "maximumTestedCoreVersion": "2.0.0-preview.1",
-    "minimumBridgeVersion": "4.1.173",
-    "maximumTestedBridgeVersion": "4.1.173",
+    "minimumBridgeVersion": "4.1.174",
+    "maximumTestedBridgeVersion": "4.1.174",
     "dependencies": [],
     "requiredCapabilities": [],
     "configurationSchema": "schemas/config.json",
@@ -69,7 +69,7 @@
     {
       "path": "dist/index.js",
       "size": 5802,
-      "sha256": "d1aaa2bd13cc85328b3301c0658d75f51c96d29db348235a99bb42f83c6d852e"
+      "sha256": "0fb8ca267e05794c6f57a78a6cda9550c8ab48a4e3911b0418ef880cb75b8bb9"
     },
     {
       "path": "schemas/config.json",

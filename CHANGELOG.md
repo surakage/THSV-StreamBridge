@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [4.1.174] - 2026-12-03
+
 - Changed: tidier pages across StreamBridge: links use the theme color instead of default blue, empty status lines take no room, Discord's automatic screenshot switches line up in columns, Health check names use Title Case, and the longest help lines on Home, Backups, Facebook, Commands and Health are shorter.
 - Added: a Tips switch in the header. Help under each setting and section title stays hidden until you turn Tips on; warnings and status lines always show. Your choice is remembered.
 - Changed: help for Raid Scout, Live Beacon, Streamer Punishments, Chat Guard, Critter Catch, Stream Bingo, Voice Relay, Translate, Scene Gates, Stream Session Guard, Snap, Clip Library Cache, Clip Courier, Random Clip Player, Random Sound, Free Game Check, Quote Vault, Chat Play Pack and 37 smaller add-ons, plus the notes that repeat on every extension page, is rewritten short and plain (setup steps, settings help and option notes), in every language.
