@@ -1662,3 +1662,191 @@ header .site-link{white-space:nowrap}
 .dress-area li small{overflow-wrap:anywhere}
 .dress-area li .dress-fix{opacity:.85;font-style:italic}
 @media (max-width:640px){.dress-area li{grid-template-columns:1fr}}
+
+/* ---------- 2026-12 refresh: one calm look for every page ----------
+   Flat ground, one green accent, the same 40 px height for every field and button, buttons sized to their words,
+   and a six-group menu. Later rules win, so this block sits last. */
+:root:not([data-theme="light"]){
+  --page:#0f1512;--page-accent:#0f1512;--text:#e8efe9;--muted:#a3b2a8;--subtle:#a8b6ad;
+  --surface:#18211c;--panel:#18211c;--code:#0b100d;--border:#26332c;
+  --input:#121a16;--input-border:#34453b;--button:#3b7a43;--button-hover:#448c4d;--accent:#8fd694;
+  --active:#1e3324;--active-text:#f2f7f3;--nav:#c3cfc7;--nav-hover:rgba(143,214,148,.08);
+  --eyebrow:#8fd694;--badge-bg:#1e3324;--badge-border:#3b7a43;--badge-text:#a9e2ac;
+  --owned-bg:#1e3324;--owned-text:#a9e2ac;--owned-border:#3b7a43;--notice:#1f2a24;
+  --small:#9aaa9f;--section-rule:#26332c
+}
+:root[data-theme="light"]{
+  --page:#f4f6f3;--page-accent:#f4f6f3;--text:#17211b;--muted:#4e5d53;--subtle:#4e5d53;
+  --surface:#ffffff;--panel:#ffffff;--code:#eef2ee;--border:#dde4de;
+  --input:#ffffff;--input-border:#b9c6bd;--button:#2f6b37;--button-hover:#27592e;--accent:#2f6b37;
+  --active:#e3efe3;--active-text:#17311c;--nav:#3b4a40;--nav-hover:rgba(47,107,55,.07);
+  --eyebrow:#2f6b37;--badge-bg:#e3efe3;--badge-border:#a9c9ad;--badge-text:#1f4a26;
+  --owned-bg:#e3efe3;--owned-text:#1f4a26;--owned-border:#a9c9ad;--notice:#f0f4f0;
+  --small:#56645a;--section-rule:#dde4de
+}
+:root{--radius-lg:16px;--radius-md:14px;--radius-sm:10px;--control-height:40px}
+body{background:var(--page)}
+
+/* Header: name, Restart, Control Panel, language, theme and a More menu. */
+header.wizard-header{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:0 0 24px;padding:12px clamp(16px,2vw,32px);border-bottom:1px solid var(--border);background:var(--page)}
+.wizard-header .wizard-brand{flex:1 1 auto;display:flex;align-items:center;gap:12px;min-width:0}
+.wizard-header .wizard-brand h1{margin:0;font-size:1.3rem;font-weight:800;letter-spacing:0}
+.wizard-header .wizard-brand .eyebrow,.wizard-header .wizard-header-summary,.wizard-header .site-link{display:none}
+.wizard-header #mode{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wizard-header .header-actions{gap:8px;flex-wrap:wrap}
+.header-more{position:relative}
+.header-more:not(:has(.header-more-menu>button:not(.hidden))){display:none}
+.header-more-toggle{width:var(--control-height);padding:0;display:inline-flex;align-items:center;justify-content:center}
+.header-more-icon{width:18px;height:18px}
+.header-more-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:40;display:flex;flex-direction:column;gap:4px;min-width:200px;padding:8px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface);box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.header-more-menu[hidden]{display:none}
+.header-more-menu>button{justify-content:flex-start;text-align:left;width:100%;border:0;background:transparent}
+.header-more-menu>button:hover{background:var(--nav-hover)}
+
+/* Controls: one height, words decide the width, no jumping on hover. */
+button,.button-link{min-height:var(--control-height);padding:0 16px;border-radius:var(--radius-sm);font-weight:600;box-shadow:none}
+button:hover,.ghost:hover,.button-link.ghost:hover{transform:none}
+button.compact,.compact{min-height:32px;padding:0 12px}
+input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select{min-height:var(--control-height);padding:8px 12px;border-radius:var(--radius-sm)}
+textarea{border-radius:var(--radius-sm);padding:10px 12px}
+.button-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.button-row>button,.button-row>.button-link{width:auto;flex:0 0 auto}
+
+/* Cards: one titled card per section, the same padding everywhere. */
+.transaction,.form-section,.addon-card,.main-feature-card{border-radius:var(--radius-lg);box-shadow:none}
+.view>.transaction,.view>section.transaction,.view>details.transaction{padding:24px}
+.transaction h3{margin-top:0}
+.notice{border-left:0;border-radius:var(--radius-sm)}
+
+/* Page titles: the title only, no label above it. */
+.page-header{margin:0 0 24px;padding:0 0 16px}
+.page-kicker,.view>.page-header .eyebrow{display:none}
+.page-header h2{font-size:1.75rem;font-weight:800;margin:0 0 4px}
+
+/* Menu: six groups; the open group shows its pages under it. */
+.workspace>nav{gap:2px}
+.workspace>nav .nav-heading{display:none}
+.workspace>nav .nav-group{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 14px;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--nav);font-weight:600;text-align:left}
+.workspace>nav .nav-group:hover{background:var(--nav-hover);color:var(--text)}
+.workspace>nav .nav-group.active{color:var(--text)}
+.workspace>nav .nav-group[aria-expanded="true"]{color:var(--text)}
+.workspace>nav .nav-group .nav-icon{width:18px;height:18px;flex:0 0 auto}
+.workspace>nav [data-nav-member]{min-height:36px;margin-left:30px;padding:0 12px;border-left:2px solid var(--border);border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-size:.9rem;font-weight:500}
+.workspace>nav [data-nav-member].active{border-left-color:var(--accent);background:var(--active);font-weight:600}
+.workspace>nav [data-nav-member] .nav-icon{display:none}
+.workspace>nav [data-nav-member].nav-collapsed{display:none}
+.workspace>nav #lock{margin-top:12px;border-top:1px solid var(--border);padding-top:12px}
+@media(max-width:900px){
+  .workspace>nav .nav-group{grid-column:1/-1}
+  .workspace>nav [data-nav-member]{margin-left:0}
+}
+/* The StreamBridge logo from the website sits beside the name. */
+.brand-title{display:flex;align-items:center;gap:12px}
+.brand-logo{width:36px;height:36px;flex:0 0 36px;border-radius:10px}
+@media(max-width:600px){.brand-logo{width:30px;height:30px;flex-basis:30px;border-radius:8px}}
+/* Phones: the name gets its own row and every header button fits on one row below it. */
+@media(max-width:600px){
+  .wizard-header .wizard-brand{flex-basis:100%}
+  .wizard-header .header-actions{flex-wrap:nowrap;gap:6px;width:100%;justify-content:flex-start}
+  .wizard-header .header-actions>button,.wizard-header .header-actions>.header-more>button{padding:0 12px}
+  #restart-bridge .button-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  #restart-bridge{width:var(--control-height);padding:0;justify-content:center}
+}
+@media(max-width:600px){.wizard-header .wizard-brand{justify-content:flex-start;text-align:left}}
+@media(max-width:900px){.workspace>nav [data-nav-member]:not(.active){background:transparent}}
+
+/* ---------- Timed actions page (2026-12 refresh): list on the left, one card editor on the right ---------- */
+[data-panel="timed-actions"] .title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+[data-panel="timed-actions"] .title-row #new-timed-action-entry{width:auto;flex:0 0 auto;border:0;border-style:solid;background:var(--button);color:var(--button-text,#fff);font-weight:600}
+[data-panel="timed-actions"] .title-row #new-timed-action-entry:hover{background:var(--button-hover)}
+.timed-layout{grid-template-columns:minmax(240px,300px) minmax(0,1fr);gap:24px}
+#timed-action-tree{padding:8px;gap:4px}
+#timed-action-tree .entity-list-group ul{display:grid;gap:4px}
+#timed-action-tree .entity-row{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 10px;padding:6px 8px;border-radius:var(--radius-sm)}
+#timed-action-tree .entity-row>input{align-self:center;margin:0}
+#timed-action-tree .entity-item{min-height:0;padding:6px 8px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:0;background:transparent;box-shadow:none;text-align:left}
+#timed-action-tree .entity-item.active{background:var(--active)}
+#timed-action-tree .entity-item small{color:var(--small);font-weight:500}
+#timed-action-tree .timed-row-controls{grid-column:2;justify-content:flex-start;gap:8px;border-top:0;padding:0 8px 4px;margin:0}
+#timed-action-tree .timed-row-controls button{min-height:32px;padding:0 12px;font-size:.85rem}
+.timed-action-form{display:flex;flex-direction:column;gap:20px;padding:24px;border:1px solid var(--border);border-radius:16px;background:var(--panel)}
+.timed-action-form .timed-editor-heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.timed-action-form .timed-editor-heading strong{font-size:1.25rem;font-weight:800}
+.timed-action-form .timed-editor-heading small{display:block;color:var(--small)}
+.timed-action-form .timed-enabled{display:inline-flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}
+.timed-action-form .timed-readiness{padding:12px 16px;border-radius:12px}
+.timed-main{display:flex;flex-direction:column;gap:20px}
+.timed-row-basics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;align-items:end}
+.timed-row-basics>label:first-child{grid-column:span 2}
+.timed-action-form label{display:flex;flex-direction:column;gap:6px;font-weight:600}
+.timed-action-form label.check{flex-direction:row;align-items:center;gap:8px}
+.timed-action-form fieldset{margin:0;padding:0;border:0;min-width:0;display:flex;flex-direction:column;gap:10px}
+.timed-action-form legend{padding:0;margin:0 0 8px;font-weight:600}
+.chip-choices{display:flex;flex-wrap:wrap;gap:8px}
+.chip-choices .chip{min-height:36px;padding:0 14px;border:1px solid var(--border);border-radius:999px;cursor:pointer;font-weight:500}
+.chip-choices .chip:has(input:checked){border-color:var(--accent);background:var(--active)}
+.chip-choices .chip input{margin:0}
+#timed-shared-messages>#add-timed-message-group{align-self:flex-start}
+.timed-message-group{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--border);border-radius:12px}
+.timed-message-group-header{display:flex;align-items:flex-end;gap:12px}
+.timed-message-group-header label{flex:1 1 auto}
+.timed-message-group-header button{flex:0 0 auto}
+.timed-message-group small{color:var(--small)}
+.timed-action-form .timed-more{margin:0;border:1px solid var(--border);border-radius:12px;padding:0 16px}
+.timed-action-form .timed-more>summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.timed-action-form .timed-more .detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;align-items:end;padding:4px 0 16px}
+.timed-action-form .timed-more .full-row{grid-column:1/-1}
+.timed-action-form .field-action{display:flex;align-items:flex-end}
+.timed-action-form .timed-save-row{display:flex;justify-content:flex-end;gap:8px;padding-top:16px;border-top:1px solid var(--border)}
+.timed-action-form .timed-save-row small{display:none}
+@media(max-width:900px){.timed-layout{grid-template-columns:1fr}.timed-row-basics>label:first-child{grid-column:1/-1}}
+@media(max-width:600px){.timed-action-form{padding:16px}.timed-action-form .timed-editor-heading{flex-wrap:wrap}}
+#timed-action-form.timed-action-form{align-items:stretch}
+#timed-action-form .timed-editor-heading{padding:0;border:0;background:none;flex-direction:row;align-items:center}
+#timed-action-form label.timed-enabled{flex-direction:row}
+#timed-action-form .timed-more>summary{width:100%;justify-content:flex-start}
+#timed-action-form .stepper{height:var(--control-height);min-height:0}
+#timed-action-form .stepper>input[type=number]{min-height:0;height:100%}
+#timed-action-form .timed-row-basics label{min-width:0}
+#timed-action-form .timed-row-basics{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px}
+#timed-action-form .timed-row-basics>label{flex:0 0 auto}
+#timed-action-form .timed-row-basics>label:first-child{flex:1 1 220px}
+#timed-action-form .timed-row-basics>label:nth-child(2){flex:0 1 200px}
+#timed-action-form .stepper>input[type=number]{padding-block:0;line-height:var(--control-height)}
+#timed-action-form .timed-row-basics>label:first-child{flex:1 1 160px}
+#timed-action-form .timed-row-basics>label:nth-child(2){flex:0 1 190px}
+@media(max-width:600px){.timed-message-group-header{flex-wrap:wrap}.timed-message-group-header button{width:100%}}
+
+/* ---------- Extensions page (2026-12 refresh): search, All / On / Off chips, one row per group ---------- */
+[data-panel="addons"] .setup-guide{display:none}
+.extension-filter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:16px 0 0}
+.extension-search{flex:1 1 260px;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border:1px solid var(--input-border);border-radius:12px;background:var(--input)}
+.extension-search svg{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:var(--small);stroke-width:2;stroke-linecap:round}
+.extension-search input{flex:1 1 auto;min-width:0;min-height:0;border:0;outline:none;background:transparent;padding:0;box-shadow:none}
+.filter-chips{display:flex;flex-wrap:wrap;gap:8px}
+.filter-chips .filter-chip{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--nav);font-weight:500;box-shadow:none}
+.filter-chips .filter-chip[aria-pressed="true"]{border-color:var(--accent);background:var(--active);color:var(--text)}
+.main-feature-hub .main-feature-grid{display:flex;flex-direction:column;gap:0;margin-top:16px;padding:4px 20px;border:1px solid var(--border);border-radius:16px;background:var(--panel)}
+.main-feature-hub .main-feature-card{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:6px;padding:16px 0;border:0;border-bottom:1px solid var(--border);border-radius:0;background:transparent}
+.main-feature-hub .main-feature-card:last-child{border-bottom:0}
+.main-feature-hub .main-feature-card[hidden]{display:none}
+.main-feature-hub .main-feature-card-title{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.main-feature-hub .main-feature-card-title>div{flex:1 1 260px}
+.main-feature-hub .main-feature-card h4{font-size:1rem;font-weight:600;white-space:normal}
+.main-feature-hub .main-feature-card-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
+.main-feature-hub .main-feature-card>p{margin:0;color:var(--small);font-size:.9rem;max-width:72ch}
+.main-feature-hub .main-feature-card>details{margin:4px 0 0;border:0;padding:0;background:transparent}
+.main-feature-hub .main-feature-card>details>summary{min-height:32px;font-size:.88rem;color:var(--small)}
+.main-feature-hub .main-feature-card,.main-feature-hub .main-feature-card>*{width:100%;max-width:none;box-sizing:border-box}
+.main-feature-hub .main-feature-card>p{max-width:80ch}
+
+/* ---------- Every other page (2026-12 refresh) ---------- */
+/* The numbered "Quick setup" strips repeated what each page already shows; the pages read top to bottom instead. */
+.view .setup-guide{display:none}
+/* Page titles: words on the left, page buttons on the right, on every page. */
+.view>.title-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 16px}
+.view>.title-row>.button-row{flex:0 0 auto;justify-content:flex-end}
+/* Status lines are quiet single lines, not boxes that compete with the cards. */
+.view>.notice[role="status"]:empty{display:none}
+/* Cards inside cards lose their extra frame so pages stop looking like nested boxes. */
+.transaction .transaction{border:0;padding:0;background:transparent}

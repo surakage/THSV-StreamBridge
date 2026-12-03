@@ -389,14 +389,13 @@ test('wizard exposes automatic commands and one shared non-repeating timed-messa
   await expect(timedForm.locator('[name="selectionMode"]')).toHaveValue('shuffle-container');
   await expect(timedForm.locator('[name="actionId"]')).toHaveValue('7d107c29-1127-5bb1-ae8b-6f04d89a71d4');
   await expect(timedForm.locator('[name="deliveryPlatform"]:checked')).toHaveCount(5);
-  await expect(timedForm.locator('details.form-section[open]')).toHaveCount(1);
-  await expect(timedForm.locator('summary').filter({ hasText: 'Optional safety rules' })).toBeVisible();
-  await expect(timedForm.locator('summary').filter({ hasText: 'Advanced settings' })).toBeVisible();
+  // Everyday fields are on screen; the rest fold under More options.
+  await expect(timedForm.locator('details.form-section')).toHaveCount(1);
+  await expect(timedForm.locator('details.form-section[open]')).toHaveCount(0);
+  await expect(timedForm.locator('[name="name"]')).toBeVisible();
+  await expect(timedForm.locator('[name="intervalMode"]')).toBeVisible();
+  await expect(timedForm.getByRole('button', { name: 'Save', exact: true })).toBeVisible();
   await expect(page.locator('#timed-action-readiness')).toContainText('as one non-repeating rotation');
-  await timedForm.locator('[data-open-timed-section="timing"]').click();
-  await expect(timedForm.locator('[data-disclosure-key="panel:timed-actions:timing"]')).toHaveAttribute('open', '');
-  await timedForm.locator('[data-disclosure-key="panel:timed-actions:timing"] [data-open-timed-section="messages"]').click();
-  await expect(timedForm.locator('[data-disclosure-key="panel:timed-actions:messages"]')).toHaveAttribute('open', '');
   await expect(page.locator('#timed-platform-message-editor')).toBeHidden();
   await expect(page.locator('#timed-shared-messages')).toBeVisible();
   await expect(timedForm.locator('[name="template"] option[value="community-links"]')).toHaveCount(1);
@@ -414,13 +413,12 @@ test('wizard exposes automatic commands and one shared non-repeating timed-messa
   await expect(page.locator('#timed-action-summary')).toContainText('2 editing group(s) combine into one shuffle list');
   await timedForm.locator('[name="deliveryPlatform"][value="kick"]').uncheck();
   await expect(page.locator('#timed-platform-message-editor')).toBeHidden();
-  await timedForm.locator('summary').filter({ hasText: 'Choose when it runs' }).click();
   await timedForm.locator('[name="intervalMode"]').selectOption('random');
   await expect(timedForm.locator('[data-timed-fixed]')).toBeHidden();
   await expect(timedForm.locator('[data-timed-random]')).toHaveCount(2);
   await expect(page.locator('#timed-action-summary')).toContainText('random minutes');
 
-  await timedForm.locator('summary').filter({ hasText: 'Start with a template' }).click();
+  await timedForm.locator('summary').filter({ hasText: 'More options' }).click();
   await timedForm.locator('[name="template"]').selectOption('community-links');
   await page.locator('#apply-timer-template').click();
   await expect(timedForm.locator('[name="enabled"]')).not.toBeChecked();
@@ -480,7 +478,6 @@ test('wizard progressively reveals advanced blocker, alert, and add-on controls'
   await page.locator('#token').fill(token);
   await page.locator('#login-form button').click();
 
-  await page.locator('.workspace > nav .nav-heading-toggle').click();
   await page.locator('[data-view="blockers"]').click();
   await page.locator('#new-blocker-entry').click();
   const blockerForm = page.locator('#add-filter');
@@ -989,6 +986,7 @@ test('wizard keeps one protected draft when a second authenticated tab tries to 
   await expect(page.locator('#global-change-bar')).toContainText('Twitch platform');
   await expect(page.locator('#transaction-state')).toContainText('Pending changes: 1 section(s) staged');
 
+  await secondPage.locator('.nav-group[data-nav-group="connections"]').click();
   await secondPage.locator('[data-view="platforms"]').click();
   const secondEnabledToggle = secondPage.locator('[data-platform="twitch"] input[data-flag="enabled"]');
   const secondInputToggle = secondPage.locator('[data-platform="twitch"] input[data-flag="inputEnabled"]');

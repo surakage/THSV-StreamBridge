@@ -28,7 +28,7 @@ function prepareExtensionAndAddOnWorkspace() {
   const panel = document.querySelector('[data-panel="addons"]');
   const nav = document.querySelector('[data-view="addons"]');
   if (!panel) return;
-  if (nav) nav.textContent = 'Extensions';
+  if (nav) nav.textContent = 'All extensions';
   const title = panel.querySelector('.title-row h2');
   const intro = panel.querySelector('.title-row .clamp-text');
   if (title) title.textContent = 'Extensions';
@@ -2030,11 +2030,46 @@ function attachStreamingAppPicker() {
   document.querySelector('[data-streaming-app-show-all]')?.addEventListener('change', (event) => { state.showEveryStreamingAppExtension = event.currentTarget.checked; renderAddOns(); });
 }
 
+/* Search box and All / On / Off chips above the extension groups. The choice survives a re-render. */
+function featureRowShown(feature, filterState) {
+  const filter = state.featureFilter || 'all';
+  const query = String(state.featureQuery || '').trim().toLocaleLowerCase('en-US');
+  if (filter !== 'all' && filter !== filterState) return false;
+  return !query || `${feature.name} ${feature.description || ''}`.toLocaleLowerCase('en-US').includes(query);
+}
+
+function renderFeatureFilterBar() {
+  const filter = state.featureFilter || 'all';
+  const chip = (value, label) => `<button type="button" class="filter-chip" data-feedback-skip data-feature-filter="${value}" aria-pressed="${String(filter === value)}">${label}</button>`;
+  return `<div class="extension-filter-bar"><label class="extension-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" data-feature-search-input aria-label="Search extensions" placeholder="Search" autocomplete="off" value="${safe(state.featureQuery || '')}"></label><div class="filter-chips" role="group" aria-label="Show extensions">${chip('all', 'All')}${chip('on', 'On')}${chip('off', 'Off')}</div></div>`;
+}
+
+function applyFeatureFilters() {
+  const filter = state.featureFilter || 'all';
+  const query = String(state.featureQuery || '').trim().toLocaleLowerCase('en-US');
+  document.querySelectorAll('.main-feature-card[data-feature-state]').forEach((card) => {
+    card.hidden = (filter !== 'all' && card.dataset.featureState !== filter) || (query !== '' && !String(card.dataset.featureText || '').includes(query));
+  });
+  document.querySelectorAll('[data-feature-filter]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.featureFilter === filter)));
+}
+
+document.addEventListener('input', (event) => {
+  if (!(event.target instanceof HTMLInputElement) || !event.target.matches('[data-feature-search-input]')) return;
+  state.featureQuery = event.target.value;
+  applyFeatureFilters();
+});
+document.addEventListener('click', (event) => {
+  const button = event.target instanceof Element ? event.target.closest('[data-feature-filter]') : null;
+  if (!button) return;
+  state.featureFilter = button.dataset.featureFilter;
+  applyFeatureFilters();
+});
+
 function renderMainFeatureHub() {
   const families = mainFeatureFamilies();
   if (!families.length) return '<section class="main-feature-hub"><p class="notice">Bridge feature ownership is unavailable until the service and wizard versions match.</p></section>';
   const runtime = state.addOnRuntime?.mainFeatures || {};
-  return `${renderBroadcastAppCompatibility()}<section class="main-feature-hub" aria-label="Built-in StreamBridge extension groups"><div class="main-feature-heading"><div><p class="addon-kicker">Included with StreamBridge</p><h3>Built-in extension groups</h3><p>These ${safe(String(families.length))} groups organize the individual StreamBridge components shown elsewhere on this page. Enable a group once to install and activate its included components together.</p></div><span class="status-chip status-ready">${safe(String(families.length))} groups</span></div>${renderFeatureMigrationHub()}<div class="main-feature-grid">${families.map((feature) => {
+  return `${renderBroadcastAppCompatibility()}<section class="main-feature-hub" aria-label="Built-in StreamBridge extension groups"><div class="main-feature-heading"><div><p class="addon-kicker">Included with StreamBridge</p><h3>Built-in extension groups</h3><p>These ${safe(String(families.length))} groups organize the individual StreamBridge components shown elsewhere on this page. Enable a group once to install and activate its included components together.</p></div><span class="status-chip status-ready">${safe(String(families.length))} groups</span></div>${renderFeatureMigrationHub()}${renderFeatureFilterBar()}<div class="main-feature-grid">${families.map((feature) => {
     const result = featureFamilyStatus(feature);
     const runtimeFeature = runtimeMainFeature(feature, runtime);
     const overlayQueue = state.addOnRuntime?.browserOverlay?.presentationQueue;
@@ -2054,7 +2089,8 @@ function renderMainFeatureHub() {
     const configure = result.installed.length
       ? `<button type="button" class="ghost compact" data-select-feature-addon="${safe(result.installed[0].moduleId)}" aria-label="Configure ${safe(feature.name)}">Configure</button>`
       : '';
-    return `<article class="main-feature-card" data-main-feature="${safe(feature.id)}"><div class="main-feature-card-title"><div><h4 title="${safe(feature.name)}">${safe(feature.name)}</h4><small>${safe(detail)}</small></div><div class="main-feature-card-actions"><span class="status-chip ${result.attention || result.incomplete ? 'status-warning' : result.enabled.length ? 'status-ready' : 'status-neutral'}">${safe(result.status)}</span>${configure}<button type="button" class="compact ${groupEnabled ? 'ghost' : ''}" data-toggle-feature-family="${safe(feature.id)}" data-feature-enabled="${String(groupEnabled)}" aria-label="${groupEnabled ? 'Disable' : 'Enable'} ${safe(feature.name)}">${groupEnabled ? 'Disable group' : 'Enable group'}</button></div></div><p>${safe(feature.description)}</p>${renderFeatureDetails(feature, result, runtimeFeature)}</article>`;
+    const filterState = groupEnabled ? 'on' : 'off';
+    return `<article class="main-feature-card" data-main-feature="${safe(feature.id)}" data-feature-state="${filterState}" data-feature-text="${safe(`${feature.name} ${feature.description || ''}`.toLocaleLowerCase('en-US'))}" ${featureRowShown(feature, filterState) ? '' : 'hidden'}><div class="main-feature-card-title"><div><h4 title="${safe(feature.name)}">${safe(feature.name)}</h4><small>${safe(detail)}</small></div><div class="main-feature-card-actions"><span class="status-chip ${result.attention || result.incomplete ? 'status-warning' : result.enabled.length ? 'status-ready' : 'status-neutral'}">${safe(result.status)}</span>${configure}<button type="button" class="compact ${groupEnabled ? 'ghost' : ''}" data-toggle-feature-family="${safe(feature.id)}" data-feature-enabled="${String(groupEnabled)}" aria-label="${groupEnabled ? 'Disable' : 'Enable'} ${safe(feature.name)}">${groupEnabled ? 'Disable group' : 'Enable group'}</button></div></div><p>${safe(feature.description)}</p>${renderFeatureDetails(feature, result, runtimeFeature)}</article>`;
   }).join('')}</div></section>`;
 }
 

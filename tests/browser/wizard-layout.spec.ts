@@ -83,7 +83,6 @@ test('diagnostics exposes the seamless operations center and its safety boundari
   await expect(page.locator('#operational-timeline-list')).toBeVisible();
   await expect(page.locator('#post-stream-report')).toBeVisible();
   await expect(page.locator('#operations-state')).toContainText(/Health (?:ready|needs attention).*installed-state.*redacted events retained/iu);
-  await page.locator('.workspace > nav .nav-heading-toggle').click();
   await page.getByRole('button', { name: 'Troubleshooting', exact: true }).click();
   await expect(page.getByText('Advanced log storage', { exact: true })).toBeVisible();
   await expect(page.getByText('Set separate active and archive budgets, preview the result, then prune archives only.')).toBeVisible();
@@ -97,7 +96,6 @@ test('developer pages stay out of the sidebar until Troubleshooting turns them o
   await expect(nav.locator('[data-view="release-readiness"]')).toBeHidden();
   await expect(nav.locator('[data-view="live-acceptance"]')).toBeHidden();
   await expect(nav.locator('[data-view="ownership"]')).toBeHidden();
-  await nav.getByRole('button', { name: 'Advanced' }).click();
   await nav.locator('[data-view="troubleshooting"]').click();
   await page.getByLabel('Show developer pages in the sidebar').check();
   await expect(nav.locator('[data-view="release-readiness"]')).toBeVisible();
@@ -484,7 +482,7 @@ test('every sidebar destination opens exactly one matching Wizard panel', async 
     ['Alerts', 'alerts', 'Alerts'],
     ['Viewer Foundation', 'viewer-foundation', 'Viewer Foundation'],
     ['Community Analytics', 'community-analytics', 'Community Analytics'],
-    ['Extensions', 'addons', 'Extensions'],
+    ['All extensions', 'addons', 'Extensions'],
     ['Blockers', 'blockers', 'Advanced scoped blockers'],
     ['Ownership', 'ownership', 'Ownership registry'],
     ['Release Readiness', 'release-readiness', 'Release readiness'],
@@ -493,7 +491,6 @@ test('every sidebar destination opens exactly one matching Wizard panel', async 
     ['Diagnostics', 'diagnostics', 'Test & finish'],
   ] as const;
 
-  await page.locator('.workspace > nav .nav-heading-toggle').click();
   for (const [label, panel, heading] of destinations) {
     const navigation = page.locator(`[data-view="${panel}"]`);
     await expect(navigation).toHaveText(label);
@@ -511,7 +508,6 @@ test('release readiness combines lifecycle, PR checks, post-release evidence, an
   await page.route('**/wizard/api/release-readiness', async (route) => await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ version: '4.0.3', checkedAt: '2026-08-20T12:00:00.000Z', githubStatusSource: 'cache', usingCachedGitHubStatus: true, githubApi: { available: true, source: 'cache', cacheAgeMinutes: 45, stale: false, rateLimitAvailable: true, limit: 60, remaining: 41, resetAt: '2026-08-20T13:00:00.000Z' }, localLifecycle: { currentTag: 'v4.0.3', previousTag: 'v4.0.2', previousChecksumVerified: true, previousProvenanceVerified: true, creatorDataPreserved: true, encryptedRecoveryBundleVerified: true }, pullRequest: { available: false, message: 'Refresh GitHub status to inspect the open release-candidate PR.' }, checks: [], canaries: [], repositoryProtection: { available: false, message: 'Refresh GitHub status to audit repository controls.' }, releaseHandoff: { tag: 'v4.0.3', exactMainReady: false, instructions: 'Merge and refresh.' }, postReleaseSmoke: { available: false, message: 'Post-release verification begins automatically after publication.' }, summary: { lifecycleReady: true, checksGreen: false, canariesFresh: false, postReleaseVerified: false, repositoryProtectionsReady: false, readyForCreatorReview: false }, remainingCreatorApprovals: ['Review and merge the pull request.', 'Approve the protected streambridge-tag environment deployment.', 'Approve the protected streambridge-release environment deployment.'] }) }));
   await page.route('**/wizard/api/release-readiness/refresh', async (route) => await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ version: '4.0.3', checkedAt: '2026-08-21T12:00:00.000Z', githubStatusSource: 'live', usingCachedGitHubStatus: false, githubApi: { available: true, source: 'live', cacheAgeMinutes: 0, stale: false, rateLimitAvailable: true, limit: 60, remaining: 39, resetAt: '2026-08-21T13:00:00.000Z' }, localLifecycle: { currentTag: 'v4.0.3', previousTag: 'v4.0.2', previousChecksumVerified: true, previousProvenanceVerified: true, creatorDataPreserved: true, encryptedRecoveryBundleVerified: true }, pullRequest: { available: true, number: 9, title: 'Prepare StreamBridge 4.0.3', url: 'https://github.com/surakage/THSV-StreamBridge/pull/9', branch: 'codex/release-4.0.3-seamless', sha: 'a'.repeat(40) }, checks: [{ name: 'windows', status: 'completed', conclusion: 'success' }], canaries: [{ name: 'Public release attestation canary', schedule: 'daily', latestConclusion: 'success', lastSuccessAt: '2026-08-21T11:00:00.000Z', ageHours: 1, fresh: true, incident: { state: 'recovered', failureCount: 2, durationHours: 3 }, recentRuns: [{ id: 44, conclusion: 'success', completedAt: '2026-08-21T11:00:00.000Z' }] }], repositoryProtection: { available: true, mainProtected: true, immutableReleases: true, immutableEnforcedByOwner: false, activeRulesetCount: 1, rulesetsUrl: 'https://github.com/surakage/THSV-StreamBridge/settings/rules', immutableReleasesUrl: 'https://github.com/surakage/THSV-StreamBridge/settings/releases' }, releaseHandoff: { tag: 'v4.0.3', candidateSha: 'a'.repeat(40), expectedMainSha: 'a'.repeat(40), exactMainReady: true, instructions: 'Copy exact inputs.', tagWorkflowUrl: 'https://github.com/surakage/THSV-StreamBridge/actions/workflows/prepare-release-tag.yml', commitUrl: `https://github.com/surakage/THSV-StreamBridge/commit/${'a'.repeat(40)}` }, postReleaseSmoke: { available: true, tag: 'v4.0.3', previousTag: 'v4.0.2', conclusion: 'success', reinstall: '4.0.3', rollbackProtectionVerified: true, creatorDataPreserved: true, url: 'https://github.com/surakage/THSV-StreamBridge/actions/runs/91', evidenceUrl: 'https://github.com/surakage/THSV-StreamBridge/actions/runs/91#artifacts' }, summary: { lifecycleReady: true, checksGreen: true, canariesFresh: true, postReleaseVerified: true, repositoryProtectionsReady: true, readyForCreatorReview: true }, remainingCreatorApprovals: ['Review and merge the pull request.', 'Approve the protected streambridge-tag environment deployment.', 'Approve the protected streambridge-release environment deployment.'] }) }));
   await unlock(page);
-  await page.locator('.workspace > nav .nav-heading-toggle').click();
   await page.getByRole('button', { name: 'Release Readiness', exact: true }).click();
   await expect(page.locator('#release-readiness-summary')).toContainText('Needs review');
   await expect(page.locator('#release-readiness-state')).toContainText('last successful GitHub status');
@@ -538,7 +534,6 @@ test('release readiness shows certificate preflight freshness and renewal state 
   await page.addInitScript(() => { localStorage.setItem('thsv.wizard.developer-pages', 'on'); });
   await page.route('**/wizard/api/release-readiness', async (route) => await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ version: '4.0.9', githubStatusSource: 'cache', localLifecycle: { available: false }, pullRequest: { available: false }, checks: [], canaries: [], signingCertificatePreflight: { available: true, fresh: true, ageHours: 2, expiryState: 'warning', daysRemaining: 45, conclusion: 'success', url: 'https://github.test/actions/400' }, repositoryProtection: { available: false }, releaseHandoff: { tag: 'v4.0.9' }, postReleaseSmoke: { available: false }, summary: { lifecycleReady: false, checksGreen: false, canariesFresh: false, postReleaseVerified: false, repositoryProtectionsReady: false, readyForCreatorReview: false }, remainingCreatorApprovals: [] }) }));
   await unlock(page);
-  await page.locator('.workspace > nav .nav-heading-toggle').click();
   await page.getByRole('button', { name: 'Release Readiness', exact: true }).click();
   await expect(page.locator('#release-readiness-signing')).toContainText('Renewal warning');
   await expect(page.locator('#release-readiness-signing')).toContainText('Evidence age: 2h');
@@ -550,7 +545,6 @@ test('release readiness presents intentional unsigned mode as ready', async ({ p
   await page.addInitScript(() => { localStorage.setItem('thsv.wizard.developer-pages', 'on'); });
   await page.route('**/wizard/api/release-readiness', async (route) => await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ version: '4.0.9', githubStatusSource: 'cache', localLifecycle: { available: false }, pullRequest: { available: false }, checks: [], canaries: [], signingCertificatePreflight: { available: true, fresh: true, ageHours: 1, signingMode: 'unsigned', expiryState: 'not-applicable', conclusion: 'success', message: 'Windows signing is intentionally disabled.', url: 'https://github.test/actions/410' }, repositoryProtection: { available: false }, releaseHandoff: { tag: 'v4.0.9' }, postReleaseSmoke: { available: false }, summary: { lifecycleReady: false, checksGreen: false, canariesFresh: false, postReleaseVerified: false, repositoryProtectionsReady: false, readyForCreatorReview: false }, remainingCreatorApprovals: [] }) }));
   await unlock(page);
-  await page.locator('.workspace > nav .nav-heading-toggle').click();
   await page.getByRole('button', { name: 'Release Readiness', exact: true }).click();
   await expect(page.locator('#release-readiness-signing')).toContainText('Unsigned by design');
   await expect(page.locator('#release-readiness-signing')).toContainText('Signing mode: unsigned');
@@ -562,7 +556,6 @@ test('release readiness links the exact toolchain promotion attestation', async 
   const attestationUrl = 'https://github.com/surakage/THSV-StreamBridge/attestations/12345';
   await page.route('**/wizard/api/release-readiness', async (route) => await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ version: '4.0.9', githubStatusSource: 'cache', localLifecycle: { available: false }, pullRequest: { available: true, number: 10, title: 'Promote toolchain', branch: 'automation/toolchain-major-1', url: 'https://github.test/pr/10', promotionAttestationUrl: attestationUrl }, checks: [], canaries: [], signingCertificatePreflight: { available: false }, repositoryProtection: { available: false }, releaseHandoff: { tag: 'v4.0.9' }, postReleaseSmoke: { available: false }, summary: { lifecycleReady: false, checksGreen: false, canariesFresh: false, postReleaseVerified: false, repositoryProtectionsReady: false, readyForCreatorReview: false }, remainingCreatorApprovals: [] }) }));
   await unlock(page);
-  await page.locator('.workspace > nav .nav-heading-toggle').click();
   await page.getByRole('button', { name: 'Release Readiness', exact: true }).click();
   await expect(page.getByRole('link', { name: 'Open promotion attestation' })).toHaveAttribute('href', attestationUrl);
 });
@@ -916,4 +909,41 @@ test('the readiness overlay line reads the overlays from the picked streaming ap
   await expect(page.locator('#go-live-badge')).not.toHaveText(/Not checked|Checking/u);
   await card.getByRole('button', { name: 'See details' }).click();
   await expect(page.locator('#pre-stream-check')).toContainText(/1 of \d+ overlays are in SprigCast\. Missing: .*StreamBridge Alerts/u);
+});
+
+test('the menu shows six groups and opens one group at a time', async ({ page }) => {
+  await page.goto('/wizard/');
+  await page.evaluate(() => document.querySelector('style[data-test-nav-expanded]')?.remove());
+  await page.getByLabel('Control token').fill('playwright-control-token-with-32-characters');
+  await page.getByRole('button', { name: 'Unlock' }).click();
+  const nav = page.locator('.workspace > nav');
+  await expect(nav.locator('.nav-group')).toHaveText(['Home', 'Connections', 'Chat', 'On stream', 'Extensions', 'Health']);
+  await expect(nav.locator('[data-view="overview"]')).toBeVisible();
+  await expect(nav.locator('[data-view="timed-actions"]')).toBeHidden();
+  await nav.locator('.nav-group[data-nav-group="chat"]').click();
+  await expect(page.locator('[data-panel="command-sync"]')).toBeVisible();
+  await expect(nav.locator('.nav-group[data-nav-group="chat"]')).toHaveAttribute('aria-expanded', 'true');
+  await expect(nav.locator('[data-view="overview"]')).toBeHidden();
+  await nav.locator('[data-view="timed-actions"]').click();
+  await expect(page.locator('[data-panel="timed-actions"]')).toBeVisible();
+  await expect(nav.locator('.nav-group[data-nav-group="chat"]')).toHaveClass(/active/);
+});
+
+test('Extensions search and On / Off chips narrow the extension groups', async ({ page }) => {
+  await page.goto('/wizard/');
+  await page.getByLabel('Control token').fill('playwright-control-token-with-32-characters');
+  await page.getByRole('button', { name: 'Unlock' }).click();
+  await page.locator('[data-view="addons"]').click();
+  const rows = page.locator('.main-feature-card[data-feature-state]');
+  await expect(rows.first()).toBeVisible();
+  const total = await rows.count();
+  await page.getByLabel('Search extensions').fill('clip');
+  await expect(page.locator('.main-feature-card[data-feature-state]:visible')).toHaveCount(1);
+  await expect(page.locator('.main-feature-card[data-feature-state]:visible h4')).toHaveText('Clip Engine');
+  await page.getByLabel('Search extensions').fill('');
+  await page.locator('[data-feature-filter="on"]').click();
+  await expect(page.locator('[data-feature-filter="on"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.main-feature-card[data-feature-state="off"]:visible')).toHaveCount(0);
+  await page.locator('[data-feature-filter="all"]').click();
+  await expect(page.locator('.main-feature-card[data-feature-state]:visible')).toHaveCount(total);
 });

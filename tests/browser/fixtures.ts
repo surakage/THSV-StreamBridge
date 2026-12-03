@@ -96,6 +96,14 @@ export const test = base.extend<{ isolatedServerUrl: string }>({
     await page.route('**/wizard/api/updates/check', async (route) => await route.fulfill({ contentType: 'application/json', body: JSON.stringify({
       checkedAt: new Date().toISOString(), currentVersion: STREAMBRIDGE_VERSION, available: true, updateAvailable: false, latestVersion: STREAMBRIDGE_VERSION,
     }) }));
+    // The menu shows one group's pages at a time. Most tests click straight to a page by name, so they see every page;
+    // menu tests remove this style (style[data-test-nav-expanded]) to check the real folding.
+    await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
+      const style = document.createElement('style');
+      style.dataset.testNavExpanded = '';
+      style.textContent = '.workspace>nav [data-nav-member].nav-collapsed:not(.hidden):not(.mode-hidden){display:flex!important}';
+      document.head.append(style);
+    }));
     await use(page);
   },
 });

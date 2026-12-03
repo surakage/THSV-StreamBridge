@@ -52,7 +52,65 @@
     'lock': '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
     'default': '<circle cx="12" cy="12" r="3"/>',
   };
+  // The six menu groups get their own icons; the pages inside a group are plain text under it.
+  const GROUP_ICONS = {
+    'home': '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    'connections': '<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>',
+    'chat': '<path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/>',
+    'on-stream': '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>',
+    'extensions': '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>',
+    'health': '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+  };
+  const svgIcon = (paths, className) => {
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    icon.setAttribute('class', className);
+    icon.setAttribute('viewBox', '0 0 24 24');
+    icon.setAttribute('fill', 'none');
+    icon.setAttribute('stroke', 'currentColor');
+    icon.setAttribute('stroke-width', '2');
+    icon.setAttribute('stroke-linecap', 'round');
+    icon.setAttribute('stroke-linejoin', 'round');
+    icon.setAttribute('aria-hidden', 'true');
+    icon.setAttribute('focusable', 'false');
+    icon.innerHTML = paths;
+    return icon;
+  };
+  // Header: Guided setup and Report a bug live in one More menu, so the header keeps the few buttons used every day.
+  const buildHeaderMenu = () => {
+    const actions = document.querySelector('.wizard-header .header-actions');
+    if (!actions || actions.querySelector('.header-more')) return;
+    const items = ['workspace-mode-toggle', 'report-bug'].map((id) => document.getElementById(id)).filter(Boolean);
+    if (items.length === 0) return;
+    const wrapper = document.createElement('div');
+    wrapper.className = 'header-more';
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'ghost header-more-toggle';
+    toggle.dataset.feedbackSkip = '';
+    toggle.setAttribute('aria-label', 'More');
+    toggle.title = 'More';
+    toggle.setAttribute('aria-haspopup', 'true');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.append(svgIcon('<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>', 'header-more-icon'));
+    const menu = document.createElement('div');
+    menu.className = 'header-more-menu';
+    menu.id = 'header-more-menu';
+    menu.hidden = true;
+    toggle.setAttribute('aria-controls', menu.id);
+    const setOpen = (open) => { menu.hidden = !open; toggle.setAttribute('aria-expanded', String(open)); };
+    toggle.addEventListener('click', () => setOpen(menu.hidden));
+    menu.addEventListener('click', (event) => { if (event.target.closest('button')) setOpen(false); });
+    document.addEventListener('click', (event) => { if (!menu.hidden && !wrapper.contains(event.target)) setOpen(false); });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !menu.hidden) { setOpen(false); toggle.focus(); } });
+    for (const item of items) menu.append(item);
+    wrapper.append(toggle, menu);
+    actions.append(wrapper);
+  };
   const decorateNav = (root) => {
+    for (const heading of root.querySelectorAll('.workspace > nav .nav-group')) {
+      if (heading.querySelector(':scope > .nav-icon')) continue;
+      heading.prepend(svgIcon(GROUP_ICONS[heading.dataset.navGroup] ?? NAV_ICONS.default, 'nav-icon'));
+    }
     for (const button of root.querySelectorAll('.workspace > nav .nav')) {
       // Page code sometimes rewrites a button's text, which drops the icon, so check for it each time.
       if (button.querySelector(':scope > .nav-icon')) continue;
@@ -156,6 +214,7 @@
   };
   const start = () => {
     enhance(document);
+    buildHeaderMenu();
     decorateNav(document);
     for (const panel of document.querySelectorAll('.view[data-panel]')) outlinePage(panel);
     new MutationObserver((records) => {
