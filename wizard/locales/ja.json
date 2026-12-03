@@ -8859,5 +8859,10 @@
   "Fan Crown, Roll Call, Chat Play Pack, Viewer Spotlight and First Five can share one browser source. It shows whichever card fires, one at a time, and uses less memory than five sources.": "Fan Crown、Roll Call、Chat Play Pack、Viewer Spotlight、First Five は1つのブラウザソースを共有できます。発動したカードを1枚ずつ表示し、5つのソースよりメモリを節約します。",
   "Soundboard and Random Sound can share one browser source. It plays both, uses less memory, and should be on one canvas only so each sound is heard once.": "Soundboard と Random Sound は1つのブラウザソースを共有できます。両方を再生し、メモリを節約します。各音が1回だけ聞こえるよう、1つのキャンバスにだけ置いてください。",
   "Each extension keeps its own settings here, and the single-card links still work. Use the shared page in place of the single-card sources, at the size you picked; add &cardOrientation=vertical for a vertical canvas.": "各拡張機能の設定はここに残り、単独カードのリンクも使えます。選んだサイズで単独ソースの代わりに共有ページを使い、縦型キャンバスには &cardOrientation=vertical を付けます。",
-  "Each extension keeps its own settings here, and their own links still work. In SprigCast, switch on Keep running when hidden for it.": "各拡張機能の設定はここに残り、個別のリンクも使えます。SprigCast では Keep running when hidden をオンにしてください。"
+  "Each extension keeps its own settings here, and their own links still work. In SprigCast, switch on Keep running when hidden for it.": "各拡張機能の設定はここに残り、個別のリンクも使えます。SprigCast では Keep running when hidden をオンにしてください。",
+  "One browser source shows all five card extensions, one card at a time. It uses less memory.": "1つのブラウザソースで5つのカード拡張機能を1枚ずつ表示します。メモリを節約できます。",
+  "One browser source plays both sound extensions. Use it on one canvas only.": "1つのブラウザソースで両方のサウンド拡張機能を再生します。1つのキャンバスでのみ使ってください。",
+  "For a vertical canvas, add &cardOrientation=vertical.": "縦型キャンバスには &cardOrientation=vertical を付けます。",
+  "In SprigCast, turn on Keep running when hidden.": "SprigCast では Keep running when hidden をオンにします。",
+  "Show Less": "表示を減らす"
 }

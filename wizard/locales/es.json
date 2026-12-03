@@ -8857,5 +8857,10 @@
   "Fan Crown, Roll Call, Chat Play Pack, Viewer Spotlight and First Five can share one browser source. It shows whichever card fires, one at a time, and uses less memory than five sources.": "Fan Crown, Roll Call, Chat Play Pack, Viewer Spotlight y First Five pueden compartir una fuente de navegador. Muestra la tarjeta que se active, una a la vez, y usa menos memoria que cinco fuentes.",
   "Soundboard and Random Sound can share one browser source. It plays both, uses less memory, and should be on one canvas only so each sound is heard once.": "Soundboard y Random Sound pueden compartir una fuente de navegador. Reproduce ambos, usa menos memoria y debe estar en un solo lienzo para que cada sonido se oiga una vez.",
   "Each extension keeps its own settings here, and the single-card links still work. Use the shared page in place of the single-card sources, at the size you picked; add &cardOrientation=vertical for a vertical canvas.": "Cada extensión conserva aquí sus ajustes y los enlaces de tarjeta individual siguen funcionando. Usa la página compartida en lugar de las fuentes individuales, al tamaño elegido; añade &cardOrientation=vertical para un lienzo vertical.",
-  "Each extension keeps its own settings here, and their own links still work. In SprigCast, switch on Keep running when hidden for it.": "Cada extensión conserva aquí sus ajustes y sus enlaces siguen funcionando. En SprigCast, activa Keep running when hidden para ella."
+  "Each extension keeps its own settings here, and their own links still work. In SprigCast, switch on Keep running when hidden for it.": "Cada extensión conserva aquí sus ajustes y sus enlaces siguen funcionando. En SprigCast, activa Keep running when hidden para ella.",
+  "One browser source shows all five card extensions, one card at a time. It uses less memory.": "Una fuente de navegador muestra las cinco extensiones de tarjetas, una tarjeta a la vez. Usa menos memoria.",
+  "One browser source plays both sound extensions. Use it on one canvas only.": "Una fuente de navegador reproduce ambas extensiones de sonido. Úsala en un solo lienzo.",
+  "For a vertical canvas, add &cardOrientation=vertical.": "Para un lienzo vertical, añade &cardOrientation=vertical.",
+  "In SprigCast, turn on Keep running when hidden.": "En SprigCast, activa Keep running when hidden.",
+  "Show Less": "Mostrar menos"
 }

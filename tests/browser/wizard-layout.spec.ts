@@ -1005,3 +1005,21 @@ test('Scene Roles shows its scene pickers when opened before Extensions', async 
   await page.evaluate(() => (window as unknown as { activatePanel: (id: string) => boolean }).activatePanel('scene-roles'));
   await expect(page.locator('#scene-roles-form [data-scene-role-fields] > [data-scene-name-picker]')).toHaveCount(5);
 });
+
+test('long help text shows two lines and opens with Show More', async ({ page }) => {
+  await unlock(page);
+  await page.evaluate(() => (window as unknown as { activatePanel: (id: string) => boolean }).activatePanel('addons'));
+  await page.evaluate(() => {
+    const note = document.createElement('p');
+    note.id = 'long-help-sample';
+    note.textContent = Array.from({ length: 40 }, (_, index) => `word${String(index)}`).join(' ');
+    document.querySelector('.view[data-panel="addons"]')?.append(note);
+  });
+  const note = page.locator('#long-help-sample');
+  await expect(note).toHaveClass(/auto-clamp/);
+  const inner = note.locator('.clamp-inner');
+  await expect(inner).toHaveCSS('-webkit-line-clamp', '2');
+  await note.getByRole('button', { name: 'Show More' }).click();
+  await expect(inner).toHaveClass(/expanded/);
+  await expect(note.getByRole('button', { name: 'Show Less' })).toBeVisible();
+});

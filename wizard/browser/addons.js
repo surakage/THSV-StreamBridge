@@ -3154,11 +3154,11 @@ function renderCombinedOverlayNote(addOn) {
   if (!page) return '';
   const url = `${bridgeOrigin}/overlay/combined/${page}${page === 'redemption-cards' ? '?cardSize=compact' : ''}`;
   const short = page === 'redemption-cards'
-    ? 'Fan Crown, Roll Call, Chat Play Pack, Viewer Spotlight and First Five can share one browser source. It shows whichever card fires, one at a time, and uses less memory than five sources.'
-    : 'Soundboard and Random Sound can share one browser source. It plays both, uses less memory, and should be on one canvas only so each sound is heard once.';
+    ? 'One browser source shows all five card extensions, one card at a time. It uses less memory.'
+    : 'One browser source plays both sound extensions. Use it on one canvas only.';
   const more = page === 'redemption-cards'
-    ? 'Each extension keeps its own settings here, and the single-card links still work. Use the shared page in place of the single-card sources, at the size you picked; add &cardOrientation=vertical for a vertical canvas.'
-    : 'Each extension keeps its own settings here, and their own links still work. In SprigCast, switch on Keep running when hidden for it.';
+    ? 'For a vertical canvas, add &cardOrientation=vertical.'
+    : 'In SprigCast, turn on Keep running when hidden.';
   const key = `${addOn.moduleId}:combined`;
   return `<details class="more-options overlay-combined-note" data-disclosure-key="addon:combined-page"><summary>Share One Source</summary><p>${safe(short)}</p><label>Shared Page Link<span class="inline-copy-field"><input readonly data-addon-overlay-url="${safe(key)}" value="${safe(url)}"><button type="button" data-copy-addon-overlay="${safe(key)}">Copy</button></span></label><small>${safe(more)}</small></details>`;
 }

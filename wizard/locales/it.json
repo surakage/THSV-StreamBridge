@@ -8856,5 +8856,10 @@
   "Fan Crown, Roll Call, Chat Play Pack, Viewer Spotlight and First Five can share one browser source. It shows whichever card fires, one at a time, and uses less memory than five sources.": "Fan Crown, Roll Call, Chat Play Pack, Viewer Spotlight e First Five possono condividere una sorgente browser. Mostra la scheda attivata, una alla volta, e usa meno memoria di cinque sorgenti.",
   "Soundboard and Random Sound can share one browser source. It plays both, uses less memory, and should be on one canvas only so each sound is heard once.": "Soundboard e Random Sound possono condividere una sorgente browser. Riproduce entrambi, usa meno memoria e va su una sola tela, così ogni suono si sente una volta.",
   "Each extension keeps its own settings here, and the single-card links still work. Use the shared page in place of the single-card sources, at the size you picked; add &cardOrientation=vertical for a vertical canvas.": "Ogni estensione mantiene qui le sue impostazioni e i link delle singole schede funzionano ancora. Usa la pagina condivisa al posto delle sorgenti singole, alla dimensione scelta; aggiungi &cardOrientation=vertical per una tela verticale.",
-  "Each extension keeps its own settings here, and their own links still work. In SprigCast, switch on Keep running when hidden for it.": "Ogni estensione mantiene qui le sue impostazioni e i suoi link funzionano ancora. In SprigCast attiva Keep running when hidden per essa."
+  "Each extension keeps its own settings here, and their own links still work. In SprigCast, switch on Keep running when hidden for it.": "Ogni estensione mantiene qui le sue impostazioni e i suoi link funzionano ancora. In SprigCast attiva Keep running when hidden per essa.",
+  "One browser source shows all five card extensions, one card at a time. It uses less memory.": "Una sorgente browser mostra tutte e cinque le estensioni a schede, una scheda alla volta. Usa meno memoria.",
+  "One browser source plays both sound extensions. Use it on one canvas only.": "Una sorgente browser riproduce entrambe le estensioni audio. Usala su una sola tela.",
+  "For a vertical canvas, add &cardOrientation=vertical.": "Per una tela verticale, aggiungi &cardOrientation=vertical.",
+  "In SprigCast, turn on Keep running when hidden.": "In SprigCast attiva Keep running when hidden.",
+  "Show Less": "Mostra meno"
 }

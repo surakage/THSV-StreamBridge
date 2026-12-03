@@ -2010,3 +2010,8 @@ button[data-tone][data-tone]:disabled{filter:saturate(.45);opacity:.62;box-shado
 .overlay-size-hint{color:var(--muted)}
 .overlay-combined-note{margin-top:16px}
 .overlay-combined-note>p,.overlay-combined-note>label,.overlay-combined-note>small{display:block;margin:10px 0 0}
+.auto-clamp{max-width:72ch}
+/* Long help text: two lines, then Show More (or the field in use) opens the rest. */
+.auto-clamp>.clamp-inner{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.auto-clamp>.clamp-inner.expanded,label:focus-within .clamp-quiet>.clamp-inner{display:block;-webkit-line-clamp:unset;overflow:visible}
+:root .auto-clamp-toggle{display:block;width:auto;margin:4px 0 0;padding:0;text-align:left;font-size:.82rem}

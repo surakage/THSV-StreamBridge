@@ -8863,5 +8863,10 @@
   "Fan Crown, Roll Call, Chat Play Pack, Viewer Spotlight and First Five can share one browser source. It shows whichever card fires, one at a time, and uses less memory than five sources.": "Fan Crown、Roll Call、Chat Play Pack、Viewer Spotlight 和 First Five 可以共用一个浏览器源。它一次显示一张触发的卡片，比五个源更省内存。",
   "Soundboard and Random Sound can share one browser source. It plays both, uses less memory, and should be on one canvas only so each sound is heard once.": "Soundboard 和 Random Sound 可以共用一个浏览器源。它播放两者、更省内存，只放在一个画布上，这样每个声音只响一次。",
   "Each extension keeps its own settings here, and the single-card links still work. Use the shared page in place of the single-card sources, at the size you picked; add &cardOrientation=vertical for a vertical canvas.": "每个扩展的设置仍在这里，单卡链接也照常可用。按所选尺寸用共享页面代替单卡源；竖屏画布请加 &cardOrientation=vertical。",
-  "Each extension keeps its own settings here, and their own links still work. In SprigCast, switch on Keep running when hidden for it.": "每个扩展的设置仍在这里，各自的链接也照常可用。在 SprigCast 中请为它打开 Keep running when hidden。"
+  "Each extension keeps its own settings here, and their own links still work. In SprigCast, switch on Keep running when hidden for it.": "每个扩展的设置仍在这里，各自的链接也照常可用。在 SprigCast 中请为它打开 Keep running when hidden。",
+  "One browser source shows all five card extensions, one card at a time. It uses less memory.": "一个浏览器源即可逐张显示全部五个卡片扩展，更省内存。",
+  "One browser source plays both sound extensions. Use it on one canvas only.": "一个浏览器源即可播放两个声音扩展。只在一个画布上使用。",
+  "For a vertical canvas, add &cardOrientation=vertical.": "竖屏画布请加 &cardOrientation=vertical。",
+  "In SprigCast, turn on Keep running when hidden.": "在 SprigCast 中打开 Keep running when hidden。",
+  "Show Less": "收起"
 }
