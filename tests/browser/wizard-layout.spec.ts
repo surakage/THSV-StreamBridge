@@ -54,8 +54,12 @@ test('built-in live captions expose no-import setup, full styling, and unsaved p
   await expect(page.getByText('No Streamer.bot import is required.')).toBeVisible();
   await expect(page.getByLabel('Live-caption Source')).toHaveValue(/\/overlay\/captions$/u);
   const panel = page.locator('[data-panel="live-captions"]');
+  await expect(panel.getByLabel('Enable Microphone Live Captions')).toBeVisible();
+  await expect(panel.getByLabel('Accent Corrections, One per Line')).toBeHidden();
   await expect(panel.getByLabel('Use close alternate recognition phrases when an accent correction matches')).toBeChecked();
   await expect(panel.getByLabel('Mask Common Profanity in Captions')).toBeChecked();
+  // Tuning (confidence, accent corrections, timing) folds under More Options.
+  await panel.locator('#live-captions-form details.more-options > summary').click();
   await panel.getByLabel('Accent Corrections, One per Line').fill('hidden slot village => Hidden Sloth Village');
   await panel.getByLabel('Additional Words or Phrases to Mask').fill('heck no');
   await panel.locator('summary').filter({ hasText: '2. Text' }).click();
@@ -994,4 +998,10 @@ test('timers start from a ready-made one, widgets add to OBS in one click, butto
   await page.getByRole('button', { name: 'Alerts', exact: true }).click();
   await page.locator('[data-panel="alerts"] [data-overlay-add-app="core-alerts"]').click();
   await expect.poll(() => (added as { sources: { name: string; width: number }[] }).sources[0]?.width).toBe(1920);
+});
+
+test('Scene Roles shows its scene pickers when opened before Extensions', async ({ page }) => {
+  await unlock(page);
+  await page.evaluate(() => (window as unknown as { activatePanel: (id: string) => boolean }).activatePanel('scene-roles'));
+  await expect(page.locator('#scene-roles-form [data-scene-role-fields] > [data-scene-name-picker]')).toHaveCount(5);
 });

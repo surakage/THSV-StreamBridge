@@ -8799,5 +8799,13 @@
   "Make Blooms": "创建 Bloom",
   "Remove Blooms": "移除 Bloom",
   "Open Widgets": "打开小组件",
-  "Open Settings": "打开设置"
+  "Open Settings": "打开设置",
+  "{0} command": "{0} 条命令",
+  "{0} commands": "{0} 条命令",
+  "{0} public command": "{0} 条公开命令",
+  "{0} public commands": "{0} 条公开命令",
+  "{0} moderator command": "{0} 条管理员命令",
+  "{0} moderator commands": "{0} 条管理员命令",
+  "Webhook added. Saving…": "已添加 Webhook。正在保存…",
+  "Refresh Scenes": "刷新场景"
 }
