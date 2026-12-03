@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [4.1.172] - 2026-12-02
+
 - Fixed: Restart in the Setup Wizard (and the tray's Restart) could leave StreamBridge stopped on a busy PC. The launcher gave StreamBridge 15 seconds to start, then stopped it and gave up, but a cold start took 38 seconds on 2026-12-02. It now waits up to 90 seconds, and one-button startup and the Wizard wait long enough for it.
 
 ## [4.1.171] - 2026-12-01
