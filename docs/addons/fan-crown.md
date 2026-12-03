@@ -2,7 +2,7 @@
 
 **Module:** `thsv.fan-crown` · **Version:** `4.1.173` · **Built in (extension)**
 
-Runs a cross-platform Fan Crown using Twitch/Kick rewards and Viewer Foundation points on YouTube/TikTok, with clear rules on who can claim it and a private monthly leaderboard.
+A Fan Crown across platforms: rewards on Twitch and Kick, points on YouTube and TikTok, clear claim rules and a private monthly leaderboard.
 
 Fan Crown is a "king of the hill" crown your viewers compete for. On Twitch and Kick they claim it with a channel point reward. On YouTube, TikTok and Facebook they claim it with a chat command that spends Viewer Foundation points. Each capture raises the price, an optional card shows the new holder on your overlay, and a private monthly leaderboard picks a season winner.
 
@@ -27,7 +27,7 @@ Fan Crown is a "king of the hill" crown your viewers compete for. On Twitch and 
 7. **Viewer rules and resets**: decide whether the holder must wait for someone else to take it (on by default), any per-viewer cooldown, and whether the crown resets each time Twitch goes live.
 8. **Platform chat messages** and **Crown overlay**: edit the messages and the card colors and font.
 9. Approve **Controller**, save and restart StreamBridge so the command registers.
-10. Copy the overlay URL into OBS and use **Show exact template** to check the card. Test a real claim with a harmless Streamer.bot-owned reward first. Test events never change the real reward.
+10. Copy the overlay URL into OBS and use **Show Template** to check the card. Test a real claim with a harmless Streamer.bot-owned reward first. Test events never change the real reward.
 
 ## Chat commands
 | Command | Who can use it | What it does |

@@ -1,5 +1,5 @@
 {
-  "intro": "Named countdowns that viewers start with a channel point reward, for example Streamer muted 5:00 or No swearing 10:00. Each running timer shows on stream with the viewer's picture and a bar that empties. No Streamer.bot import is needed.",
+  "intro": "Named countdowns that viewers start with a reward, like Streamer muted 5:00. Each shows on stream with the viewer's picture and a shrinking bar. No Streamer.bot import needed.",
   "order": [
     "enabled",
     "listenPlatforms",
@@ -29,7 +29,7 @@
         "repeatMode",
         "runMode"
       ],
-      "notice": "Paste each reward's ID (right-click the reward in Streamer.bot and choose Copy Reward Id) so renaming the reward never breaks the timer. A reward title still works when no ID is set for that platform (capital letters do not matter). Simulated test redemptions never start a timer.",
+      "notice": "Paste each reward's ID (right-click it in Streamer.bot > Copy Reward Id) so renaming never breaks the timer. The title works when no ID is set. Test redemptions never start a timer.",
       "description": "Nothing is set up yet. Add your own, or press Add examples and change them to fit your stream."
     },
     {

@@ -2,7 +2,7 @@
 
 **Module:** `thsv.snap` · **Version:** `4.1.173` · **Built in (extension)**
 
-An instant photo on stream. A reward, an alert or a button drops a camera onto the stream, the flash fires, and a photo of your camera prints out with the viewer's message on it. Every snap is saved in your folder with the date and time as its name.
+An instant photo on stream. A reward, alert or button drops in a camera, the flash fires, and a photo prints with the viewer's message. Every snap is saved in your folder by date and time.
 
 Snap is an instant photo on stream. When a viewer redeems a reward, an alert such as a raid arrives, or you press **Take a snap**, a little village camera drops onto your stream. The flash fires, OBS takes the picture, and the photo prints out of the camera, develops, and gets the viewer's message written along the bottom. Every snap is saved in your folder with the date and time as its name.
 

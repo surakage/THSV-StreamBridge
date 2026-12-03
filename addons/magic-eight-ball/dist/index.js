@@ -25,8 +25,8 @@ const manifest = {
   commandsProvided: [], actionsProvided: [], browserSourcesProvided: [],
   dataStorageOwned: [`data/addons/${MODULE_ID}/`, `data/addons/.state/${MODULE_ID}/`],
   installationSteps: [
-    'Create a channel point reward on Twitch and/or Kick (for example "Magic 8-Ball"), turn on "Require viewer to enter text" so viewers can type a question, and paste each reward ID into its Twitch or Kick box.',
-    'Optional: set a chat command such as ask. If you use !8ball, turn off the 8-Ball command in Fun Commands first so chat does not get two answers.',
+    'Create a channel point reward on Twitch or Kick (for example "Magic 8-Ball"), turn on Require viewer to enter text, and paste each reward ID into its box.',
+    'Optional chat command, such as ask. If you use !8ball, turn off 8-Ball in Fun Commands so chat doesn\'t get two answers.',
     'Optional: add the overlay as a browser source (1920x1080) to show each question and answer on stream.',
     'Enable the extension and restart StreamBridge.',
   ],

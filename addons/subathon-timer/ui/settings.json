@@ -1,5 +1,5 @@
 {
-  "intro": "Set up the timer in short sections. Start with timing and stream start/end, then open only the event bonuses, controls, or visual options you want to customize.",
+  "intro": "Set up the timer in short sections: start with timing and stream start/end, then open only the extras you want.",
   "order": [
     "enabled", "enabledPlatforms",
     "autoStartWhenLive", "pauseWhenOffline", "resetToStartingMinutesOnStreamOnline", "allowSimulatedEvents", "startingMinutes", "maximumMinutes",
@@ -77,7 +77,7 @@
       "id": "review",
       "title": "11. Review before enabling",
       "description": "Review the privacy and safety defaults before enabling production event awards.",
-      "notice": "No external API is used. The add-on stores only timer counters, session timestamps, current live-platform state, and threshold progress. It does not store chat text, viewer identities, donation messages, or purchase item data. New financial and Twitch milestone awards default to 0 until you enable them. Import the separate Subathon Timer Streamer.bot package for optional Start, Pause, Resume, Reset, and Add Time controls.",
+      "notice": "No outside service is used. Only timer counts, session times and goal progress are stored, never chat or viewer details. Money and Twitch bonuses start at 0 until you set them. Import the Subathon Timer package for Start, Pause, Resume, Reset and Add Time controls.",
       "fields": []
     }
   ],

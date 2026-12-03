@@ -1,5 +1,5 @@
 {
-  "intro": "Start with Quick start, then open only the behavior you want to customize. Automatic and manual shoutouts remain disabled until you enable them.",
+  "intro": "Start with Quick start, then open only what you want to change. Shoutouts stay off until you turn them on.",
   "order": [
     "enabled", "enabledPlatforms", "triggerOnRaids", "minimumRaidViewers",
     "triggerOnFirstChat", "firstChatAudience", "firstChatAllowlist", "welcomeTimeZone", "welcomeSafetyMode", "welcomeDelaySeconds", "welcomeRequireStableId", "welcomeRejectLinks", "welcomeBlockedTerms", "welcomeBlockedDomains", "triggerOnManualCommand", "manualCommandName",

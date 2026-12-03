@@ -16,7 +16,7 @@ Rolls this stream's supporters as movie-style credits at the end of your stream:
 1. Install and enable End Credits.
 2. Pick the sections, wording and style in the Wizard.
 3. Copy the browser-source URL from the overlay step into your ending scene at 1920 x 1080.
-4. Click **Show exact template** to watch the credits roll with example names.
+4. Click **Show Template** to watch the credits roll with example names.
 
 ## Good to know
 

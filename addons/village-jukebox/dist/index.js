@@ -30,7 +30,7 @@ const manifest = {
   installationSteps: [
     'Install and enable Viewer Foundation.',
     'Import the Jukebox Streamer.bot package, put the private YouTube API key in Resolve YouTube Track, and leave both actions triggerless.',
-    'Approve the resolver and Twitch reward helper, choose the command names in the wizard, and add the hosted browser source. Commands register automatically after restart.',
+    'Approve the resolver and Twitch reward helper, pick command names, and add the browser source. Commands register after a restart.',
     'Configure optional reward IDs, save, restart StreamBridge, preview the source, then enable playback.',
   ],
   uninstallationSteps: ['Uninstalling keeps the queue, cooldowns, and recently played songs for a later reinstall.'], migrations: [],

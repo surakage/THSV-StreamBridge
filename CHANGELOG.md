@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+- Changed: tidier pages across StreamBridge: links use the theme color instead of default blue, empty status lines take no room, Discord's automatic screenshot switches line up in columns, Health check names use Title Case, and the longest help lines on Home, Backups, Facebook, Commands and Health are shorter.
+- Added: a Tips switch in the header. Help under each setting and section title stays hidden until you turn Tips on; warnings and status lines always show. Your choice is remembered.
+- Changed: help for Raid Scout, Live Beacon, Streamer Punishments, Chat Guard, Critter Catch, Stream Bingo, Voice Relay, Translate, Scene Gates, Stream Session Guard, Snap, Clip Library Cache, Clip Courier, Random Clip Player, Random Sound, Free Game Check, Quote Vault, Chat Play Pack and 37 smaller add-ons, plus the notes that repeat on every extension page, is rewritten short and plain (setup steps, settings help and option notes), in every language.
+- Changed: long help text shows two lines with Show More instead of a wall of text, across StreamBridge. Help under a field and section summaries show one line, which opens while you use the field and is its tooltip. A help line repeated under several fields shows once per section. The Share One Source note is one line.
+- Changed: every extension's buttons are one or two words in Title Case (for example Save All, Show Template, Copy URL, Save Grants, Refresh Actions, Start Giveaway, Draw Winner, Redraw, Refund, Jukebox Remote). Add buttons in lists read Add Sound, Add Gate, Add Timer. Guides use the new names.
+- Changed: extension overlays with several sizes or labels (redemption cards, Viewer Spotlight, Stream Labels) show one size picker and one link with one Copy button instead of a link per size. The shared-page note is two lines under Share One Source.
+- Fixed: extension overlay links put Copy beside each link with space between rows, so a Copy button no longer presses against the next link's name.
+- Fixed: on Widgets and Overlays, More Options opens below the card instead of covering its description and Add to OBS buttons. Open Live Source is now Live View, and Added and Sized is a switch.
+- Changed: Viewer Counter's Show Zero Counts switch has its own row instead of squeezing in beside the platforms.
 - Fixed: Scene Roles shows its scene pickers even when you open it before Extensions; it was blank until then.
 - Changed: Add Webhook on Discord saves straight away; no second Save Webhooks press.
 - Changed: Commands drops the four-step strip (commands set themselves up) and folds sharing under Share List. Counts read "1 command" and "4 commands" instead of "command(s)".

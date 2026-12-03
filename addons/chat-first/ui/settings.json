@@ -1,5 +1,5 @@
 {
-  "intro": "The first real person to chat on each platform each stream gets a spot on a small on-stream card, with how many times they have been first. Free and automatic. No Streamer.bot import is needed.",
+  "intro": "The first real person to chat on each platform each stream gets a spot on a small card, with their all-time first count. Free and automatic. No Streamer.bot import needed.",
   "order": ["enabled", "platforms", "title", "layout", "position", "displayMode", "showSeconds", "showCount", "chatMessage", "message", "skipModerators", "skipNames", "resetHours"],
   "sections": [
     { "id": "start", "title": "1. Chat First", "open": true, "fields": ["enabled", "platforms"], "notice": "One first chatter per platform per stream. Simulated test chat never counts." },

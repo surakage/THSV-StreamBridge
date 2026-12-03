@@ -106,7 +106,7 @@
     ],
     "installationSteps": [
       "Install Viewer Foundation first.",
-      "Import Chat Play Pack only when using one of its two optional online actions. Viewer commands already work through your main chat connection.",
+      "Import Chat Play Pack only for its two optional online actions. Viewer commands already work through your main chat connection.",
       "Keep the imported actions triggerless because your existing platform actions already deliver public chat. Approve only the fetch actions you turn on.",
       "Configure creator fallback questions and words before enabling provider-backed games."
     ],
@@ -117,7 +117,7 @@
     "healthChecks": [
       {
         "id": "thsv.chat-play-pack.runtime",
-        "description": "Checks that rounds run one at a time, cooldowns work, duel players stay matched, trivia has a backup, and Viewer Foundation points are never awarded twice."
+        "description": "Checks rounds run one at a time, cooldowns work, duels stay matched, trivia has a backup, and points are never paid twice."
       }
     ]
   },
@@ -126,8 +126,8 @@
   "files": [
     {
       "path": "dist/index.js",
-      "size": 48682,
-      "sha256": "b4bde634d97a42241d3e24021083ab349f25258f2f9d657c714841c5e501bd6b"
+      "size": 48635,
+      "sha256": "cec6d7f4cb8198a5ad526541d9b61fe98d3ebd85a73d092a2e6b90d9ea553b48"
     },
     {
       "path": "schemas/config.json",
@@ -136,13 +136,13 @@
     },
     {
       "path": "ui/settings.json",
-      "size": 7872,
-      "sha256": "1db65ba854ae1bd66533c18ba1180538cc2e9d14569e9dffd221869c27210e7d"
+      "size": 7684,
+      "sha256": "c5d1e067f39742eaece596dd73b2410eb73cf10e3ee1906b7f517c98751dbe1d"
     },
     {
       "path": "README.md",
-      "size": 4206,
-      "sha256": "3bad756bda64f9dad960ed0e2b60386dd6a2f0a82152add939459d041515fe20"
+      "size": 4200,
+      "sha256": "d4e245e4673a6d172810da5f795f7bc115e04a82a9736050b2342132c314330d"
     }
   ]
 }

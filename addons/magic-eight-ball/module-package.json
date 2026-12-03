@@ -40,8 +40,8 @@
       "data/addons/.state/thsv.magic-eight-ball/"
     ],
     "installationSteps": [
-      "Create a channel point reward on Twitch and/or Kick (for example \"Magic 8-Ball\"), turn on \"Require viewer to enter text\" so viewers can type a question, and paste each reward ID into its Twitch or Kick box.",
-      "Optional: set a chat command such as ask. If you use !8ball, turn off the 8-Ball command in Fun Commands first so chat does not get two answers.",
+      "Create a channel point reward on Twitch or Kick (for example \"Magic 8-Ball\"), turn on Require viewer to enter text, and paste each reward ID into its box.",
+      "Optional chat command, such as ask. If you use !8ball, turn off 8-Ball in Fun Commands so chat doesn't get two answers.",
       "Optional: add the overlay as a browser source (1920x1080) to show each question and answer on stream.",
       "Enable the extension and restart StreamBridge."
     ],
@@ -61,8 +61,8 @@
   "files": [
     {
       "path": "dist/index.js",
-      "size": 8776,
-      "sha256": "105b9978844557177c30b9f5ad8f6e8f12693a941a09808b50c46fab070c6838"
+      "size": 8700,
+      "sha256": "9bf24606d28bfd524f243fc9d09ce82d9f06102ea8166431270729b91bf33c04"
     },
     {
       "path": "schemas/config.json",

@@ -6,7 +6,7 @@ Sounds play on one browser page that shows nothing, so Random Sound works the sa
 
 ## Set it up
 1. Put your sounds in a folder, for example `C:\Users\You\Music\Funny sounds`. MP3, WAV, OGG, OPUS, FLAC, M4A and WEBM files up to 50 MB work. Only files directly in the folder are used, not ones in folders inside it.
-2. Open Setup Wizard > Extensions > Community Play > Random Sound and press **Add folder**. Give it a name and paste the folder's full path (in File Explorer, click the address bar and copy it).
+2. Open Setup Wizard > Extensions > Community Play > Random Sound and press **Add Folder**. Give it a name and paste the folder's full path (in File Explorer, click the address bar and copy it).
 3. Optional: give the folder a **Chat command** (without the `!`), or paste a **Twitch reward ID** or **Kick reward ID**.
 4. Add `http://127.0.0.1:8787/overlay/addons/thsv.random-sound` as a browser source in every scene where sounds should be heard (a small 320 x 120 source is enough; it draws nothing). Keep it running when hidden.
 5. Turn on **Enable Random Sound** and restart StreamBridge. The Control Panel shows how many sounds each folder has, or what is wrong with a folder path.

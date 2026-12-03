@@ -266,16 +266,16 @@ export class StreamerBotLauncherService {
     const status = await this.status();
     const repair = status.state === 'missing' || status.state === 'not-configured' ? await this.detect() : undefined;
     const launcherFiles = await Promise.all([
-      { label: 'all-tools launcher', path: join(this.installRoot, 'launcher', 'start-streaming-tools.mjs') },
-      { label: 'Streamer.bot launcher', path: join(this.installRoot, 'launcher', 'start-streamerbot.mjs') },
-      { label: 'desktop command', path: this.locationFields().streamDeckTarget },
+      { label: 'All-Tools Launcher', path: join(this.installRoot, 'launcher', 'start-streaming-tools.mjs') },
+      { label: 'Streamer.bot Launcher', path: join(this.installRoot, 'launcher', 'start-streamerbot.mjs') },
+      { label: 'Desktop Command', path: this.locationFields().streamDeckTarget },
     ].map(async ({ label, path }) => ({ label, ready: await isFile(path), filename: basename(path) })));
     const configuredPaths = [status.executable, ...Object.values(status.optionalApps).map((application) => application.executable)].filter((path): path is string => typeof path === 'string');
     const versions = await applicationVersions(this.runProbe, configuredPaths);
     const appData = process.env['APPDATA'];
     const obsSetup = this.platform === 'win32' && appData ? await checkObsSetup(join(appData, 'obs-studio', 'logs')).catch(() => undefined) : undefined;
     const checks = [
-      { id: 'streamerbot-path', label: 'Exact Streamer.bot path', ready: status.configured && status.executableExists, detail: status.message, recovery: status.configured ? 'Reselect Streamer.bot.exe in the Wizard.' : 'Choose Streamer.bot.exe in the Wizard.' },
+      { id: 'streamerbot-path', label: 'Streamer.bot Path', ready: status.configured && status.executableExists, detail: status.message, recovery: status.configured ? 'Reselect Streamer.bot.exe in the Wizard.' : 'Choose Streamer.bot.exe in the Wizard.' },
       { id: 'streamerbot-websocket', label: 'Streamer.bot WebSocket', ready: status.state === 'ready', detail: status.state === 'ready' ? `Ready on port ${String(status.websocketPort)}.` : `Not automation-ready on port ${String(status.websocketPort)} (${status.state}).`, recovery: 'Start Streamer.bot and confirm WebSocket Auto Start is enabled.' },
       ...launcherFiles.map((file) => ({ id: `launcher-${file.filename}`, label: file.label, ready: file.ready, detail: file.ready ? `${file.filename} is installed.` : `${file.filename} is missing.`, recovery: 'Repair or reinstall the current StreamBridge release.' })),
       ...Object.values(status.optionalApps).filter((application) => application.enabled).map((application) => ({ id: `optional-${application.application}`, label: `${application.label} startup`, ready: application.executableExists && application.circuitOpenUntil === undefined, detail: application.message, recovery: application.executableExists ? 'Run the app manually and retry after its circuit pause.' : `Reselect ${application.label} in the Wizard.` })),

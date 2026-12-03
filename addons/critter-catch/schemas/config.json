@@ -37,7 +37,7 @@
     "commandPlatforms": {
       "type": "array",
       "title": "Where typing !catch throws a Jar",
-      "description": "Untick a platform (such as Twitch or Kick) to throw only with the channel point rewards listed under Jars. !catch journal, top and info still work everywhere.",
+      "description": "Untick a platform to throw only with the rewards under Jars. Journal, top and info still work everywhere.",
       "items": {
         "type": "string",
         "enum": [
@@ -94,7 +94,7 @@
     "customCritters": {
       "type": "array",
       "title": "Your own critters",
-      "description": "Each row is one critter: its name, rarity, type, a picture link (https, a PNG, GIF or WebP) and its Field Journal entry.",
+      "description": "Each row is one critter: name, rarity, type, picture link (https PNG, GIF or WebP) and journal entry.",
       "items": {
         "type": "string",
         "minLength": 1,
@@ -131,7 +131,7 @@
     "rewardThrows": {
       "type": "array",
       "title": "Rewards and gifts that throw a Jar",
-      "description": "Use a Twitch or Kick channel point reward's ID (from Reward Timers or the Bridge's reward list) or its exact name, or a TikTok or YouTube gift name. The viewer already paid, so no Viewer Foundation points are taken.",
+      "description": "A Twitch or Kick reward ID or exact name, or a TikTok or YouTube gift name. The viewer already paid, so no points are taken.",
       "items": {
         "type": "string",
         "minLength": 1,
@@ -144,7 +144,7 @@
     "toggleRewards": {
       "type": "boolean",
       "title": "Turn the Twitch Jar rewards on only while a critter is on screen",
-      "description": "Needs the reward IDs above, the Reward Administration action in Streamer.bot, and Twitch rewards created in Streamer.bot (Twitch only lets the app that made a reward switch or refund it). A Twitch redemption that cannot throw (no critter, or already caught) is refunded. Kick rewards stay on: Streamer.bot has no Kick reward controls yet.",
+      "description": "Needs the reward IDs above, Streamer.bot's Reward Administration action, and Twitch rewards made in Streamer.bot. Twitch throws that can't land are refunded. Kick rewards stay on.",
       "default": true
     },
     "catchMode": {

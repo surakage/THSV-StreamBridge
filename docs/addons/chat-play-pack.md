@@ -23,7 +23,7 @@ Chat Play Pack adds quick chat games for Twitch, YouTube, Kick and TikTok: Coin 
 6. Keep the default points, cooldowns and hourly limit for now.
 7. Save and restart StreamBridge so the commands register.
 8. If you use the online sources, import the `.sb` file and approve the fetch action(s).
-9. Test it: in your own chat, type `!coinflip heads` (if Coin Flip is on) or `!play number` as the broadcaster. Add the browser source and use **Show exact template** in the wizard to check the card.
+9. Test it: in your own chat, type `!coinflip heads` (if Coin Flip is on) or `!play number` as the broadcaster. Add the browser source and use **Show Template** in the wizard to check the card.
 
 ## Chat commands
 | Command | Who can use it | What it does |
@@ -132,7 +132,7 @@ Change these in the wizard. Defaults are what a fresh install uses.
 
 ## Health checks
 
-- **thsv.chat-play-pack.runtime:** Checks that rounds run one at a time, cooldowns work, duel players stay matched, trivia has a backup, and Viewer Foundation points are never awarded twice.
+- **thsv.chat-play-pack.runtime:** Checks rounds run one at a time, cooldowns work, duels stay matched, trivia has a backup, and points are never paid twice.
 
 ## Data and permissions
 

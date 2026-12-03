@@ -1,5 +1,5 @@
 {
-  "intro": "Prize Wheel gives two through ten choices equal-size slices. A moderator starts one spin at a time; StreamBridge decides the winner first, then the OBS overlay animates to that exact result.",
+  "intro": "Two to ten equal slices. A mod starts one spin at a time; StreamBridge picks the winner first, then the overlay lands on it.",
   "order": ["enabled", "spinCommand", "options", "spinSeconds", "winnerCardSeconds", "cooldownSeconds", "deliveryPlatforms", "twitchMessage", "youtubeMessage", "kickMessage", "tiktokMessage", "facebookMessage", "wheelColors", "textColor", "accentColor", "winnerColor"],
   "fields": {
     "wheelTitle": { "hidden": true },

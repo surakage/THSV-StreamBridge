@@ -2,7 +2,7 @@
 
 **Module:** `thsv.voice-relay` · **Version:** `4.1.173` · **Built in (extension)**
 
-Sends chosen alerts and viewer TTS requests from every platform through one Speaker.bot queue, with an optional avatar and an overlay that shows the words as they are spoken.
+Speaks chosen alerts and viewer TTS from every platform through one Speaker.bot queue, with an optional avatar and word-by-word overlay.
 
 Voice Relay speaks your alert thank-yous out loud through Speaker.bot: follows, subs, gifts, donations, cheers, raids, Super Chats and like milestones. You can also let viewers pay for text-to-speech: with a channel point reward on Twitch and Kick, or with StreamBridge points on YouTube and TikTok. An optional speaker card on stream shows the viewer's avatar, platform and message while it is read.
 

@@ -2,7 +2,7 @@
 
 **Module:** `thsv.user-translate` · **Version:** `4.1.173` · **Built in (extension)**
 
-Translates chat when viewers ask, plus optional automatic translation with privacy limits. Short results go back only to the platform the message came from, and message text is never kept.
+Translates chat when viewers ask, with optional automatic translation. Replies go only to the message's platform, and message text is never kept.
 
 Translate helps viewers who speak different languages understand each other in chat. Viewers can ask for a translation with a command, and you can also turn on automatic translation for chosen viewers. The translation is posted back in chat on the same platform the message came from.
 
@@ -123,10 +123,10 @@ Change these in the wizard. Defaults are what a fresh install uses.
 | Automatically translate these viewer names or IDs | Recommended: start with a small list of approved viewers. One exact platform name or account ID per line. | (none) |
 | Never automatically translate these names or IDs | Preloaded with common service bots; add or remove exact login names as needed. | `nightbot`, `streamelements`, `fossabot`, `moobot`, `sery_bot`, `soundalerts`, `wizebot`, `kofistreambot`, `botrix`, `streamlabs` |
 | Skip English messages without calling the translator | When translating into English with automatic source detection, StreamBridge checks each message on your PC first and only sends messages that look like another language. Translations that come back unchanged are never posted. | On |
-| Viewers can follow along in chat (!translateme) | A viewer types !translateme es. What you say is collected for the batch window and posted as one translated message in that viewer's chat, until it expires or they type !translateme off. | Off |
+| Viewers can follow along in chat (!translateme) | A viewer types !translateme es. What you say is posted to their chat, translated, in batches until it expires or they type !translateme off. | Off |
 | Viewers can ask what you just said (!whatdidyousay) | Translates the last few seconds of your speech once, into the viewer's chat. | Off |
 | Viewers can turn on translated captions on screen (!captions) | Shows your speech translated on the Translate overlay for everyone. Add the overlay as a browser source. | Off |
-| Bilingual captions: your words with a translation underneath | Shows what you say on the Translate overlay for everyone, the whole time it is on: your own words on the first line and the translation under it. Needs Live Captions. | Off |
+| Bilingual captions: your words with a translation underneath | Shows your words and their translation on the Translate overlay the whole time it's on. Needs Live Captions. | Off |
 | Bilingual captions: translate into | One or two language codes, for example es or ja. Each gets its own line. | `es` |
 | Bilingual captions: show your own words on top | Turn off to show only the translation. | On |
 | Bilingual captions: update every (seconds) | What you say in this window becomes one caption, so the translator is not called for every few words. | 3 |
@@ -149,7 +149,7 @@ Change these in the wizard. Defaults are what a fresh install uses.
 | Nothing said message |  | `{viewer}, the streamer has not said anything in the last {seconds} seconds.` |
 | Captions on message |  | `On-screen {language} captions are on for {minutes} minutes.` |
 | Follow-along chat message | Placeholders: {viewers}, {language}, {translation}. | `{viewers} ({language}): {translation}` |
-| Stream Deck "Translate me" button | Press the THSV Addon - Translate - Push to Talk action once to start, talk, then press it again. Everything you said is translated and posted once per language to the chats below. | Off |
+| Stream Deck "Translate me" button | Press THSV Addon - Translate - Push to Talk once, talk, then press it again. It's translated and posted once per language to the chats below. | Off |
 | Button translates into | Language codes, for example es, fr, ja. | `es` |
 | Button posts to |  | `twitch`, `youtube`, `kick`, `tiktok`, `facebook` |
 | Button sends to | Chat, on-screen captions (the Translate overlay) or both. Each Stream Deck button can override this with its pushToTalkOutput argument. | `chat` |
@@ -172,7 +172,7 @@ Change these in the wizard. Defaults are what a fresh install uses.
 
 ## Health checks
 
-- **thsv.user-translate.runtime:** Checks that manual and automatic translation pick the right messages, reach the translation service, and reply on the platform the message came from.
+- **thsv.user-translate.runtime:** Checks that translation picks the right messages, reaches the service, and replies on the platform the message came from.
 
 ## Data and permissions
 

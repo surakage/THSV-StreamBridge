@@ -223,7 +223,7 @@
     "allowViewerRangeFallback": {
       "type": "boolean",
       "title": "Use the closest safe match when the viewer ceiling is empty",
-      "description": "If no otherwise-safe channel is at or below the maximum, Raid Scout may select the closest channel up to twice the configured maximum or 25 viewers above it. Language, channel, category, tag, self, and repeat protections remain enforced.",
+      "description": "If no safe channel is under the maximum, Raid Scout may pick the closest one, up to twice the maximum. All safety filters still apply.",
       "default": true
     },
     "currentAudienceEstimate": {
@@ -237,7 +237,7 @@
     "preferSimilarSize": {
       "type": "boolean",
       "title": "Legacy similar-size preference",
-      "description": "Retained for configuration compatibility. Raid Scout now selects the eligible channel with the fewest viewers inside the first available tier: preferred/local, followed, then same category.",
+      "description": "No longer used. Raid Scout picks the fewest viewers in the first tier that has a match.",
       "default": true
     },
     "minimumAudienceRatio": {
@@ -369,7 +369,7 @@
     "previewClipBeforeRaid": {
       "type": "boolean",
       "title": "Play one random clip before starting the confirmed raid",
-      "description": "After Confirm, Raid Scout gets a short clip list, plays the chosen clip to the end, then starts the raid. The ending ad can run in parallel from the moment Suggest begins.",
+      "description": "After Confirm, one clip from the target plays to the end, then the raid starts. The ending ad can run at the same time.",
       "default": false
     },
     "pauseOtherVideoOverlays": {
@@ -402,19 +402,19 @@
     "clipPreviewSprigcastVideo": {
       "type": "boolean",
       "title": "Play raid clips in a SprigCast video source",
-      "description": "For SprigCast builds whose Web pages can't play Twitch clips. Clips from your own channel then play in a SprigCast video source under the Raid Scout page, and other channels' clips in a small Edge window that SprigCast captures. Newer SprigCast builds play every raid clip right in the page and don't need this.",
+      "description": "Only for older SprigCast builds that can't play Twitch clips in a page. Newer builds don't need this.",
       "default": true
     },
     "raidAfterAd": {
       "type": "boolean",
       "title": "Send the raid after a running ad",
-      "description": "When an ad is running (for example the ending ad), Raid Scout waits to send the raid so Twitch's 90-second raid countdown ends just after the ad. The next-stop card and the target's clips stay on screen while it waits.",
+      "description": "While an ad runs, Raid Scout times the raid so Twitch's countdown ends just after the ad.",
       "default": true
     },
     "endBroadcastAfterRaid": {
       "type": "boolean",
       "title": "End the broadcast after the raid attempt",
-      "description": "Disabled by default. The approved stop action runs after Twitch confirms the viewer handoff and the configured ending wait finishes. Enable finish-on-failure below to also finish a requested ending when a destination or raid is unavailable.",
+      "description": "Off by default. Ends the stream after the raid and the ending wait. Turn on finish-on-failure to end it even if the raid fails.",
       "default": false
     },
     "endBroadcastProvider": {

@@ -2,7 +2,7 @@
   "packageFormat": "thsv-addon-v2",
   "packageKind": "executable",
   "author": "THSV StreamBridge",
-  "description": "Runs a cross-platform Fan Crown using Twitch/Kick rewards and Viewer Foundation points on YouTube/TikTok, with clear rules on who can claim it and a private monthly leaderboard.",
+  "description": "A Fan Crown across platforms: rewards on Twitch and Kick, points on YouTube and TikTok, clear claim rules and a private monthly leaderboard.",
   "changelog": "4.1.173: aligned with THSV StreamBridge 4.1.173, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 1.0.0: initial release with fixed or multiplier price progression, a hard cost cap, current-holder and per-user cooldown rules, optional stream reset, local-calendar monthly rollover, points-spent ranking, reign tracking, editable chat messages, a styled hosted overlay card, and separate controller/reset Streamer.bot actions.",
   "permissions": [
     "events.subscribe",
@@ -86,13 +86,13 @@
     },
     {
       "path": "ui/settings.json",
-      "size": 4346,
-      "sha256": "e85368eeaf8101eee131d735c81f33cff0d20aaa739944eb818a750bda3a2eaa"
+      "size": 4098,
+      "sha256": "5775321d87c868b638bf957624787dab638cc95f6f5a16dcef2630a9aebd340e"
     },
     {
       "path": "README.md",
-      "size": 3748,
-      "sha256": "37c4dc32a4f13a94626c5bdef49b89aea1402fd665ff4d21bfe5ce64b8ee1960"
+      "size": 3742,
+      "sha256": "cf7e915d1d2b496fe6b5fb1db2d524d7255975dca8f764314f90bd7058c31981"
     }
   ]
 }

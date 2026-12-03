@@ -1,5 +1,5 @@
 {
-  "intro": "Viewers on every platform request YouTube songs with !sr and a link or title, and they play in one browser source on your stream. Run it from the Data tab: see what is playing, pause, skip, reorder or remove requests, block a video for good, and copy every requested link. Your YouTube API key stays in Streamer.bot.",
+  "intro": "Viewers request YouTube songs with !sr and a link or title, and they play in one browser source. Use the Data tab to pause, skip, reorder, remove or block songs. Your YouTube API key stays in Streamer.bot.",
   "order": ["enabled", "rightsAcknowledged", "requestCommand", "queueCommand", "whenCommand", "wrongSongCommand", "voteSkipCommand", "moderatorSkipCommand", "pauseCommand", "resumeCommand", "blockCommand", "allowTextSearch", "dailyTextSearchLimit", "enabledPlatforms", "pointsPlatforms", "pointsCost", "rewardRequestsEnabled", "twitchRewardId", "kickRewardId", "maximumQueueSize", "maximumRequestsPerViewer", "viewerCooldownSeconds", "maximumTrackMinutes", "recentNoRepeatCount", "voteSkipRequired", "secondsBetweenTracks", "approveRequests", "announceNowPlaying", "volume", "backgroundColor", "accentColor", "textColor", "fontFamily"],
   "fields": {
     "enabledPlatforms": { "labels": { "twitch": "Twitch", "youtube": "YouTube", "kick": "Kick", "tiktok": "TikTok" } },

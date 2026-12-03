@@ -42,9 +42,9 @@ const manifest = {
   ],
   actionsProvided: [{ id: 'chat-play.fetch-trivia', name: 'Optional OpenTDB question fetch' }, { id: 'chat-play.fetch-unscramble', name: 'Optional dictionary word fetch' }], browserSourcesProvided: [],
   dataStorageOwned: ['data/addons/thsv.chat-play-pack/', 'data/addons/.state/thsv.chat-play-pack/'],
-  installationSteps: ['Install Viewer Foundation first.', 'Import Chat Play Pack only when using one of its two optional online actions. Viewer commands already work through your main chat connection.', 'Keep the imported actions triggerless because your existing platform actions already deliver public chat. Approve only the fetch actions you turn on.', 'Configure creator fallback questions and words before enabling provider-backed games.'],
+  installationSteps: ['Install Viewer Foundation first.', 'Import Chat Play Pack only for its two optional online actions. Viewer commands already work through your main chat connection.', 'Keep the imported actions triggerless because your existing platform actions already deliver public chat. Approve only the fetch actions you turn on.', 'Configure creator fallback questions and words before enabling provider-backed games.'],
   uninstallationSteps: ['Uninstalling keeps only limited round stats and anonymous Viewer Foundation IDs.'], migrations: [],
-  healthChecks: [{ id: 'thsv.chat-play-pack.runtime', description: 'Checks that rounds run one at a time, cooldowns work, duel players stay matched, trivia has a backup, and Viewer Foundation points are never awarded twice.' }],
+  healthChecks: [{ id: 'thsv.chat-play-pack.runtime', description: 'Checks rounds run one at a time, cooldowns work, duels stay matched, trivia has a backup, and points are never paid twice.' }],
 };
 
 const clean = (value, maximum = 500) => String(value ?? '').replace(/[\u0000-\u001f\u007f]+/gu, ' ').replace(/\s+/gu, ' ').trim().slice(0, maximum);

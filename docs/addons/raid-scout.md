@@ -109,9 +109,9 @@ Change these in the wizard. Defaults are what a fresh install uses.
 | Maximum same-category candidates |  | 100 |
 | Minimum candidate viewers |  | 1 |
 | Maximum candidate viewers |  | 100000 |
-| Use the closest safe match when the viewer ceiling is empty | If no otherwise-safe channel is at or below the maximum, Raid Scout may select the closest channel up to twice the configured maximum or 25 viewers above it. Language, channel, category, tag, self, and repeat protections remain enforced. | On |
+| Use the closest safe match when the viewer ceiling is empty | If no safe channel is under the maximum, Raid Scout may pick the closest one, up to twice the maximum. All safety filters still apply. | On |
 | Fallback current audience estimate | Zero uses the broadcaster's live viewer count returned by Twitch. | 0 |
-| Legacy similar-size preference | Retained for configuration compatibility. Raid Scout now selects the eligible channel with the fewest viewers inside the first available tier: preferred/local, followed, then same category. | On |
+| Legacy similar-size preference | No longer used. Raid Scout picks the fewest viewers in the first tier that has a match. | On |
 | Preferred minimum audience ratio |  | 0.25 |
 | Preferred maximum audience ratio |  | 2 |
 | Preferred Twitch language code | Examples: en, es, fr. Leave empty for any language. | (blank) |
@@ -130,14 +130,14 @@ Change these in the wizard. Defaults are what a fresh install uses.
 | Show suggestions in the Raid Scout browser card | Enabled so a private OBS/Meld/browser dock can show what Confirm will raid. Disable this if the same URL is placed on-stream and you want suggestions hidden from viewers. | On |
 | Show the confirmed Next Stop card |  | On |
 | Card duration (seconds) |  | 20 |
-| Play one random clip before starting the confirmed raid | After Confirm, Raid Scout gets a short clip list, plays the chosen clip to the end, then starts the raid. The ending ad can run in parallel from the moment Suggest begins. | Off |
+| Play one random clip before starting the confirmed raid | After Confirm, one clip from the target plays to the end, then the raid starts. The ending ad can run at the same time. | Off |
 | Pause other THSV video overlays during the raid preview | Recommended. Confirming a raid temporarily fades and pauses Random Clip Player or another coordinated THSV video overlay so the two clips cannot overlap. | On |
 | Clips considered for random selection | Streamer.bot requests this many public clips for the selected channel. One is chosen locally at random. | 20 |
 | Mute the raid clip preview | Keep enabled when browser-source autoplay blocks audio. OBS browser sources normally support unmuted playback. | Off |
 | Raid clip volume |  | 0.8 |
-| Play raid clips in a SprigCast video source | For SprigCast builds whose Web pages can't play Twitch clips. Clips from your own channel then play in a SprigCast video source under the Raid Scout page, and other channels' clips in a small Edge window that SprigCast captures. Newer SprigCast builds play every raid clip right in the page and don't need this. | On |
-| Send the raid after a running ad | When an ad is running (for example the ending ad), Raid Scout waits to send the raid so Twitch's 90-second raid countdown ends just after the ad. The next-stop card and the target's clips stay on screen while it waits. | On |
-| End the broadcast after the raid attempt | Disabled by default. The approved stop action runs after Twitch confirms the viewer handoff and the configured ending wait finishes. Enable finish-on-failure below to also finish a requested ending when a destination or raid is unavailable. | Off |
+| Play raid clips in a SprigCast video source | Only for older SprigCast builds that can't play Twitch clips in a page. Newer builds don't need this. | On |
+| Send the raid after a running ad | While an ad runs, Raid Scout times the raid so Twitch's countdown ends just after the ad. | On |
+| End the broadcast after the raid attempt | Off by default. Ends the stream after the raid and the ending wait. Turn on finish-on-failure to end it even if the raid fails. | Off |
 | Broadcast application | Choose the application that owns the live broadcast. This keeps the stop action and Streaming Stopped confirmation on the same provider. | `auto` |
 | Provider Stop Streaming action | OBS Studio/Aitum: choose the included Stop All OBS Streaming Outputs action. Meld Studio: choose an action containing Meld Studio > Stop Streaming. Streamlabs Desktop: choose an action containing Streamlabs Desktop > Stop Streaming. Approve the same action below. Same as my streaming app or SprigCast: no action needed; StreamBridge stops the stream through its own connection to your app. | (blank) |
 | When to end the broadcast | After-ad asks Twitch to start the ending ad, then waits for a genuine Twitch Ad Run event and uses Twitch's reported duration. Countdown preserves the older fixed-delay behavior. | `after-ad` |

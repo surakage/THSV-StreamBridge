@@ -1,5 +1,5 @@
 {
-  "intro": "Raid Scout searches Twitch in a creator-controlled order, filters unsafe or repetitive destinations, and suggests one live channel. Use Finish Stream for one creator-controlled end-to-end run, or Suggest then Confirm when you want to review the destination first.",
+  "intro": "Raid Scout suggests one safe live Twitch channel to raid. Use Finish Stream to do it all in one press, or Suggest then Confirm to check it first.",
   "order": [
     "enabled",
     "startMode",
@@ -448,7 +448,7 @@
       "id": "preferred",
       "title": "3. Preferred channels and viewer suggestions",
       "description": "Your permanent list stays saved. Twitch viewers suggest a channel with a channel point reward. Suggestions clear after the stream.",
-      "notice": "Recommended Twitch reward — title: Raid Scout Suggestion; cost: 500; color: #F59E0B; description: 'Suggest one Twitch channel for tonight raid search.' Viewer input required. Keep Skip Reward Queue disabled so the controller can fulfill/refund it.",
+      "notice": "Suggested Twitch reward: Raid Scout Suggestion, 500 points, viewer input on. Keep Skip Reward Queue off so it can refund.",
       "links": [
         {
           "label": "Streamer.bot Twitch reward setup",
@@ -557,7 +557,7 @@
       "id": "clip-preview",
       "title": "11. Optional raid clip preview",
       "description": "After you Confirm a suggestion, optionally play one public clip from that channel all the way through before Twitch starts the raid. The ending ad already runs in parallel from Suggest, giving discovery and playback useful time without cutting the clip short.",
-      "notice": "The recommended pause option uses StreamBridge's single internal video slot: Random Clip Player fades out without being disabled, Raid Scout buffers and plays its selected clip, and cancellation or failure allows normal playback to resume. Playback starts only after the browser source reports enough media buffered to continue.",
+      "notice": "Recommended: Random Clip Player fades out while Raid Scout plays its clip, then carries on after.",
       "links": [
         {
           "label": "Twitch clip API",
@@ -579,7 +579,7 @@
       "id": "broadcast-ending",
       "title": "12. Optional automatic broadcast ending",
       "description": "Finish after the raid handoff and ad, or enable finish-on-failure to continue with your clips when a raid is unavailable. Genuine Ad Run timing takes priority. Cancel can keep the stream live until the stop action is sent.",
-      "notice": "Recommended: choose the application that owns the broadcast, then select its matching Stop Streaming action. OBS/Aitum uses the included Stop All OBS Streaming Outputs action, which stops Aitum service and Vertical Canvas outputs before OBS main. Meld uses an action containing Meld Studio > Stop Streaming. Streamlabs uses an action containing Streamlabs Desktop > Stop Streaming. One unavailable provider never blocks a different selected provider. Attach Twitch > Ads > Ad Run to Ad Break Companion's Ad Run Intake, approve the selected actions, and attach Broadcast Stopped only to the selected application's Streaming Stopped trigger.",
+      "notice": "Pick the app that runs your broadcast and its Stop Streaming action (OBS/Aitum uses the included Stop All OBS Streaming Outputs). Attach Twitch > Ads > Ad Run to Ad Break Companion's Ad Run Intake, approve the actions, and attach Broadcast Stopped to that app's Streaming Stopped trigger.",
       "links": [
         {
           "label": "Streamer.bot Run Commercial",
@@ -638,7 +638,7 @@
       "id": "maintenance",
       "title": "Safety, controls, and privacy",
       "description": "Use Finish Stream for the streamlined one-press path, or Suggest and Confirm for manual review. Keep all creator controls on a deck, hotkey, or operator command. Broadcast Stopped belongs only on the selected provider's stopped trigger.",
-      "notice": "Raid Scout stores only short channel summaries, shuffle lists, stream counters, and the last 100 suggestion/raid outcomes in private local state. Twitch authentication stays inside the triggerless Streamer.bot controller and is sent only to fixed api.twitch.tv endpoints. Tokens are never passed on, logged, saved by StreamBridge, or shown to the overlay.",
+      "notice": "Raid Scout keeps only short channel summaries and the last 100 results on this PC. Twitch sign-in stays inside Streamer.bot and is never saved or shown.",
       "fields": []
     }
   ]

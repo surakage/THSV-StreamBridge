@@ -529,8 +529,98 @@
       if (parent && !/flex|grid/u.test(getComputedStyle(parent).display)) button.classList.add('loose-gap');
     }
   };
+  // Long help text reads as a wall. Paragraphs over about 24 words show two lines and a Show More link;
+  // status lines (they change while you work) and text holding controls stay as they are.
+  const LONG_TEXT_WORDS = 24;
+  // Help under a field and a section's one-line summary show a single line once they pass about 14 words.
+  const QUIET_TEXT_WORDS = 14;
+  // The same help line under several fields (for example "Add, rename or test webhooks under Discord > Webhooks")
+  // shows once per section; later copies hide.
+  const helpText = (element) => (element.querySelector(':scope > .clamp-inner') ?? element).textContent.trim().replace(/\s+/gu, ' ');
+  const hideRepeatedHelp = (root) => {
+    if (!root.querySelectorAll) return;
+    const containers = new Set();
+    for (const text of [...(root.matches?.('.view :is(p, small, .hint)') ? [root] : []), ...root.querySelectorAll('.view :is(p, small, .hint)')]) {
+      const container = text.closest('details, .addon-tab-panel, section, .view');
+      if (container) containers.add(container);
+    }
+    for (const container of containers) {
+      const seen = new Set();
+      for (const text of container.querySelectorAll(':is(p, small, .hint):not([role="status"]):not([aria-live])')) {
+        if (text.closest('details, .addon-tab-panel, section, .view') !== container) continue;
+        if (text.closest('[role="status"], [aria-live], .overlay-card-preview, summary') || text.querySelector('input, select, textarea, a, p')) continue;
+        const words = helpText(text);
+        if (words.split(' ').length < 6) continue;
+        const repeat = seen.has(words);
+        text.classList.toggle('repeat-help', repeat);
+        seen.add(words);
+      }
+    }
+  };
+  const clampLongText = (root) => {
+    if (!root.querySelectorAll) return;
+    const LONG_TEXT = '.view :is(p, small, .hint):not(.clamp-text):not(.auto-clamp):not([role="status"]):not([aria-live])';
+    for (const text of [...(root.matches?.(LONG_TEXT) ? [root] : []), ...root.querySelectorAll(LONG_TEXT)]) {
+      if (text.closest('[role="status"], [aria-live], .clamp-text, .auto-clamp, .overlay-card-preview, pre, dialog, .login') || text.querySelector('input, select, textarea, button:not(.auto-clamp-toggle), a.button-link, p')) continue;
+      const quiet = Boolean(text.closest('label, summary'));
+      if ((text.textContent || '').trim().split(/\s+/u).length <= (quiet ? QUIET_TEXT_WORDS : LONG_TEXT_WORDS)) continue;
+      // The clamp sits on an inner span, so a callout's own padding or display rules never show a cut third line.
+      const inner = document.createElement('span');
+      inner.className = 'clamp-inner';
+      inner.append(...text.childNodes);
+      text.append(inner);
+      text.classList.add('auto-clamp');
+      // Help inside a field's label or a section title can't hold a button (it would share the field's name or fold the
+      // section): a field's help opens while the field is in use; the full text is also its tooltip.
+      if (quiet) { text.classList.add('clamp-quiet'); text.title = (text.textContent || '').trim().replace(/\s+/gu, ' '); continue; }
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'clamp-toggle auto-clamp-toggle';
+      toggle.dataset.clampToggle = '';
+      toggle.textContent = 'Show More';
+      // Inside the paragraph, so it lines up with the text and adds no gap of its own. Show More opens the span before it.
+      text.append(toggle);
+    }
+  };
+  // Tips: help under fields and under section titles hides until the Tips switch in the header is on, so pages show
+  // the settings themselves. Warnings, errors and status lines always show.
+  const TIPS_KEY = 'thsv.wizard.showTips';
+  const FIELD_HELP = '.view :is(label > small, label > .hint, summary small):not(.error):not([role="status"]):not([aria-live]):not(.addon-choice-off):not(.field-help)';
+  const markFieldHelp = (root) => {
+    if (!root.querySelectorAll) return;
+    for (const help of [...(root.matches?.(FIELD_HELP) ? [root] : []), ...root.querySelectorAll(FIELD_HELP)]) {
+      if (help.closest('[role="status"], [aria-live]') || help.querySelector('input, select, textarea, button')) continue;
+      help.classList.add('field-help');
+    }
+  };
+  const readTips = () => { try { return localStorage.getItem(TIPS_KEY) === 'on'; } catch { return false; } };
+  const applyTips = (on) => {
+    document.documentElement.dataset.tips = on ? 'on' : 'off';
+    const button = document.getElementById('tips-toggle');
+    if (button) { button.setAttribute('aria-pressed', String(on)); button.title = on ? 'Hide the help under each setting' : 'Show help under each setting'; }
+  };
+  const addTipsToggle = () => {
+    if (document.getElementById('tips-toggle')) return;
+    const theme = document.getElementById('theme-toggle');
+    if (!theme) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.id = 'tips-toggle';
+    button.className = 'ghost tips-toggle';
+    button.textContent = 'Tips';
+    button.addEventListener('click', () => {
+      const on = document.documentElement.dataset.tips !== 'on';
+      try { localStorage.setItem(TIPS_KEY, on ? 'on' : 'off'); } catch { /* Tips still switch for this visit. */ }
+      applyTips(on);
+    });
+    theme.before(button);
+    applyTips(readTips());
+  };
   const enhance = (root) => {
     addAppButtons(root);
+    markFieldHelp(root);
+    clampLongText(root);
+    hideRepeatedHelp(root);
     toneButtons(root);
     spaceLooseButtons(root);
     for (const select of root.querySelectorAll('.addon-setting select:not([data-segmented]):not([data-scene-catalog-select])')) segment(select);
@@ -594,6 +684,7 @@
     }
   };
   const start = () => {
+    addTipsToggle();
     enhance(document);
     buildHeaderMenu();
     foldRareSettings();

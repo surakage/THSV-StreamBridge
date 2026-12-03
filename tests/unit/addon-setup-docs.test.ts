@@ -27,7 +27,7 @@ describe('add-on setup documentation', () => {
     const folders = (await readdir(join(root, 'addons'), { withFileTypes: true })).filter((entry) => entry.isDirectory()).map((entry) => entry.name);
     for (const folder of folders) expect(index).toContain(`./${folder}.md`);
     expect(client).toContain('Before you begin');
-    expect(client).toContain('Open full setup guide');
+    expect(client).toContain('Setup Guide');
   });
 
   it('links every recommended wizard action to a generated Streamer.bot package action', async () => {

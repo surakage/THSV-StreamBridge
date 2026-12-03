@@ -2,7 +2,7 @@
   "packageFormat": "thsv-addon-v2",
   "packageKind": "executable",
   "author": "THSV StreamBridge",
-  "description": "One shared bingo card on stream for the whole community. Squares tick from follows, subs, Bits, gifts, tips, raids, rewards and chat words, or a moderator marks them; viewers type !bingo to join and each bingo draws one fair winner.",
+  "description": "One shared bingo card for your community. Squares tick from stream events, chat words or a mod; viewers type !bingo to join, and each bingo draws one fair winner.",
   "changelog": "4.1.173: aligned with THSV StreamBridge 4.1.173, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 4.1.56: initial release with 3x3 to 5x5 cards, three square packs, event-ticked squares, fair winner draws across every platform, Viewer Foundation points, monthly and all-time wins, Control Panel tab and horizontal and vertical overlays.",
   "permissions": [
     "events.subscribe",
@@ -75,7 +75,7 @@
     "healthChecks": [
       {
         "id": "thsv.stream-bingo.runtime",
-        "description": "Confirms squares tick from stream events and moderators, viewers can join, wins are drawn fairly and paid once, and monthly stats reset on the 1st."
+        "description": "Checks squares tick from events and mods, viewers can join, wins are fair and paid once, and stats reset monthly."
       }
     ]
   },
@@ -84,18 +84,18 @@
   "files": [
     {
       "path": "dist/index.js",
-      "size": 55946,
-      "sha256": "a30612102f7fff66fb8e4ea9916e085db48c6c03f52c6e9b191f1e9fb235727e"
+      "size": 55912,
+      "sha256": "5083daa0809d7537c41dc7a0c8ee9695e069c19d4a6dd4f5c58201a6a7d620c4"
     },
     {
       "path": "schemas/config.json",
-      "size": 16322,
-      "sha256": "1f39f6fc74a6cec4fc6f0346b76859f4d311d406befecce2d0c840c33e3a415d"
+      "size": 16203,
+      "sha256": "201dc5dfa00436bd17aaef8763ce1c636ccef5db9896ac6c180815ff4d80e124"
     },
     {
       "path": "ui/settings.json",
-      "size": 13238,
-      "sha256": "15c205d4fd8adb2452ebf74e4a90e84c45af7b417fd86b77a67f6bc61fa648ba"
+      "size": 12946,
+      "sha256": "83a853532d9e1773d58ab94d118f8c2d75f042678e72b796b7f607dd832bbc92"
     },
     {
       "path": "README.md",

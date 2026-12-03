@@ -89,6 +89,8 @@ test('diagnostics exposes the seamless operations center and its safety boundari
   await expect(page.locator('#operations-state')).toContainText(/Health (?:ready|needs attention).*installed-state.*redacted events retained/iu);
   await page.getByRole('button', { name: 'Troubleshooting', exact: true }).click();
   await expect(page.getByText('Log Storage', { exact: true })).toBeVisible();
+  // Help under settings shows with Tips on.
+  if (await page.locator('html').getAttribute('data-tips') !== 'on') await page.locator('#tips-toggle').click();
   await expect(page.getByText('Set log budgets, preview, then prune archives only.')).toBeVisible();
 });
 
@@ -892,7 +894,7 @@ test('scene pickers list SprigCast blooms tidily: main blooms first, sections A 
   expect(groups.obs.flatMap(([, scenes]) => scenes)).not.toContain('━━━━');
 });
 
-test('a scene list picker keeps the picked scene so Add scene adds it', async ({ page }) => {
+test('a scene list picker keeps the picked scene so Add Scene adds it', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await unlock(page);
   await page.evaluate(`state.sceneCatalog = ${JSON.stringify({ providers: { obs: { scenes: ['🔴 Gameplay', 'BRB'] } } })};
@@ -1004,4 +1006,51 @@ test('Scene Roles shows its scene pickers when opened before Extensions', async 
   await unlock(page);
   await page.evaluate(() => (window as unknown as { activatePanel: (id: string) => boolean }).activatePanel('scene-roles'));
   await expect(page.locator('#scene-roles-form [data-scene-role-fields] > [data-scene-name-picker]')).toHaveCount(5);
+});
+
+test('long help text shows two lines and opens with Show More', async ({ page }) => {
+  await unlock(page);
+  await page.evaluate(() => (window as unknown as { activatePanel: (id: string) => boolean }).activatePanel('addons'));
+  await page.evaluate(() => {
+    const note = document.createElement('p');
+    note.id = 'long-help-sample';
+    note.textContent = Array.from({ length: 40 }, (_, index) => `word${String(index)}`).join(' ');
+    document.querySelector('.view[data-panel="addons"]')?.append(note);
+  });
+  const note = page.locator('#long-help-sample');
+  await expect(note).toHaveClass(/auto-clamp/);
+  const inner = note.locator('.clamp-inner');
+  await expect(inner).toHaveCSS('-webkit-line-clamp', '2');
+  await note.getByRole('button', { name: 'Show More' }).click();
+  await expect(inner).toHaveClass(/expanded/);
+  await expect(note.getByRole('button', { name: 'Show Less' })).toBeVisible();
+});
+
+test('the same help line under several fields shows once per section', async ({ page }) => {
+  await unlock(page);
+  await page.evaluate(() => (window as unknown as { activatePanel: (id: string) => boolean }).activatePanel('addons'));
+  await page.evaluate(() => {
+    const section = document.createElement('section');
+    section.id = 'repeat-help-sample';
+    section.innerHTML = '<small>Add, rename or test webhooks under Discord Webhooks.</small><small>Add, rename or test webhooks under Discord Webhooks.</small>';
+    document.querySelector('.view[data-panel="addons"]')?.append(section);
+  });
+  const help = page.locator('#repeat-help-sample small');
+  await expect(help.nth(0)).toBeVisible();
+  await expect(help.nth(1)).toBeHidden();
+});
+
+test('help under settings hides until Tips is switched on, and Tips is remembered', async ({ page }) => {
+  await unlock(page);
+  await page.getByRole('button', { name: 'Troubleshooting', exact: true }).click();
+  await expect(page.getByText('Log Storage', { exact: true })).toBeVisible();
+  const help = page.getByText('Set log budgets, preview, then prune archives only.');
+  const tips = page.locator('#tips-toggle');
+  await expect(tips).toHaveAttribute('aria-pressed', 'false');
+  await expect(help).toBeHidden();
+  await tips.click();
+  await expect(tips).toHaveAttribute('aria-pressed', 'true');
+  await expect(help).toBeVisible();
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-tips', 'on');
 });

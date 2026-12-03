@@ -1,5 +1,5 @@
 {
-  "intro": "Wild Village Critters wander onto your stream now and then. Viewers throw Jars with !catch, paid with Viewer Foundation points, a channel point reward or a gift, and every catch goes into their own Field Journal. No Streamer.bot import is needed.",
+  "intro": "Village Critters wander in now and then. Viewers throw Jars with !catch (points, a channel point reward or a gift) and fill their Field Journal. No Streamer.bot import needed.",
   "order": [
     "enabled",
     "platforms",
@@ -89,7 +89,7 @@
         "honeyWord",
         "moonWord"
       ],
-      "notice": "Viewers type !catch to throw a Jar, !catch honey or !catch moon for a better one, !catch journal for their Field Journal and !catch top for this month's best Keepers. Moderators type !catch spawn, !catch end, !catch pause or !catch resume."
+      "notice": "Viewers: !catch, !catch honey, !catch moon, !catch journal, !catch top. Mods: !catch spawn, end, pause, resume."
     },
     {
       "id": "critters",
@@ -133,7 +133,7 @@
         "guardianMonthlyLimit",
         "glimmerOdds"
       ],
-      "notice": "Each critter visits one platform whose chat is active (two or more real chatters by default; you, your own accounts and bots do not count). When several chats are active, they take turns, oldest visit first, with the wait below between visits. Only that platform can throw Jars at it."
+      "notice": "A critter visits one platform with active chat (two or more real chatters). Busy chats take turns, and only that platform can throw Jars."
     },
     {
       "title": "5. How long critters stay",
@@ -219,7 +219,7 @@
       "fields": [
         "timeZone"
       ],
-      "notice": "Catches count per month and reset on the 1st; last month's top three Keepers move to the hall of fame. Field Journals never reset."
+      "notice": "Catches reset on the 1st of each month, and the top three Keepers join the hall of fame. Field Journals never reset."
     }
   ],
   "fields": {

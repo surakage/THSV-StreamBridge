@@ -2,7 +2,7 @@
 
 **Module:** `thsv.stream-session-guard` · **Version:** `4.1.173` · **Built in (extension)**
 
-A built-in wellness timer that plans breaks from your planned stream length, warns you before each one, and switches only to scenes found in your connected streaming app.
+A wellness timer that plans breaks from your stream length, warns before each one, and switches only to scenes in your streaming app.
 
 Stream Break & End Guard helps you take regular breaks and stop on time. While you are live, it plans breaks from your stream length, warns you (and optionally chat) before each break, switches to your break scene, and brings you back afterward. When you reach your maximum stream length, it gives a five-minute warning and then switches to your ending scene. It never starts or stops your broadcast.
 
@@ -73,7 +73,7 @@ Change these in the wizard. Defaults are what a fresh install uses.
 | Return scene | Used only when After the break is set to a selected scene. | (blank) |
 | Limit total stream length |  | On |
 | Maximum stream length (minutes) |  | 240 |
-| Ending scene | Used for automatic ending. Opening this scene manually also hands off to your configured ending sequence. role:ending uses the Ending scene you chose under Features > Scene roles. | `role:ending` |
+| Ending scene | Used for automatic ending. Opening this scene by hand also starts your ending. role:ending uses the Ending scene from Scene roles. | `role:ending` |
 | Show countdown reminders on the extension overlay |  | On |
 | Font style |  | `broadcast` |
 | Background style |  | `glass` |
@@ -86,7 +86,7 @@ Change these in the wizard. Defaults are what a fresh install uses.
 | Final minute color |  | `#ff6b7d` |
 | Border color |  | `#f4c95d` |
 | Channels that allow automatic breaks | Select the platforms that can activate the break schedule. No selections disables automatic breaks. Scene changes apply to the shared broadcast layout. | `twitch`, `youtube`, `kick`, `tiktok`, `facebook` |
-| Scenes that allow breaks and reminders | Choose exact scene names. An empty list allows every scene. Outside these scenes, reminders are hidden and due breaks are skipped; an active break still returns after its saved duration. | (none) |
+| Scenes that allow breaks and reminders | Pick exact scene names, or leave empty for every scene. Outside them, reminders hide and due breaks are skipped. A running break still ends on time. | (none) |
 | Five-minute warning scene | Switch here when the end warning begins. Leave empty to keep the current scene. | (blank) |
 | At the end of the countdown |  | `automatic` |
 | Announce breaks and the stream end in chat | Posts once in every live chat when a break warning or the end warning starts. | On |

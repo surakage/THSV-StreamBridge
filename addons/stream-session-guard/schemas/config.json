@@ -104,7 +104,7 @@
     "endingSceneName": {
       "type": "string",
       "title": "Ending scene",
-      "description": "Used for automatic ending. Opening this scene manually also hands off to your configured ending sequence. role:ending uses the Ending scene you chose under Features > Scene roles.",
+      "description": "Used for automatic ending. Opening this scene by hand also starts your ending. role:ending uses the Ending scene from Scene roles.",
       "minLength": 1,
       "maxLength": 256,
       "default": "role:ending"
@@ -210,7 +210,7 @@
     "breakEnabledScenes": {
       "type": "array",
       "title": "Scenes that allow breaks and reminders",
-      "description": "Choose exact scene names. An empty list allows every scene. Outside these scenes, reminders are hidden and due breaks are skipped; an active break still returns after its saved duration.",
+      "description": "Pick exact scene names, or leave empty for every scene. Outside them, reminders hide and due breaks are skipped. A running break still ends on time.",
       "items": {
         "type": "string",
         "minLength": 1,

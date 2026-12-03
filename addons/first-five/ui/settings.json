@@ -22,14 +22,14 @@
       "title": "2. Twitch rewards",
       "description": "Paste five ordered Twitch reward IDs from first through fifth place.",
       "fields": ["reward1Id", "reward2Id", "reward3Id", "reward4Id", "reward5Id"],
-      "notice": "Create five Twitch rewards named First Five: Claim 1st Place through First Five: Claim 5th Place. Recommended cost: 100 each; color: #2DB7A3; description: 'Claim this First Five placement for the current stream.' Keep viewer input off and Skip Reward Queue disabled. Twitch can then enable the next reward, rename claimed rewards, and refund invalid claims."
+      "notice": "Create five Twitch rewards, First Five: Claim 1st Place to First Five: Claim 5th Place (suggested 100 each, color #2DB7A3). Keep viewer input and Skip Reward Queue off so Twitch can open the next reward and refund bad claims."
     },
     {
       "id": "kick-and-points",
       "title": "3. Kick, YouTube, and TikTok",
       "description": "Paste five ordered Kick reward IDs. YouTube, TikTok and Facebook use the command and Viewer Foundation points instead.",
       "fields": ["kickReward1Id", "kickReward2Id", "kickReward3Id", "kickReward4Id", "kickReward5Id", "commandName", "pointsCost"],
-      "notice": "Create the same five Kick rewards at 100 points each, color #2DB7A3, with viewer input off. Kick redemptions are accepted natively, but Streamer.bot documents no Kick sequence, title, enable, disable, or refund methods; only the expected next position is accepted and rejected Kick points cannot be returned."
+      "notice": "Make the same five Kick rewards (100 points, #2DB7A3, viewer input off). Kick only accepts the next place in order and can't refund rejected claims."
     },
     {
       "id": "titles",
@@ -48,7 +48,7 @@
       "title": "6. Monthly leaderboard",
       "description": "The stream placements reset each stream. Weighted scores reset on the first event of a new local-calendar month.",
       "fields": ["announceMonthlyWinner", "monthlyWinnerMessageTemplate", "showLeaderboardCard", "leaderboardCardSeconds", "crossPlatformGapSeconds", "timeZone"],
-      "notice": "Each platform has its own five-place board. Different platforms wait their turn in a short display line; repeated claims from the visible platform update that board without adding another card."
+      "notice": "Each platform has its own five-place board. Platforms take turns on screen; repeat claims update the board already showing."
     },
     {
       "id": "privacy",

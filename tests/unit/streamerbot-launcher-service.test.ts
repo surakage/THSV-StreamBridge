@@ -257,8 +257,8 @@ describe('public Streamer.bot launcher configuration', () => {
     const result = await service.preflight();
     expect(result).toMatchObject({ mutationFree: true, ready: false, launcher: { configured: true, executableExists: true } });
     const checks = result['checks'] as Readonly<Record<string, unknown>>[];
-    expect(checks.find((check) => check['id'] === 'streamerbot-path')).toMatchObject({ label: 'Exact Streamer.bot path', ready: true });
-    expect(checks.find((check) => check['id'] === 'launcher-start-streaming-tools.mjs')).toMatchObject({ label: 'all-tools launcher', ready: false });
+    expect(checks.find((check) => check['id'] === 'streamerbot-path')).toMatchObject({ label: 'Streamer.bot Path', ready: true });
+    expect(checks.find((check) => check['id'] === 'launcher-start-streaming-tools.mjs')).toMatchObject({ label: 'All-Tools Launcher', ready: false });
   });
 
   it('offers a moved portable install from only the adjacent saved folder and does not save it automatically', async () => {

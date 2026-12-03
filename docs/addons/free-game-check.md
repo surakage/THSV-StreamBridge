@@ -2,7 +2,7 @@
 
 **Module:** `thsv.free-game-check` · **Version:** `4.1.173` · **Built in (extension)**
 
-Checks public free-game giveaways only when a viewer redeems, posts the games it finds to Discord, and refunds the redemption when nothing is found (where supported).
+When a viewer redeems, checks public free-game giveaways, posts any it finds to Discord, and refunds when none are found (where supported).
 
 Free Game Check lets viewers ask whether any games are free to claim right now. When a viewer redeems it, StreamBridge does one lookup on the public GamerPower giveaway list. If games are available, the viewer's chat gets a short message pointing to your Discord. If none are found, the viewer gets their points back where the platform allows it. It never runs on a timer.
 

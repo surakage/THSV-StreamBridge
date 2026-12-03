@@ -16,7 +16,7 @@ Shows your Twitch polls, Twitch predictions and YouTube polls on stream as live 
 1. Install and enable Polls & Predictions.
 2. Pick what to show, how long results stay, and the look in the Wizard.
 3. Copy the browser-source URL from the overlay step into your scenes at 1920 x 1080.
-4. Click **Show exact template** to see example cards.
+4. Click **Show Template** to see example cards.
 5. Start a poll or prediction from Twitch or YouTube as usual. Its card appears on its own.
 
 ## Good to know

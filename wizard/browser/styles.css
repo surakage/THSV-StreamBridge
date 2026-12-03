@@ -1035,11 +1035,11 @@ button{padding:9px 15px}
 .nav-heading{margin:13px 10px 4px;font-size:.62rem}
 
 /* On/off settings become switches. Required confirmations stay as tick boxes on purpose. */
-:is(label.check,label.compact-toggle,label.platform-toggle,label.platform-toggle-main,label.timed-enabled,label.timed-live-toggle,label.addon-choice,label.universal-import-option,label.overlay-theme-toggle,.alert-tree-row)>input[type=checkbox]:not([required]){-webkit-appearance:none;appearance:none;position:relative;flex:0 0 auto;width:38px;height:22px;margin:0 10px 0 0;padding:0;border:1px solid var(--input-border);border-radius:999px;background:var(--input);cursor:pointer;transition:background-color var(--ease),border-color var(--ease)}
-:is(label.check,label.compact-toggle,label.platform-toggle,label.platform-toggle-main,label.timed-enabled,label.timed-live-toggle,label.addon-choice,label.universal-import-option,label.overlay-theme-toggle,.alert-tree-row)>input[type=checkbox]:not([required])::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--muted);transition:transform var(--ease),background-color var(--ease)}
-:is(label.check,label.compact-toggle,label.platform-toggle,label.platform-toggle-main,label.timed-enabled,label.timed-live-toggle,label.addon-choice,label.universal-import-option,label.overlay-theme-toggle,.alert-tree-row)>input[type=checkbox]:not([required]):checked{background:var(--button);border-color:var(--button)}
-:is(label.check,label.compact-toggle,label.platform-toggle,label.platform-toggle-main,label.timed-enabled,label.timed-live-toggle,label.addon-choice,label.universal-import-option,label.overlay-theme-toggle,.alert-tree-row)>input[type=checkbox]:not([required]):checked::after{transform:translateX(16px);background:#fff}
-:is(label.check,label.compact-toggle,label.platform-toggle,label.platform-toggle-main,label.timed-enabled,label.timed-live-toggle,label.addon-choice,label.universal-import-option,label.overlay-theme-toggle,.alert-tree-row)>input[type=checkbox]:not([required]):disabled{opacity:.5;cursor:not-allowed}
+:is(label.check,label.compact-toggle,label.platform-toggle,label.platform-toggle-main,label.timed-enabled,label.timed-live-toggle,label.addon-choice,label.universal-import-option,label.overlay-theme-toggle,label.overlay-source-check,.alert-tree-row)>input[type=checkbox]:not([required]){-webkit-appearance:none;appearance:none;position:relative;flex:0 0 auto;width:38px;height:22px;margin:0 10px 0 0;padding:0;border:1px solid var(--input-border);border-radius:999px;background:var(--input);cursor:pointer;transition:background-color var(--ease),border-color var(--ease)}
+:is(label.check,label.compact-toggle,label.platform-toggle,label.platform-toggle-main,label.timed-enabled,label.timed-live-toggle,label.addon-choice,label.universal-import-option,label.overlay-theme-toggle,label.overlay-source-check,.alert-tree-row)>input[type=checkbox]:not([required])::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--muted);transition:transform var(--ease),background-color var(--ease)}
+:is(label.check,label.compact-toggle,label.platform-toggle,label.platform-toggle-main,label.timed-enabled,label.timed-live-toggle,label.addon-choice,label.universal-import-option,label.overlay-theme-toggle,label.overlay-source-check,.alert-tree-row)>input[type=checkbox]:not([required]):checked{background:var(--button);border-color:var(--button)}
+:is(label.check,label.compact-toggle,label.platform-toggle,label.platform-toggle-main,label.timed-enabled,label.timed-live-toggle,label.addon-choice,label.universal-import-option,label.overlay-theme-toggle,label.overlay-source-check,.alert-tree-row)>input[type=checkbox]:not([required]):checked::after{transform:translateX(16px);background:#fff}
+:is(label.check,label.compact-toggle,label.platform-toggle,label.platform-toggle-main,label.timed-enabled,label.timed-live-toggle,label.addon-choice,label.universal-import-option,label.overlay-theme-toggle,label.overlay-source-check,.alert-tree-row)>input[type=checkbox]:not([required]):disabled{opacity:.5;cursor:not-allowed}
 
 /* Number steppers */
 .stepper{display:inline-grid;grid-template-columns:34px auto 34px;align-items:stretch;justify-self:start;width:max-content;max-width:100%;border:1px solid var(--input-border);border-radius:var(--radius-sm);background:var(--input);overflow:hidden}
@@ -1134,7 +1134,7 @@ button.compact,.ghost.compact,[data-overlay-safe-preview],[data-copy-addon-overl
 .status-chip,.badge{border-radius:999px}
 
 /* Switches pick up the accent glow */
-:is(label.check,label.compact-toggle,label.platform-toggle,label.platform-toggle-main,label.timed-enabled,label.timed-live-toggle,label.addon-choice,label.universal-import-option,label.overlay-theme-toggle,.alert-tree-row)>input[type=checkbox]:not([required]):checked{box-shadow:0 0 0 3px color-mix(in srgb,var(--button) 22%,transparent)}
+:is(label.check,label.compact-toggle,label.platform-toggle,label.platform-toggle-main,label.timed-enabled,label.timed-live-toggle,label.addon-choice,label.universal-import-option,label.overlay-theme-toggle,label.overlay-source-check,.alert-tree-row)>input[type=checkbox]:not([required]):checked{box-shadow:0 0 0 3px color-mix(in srgb,var(--button) 22%,transparent)}
 .addon-toggle input[type=checkbox]:checked+i{background:var(--button)}
 
 /* Grouped fields read as soft cards instead of the browser's default frame */
@@ -1990,3 +1990,41 @@ button[data-tone][data-tone]{box-shadow:0 2px 4px rgba(0,0,0,.28)}
 :root[data-theme="light"] button[data-tone="test"][data-tone]{--fill:#5fb4e8;--ink:#071d30;--rim:#2a6e9f}
 :root[data-theme="light"] button[data-tone="danger"][data-tone]{--fill:#c9343d;--rim:#8a1c22}
 button[data-tone][data-tone]:disabled{filter:saturate(.45);opacity:.62;box-shadow:none}
+/* Copy sits beside its link, so the next label never presses against the button. */
+.inline-copy-field{display:flex;align-items:center;gap:8px;margin-top:6px}
+.inline-copy-field>input{flex:1 1 auto;min-width:0}
+.inline-copy-field>button{flex:0 0 auto}
+.addon-card .form-grid>label{display:grid;gap:2px;margin:0}
+/* Widget and overlay cards: More Options opens below the card instead of covering its text. */
+.overlay-card-foot{flex-wrap:wrap}
+.overlay-card .overlay-source-more[open]{flex:1 0 100%;order:3}
+.overlay-card .overlay-source-more[open]>summary{text-align:right}
+.overlay-card .overlay-source-more[open]>.overlay-source-more-body{position:static;max-height:none;margin-top:8px;box-shadow:none}
+.addon-card .form-grid{display:grid;gap:14px}
+.addon-card .button-row+p,.addon-card .button-row+label{margin-top:12px}
+.overlay-source-variants>label:not(:first-of-type){display:block;margin-top:10px}
+[data-follower-pulse-output]{margin-top:10px}
+/* Overlay sizes: one choice and one link instead of a link per size. */
+.overlay-size-picker{display:grid;gap:12px;margin:12px 0 14px;max-width:640px}
+.overlay-size-picker>label{display:grid;gap:4px;margin:0}
+.overlay-size-hint{color:var(--muted)}
+.overlay-combined-note{margin-top:16px}
+.overlay-combined-note>p,.overlay-combined-note>label,.overlay-combined-note>small{display:block;margin:10px 0 0}
+.auto-clamp{max-width:72ch}
+/* Long help text: two lines, then Show More (or the field in use) opens the rest. */
+.auto-clamp>.clamp-inner{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.auto-clamp>.clamp-inner.expanded,label:focus-within .clamp-quiet>.clamp-inner{display:block;-webkit-line-clamp:unset;overflow:visible}
+:root .auto-clamp-toggle{display:block;width:auto;margin:4px 0 0;padding:0;text-align:left;font-size:.82rem}
+.clamp-quiet>.clamp-inner{-webkit-line-clamp:1}
+:root .repeat-help{display:none}
+/* Tips off (the default): help under settings and section titles hides; warnings and status lines stay. */
+:root:not([data-tips="on"]) .field-help{display:none}
+:root .tips-toggle[aria-pressed="true"]{background:var(--button);color:var(--button-ink,#07130d);border-color:var(--button)}
+/* Discord Screenshots: automatic shot switches in tidy columns instead of a ragged wrap. */
+.screenshot-trigger-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px 16px;align-items:center}
+.screenshot-trigger-list>.screenshot-trigger-heading{grid-column:1/-1;font-weight:700}
+.screenshot-trigger-list>label.check{margin:0}
+/* Links in help text use the theme's accent instead of the browser's default blue. */
+.workspace a:not(.button-link):not([class*="button"]):not(.nav){color:var(--accent);text-underline-offset:2px}
+/* Empty status lines and notices take no room until they have something to say. */
+.view :is(p, div, small).notice:empty,.view p[role="status"]:empty,.view p:empty{margin:0;padding:0;min-height:0;border:0}

@@ -93,13 +93,13 @@
     },
     {
       "path": "ui/settings.json",
-      "size": 6298,
-      "sha256": "cb04ac0d7c8f7548e44ec9c563118541f4710f9c59a320293504a0505c3b5e20"
+      "size": 6047,
+      "sha256": "60c13bf64c5d705e62f7075df10230f0d0b205b1794d322703835aa3b7ee4529"
     },
     {
       "path": "README.md",
-      "size": 3437,
-      "sha256": "dba9fe196b578ddaf47d14cc99fe07cc1ab08997e739fa4c43f7bec06885303c"
+      "size": 3422,
+      "sha256": "340f17971acd3c2eb08844e283f87b61132ca879b2938f8cd3f38de92c1ee559"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "intro": "Your own soundboard. Add sounds from this PC, then play them from the Control Panel, a chat command or a channel point reward. Sounds play on one browser page, in OBS, SprigCast, Streamlabs and Meld. No Streamer.bot import is needed.",
+  "intro": "Your own soundboard. Add sounds from this PC and play them from the Control Panel, a chat command or a reward, on one browser page. No Streamer.bot import needed.",
   "order": [
     "enabled",
     "sounds",
@@ -37,7 +37,7 @@
         "maximumAtOnce",
         "longestSoundSeconds"
       ],
-      "notice": "Add http://127.0.0.1:8787/overlay/addons/thsv.soundboard as a browser source in every scene where sounds should be heard. It shows nothing. Add it on one canvas only (your horizontal one), so each sound is heard once, and keep it running when hidden. SprigCast pages can't play MP3 files, so use WAV or OGG there."
+      "notice": "Add http://127.0.0.1:8787/overlay/addons/thsv.soundboard as a browser source where sounds should be heard (it shows nothing). Use one canvas only and keep it running when hidden. SprigCast pages can't play MP3, so use WAV or OGG there."
     },
     {
       "id": "chat",

@@ -16,7 +16,7 @@ Kick rewards cannot be turned off by Streamer.bot, so Scene Gates also gives you
 ## Set it up
 1. In Streamer.bot, import the Scene Gates package. Do not add triggers to its two actions.
 2. Open Setup Wizard > Extensions > Broadcast Director > Scene Gates and approve **THSV Scene Gate - Apply**.
-3. Click **Refresh Streamer.bot commands** under Gates, then click **Add gate** once per command or reward:
+3. Click **Refresh Commands** under Gates, then click **Add Gate** once per command or reward:
    - **On**: turn one gate off without deleting it.
    - **Name**: a short name, such as `Hydrate`. Kick checks use it as the `gateId` (written in lowercase with dashes, so `Sing Song` becomes `sing-song`).
    - **Type**: **Streamer.bot command**, **Twitch reward** or **Check only (Kick)**.

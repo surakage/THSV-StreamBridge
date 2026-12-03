@@ -22,7 +22,7 @@ const manifest = {
     'Automatic mode starts with approved viewers only and stays within cooldown, percentage, and per-minute limits.',
   ],
   uninstallationSteps: ['Uninstall the add-on. Only cooldown timing is kept; message text is never stored.'], migrations: [],
-  healthChecks: [{ id: 'thsv.user-translate.runtime', description: 'Checks that manual and automatic translation pick the right messages, reach the translation service, and reply on the platform the message came from.' }],
+  healthChecks: [{ id: 'thsv.user-translate.runtime', description: 'Checks that translation picks the right messages, reaches the service, and replies on the platform the message came from.' }],
 };
 
 const FALLBACKS = Object.freeze({

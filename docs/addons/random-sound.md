@@ -2,7 +2,7 @@
 
 **Module:** `thsv.random-sound` · **Version:** `4.1.173` · **Built in (extension)**
 
-Point it at a folder of sounds on this PC; each chat command, channel point reward or Control Panel press plays one of them at random.
+Point it at a folder of sounds on this PC. Each command, reward or Control Panel press plays one at random.
 
 Point it at a folder of sounds on your PC. Each time a viewer uses its chat command or channel point reward, or you press its button in the Control Panel, one sound from that folder plays at random. Sounds you drop into the folder later are picked up by themselves. You can add up to 20 folders, each with its own command, reward and volume.
 
@@ -10,7 +10,7 @@ Sounds play on one browser page that shows nothing, so Random Sound works the sa
 
 ## Set it up
 1. Put your sounds in a folder, for example `C:\Users\You\Music\Funny sounds`. MP3, WAV, OGG, OPUS, FLAC, M4A and WEBM files up to 50 MB work. Only files directly in the folder are used, not ones in folders inside it.
-2. Open Setup Wizard > Extensions > Community Play > Random Sound and press **Add folder**. Give it a name and paste the folder's full path (in File Explorer, click the address bar and copy it).
+2. Open Setup Wizard > Extensions > Community Play > Random Sound and press **Add Folder**. Give it a name and paste the folder's full path (in File Explorer, click the address bar and copy it).
 3. Optional: give the folder a **Chat command** (without the `!`), or paste a **Twitch reward ID** or **Kick reward ID**.
 4. Add `http://127.0.0.1:8787/overlay/addons/thsv.random-sound` as a browser source in every scene where sounds should be heard (a small 320 x 120 source is enough; it draws nothing). Keep it running when hidden.
 5. Turn on **Enable Random Sound** and restart StreamBridge. The Control Panel shows how many sounds each folder has, or what is wrong with a folder path.
@@ -48,7 +48,7 @@ Change these in the wizard. Defaults are what a fresh install uses.
 | Setting | What it does | Default |
 | --- | --- | --- |
 | Enable Random Sound |  | Off |
-| Sound folders | One row per folder. Each time it is triggered, one sound from that folder plays at random. Sounds you add to the folder later are picked up by themselves. | (none) |
+| Sound folders | One row per folder. Each trigger plays one sound from it at random. Sounds added later are picked up by themselves. | (none) |
 | Play every sound once before any repeats | Off: any sound can come up again, but never twice in a row. | On |
 | Overall volume (%) | Multiplied with each folder's own volume. | 80 |
 | Let sounds play over each other | Off: a new sound stops the one playing. | Off |

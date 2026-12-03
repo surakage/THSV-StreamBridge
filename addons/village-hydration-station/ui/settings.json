@@ -1,5 +1,5 @@
 {
-  "intro": "Friendly reminders to pause and take a sip. No bottle sizes or water goals are needed. An optional sip counter counts one acknowledgment per tap.",
+  "intro": "Friendly reminders to pause and sip. No bottle sizes or goals needed. An optional counter adds one sip per tap.",
   "order": [
     "enabled",
     "listenPlatforms",
@@ -81,7 +81,7 @@
       "id": "controls",
       "title": "3. Creator controls and announcements",
       "description": "Acknowledge one sip using the broadcaster-only chat command !water sip, a Stream Deck button, or a creator hotkey. No amount is needed.",
-      "notice": "The existing Log Water action now acknowledges one sip in reminder and sip-counter modes. You can also use !water snooze, remind, undo, reset, or status.",
+      "notice": "Log Water now counts one sip. You can also type !water snooze, remind, undo, reset or status.",
       "fields": [
         "creatorCommandEnabled",
         "creatorCommand",
@@ -107,7 +107,7 @@
       "id": "overlay",
       "title": "5. Overlay appearance",
       "description": "Style a friendly reminder card. Bottle measurements appear only in optional volume mode.",
-      "notice": "Use a 520 x 620 browser source for the compact card. Show the exact template before positioning or cropping it; do not stretch the source.",
+      "notice": "Use a 520 x 620 browser source for the compact card. Check the template before placing it, and don't stretch it.",
       "fields": [
         "showOverlay",
         "containerStyle",

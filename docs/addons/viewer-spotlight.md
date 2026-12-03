@@ -36,7 +36,7 @@ Viewer Spotlight lets a viewer put their own "viewer card" on screen for a few s
 - Requests only work while that platform is live. When the stream ends, waiting cards are dropped and refunded.
 - Privacy: names and avatars are only kept in memory for the queue and are never saved. If you delete a viewer in Viewer Foundation, their card disappears right away.
 - Upgrading from an older version: the Streamer.bot **Discord Snapshot** action is no longer used. Add your webhook under Discord webhooks, then delete that action and remove its approval.
-- The wizard also has a **Show current Stream Score** button that shows total viewer and interaction counts for the stream, with no names.
+- The wizard also has a **Show Score** button that shows total viewer and interaction counts for the stream, with no names.
 
 ## Where to find it
 

@@ -21,7 +21,7 @@ Accessibility Captions shows short, easy-to-read captions on your stream overlay
 4. Under **Appearance**, pick a background style (solid, glass or none) and the background and text colors.
 5. Copy the overlay URL from the wizard. In OBS, add a **Browser** source with that URL to the scenes where you want captions.
 6. Turn on **Enable captions** and save.
-7. Test it: open **Open overlay & test** in the wizard and click **Show exact template** to check size and colors in OBS. To test real captions, turn on chat captions and type a message in your own chat. Simulated test events are ignored by this add-on.
+7. Test it: open **Open overlay & test** in the wizard and click **Show Template** to check size and colors in OBS. To test real captions, turn on chat captions and type a message in your own chat. Simulated test events are ignored by this add-on.
 
 ## Good to know
 - The add-on does nothing until you tick **Enable captions**.

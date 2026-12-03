@@ -2,7 +2,7 @@
   "packageFormat": "thsv-addon-v2",
   "packageKind": "executable",
   "author": "THSV StreamBridge",
-  "description": "Translates chat when viewers ask, plus optional automatic translation with privacy limits. Short results go back only to the platform the message came from, and message text is never kept.",
+  "description": "Translates chat when viewers ask, with optional automatic translation. Replies go only to the message's platform, and message text is never kept.",
   "changelog": "4.1.173: aligned with THSV StreamBridge 4.1.173, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 2.5.1: combined Manual, Automatic, and Both modes; fixed !translate buenos dias; added automatic source detection through the disclosed Google web option; retained MyMemory as the documented fixed-source fallback; and regenerated the Streamer.bot import. 1.0.0: initial release with configurable language-code and generic commands, documented Twitch reply context, original-author attribution, MyMemory HTTPS translation, platform-aware output splitting, bounded request state, timeouts, per-user/global cooldowns, provider failure handling, and privacy disclosure.",
   "permissions": [
     "events.subscribe",
@@ -73,7 +73,7 @@
     "healthChecks": [
       {
         "id": "thsv.user-translate.runtime",
-        "description": "Checks that manual and automatic translation pick the right messages, reach the translation service, and reply on the platform the message came from."
+        "description": "Checks that translation picks the right messages, reaches the service, and replies on the platform the message came from."
       }
     ]
   },
@@ -82,18 +82,18 @@
   "files": [
     {
       "path": "dist/index.js",
-      "size": 45382,
-      "sha256": "ac19c148730e3d0027e2a0994b76ad1f361f0fde5c5e252a944776227b0aafc9"
+      "size": 45354,
+      "sha256": "23c9bf495eb54e418ea7b23f63f5ade4150fbdb7e9b1735263be394695df9446"
     },
     {
       "path": "schemas/config.json",
-      "size": 14116,
-      "sha256": "84b6d084d74ce93e562410bd72ba7a9f0d5c8f1b6689a8fcffd44ed4e56c35b3"
+      "size": 13974,
+      "sha256": "f5e37b7b5dfb72fdc4724ae90dae262f58725608809384fe55bdc1eb764639ce"
     },
     {
       "path": "ui/settings.json",
-      "size": 10444,
-      "sha256": "bac790d610e33dbb783db773d6931144d8aac20e836d5fc5440551d18e8e911c"
+      "size": 10152,
+      "sha256": "2c23c440f414528521934c1c281c3f3b37ade006bf830b51decd7b2d16b41de6"
     },
     {
       "path": "README.md",

@@ -38,7 +38,7 @@ Jukebox is a song-request queue for Twitch, YouTube, Kick and TikTok viewers. Vi
 | `!blocksong` | You and moderators | Blocks the song that is playing, or `!blocksong <YouTube link>`, so it can never be requested again. |
 
 ## Controlling the jukebox
-**Jukebox remote:** a small player window of its own. Open it from the tray (**Open Jukebox remote**) or the **Open Jukebox remote** button on the Data tab; it unlocks itself. You can keep it beside OBS or add it as an OBS custom browser dock (`http://127.0.0.1:8787/wizard/jukebox`). It shows the video playing with its thumbnail and progress, **Play / Pause**, **Stop** (ends the video and holds the queue until you press Play), **Skip**, volume, the queue with **Play now** (start that video straight away), **Next**, **Remove** and **Block**, a box to block any link, and everything played and requested with **Play again** and **Copy all links**.
+**Jukebox remote:** a small player window of its own. Open it from the tray (**Jukebox Remote**) or the **Jukebox Remote** button on the Data tab; it unlocks itself. You can keep it beside OBS or add it as an OBS custom browser dock (`http://127.0.0.1:8787/wizard/jukebox`). It shows the video playing with its thumbnail and progress, **Play / Pause**, **Stop** (ends the video and holds the queue until you press Play), **Skip**, volume, the queue with **Play now** (start that video straight away), **Next**, **Remove** and **Block**, a box to block any link, and everything played and requested with **Play again** and **Copy Links**.
 
 **Review each video before it plays** (on by default): every new request waits in the queue marked **Waiting for approval**, with its title, channel, length, thumbnail and link showing, so you can check it before anything reaches the stream. Press **Approve** to let it play in its turn, **Approve all** to let every waiting video through, **Play now** to start it straight away, or **Remove** / **Block** to turn it down (the viewer is refunded). Approved videos keep playing in order while others wait. Turn this off in Playback settings to play requests straight away.
 
@@ -46,10 +46,10 @@ Jukebox is a song-request queue for Twitch, YouTube, Kick and TikTok viewers. Vi
 
 The same controls are in the Setup Wizard:
 Open Setup Wizard > Extensions > Jukebox > **Data** for the **Jukebox controls** panel. Changes apply straight away, with no restart:
-- **Now playing** with **Pause / Resume**, **Skip to next**, **Clear queue** and a **volume** slider. Pausing frees the stream audio for other clips; resuming carries on from the same spot.
+- **Now playing** with **Pause / Resume**, **Skip**, **Clear Queue** and a **volume** slider. Pausing frees the stream audio for other clips; resuming carries on from the same spot.
 - **Up next**: every queued song with its YouTube link. **Play next** moves a request to the front, **Remove** takes it out and refunds the viewer, **Block** removes it and blocks the video.
 - **Block a video**: paste any YouTube link. Blocked videos are refused before anything is looked up or spent, and a blocked song that is queued or playing is removed or skipped with a refund. Unblock it from the same list.
-- **Requested songs**: the last 200 requests with their links, who asked and what happened (played, skipped, removed, blocked). **Copy all links** copies them for a playlist or a post.
+- **Requested songs**: the last 200 requests with their links, who asked and what happened (played, skipped, removed, blocked). **Copy Links** copies them for a playlist or a post.
 
 ## Good to know
 - Viewers can request any public, embeddable YouTube video: songs, Shorts (`youtube.com/shorts/...` links work) and longer videos. Videos can be up to 8 minutes by default; raise **Maximum video length** to allow up to an hour. Live streams, private and non-embeddable videos are refused. The last 20 played videos cannot be requested again.
@@ -122,7 +122,7 @@ Change these in the wizard. Defaults are what a fresh install uses.
 | Recently played no-repeat count |  | 20 |
 | Unique votes required to skip |  | 5 |
 | Pause between tracks (seconds) |  | 4 |
-| Review each video before it plays | New requests wait in the queue with their title showing until you press Approve in the Jukebox remote or the Wizard. Turn off to play requests straight away. | On |
+| Review each video before it plays | New requests wait in the queue until you press Approve in the Jukebox remote or the wizard. Turn off to play requests right away. | On |
 | Announce each track in its request platform |  | On |
 | Player volume |  | 0.7 |
 | Now Playing background |  | `#101820` |

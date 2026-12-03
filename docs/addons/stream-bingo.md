@@ -2,7 +2,7 @@
 
 **Module:** `thsv.stream-bingo` · **Version:** `4.1.173` · **Built in (extension)**
 
-One shared bingo card on stream for the whole community. Squares tick from follows, subs, Bits, gifts, tips, raids, rewards and chat words, or a moderator marks them; viewers type !bingo to join and each bingo draws one fair winner.
+One shared bingo card for your community. Squares tick from stream events, chat words or a mod; viewers type !bingo to join, and each bingo draws one fair winner.
 
 Stream Bingo puts one shared bingo card on your stream for your whole community. Squares tick by themselves when things happen on stream (follows, subs, Bits, gifts, tips, raids, channel point rewards, words in chat) or when a moderator marks them. Viewers type `!bingo` to join. When the card makes a line (or the pattern you pick), StreamBridge draws one fair winner from everyone who joined, on any platform, posts it in every chat you tick and can add Viewer Foundation points.
 
@@ -73,7 +73,7 @@ Change these in the wizard. Defaults are what a fresh install uses.
 | Platforms it works on | Viewers on these platforms can join, their events tick squares, and wins are posted in their chats. | `twitch`, `youtube`, `kick`, `tiktok`, `facebook` |
 | Chat command | Viewers type it to join the card. Moderators add mark 5, unmark 5, new or end. Do not include the ! prefix. | `bingo` |
 | Square pack | Which squares a new card is picked from. Every card shuffles them into a new order. | `mine` |
-| Your squares | Each row is one square: its text, what ticks it, how many it needs, and the reward title, chat word or command (such as lurk or death) for reward, chat and command squares. | `A new follower \| follow \| 1 \|`, `3 new followers \| follow \| 3 \|`, `Someone subscribes \| sub \| 1 \|`, `A gifted sub \| gift-sub \| 1 \|`, `100 Bits cheered \| bits \| 100 \|`, `A tip or Super Chat \| tip \| 1 \|`, `A raid arrives \| raid \| 1 \|`, `A TikTok gift \| gift \| 1 \|`, `5 people say GG \| chat \| 5 \| gg`, `3 people say LOL \| chat \| 3 \| lol`, `Chat says hi \| chat \| 3 \| hi`, `Hydrate reward \| reward \| 1 \| Hydrate`, `Streamer laughs \| manual \| 1 \|`, `Streamer says oops \| manual \| 1 \|`, `Pet appears \| manual \| 1 \|`, `Tech trouble \| manual \| 1 \|`, `Song request \| manual \| 1 \|`, `Forgot to unmute \| manual \| 1 \|`, `Chat goes wild \| manual \| 1 \|`, `Snack break \| manual \| 1 \|`, `Inside joke \| manual \| 1 \|`, `Streamer sings \| manual \| 1 \|`, `Someone lurks \| manual \| 1 \|`, `Big win \| manual \| 1 \|` |
+| Your squares | Each row is one square: text, what ticks it, how many it needs, and the reward, chat word or command it watches. | `A new follower \| follow \| 1 \|`, `3 new followers \| follow \| 3 \|`, `Someone subscribes \| sub \| 1 \|`, `A gifted sub \| gift-sub \| 1 \|`, `100 Bits cheered \| bits \| 100 \|`, `A tip or Super Chat \| tip \| 1 \|`, `A raid arrives \| raid \| 1 \|`, `A TikTok gift \| gift \| 1 \|`, `5 people say GG \| chat \| 5 \| gg`, `3 people say LOL \| chat \| 3 \| lol`, `Chat says hi \| chat \| 3 \| hi`, `Hydrate reward \| reward \| 1 \| Hydrate`, `Streamer laughs \| manual \| 1 \|`, `Streamer says oops \| manual \| 1 \|`, `Pet appears \| manual \| 1 \|`, `Tech trouble \| manual \| 1 \|`, `Song request \| manual \| 1 \|`, `Forgot to unmute \| manual \| 1 \|`, `Chat goes wild \| manual \| 1 \|`, `Snack break \| manual \| 1 \|`, `Inside joke \| manual \| 1 \|`, `Streamer sings \| manual \| 1 \|`, `Someone lurks \| manual \| 1 \|`, `Big win \| manual \| 1 \|` |
 | Gaming pack | Squares for game streams. Most are marked by a moderator. | `Streamer dies \| manual \| 1 \|`, `Rage moment \| manual \| 1 \|`, `Clutch play \| manual \| 1 \|`, `Wrong way \| manual \| 1 \|`, `Game crashes \| manual \| 1 \|`, `Lag spike \| manual \| 1 \|`, `Boss defeated \| manual \| 1 \|`, `New record \| manual \| 1 \|`, `Falls off a ledge \| manual \| 1 \|`, `Out of ammo \| manual \| 1 \|`, `Gets lost \| manual \| 1 \|`, `Rare loot \| manual \| 1 \|`, `Says one more try \| manual \| 1 \|`, `Blames the controller \| manual \| 1 \|`, `Chat backseats \| chat \| 3 \| left`, `Chat says F \| chat \| 5 \| f`, `Chat says GG \| chat \| 5 \| gg`, `Jump scare \| manual \| 1 \|`, `Low health panic \| manual \| 1 \|`, `Achievement unlocked \| manual \| 1 \|`, `Restarts the level \| manual \| 1 \|`, `Glitch spotted \| manual \| 1 \|`, `A new follower \| follow \| 1 \|`, `A raid arrives \| raid \| 1 \|` |
 | Just Chatting pack | Squares for chatting streams. | `Chat says hi \| chat \| 3 \| hi`, `Story time \| manual \| 1 \|`, `Coffee or tea sip \| manual \| 1 \|`, `Talks about food \| manual \| 1 \|`, `Pet appears \| manual \| 1 \|`, `Shoutout given \| manual \| 1 \|`, `Off-topic tangent \| manual \| 1 \|`, `Streamer laughs \| manual \| 1 \|`, `Plans for next stream \| manual \| 1 \|`, `Reads a donation \| manual \| 1 \|`, `Asks chat a question \| manual \| 1 \|`, `Music change \| manual \| 1 \|`, `Chat says LOL \| chat \| 3 \| lol`, `Someone lurks \| manual \| 1 \|`, `Streamer yawns \| manual \| 1 \|`, `Forgot what they said \| manual \| 1 \|`, `Says good question \| manual \| 1 \|`, `Weather talk \| manual \| 1 \|`, `A new follower \| follow \| 1 \|`, `Someone subscribes \| sub \| 1 \|`, `A tip or Super Chat \| tip \| 1 \|`, `A raid arrives \| raid \| 1 \|`, `A TikTok gift \| gift \| 1 \|`, `Hydrate reward \| reward \| 1 \| Hydrate` |
 | Bingo card size | 3 x 3 suits small corners and vertical streams; 5 x 5 is classic bingo. | `5x5` |
@@ -114,7 +114,7 @@ Change these in the wizard. Defaults are what a fresh install uses.
 | Banner when nobody joined |  | `Nobody joined this card` |
 | Pattern names | How messages and the winner banner name each pattern, in this order: any line, two lines, four corners, an X, full card. | `a line`, `two lines`, `the four corners`, `an X`, `a full card` |
 | Time zone for monthly stats | Monthly wins reset on the 1st in this time zone. Leave empty to use this PC's time zone. Example: America/Chicago. | (blank) |
-| Viewers can suggest squares | Viewers type !bingo suggest followed by an idea. Ideas wait in the Control Panel until you press Add; added ideas join Your squares and All three mixed. | Off |
+| Viewers can suggest squares | Viewers type !bingo suggest and an idea. Ideas wait in the Control Panel until you press Add. | Off |
 | Thanks for an idea | Tokens: {name}, {command}. | `Thanks {name}! Your square idea was sent to the streamer.` |
 | Discord webhook | A text channel webhook from Discord webhooks. Leave empty for no Discord posts. | (blank) |
 | Post each bingo |  | On |
@@ -124,7 +124,7 @@ Change these in the wizard. Defaults are what a fresh install uses.
 
 ## Health checks
 
-- **thsv.stream-bingo.runtime:** Confirms squares tick from stream events and moderators, viewers can join, wins are drawn fairly and paid once, and monthly stats reset on the 1st.
+- **thsv.stream-bingo.runtime:** Checks squares tick from events and mods, viewers can join, wins are fair and paid once, and stats reset monthly.
 
 ## Data and permissions
 

@@ -2,7 +2,7 @@
 
 **Module:** `thsv.streamer-punishments` · **Version:** `4.1.173` · **Built in (extension)**
 
-Lets viewers spend points or channel points on short screen effects or on exercises you do on camera, with a grace countdown, a safe scene, and monthly exercise totals.
+Viewers spend points on short screen effects or on-camera exercises, with a countdown, a safe scene and monthly totals.
 
 This built-in StreamBridge extension lets viewers buy punishments. A **screen effect** turns on one of your OBS filters for a few seconds, for example a Color Correction filter that blacks out your game capture. An **exercise** such as 10 pushups goes on an owed list, and you do it on camera. An optional **Bean Boozled wheel** lets bits, TikTok gifts and tips spin for a jelly bean you have to eat.
 
@@ -73,8 +73,8 @@ Change these in the wizard. Defaults are what a fresh install uses.
 | Setting | What it does | Default |
 | --- | --- | --- |
 | Enable Streamer Punishments | Requires the Streamer Punishments Streamer.bot actions approved, and one OBS filter per screen effect. | Off |
-| Screen effects | Each row is one effect: its name, the OBS source it changes, the OBS filter StreamBridge turns on, how many seconds, the StreamBridge points price, and optional Twitch and Kick reward IDs in their own boxes. | (none) |
-| Exercises | Each row is one exercise: its name, reps per purchase, the StreamBridge points price, and optional Twitch and Kick reward IDs in their own boxes. | (none) |
+| Screen effects | Each row is one effect: name, OBS source, OBS filter, seconds, points price, and optional Twitch and Kick reward IDs. | (none) |
+| Exercises | Each row is one exercise: name, reps, points price, and optional Twitch and Kick reward IDs. | (none) |
 | Buy command | Viewers type !buy pushups. !buy on its own lists everything with its price. | `buy` |
 | Chats that can buy with StreamBridge points | Twitch and Kick use channel point rewards by default; tick them here to also allow !buy with StreamBridge points. | `youtube`, `tiktok`, `facebook` |
 | Done command (moderators and you) | Marks the exercise in progress as done, for example !done or !done pushups. | `done` |
@@ -82,7 +82,7 @@ Change these in the wizard. Defaults are what a fresh install uses.
 | Moderator control command | !punish off stops the current effect and puts the exercise back on the owed list; !punish clear clears owed exercises; !punish next starts the next one. | `punish` |
 | Grace period before an exercise (seconds) | A countdown shows on the overlay before StreamBridge switches scenes, so you can get somewhere safe in a game you cannot pause. | 30 |
 | Scene for exercises | StreamBridge switches here when the grace period ends. Leave empty to stay on the current scene. | `role:chatting` |
-| Only on these scenes | Punishments can be bought or redeemed only while one of these scenes is live. Leave empty for every scene. role:live, role:chatting and the other roles follow Scene roles. Bits, tips and gifts are never blocked. | (none) |
+| Only on these scenes | Buying works only while one of these scenes is live. Leave empty for every scene. Bits, tips and gifts are never blocked. | (none) |
 | Wrong-scene message | Placeholders: {viewer}, {scenes}. | `{viewer}, punishments only work during {scenes}.` |
 | Switch back when done | Returns to the scene you were on, unless you already moved away from the exercise scene. | On |
 | OBS connection number in Streamer.bot | 0 is the first OBS connection. | 0 |
@@ -96,8 +96,8 @@ Change these in the wizard. Defaults are what a fresh install uses.
 | Show the countdown on the overlay | Uses this extension's overlay browser source. | On |
 | Countdown size | Small and medium sit in a corner so they stay off the gameplay. Large fills the overlay like the original countdown. | `small` |
 | Countdown position |  | `top-right` |
-| Show the punishments tracker panel | A small panel on the overlay with what is owed and this month's totals. Add ?tracker=only to a second browser source to place it on its own. | On |
-| Show the tracker only while something is owed | Hides the panel when no exercise or bean is owed or in progress. Turn off to keep it on screen all the time. | On |
+| Show the punishments tracker panel | A small panel with what's owed and this month's totals. Add ?tracker=only to a second browser source to place it alone. | On |
+| Show the tracker only while something is owed | Hides the panel when nothing is owed. Turn off to always show it. | On |
 | Tracker panel corner |  | `bottom-left` |
 | Chat replies |  | On |
 | Effect message |  | `{viewer} hit the stream with {name} for {seconds}s!` |
@@ -110,7 +110,7 @@ Change these in the wizard. Defaults are what a fresh install uses.
 | Cooldown message |  | `{viewer}, {name} is cooling down. Try again in {minutes} min.` |
 | Not enough points message |  | `{viewer}, {name} costs {cost} {currency}. You have {balance}.` |
 | List message |  | `Punishments: {list}. Use !{buy} <name>.` |
-| Enable the Bean Boozled wheel | Bits, TikTok gifts, and tips spin a wheel of bean colors, then reveal a nice or nasty flavor. The bean goes on the owed list like an exercise. | Off |
+| Enable the Bean Boozled wheel | Bits, TikTok gifts and tips spin a bean wheel, then reveal a nice or nasty flavor. The bean joins the owed list. | Off |
 | Beans | Each row is one bean color on the wheel: its color name, the wheel color, the nice flavor, and the nasty flavor. Up to 10 rows. Ships with the BeanBoozled 7th edition. | (none) |
 | Bits per spin | Twitch bits needed for one spin. 0 turns bits off. | 500 |
 | TikTok coins per spin | TikTok gift coins needed for one spin. Small gifts from the same viewer add up during the stream. 0 turns TikTok gifts off. | 500 |
@@ -123,7 +123,7 @@ Change these in the wizard. Defaults are what a fresh install uses.
 
 ## Health checks
 
-- **thsv.streamer-punishments.runtime:** Checks that punishment requests are read correctly, points are refunded when needed, and only one effect and one exercise run at a time, with a grace countdown.
+- **thsv.streamer-punishments.runtime:** Checks requests are read right, points refund when needed, and only one effect and one exercise run at a time.
 
 ## Data and permissions
 

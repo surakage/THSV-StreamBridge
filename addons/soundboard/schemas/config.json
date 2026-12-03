@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema", "title": "Soundboard", "type": "object", "additionalProperties": false,
   "properties": {
     "enabled": { "type": "boolean", "title": "Enable Soundboard", "default": false },
-    "sounds": { "type": "array", "title": "Your sounds", "description": "One row per sound. Press Choose file to add an MP3, WAV or OGG file from this PC. A chat command and reward IDs are optional; every sound gets a button in the Control Panel.", "items": { "type": "string", "minLength": 1, "maxLength": 1200 }, "maxItems": 60, "default": [] },
+    "sounds": { "type": "array", "title": "Your sounds", "description": "One row per sound. Press Choose file to add an MP3, WAV or OGG. Commands and reward IDs are optional; every sound gets a Control Panel button.", "items": { "type": "string", "minLength": 1, "maxLength": 1200 }, "maxItems": 60, "default": [] },
     "volume": { "type": "integer", "title": "Overall volume (%)", "description": "Multiplied with each sound's own volume.", "minimum": 0, "maximum": 100, "default": 80 },
     "letSoundsOverlap": { "type": "boolean", "title": "Let sounds play over each other", "description": "Off: a new sound stops the one playing.", "default": true },
     "maximumAtOnce": { "type": "integer", "title": "Most sounds at once", "minimum": 1, "maximum": 10, "default": 3 },

@@ -1,5 +1,5 @@
 {
-  "intro": "Import the Streamer.bot package and attach its Intake action to the scene-change triggers first. Then refresh action names, approve only the target actions you intend to run, and edit the scene mappings below.",
+  "intro": "Import the Streamer.bot package and attach its Intake action to the scene-change triggers. Then refresh actions, approve only the targets you need, and edit the scene list below.",
   "order": ["enabled", "enabledProviders", "mappings", "caseSensitive", "runOnSimulatedEvents", "duplicateWindowMs", "loopWindowSeconds", "maximumRunsPerLoopWindow"],
   "sections": [
     { "id": "quick-start", "title": "1. Providers", "description": "Choose which connected streaming apps may activate mappings.", "open": true, "fields": ["enabled", "enabledProviders"] },

@@ -2,7 +2,7 @@
 
 **Module:** `thsv.scene-gates` · **Version:** `4.1.173` · **Built in (extension)**
 
-Keeps chosen Streamer.bot commands and Twitch rewards usable only on the scenes you pick, with a chat-reply check for Kick, and turns everything back on when the stream ends.
+Keeps chosen commands and Twitch rewards usable only on the scenes you pick (Kick gets a chat reply check), and turns everything back on when the stream ends.
 
 Scene Gates makes your Streamer.bot commands and Twitch channel point rewards work only on the scenes you choose. For example, `!hydrate` can work only on your Just Chatting scene, or a "Sing a song" reward can appear only while you are on your Music scene. On any other scene the command is turned off in Streamer.bot and the Twitch reward is hidden (disabled, not paused). When the stream ends, everything is turned back on.
 
@@ -20,7 +20,7 @@ Kick rewards cannot be turned off by Streamer.bot, so Scene Gates also gives you
 ## Set it up
 1. In Streamer.bot, import the Scene Gates package. Do not add triggers to its two actions.
 2. Open Setup Wizard > Extensions > Broadcast Director > Scene Gates and approve **THSV Scene Gate - Apply**.
-3. Click **Refresh Streamer.bot commands** under Gates, then click **Add gate** once per command or reward:
+3. Click **Refresh Commands** under Gates, then click **Add Gate** once per command or reward:
    - **On**: turn one gate off without deleting it.
    - **Name**: a short name, such as `Hydrate`. Kick checks use it as the `gateId` (written in lowercase with dashes, so `Sing Song` becomes `sing-song`).
    - **Type**: **Streamer.bot command**, **Twitch reward** or **Check only (Kick)**.
@@ -81,8 +81,8 @@ Change these in the wizard. Defaults are what a fresh install uses.
 | Setting | What it does | Default |
 | --- | --- | --- |
 | Enable Scene Gates | Requires THSV Scene Gate - Apply approved for Scene Gates, and scene changes reaching StreamBridge. | Off |
-| Gates | Each row is one gate: on or off, a name (Kick Check actions use it as gateId), the type, the Streamer.bot command or Twitch reward ID, the scenes where it may be used (separate with commas; role:starting, role:live, role:chatting, role:break and role:ending follow your Scene roles), and an optional wrong-scene message. | (none) |
-| Only while live | Gates close only while you are live on at least one platform. Turn this off to test while offline. When every platform goes offline, everything is turned back on either way. | On |
+| Gates | Each row is one gate: on or off, name (Kick Check actions use it as gateId), type, command or Twitch reward ID, allowed scenes (comma-separated; role: names follow Scene roles), and an optional wrong-scene message. | (none) |
+| Only while live | Gates close only while you're live somewhere. Turn off to test offline. Everything turns back on when you go offline. | On |
 | Wrong-scene message | Sent by THSV Scene Gate - Check when a gate is closed and the row has no message of its own. {scenes} becomes the allowed scenes and {name} the gate name. Leave blank to stop quietly. | `That only works during {scenes}.` |
 
 ## Health checks

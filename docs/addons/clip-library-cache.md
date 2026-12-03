@@ -2,7 +2,7 @@
 
 **Module:** `thsv.clip-library-cache` · **Version:** `4.1.173` · **Built in (extension)**
 
-Clip Engine library that fetches one limited list of your Twitch clip details for Random Clip Player, Clip Courier, Raid Scout, and other approved clip tools.
+The Clip Engine library: one short list of your Twitch clips for Random Clip Player, Clip Courier, Raid Scout and other approved clip tools.
 
 Clip Library Cache keeps one shared list of your recent public Twitch clips for other clip add-ons, such as Random Clip Player, Clip Courier and Raid Scout. They reuse this one list instead of each asking Twitch separately. On its own it shows nothing on stream. It does not play, post or download clips.
 

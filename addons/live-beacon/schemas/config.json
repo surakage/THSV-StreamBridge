@@ -327,7 +327,7 @@
     "shareMissingMetadata": {
       "type": "boolean",
       "title": "Fill missing details from other live platforms",
-      "description": "During a multistream, fill missing title/category from an active platform, preferring Twitch. Each platform keeps its own link and start time. The delivery action can also read current Twitch metadata; offline streams are not used.",
+      "description": "When multistreaming, a missing title or category is filled from another live platform, Twitch first.",
       "default": true
     },
     "showArtwork": {

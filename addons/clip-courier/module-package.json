@@ -2,7 +2,7 @@
   "packageFormat": "thsv-addon-v2",
   "packageKind": "executable",
   "author": "THSV StreamBridge",
-  "description": "Creates Twitch clips from !clip and optionally publishes other clips made during the observed current stream to a Discord channel or forum chosen from your Discord webhooks.",
+  "description": "Makes Twitch clips from !clip and can post other clips from the current stream to a Discord channel or forum.",
   "changelog": "4.1.173: aligned with THSV StreamBridge 4.1.173, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 2.5.0: added a Twitch-only !clip creation path, 30/60-second duration control, direct created-clip relay, and strict current-stream timestamp filtering for optional discovery. Older library clips no longer qualify. 2.4.3: aligned with the stable THSV StreamBridge baseline. 2.4.2: initial stable-ID Discord delivery release.",
   "permissions": [
     "events.subscribe",
@@ -53,7 +53,7 @@
     ],
     "installationSteps": [
       "Import the matching Clip Courier Streamer.bot package. Leave Create Clip triggerless.",
-      "Open Create Clip and set clipCourierDurationSeconds to 30 or 60. Approve Create Clip in the wizard; StreamBridge runs it only when an allowed viewer uses !clip on Twitch.",
+      "Open Create Clip and set clipCourierDurationSeconds to 30 or 60. Approve Create Clip in the wizard; it runs only when a viewer uses !clip on Twitch.",
       "Add the Discord webhook for your clip channel or forum under Platforms > Discord webhooks, then choose it in Clip Courier settings.",
       "The command-created clip returns directly to Clip Courier; automatic background discovery uses the shared Clip Library Cache.",
       "Turn off any older Streamer.bot !clip command before testing, so only StreamBridge answers !clip."
@@ -82,8 +82,8 @@
   "files": [
     {
       "path": "dist/index.js",
-      "size": 11770,
-      "sha256": "a1631fd0a4da8fe3e9a5b9d36881a5891ff40cb23ff956363afe9a6b04619184"
+      "size": 11748,
+      "sha256": "dc718a985897165597a493954f8c00fb88701c3b5482e774e72015d3819f363d"
     },
     {
       "path": "schemas/config.json",
@@ -92,8 +92,8 @@
     },
     {
       "path": "ui/settings.json",
-      "size": 2898,
-      "sha256": "acd0944de61f0f8c2ca3e8c766629ba87fe28d578ddcde7975fe35dedadca41e"
+      "size": 2499,
+      "sha256": "712399c258d67fa1c0089382ca3edfc0a06737f93d97914eff4ffaa863acb6bf"
     },
     {
       "path": "README.md",

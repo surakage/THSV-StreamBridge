@@ -2,7 +2,7 @@
   "packageFormat": "thsv-addon-v2",
   "packageKind": "executable",
   "author": "THSV StreamBridge",
-  "description": "Lets viewers spend points or channel points on short screen effects or on exercises you do on camera, with a grace countdown, a safe scene, and monthly exercise totals.",
+  "description": "Viewers spend points on short screen effects or on-camera exercises, with a countdown, a safe scene and monthly totals.",
   "changelog": "4.1.173: aligned with THSV StreamBridge 4.1.173, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 4.0.36: added Streamer Punishments.",
   "permissions": [
     "events.subscribe",
@@ -82,12 +82,12 @@
     ],
     "installationSteps": [
       "Pick your streaming app at the top of Extensions. This page then shows the boxes, checks and how-tos for that app.",
-      "OBS only: Add one filter per screen effect to the source it should change and turn it off, for example a Color Correction filter named \"THSV Blackout\" (Set it up for me can add it). Pixelate and Barrel roll need the free Composite Blur and Move plugins; give each Move filter a duration a few seconds shorter than the effect seconds so the spin finishes before the effect turns off.",
+      "OBS only: Add one filter per effect to its source and turn it off, for example a Color Correction filter named \"THSV Blackout\" (Set it up for me can add it). Pixelate and Barrel Roll need the free Composite Blur and Move plugins; keep each Move duration a few seconds under the effect.",
       "OBS only: Import the Streamer Punishments Streamer.bot package, approve Set Filter and Switch Scene in the wizard, and leave both triggerless.",
       "SprigCast only: Effects named Blackout, Pixelate or Barrel roll use SprigCast's own Hide it and Barrel Roll plugins on the source or sprig you name, so add those plugins and leave the Filter box empty. Any other effect turns on a SprigCast filter.",
       "Meld only: On each layer, add one Meld effect per screen effect, name it like the Effect box, and switch it off. Meld cannot turn a layer, so Barrel roll is not available there.",
       "Streamlabs only: Add one filter per screen effect to the source and switch it off (Set it up for me can add the Blackout filter). Barrel roll needs no filter: StreamBridge turns the source one full circle.",
-      "Fill in each effect's source and filter, press Check to see that each one is ready, check the exercises, reps and prices, and pick the safe scene for exercises.",
+      "Fill in each effect's source and filter, press Check, then check the exercises, prices and safe scene.",
       "For Twitch and Kick, create channel point rewards with the same prices and paste each reward ID into its row.",
       "Enable the extension and restart StreamBridge."
     ],
@@ -98,7 +98,7 @@
     "healthChecks": [
       {
         "id": "thsv.streamer-punishments.runtime",
-        "description": "Checks that punishment requests are read correctly, points are refunded when needed, and only one effect and one exercise run at a time, with a grace countdown."
+        "description": "Checks requests are read right, points refund when needed, and only one effect and one exercise run at a time."
       }
     ]
   },
@@ -107,18 +107,18 @@
   "files": [
     {
       "path": "dist/index.js",
-      "size": 57318,
-      "sha256": "10cc0a4aa9932dbf8367cd6c9daf30c6794bd355db901631d78e22ae6bfd8a9d"
+      "size": 57113,
+      "sha256": "77a12a6ddc207d026cb87804bdca4b4f067d6ff5d7553f2bc565f7242e53eea5"
     },
     {
       "path": "schemas/config.json",
-      "size": 13318,
-      "sha256": "85efec6405e297f6dce6190ecdd4851e134a758ba9d150d2b102c8d14e03bb57"
+      "size": 12991,
+      "sha256": "73560286bad2358ba008e5aded60078c82320667118c1f5d268a7d8e9cca8284"
     },
     {
       "path": "ui/settings.json",
-      "size": 13845,
-      "sha256": "667a7bb69bff4ea0b9eb103d8d55d95d86cb58d7a4a282efd2f9f8b213380cc5"
+      "size": 13132,
+      "sha256": "31fef5e645ffc8a11fb453f97e798a8b3e730ecca44a7711d1cc7dad1b9e28f6"
     },
     {
       "path": "README.md",

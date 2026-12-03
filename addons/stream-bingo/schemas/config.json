@@ -56,7 +56,7 @@
     "squares": {
       "type": "array",
       "title": "Your squares",
-      "description": "Each row is one square: its text, what ticks it, how many it needs, and the reward title, chat word or command (such as lurk or death) for reward, chat and command squares.",
+      "description": "Each row is one square: text, what ticks it, how many it needs, and the reward, chat word or command it watches.",
       "items": {
         "type": "string",
         "minLength": 1,
@@ -489,7 +489,7 @@
     "suggestionsEnabled": {
       "type": "boolean",
       "title": "Viewers can suggest squares",
-      "description": "Viewers type !bingo suggest followed by an idea. Ideas wait in the Control Panel until you press Add; added ideas join Your squares and All three mixed.",
+      "description": "Viewers type !bingo suggest and an idea. Ideas wait in the Control Panel until you press Add.",
       "default": false
     },
     "suggestMessage": {
