@@ -1,5 +1,5 @@
 {
-  "intro": "The first time someone chats in a stream, a bubble with their picture, name and platform pops up on stream. First-timers, viewers back again, regulars and viewers back after a long break each get their own lines. Viewers can type !nogreet to stop being greeted. No Streamer.bot import is needed.",
+  "intro": "The first time someone chats in a stream, a bubble with their picture, name and platform pops up. First-timers, returning viewers and regulars get their own lines. Viewers can type !nogreet to opt out. No Streamer.bot import needed.",
   "order": [
     "enabled",
     "platforms",

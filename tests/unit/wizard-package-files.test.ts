@@ -204,8 +204,8 @@ describe('wizard launcher package', () => {
     expect(shell).toContain('data-panel="addons"');
     expect(addOnScript).toContain('/wizard/api/addons');
     expect(addOnScript).toContain('/wizard/api/addons/acceptance');
-    expect(addOnScript).toContain('Published is not the same as provider accepted.');
-    expect(addOnScript).toContain('can only do what is listed above, plus the Streamer.bot actions you approve');
+    expect(addOnScript).toContain('Mark Provider as Passed only after the real service confirms it.');
+    expect(addOnScript).toContain('can only do what is listed above and run the actions you approve');
     expect(addOnScript).toContain('/action-grants');
     expect(addOnScript).toContain('/overlay-preview');
     expect(addOnScript).toContain('/wizard/api/viewer-foundation/admin');

@@ -360,7 +360,7 @@ test('wizard configures translation, alert, timer, and scene add-ons', async ({ 
   await expect(subathonSettings.getByLabel('Overlay background style')).toHaveValue('glass');
   await expect(page.locator('[data-addon-overlay-url="thsv.subathon-timer"]')).toHaveValue(`${origin}/overlay/subathon`);
   await subathonSettings.locator('summary').filter({ hasText: 'Review before enabling' }).click();
-  await expect(subathonSettings.getByText('Import the separate Subathon Timer Streamer.bot package', { exact: false })).toBeVisible();
+  await expect(subathonSettings.getByText('Import the Subathon Timer package', { exact: false })).toBeVisible();
   expect(await page.locator('.content').evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
   const subathonOverlay = await context.newPage();
   await subathonOverlay.goto(`${origin}/overlay/subathon`);

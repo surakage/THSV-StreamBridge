@@ -122,7 +122,7 @@ Change these in the wizard. Defaults are what a fresh install uses.
 | Recently played no-repeat count |  | 20 |
 | Unique votes required to skip |  | 5 |
 | Pause between tracks (seconds) |  | 4 |
-| Review each video before it plays | New requests wait in the queue with their title showing until you press Approve in the Jukebox remote or the Wizard. Turn off to play requests straight away. | On |
+| Review each video before it plays | New requests wait in the queue until you press Approve in the Jukebox remote or the wizard. Turn off to play requests right away. | On |
 | Announce each track in its request platform |  | On |
 | Player volume |  | 0.7 |
 | Now Playing background |  | `#101820` |

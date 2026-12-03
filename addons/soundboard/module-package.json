@@ -66,8 +66,8 @@
     },
     {
       "path": "schemas/config.json",
-      "size": 3062,
-      "sha256": "0f9e73ddd64aabfca897011a9d265bd61b8df51133bea64cf5152c260bec11e5"
+      "size": 3031,
+      "sha256": "6be683efb9851530224fe1126187f3a66525c7e22fe4832c4bd0d54608c08082"
     },
     {
       "path": "ui/settings.json",

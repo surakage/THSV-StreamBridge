@@ -1,5 +1,5 @@
 {
-  "intro": "Shows your local time and date on stream as a text line, a digital clock, or a round analog clock. The clock ticks by itself in OBS. No Streamer.bot import is needed.",
+  "intro": "Your local time and date on stream as text, a digital clock or a round clock. It ticks by itself. No Streamer.bot import needed.",
   "order": ["enabled", "clockStyle", "timeZone", "hourFormat", "showSeconds", "showDate", "label", "uppercase", "clockSize", "textColor", "accentColor", "backgroundMode", "backgroundColor", "command", "commandPlatforms", "commandCooldownSeconds", "commandMessage"],
   "sections": [
     { "id": "clock", "title": "1. Clock", "open": true, "fields": ["enabled", "clockStyle", "timeZone", "hourFormat", "showSeconds", "showDate", "label"], "notice": "Leave the time zone empty to use this PC's time." },

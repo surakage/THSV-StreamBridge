@@ -49,7 +49,7 @@ Change these in the wizard. Defaults are what a fresh install uses.
 | Setting | What it does | Default |
 | --- | --- | --- |
 | Enable Soundboard |  | Off |
-| Your sounds | One row per sound. Press Choose file to add an MP3, WAV or OGG file from this PC. A chat command and reward IDs are optional; every sound gets a button in the Control Panel. | (none) |
+| Your sounds | One row per sound. Press Choose file to add an MP3, WAV or OGG. Commands and reward IDs are optional; every sound gets a Control Panel button. | (none) |
 | Overall volume (%) | Multiplied with each sound's own volume. | 80 |
 | Let sounds play over each other | Off: a new sound stops the one playing. | On |
 | Most sounds at once |  | 3 |
