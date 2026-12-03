@@ -1,5 +1,5 @@
 {
-  "intro": "Create a Stream Launch countdown in six short sections. It can follow exact program-scene names automatically, with Streamer.bot controls retained as manual fallbacks.",
+  "intro": "Build a Stream Launch countdown in six short sections. It can follow your scene names automatically, with Streamer.bot controls as backup.",
   "order": [
     "enabled",
     "durationHours",
@@ -62,7 +62,7 @@
       "id": "scene-switch",
       "title": "3. Optional scene switch",
       "description": "At zero, run one triggerless Streamer.bot action that you approve below. That action can switch OBS, Streamlabs Desktop, Meld, or perform another creator-owned transition.",
-      "notice": "Enable this only after adding exactly one safe target under Approved Streamer.bot actions. Complete Now is preview-only and never runs the target action.",
+      "notice": "Turn on only after adding one safe target under Approved Streamer.bot actions. Complete Now only previews and never runs it.",
       "fields": [
         "runCompletionAction",
         "completionActionDelaySeconds"
@@ -102,7 +102,7 @@
       "id": "setup",
       "title": "6. Optional manual controls",
       "description": "Import the separate Streamer.bot package when you want creator hotkeys, Stream Deck buttons, or a completion action.",
-      "notice": "Scene matching is handled directly by StreamBridge, so do not attach OBS, Meld, or Streamlabs scene triggers to Start or Stop. Send Scene Changed from the app you use. Start resumes an in-progress timer without resetting it. Set & Start uses its editable countdownSeconds argument for a one-off duration. Complete Now previews the completion message and tone without switching scenes.",
+      "notice": "StreamBridge matches scenes itself, so don't attach scene triggers to Start or Stop; send Scene Changed from your app. Start resumes a running timer, Set & Start takes countdownSeconds for a one-off length, and Complete Now previews the end without switching scenes.",
       "fields": []
     }
   ],

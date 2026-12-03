@@ -1,5 +1,5 @@
 {
-  "intro": "An instant photo on stream. When a viewer redeems a reward, an alert arrives or you press Snap, a camera drops in, the flash fires, and a photo of your camera prints out with the viewer's message written on it. Every snap is saved in your folder with the date and time as its name. Needs OBS Studio under Scene connections.",
+  "intro": "An instant photo on stream. A reward, an alert or Snap drops in a camera, the flash fires, and a photo prints with the viewer's message. Snaps are saved by date and time. Needs OBS Studio under Scene connections.",
   "order": [
     "enabled",
     "platforms",
@@ -67,7 +67,7 @@
         "minimumRaid",
         "minimumBits"
       ],
-      "notice": "On YouTube, TikTok and Facebook, make a points reward called Snap under Viewer Points so viewers can buy a snap in chat (!snap my message). For a Stream Deck button, have Streamer.bot send !snap from your own account."
+      "notice": "On YouTube, TikTok and Facebook, make a points reward called Snap under Viewer Points so viewers can type !snap my message. For a Stream Deck button, have Streamer.bot send !snap from your account."
     },
     {
       "id": "captions",

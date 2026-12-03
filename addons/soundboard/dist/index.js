@@ -24,7 +24,7 @@ const manifest = {
   installationSteps: [
     'Add your sounds: give each a name, press Choose file to pick an MP3, WAV or OGG file, and set its volume.',
     'Optional: give a sound a chat command (such as airhorn for !airhorn) or paste a Twitch or Kick channel point reward ID.',
-    'Add http://127.0.0.1:8787/overlay/addons/thsv.soundboard as a browser source in each scene where sounds should be heard. Add it on one canvas only, so each sound is heard once.',
+    'Add http://127.0.0.1:8787/overlay/addons/thsv.soundboard as a browser source where sounds should be heard, on one canvas only so each plays once.',
     'Enable the extension and restart StreamBridge. Play sounds from the Control Panel, chat or rewards.',
   ],
   uninstallationSteps: ['Disable the extension and remove its browser source.'], migrations: [],

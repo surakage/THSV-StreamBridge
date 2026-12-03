@@ -76,7 +76,7 @@
       "Install and enable the add-on, then choose your starting time, cap, and per-event bonuses.",
       "Use stream.online and stream.offline from your connected platforms so the timer starts and pauses from real live state.",
       "Import the bundled Streamer.bot/THSV-StreamBridge-Subathon-Timer-4.1.173.sb package for Start, Pause, Resume, Reset, and Add Time actions.",
-      "Attach those optional control actions to hotkeys, scene triggers, or buttons in Streamer.bot. The imported actions only send simple timer controls to StreamBridge on this computer.",
+      "Attach these optional controls to hotkeys, scene triggers or buttons in Streamer.bot. They only send simple timer controls to StreamBridge.",
       "Optional: enable the moderator commands if you also want chat-based controls.",
       "Use the core-owned hosted add-on overlay URL shown in the wizard. It renders the timer without executing add-on-supplied browser code.",
       "The timer uses only the events StreamBridge already receives. It does not invent a separate Streamer.bot timer or external API dependency."
@@ -99,8 +99,8 @@
   "files": [
     {
       "path": "dist/index.js",
-      "size": 27491,
-      "sha256": "bdb3075c3d8ca63c7c4f9c01b69a1cd51edecf7e7a66fc26a580639d090f09fb"
+      "size": 27450,
+      "sha256": "7e51606fb8b26c4cec758e490d1774c57065a119db6b79bebce705d83313953b"
     },
     {
       "path": "schemas/config.json",

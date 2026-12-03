@@ -1,5 +1,5 @@
 {
-  "intro": "Category Pilot checks only the exact process names entered below, and can ask Xbox or PlayStation which game you are playing. Begin with Suggest only; turn on automatic changes only after the matches work on this computer.",
+  "intro": "Category Pilot checks only the program names below and can ask Xbox or PlayStation what you're playing. Start with Suggest only, then turn on automatic changes once matches work.",
   "order": ["enabled", "mode", "requireLive", "intervalSeconds", "confirmationCount", "mapping1Enabled", "mapping1ProcessName", "mapping1Profile", "mapping2Enabled", "mapping2ProcessName", "mapping2Profile", "mapping3Enabled", "mapping3ProcessName", "mapping3Profile", "mapping4Enabled", "mapping4ProcessName", "mapping4Profile", "mapping5Enabled", "mapping5ProcessName", "mapping5Profile", "xboxEnabled", "playstationEnabled", "console1Enabled", "console1Platform", "console1TitleName", "console1Profile", "console2Enabled", "console2Platform", "console2TitleName", "console2Profile", "console3Enabled", "console3Platform", "console3TitleName", "console3Profile", "console4Enabled", "console4Platform", "console4TitleName", "console4Profile", "console5Enabled", "console5Platform", "console5TitleName", "console5Profile"],
   "sections": [
     {"id": "quick-start", "title": "1. Quick start", "open": true, "fields": ["enabled", "mode", "requireLive"], "notice": "Install and configure Creator Controls first. Approve Process Probe plus only the profile actions used below."},
@@ -9,7 +9,7 @@
     {"id": "mapping-3", "title": "5. Game mapping 3", "fields": ["mapping3Enabled", "mapping3ProcessName", "mapping3Profile"]},
     {"id": "mapping-4", "title": "6. Game mapping 4", "fields": ["mapping4Enabled", "mapping4ProcessName", "mapping4Profile"]},
     {"id": "mapping-5", "title": "7. Game mapping 5", "fields": ["mapping5Enabled", "mapping5ProcessName", "mapping5Profile"]},
-    {"id": "consoles", "title": "8. Console games", "fields": ["xboxEnabled", "playstationEnabled"], "notice": "Xbox and PlayStation are checked only while live (if that setting is on), at most every 30 seconds. Nintendo Switch cannot be detected. Use the Stream info pop-out to pick a Switch game's profile by hand."},
+    {"id": "consoles", "title": "8. Console games", "fields": ["xboxEnabled", "playstationEnabled"], "notice": "Xbox and PlayStation are checked only while live, at most every 30 seconds. Switch can't be detected; pick its profile in the Stream info pop-out."},
     {"id": "console-1", "title": "9. Console game 1", "fields": ["console1Enabled", "console1Platform", "console1TitleName", "console1Profile"]},
     {"id": "console-2", "title": "10. Console game 2", "fields": ["console2Enabled", "console2Platform", "console2TitleName", "console2Profile"]},
     {"id": "console-3", "title": "11. Console game 3", "fields": ["console3Enabled", "console3Platform", "console3TitleName", "console3Profile"]},

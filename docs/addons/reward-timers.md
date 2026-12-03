@@ -50,7 +50,7 @@ Change these in the wizard. Defaults are what a fresh install uses.
 | --- | --- | --- |
 | Platforms it works on | Untick a platform to turn this off there. Only platforms you stream on need a tick. | `twitch`, `youtube`, `kick`, `tiktok`, `facebook` |
 | Enable Reward Timers |  | Off |
-| Timers | Each row is one timer: on or off, its label, how long it runs (5 seconds to 180 minutes), the reward title, and the Twitch and Kick reward IDs. An ID is matched first, so renaming the reward never breaks the timer; the title is used only when no ID is set for that platform. | (none) |
+| Timers | Each row is one timer: on or off, label, length (5 seconds to 180 minutes), reward title, and Twitch and Kick reward IDs. IDs match first, so renaming a reward never breaks it. | (none) |
 | When a running timer is redeemed again |  | `add` |
 | When different timers are redeemed | One at a time: a new timer waits until the current one ends, then starts with its full time. Together: timers run side by side. | `queue` |
 | Moderator command | Moderators and you type !timer <label> start, !timer <label> stop or !timer clear. Leave empty for no command. | `timer` |

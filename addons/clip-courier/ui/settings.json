@@ -56,7 +56,7 @@
       "id": "privacy",
       "title": "5. Confirm the safety boundary",
       "fields": [],
-      "notice": "The webhook link stays encrypted in your Discord webhooks list. Clip Courier only knows which one you picked. Each clip ID is posted only once. A limited amount of public clip info and confirmed Discord IDs are kept on this computer."
+      "notice": "The webhook link stays encrypted. Each clip is posted only once, and only a little public clip info is kept on this PC."
     }
   ],
   "fields": {

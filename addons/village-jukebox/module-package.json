@@ -100,7 +100,7 @@
     "installationSteps": [
       "Install and enable Viewer Foundation.",
       "Import the Jukebox Streamer.bot package, put the private YouTube API key in Resolve YouTube Track, and leave both actions triggerless.",
-      "Approve the resolver and Twitch reward helper, choose the command names in the wizard, and add the hosted browser source. Commands register automatically after restart.",
+      "Approve the resolver and Twitch reward helper, pick command names, and add the browser source. Commands register after a restart.",
       "Configure optional reward IDs, save, restart StreamBridge, preview the source, then enable playback."
     ],
     "uninstallationSteps": [
@@ -119,8 +119,8 @@
   "files": [
     {
       "path": "dist/index.js",
-      "size": 58435,
-      "sha256": "4be1b92ab74d802aec98d9276ab2af6aaca50a8e2d4299bd90955c40e84c1848"
+      "size": 58396,
+      "sha256": "ad0e46767e316dba1806e28e67f335c25903483bcf31bc875487f06a43837b8e"
     },
     {
       "path": "schemas/config.json",

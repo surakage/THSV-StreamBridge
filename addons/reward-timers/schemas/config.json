@@ -13,7 +13,7 @@
     "timers": {
       "type": "array",
       "title": "Timers",
-      "description": "Each row is one timer: on or off, its label, how long it runs (5 seconds to 180 minutes), the reward title, and the Twitch and Kick reward IDs. An ID is matched first, so renaming the reward never breaks the timer; the title is used only when no ID is set for that platform.",
+      "description": "Each row is one timer: on or off, label, length (5 seconds to 180 minutes), reward title, and Twitch and Kick reward IDs. IDs match first, so renaming a reward never breaks it.",
       "items": {
         "type": "string",
         "minLength": 1,

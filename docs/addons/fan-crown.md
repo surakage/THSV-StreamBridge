@@ -2,7 +2,7 @@
 
 **Module:** `thsv.fan-crown` · **Version:** `4.1.173` · **Built in (extension)**
 
-Runs a cross-platform Fan Crown using Twitch/Kick rewards and Viewer Foundation points on YouTube/TikTok, with clear rules on who can claim it and a private monthly leaderboard.
+A Fan Crown across platforms: rewards on Twitch and Kick, points on YouTube and TikTok, clear claim rules and a private monthly leaderboard.
 
 Fan Crown is a "king of the hill" crown your viewers compete for. On Twitch and Kick they claim it with a channel point reward. On YouTube, TikTok and Facebook they claim it with a chat command that spends Viewer Foundation points. Each capture raises the price, an optional card shows the new holder on your overlay, and a private monthly leaderboard picks a season winner.
 

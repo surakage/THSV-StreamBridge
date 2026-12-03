@@ -42,7 +42,7 @@
     "installationSteps": [
       "Add your sounds: give each a name, press Choose file to pick an MP3, WAV or OGG file, and set its volume.",
       "Optional: give a sound a chat command (such as airhorn for !airhorn) or paste a Twitch or Kick channel point reward ID.",
-      "Add http://127.0.0.1:8787/overlay/addons/thsv.soundboard as a browser source in each scene where sounds should be heard. Add it on one canvas only, so each sound is heard once.",
+      "Add http://127.0.0.1:8787/overlay/addons/thsv.soundboard as a browser source where sounds should be heard, on one canvas only so each plays once.",
       "Enable the extension and restart StreamBridge. Play sounds from the Control Panel, chat or rewards."
     ],
     "uninstallationSteps": [
@@ -61,8 +61,8 @@
   "files": [
     {
       "path": "dist/index.js",
-      "size": 12430,
-      "sha256": "3c0ce76328302b35b02f96d61fae232120f11a4a92572270dacc958d73a681da"
+      "size": 12399,
+      "sha256": "55a10f920f05a2f70f46288a1f63dca2923f98385a0535dcc20bebd65fbe1510"
     },
     {
       "path": "schemas/config.json",
@@ -71,8 +71,8 @@
     },
     {
       "path": "ui/settings.json",
-      "size": 3562,
-      "sha256": "a6a554a7aaa15376b99d67bdc3383d4d5c7a27b337a92aaac78b07ab2cf92c48"
+      "size": 3413,
+      "sha256": "351b516caf77a4aee1a806467783ad8d51ec84dece4f99150317a9a21c537f35"
     },
     {
       "path": "README.md",
