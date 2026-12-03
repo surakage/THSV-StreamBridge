@@ -436,6 +436,7 @@ test('wizard applies editable chat and alert wording presets without changing ot
   await page.locator('#token').fill(token);
   await page.locator('#login-form button').click();
   await page.locator('[data-view="chat-overlay"]').click();
+  await page.locator('#chat-overlay-form > details.more-options').evaluate((fold) => { (fold as HTMLDetailsElement).open = true; }); // Names, events and ignored names fold under More Options.
   await page.locator('#chat-overlay-form details.form-section').filter({ hasText: '4. Events' }).locator('summary').click();
 
   await page.locator('#chat-event-platform').selectOption('youtube');
@@ -522,7 +523,7 @@ test('wizard progressively reveals advanced blocker, alert, and add-on controls'
   await page.locator('[data-view="addons"]').click();
   await expect(page.locator('[data-view="addon-marketplace"]')).toHaveCount(0);
   await expect(page.locator('[data-disclosure-key="panel:addons:package-tools"]')).toHaveCount(0);
-  // Settings and docs point creators to "Features > Scene roles", its own page next to Extensions.
+  // Settings and docs point creators to "Connections > Scene Roles", its own page next to Extensions.
   await expect(page.locator('[data-panel="addons"] #scene-roles')).toHaveCount(0);
   await page.locator('[data-view="scene-roles"]').click();
   const sceneRoles = page.locator('[data-panel="scene-roles"] #scene-roles');
@@ -601,6 +602,7 @@ test('wizard shows only the selected platform events and exposes platform color 
   await expect(page.locator('#chat-preview-list')).toHaveAttribute('data-new-message-position', 'start');
   await expect(page.locator('#chat-preview-list')).toHaveAttribute('data-animation', 'fade');
   await expect(page.locator('#chat-preview-list')).toHaveAttribute('data-text-align', 'center');
+  await page.locator('#chat-overlay-form > details.more-options').evaluate((fold) => { (fold as HTMLDetailsElement).open = true; }); // Names, events and ignored names fold under More Options.
   await form.locator('summary').filter({ hasText: '3. Names' }).click();
   await form.locator('[name="showProfilePictures"]').uncheck();
   await expect(page.locator('#chat-preview-list .preview-chat-avatar')).toHaveCount(0);

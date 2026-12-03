@@ -1,4 +1,4 @@
-// "Your data" on Start here: back up everything the extensions remember (points, quotes, giveaways,
+// "Your data" on Overview: back up everything the extensions remember (points, quotes, giveaways,
 // counters and more), export one extension, restore from a file or a daily backup, and see what is waiting.
 (() => {
   const view = { summary: null, restore: null };
@@ -69,7 +69,7 @@
     }
     if (withConfiguration) {
       const bundle = restore.source.bundle || await post('/wizard/api/data/backups/read', { filename: restore.source.backup });
-      if (bundle?.configuration && typeof stageConfigurationImport === 'function') { await stageConfigurationImport(JSON.stringify(bundle.configuration)); messages.push('Wizard settings are waiting under Unsaved changes. Review and save them.'); }
+      if (bundle?.configuration && typeof stageConfigurationImport === 'function') { await stageConfigurationImport(JSON.stringify(bundle.configuration)); messages.push('Wizard settings are waiting under Unsaved Changes. Review and save them.'); }
     }
     view.restore = null; await refresh(); status(messages.join(' '));
   }

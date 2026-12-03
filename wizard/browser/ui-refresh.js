@@ -361,6 +361,23 @@
     { form: '#direct-connection-form', key: 'scene-connections', fields: ['[name="rotationReminderDays"]', '[name="latencyWarningMs"]', '[name="enabled"]'], before: ':scope > .button-row' },
     { form: '#discord-screenshots-form', key: 'discord-screenshots', fields: ['#discord-screenshots-username', '#discord-screenshots-avatar', '#discord-screenshots-window', '#discord-screenshots-as-viewer'], before: ':scope > .screenshot-capture' },
   ];
+  // Chat Overlay: style, size and colours stay on screen; names, events and ignored names fold under More Options.
+  const foldChatOverlay = () => {
+    const form = document.querySelector('#chat-overlay-form');
+    if (!form || form.querySelector(':scope > .more-options')) return;
+    const sections = [...form.querySelectorAll(':scope > details.form-section')];
+    const rare = sections.slice(2);
+    if (!rare.length) return;
+    const details = document.createElement('details');
+    details.className = 'more-options';
+    details.dataset.disclosureKey = 'fold:chat-overlay';
+    const summary = document.createElement('summary');
+    summary.textContent = 'More Options';
+    details.append(summary);
+    rare[0].before(details);
+    details.append(...rare);
+    details.addEventListener('invalid', (event) => { details.open = true; event.target.closest?.('details.form-section')?.setAttribute('open', ''); }, true);
+  };
   const foldRareSettings = () => {
     for (const fold of FOLDS) {
       const form = document.querySelector(fold.form);
@@ -384,8 +401,8 @@
   // Button colors, as in SprigCast: Save is green, Delete and Remove are red, Test and Check are blue, the
   // page's main action keeps the accent and every other button is a plain raised one. Menus, tabs, chips and
   // pickers draw their own buttons and are left alone.
-  const TONE_SKIP = '.workspace > nav, .page-tabs, .language-menu, .header-more-menu, .alert-tree, .extension-filter-bar, .segmented, .stepper, .header-actions, .wizard-feedback';
-  const TONE_SKIP_CLASS = /\b(nav|page-tab|segmented-option|addon-tab|stepper-button|clamp-toggle|chip|link-button|tab)\b/;
+  const TONE_SKIP = '.workspace > nav, .page-tabs, .page-switch, .language-menu, .header-more-menu, .alert-tree, .extension-filter-bar, .segmented, .stepper, .header-actions, .wizard-feedback';
+  const TONE_SKIP_CLASS = /\b(nav|page-tab|page-switch-tab|entity-item|segmented-option|addon-tab|stepper-button|clamp-toggle|chip|link-button|tab)\b/;
   const TONE_WORDS = [
     ['danger', /^(delete|remove|clear|reset|uninstall|disconnect|revoke|forget|erase|discard|back up and repair)\b/i],
     ['save', /^(save|keep)\b/i],
@@ -428,10 +445,10 @@
       const setup = readOverlaySetupState(); setup.verified[source.id] = true; saveOverlaySetupState(setup); renderOverlaySetupAssistant();
       showWizardFeedback(words((result.added || []).length ? `Added ${source.name} to the StreamBridge Overlays scene in OBS.` : `${source.name} is already in OBS. Nothing changed.`), 'success', button);
     } catch (error) {
-      showWizardFeedback(`${error.message} ${words('Check Scene connections, or use Copy URL.')}`, 'warning', button);
+      showWizardFeedback(`${error.message} ${words('Check Scene Connections, or use Copy URL.')}`, 'warning', button);
     } finally { button.disabled = false; }
   };
-  // The single-source cards (Alerts, Chat Overlay, Closed Captions) get the same button beside Copy source URL.
+  // The single-source cards (Alerts, Chat Overlay, Closed Captions) get the same button beside Copy Source URL.
   const SOURCE_COPY_BUTTONS = [['[data-copy-overlay-url="alert-source-url"]', 'core-alerts'], ['[data-copy-overlay-url="chat-source-url"]', 'core-chat'], ['#copy-live-captions-url', 'core-live-captions']];
   const addAppButton = (id) => {
     const add = document.createElement('button');
@@ -497,14 +514,66 @@
       wrapper.append(control(input, -1), input, control(input, 1));
     }
   };
+  // Pages that belong together share one menu item and a switch at the top (Platforms | Facebook, Connection | Import,
+  // Checks | Live | Repair). Each part keeps its own page underneath, so links and saved places still work.
+  const PAGE_GROUPS = [
+    [['platforms', 'Platforms'], ['facebook', 'Facebook']],
+    [['streamerbot', 'Connection'], ['streamerbot-import', 'Import']],
+    [['diagnostics', 'Checks'], ['live-confidence', 'Live'], ['troubleshooting', 'Repair']],
+  ];
+  const navFor = (view) => document.querySelector(`.workspace>nav [data-view="${view}"]`);
+  const syncPageGroups = () => {
+    for (const group of PAGE_GROUPS) {
+      const [leader] = group[0];
+      const leaderNav = navFor(leader);
+      if (!leaderNav) continue;
+      const current = group.find(([view]) => !document.querySelector(`.view[data-panel="${view}"]`)?.classList.contains('hidden'))?.[0];
+      for (const [view] of group.slice(1)) navFor(view)?.classList.add('nav-merged');
+      if (current && current !== leader) { leaderNav.classList.add('active'); leaderNav.setAttribute('aria-current', 'page'); }
+      for (const [view] of group) {
+        const panel = document.querySelector(`.view[data-panel="${view}"]`);
+        if (!panel) continue;
+        let bar = panel.querySelector(':scope > .page-switch');
+        if (!bar) {
+          bar = document.createElement('div');
+          bar.className = 'page-switch';
+          bar.setAttribute('role', 'tablist');
+          bar.setAttribute('aria-label', 'Page');
+          for (const [target, label] of group) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'page-switch-tab';
+            button.dataset.feedbackSkip = '';
+            button.dataset.switchView = target;
+            button.setAttribute('role', 'tab');
+            button.textContent = label;
+            const selected = target === view;
+            button.setAttribute('aria-selected', String(selected));
+            button.tabIndex = selected ? 0 : -1;
+            button.addEventListener('click', () => { if (target !== view) window.activatePanel?.(target); });
+            bar.append(button);
+          }
+          panel.prepend(bar);
+        }
+        // Only show a part the menu would show (developer pages and mode-hidden pages stay out).
+        for (const button of bar.querySelectorAll('[data-switch-view]')) {
+          const nav = navFor(button.dataset.switchView);
+          button.hidden = !nav || nav.classList.contains('mode-hidden') || (nav.classList.contains('hidden') && !nav.classList.contains('nav-merged'));
+        }
+      }
+    }
+  };
   const start = () => {
     enhance(document);
     buildHeaderMenu();
     foldRareSettings();
+    foldChatOverlay();
     cleanIcons();
     timerQuickStarts();
     decorateNav(document);
+    syncPageGroups();
     for (const panel of document.querySelectorAll('.view[data-panel]')) { buildTabs(panel); outlinePage(panel); }
+    for (const panel of document.querySelectorAll('.view[data-panel]')) new MutationObserver(syncPageGroups).observe(panel, { attributes: true, attributeFilter: ['class'] });
     new MutationObserver((records) => {
       decorateNav(document);
       queueTabs();

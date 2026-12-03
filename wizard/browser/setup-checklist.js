@@ -161,7 +161,7 @@ function buildSetupChecklist(input = {}) {
   // is something the creator chose not to use, so it never shows up as a problem here.
   const enabled = (Array.isArray(input.addOns) ? input.addOns : []).filter((addOn) => addOn && addOn.enabled === true && addOn.health === 'installed' && !setupChecklistSwitchedOff(addOn));
   if (!Array.isArray(input.actions) && enabled.some((addOn) => (input.recommendedActionNames?.[addOn.moduleId] || []).length > 0)) {
-    general.push({ id: 'actions-unchecked', text: 'Streamer.bot actions could not be checked. Start Streamer.bot, then press Inspect actions so this list can confirm your feature actions.', action: { label: 'Open Streamer.bot', target: { kind: 'panel', panel: 'streamerbot', focus: '#inspect' } } });
+    general.push({ id: 'actions-unchecked', text: 'Streamer.bot actions could not be checked. Start Streamer.bot, then press Inspect Actions so this list can confirm your feature actions.', action: { label: 'Open Streamer.bot', target: { kind: 'panel', panel: 'streamerbot', focus: '#inspect' } } });
   }
 
   const features = enabled
@@ -260,7 +260,7 @@ async function loadSetupChecklist() {
     } catch (error) {
       renderSetupChecklistBadge(null);
       if (status) status.hidden = false;
-      if (status) status.textContent = `The checklist could not load: ${error.message}. Nothing was changed. Confirm StreamBridge is running, then press Check again.`;
+      if (status) status.textContent = `The checklist could not load: ${error.message}. Nothing was changed. Confirm StreamBridge is running, then press Check Again.`;
       return null;
     } finally {
       status?.removeAttribute('aria-busy');

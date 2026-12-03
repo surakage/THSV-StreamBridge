@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
         : 'The GitHub page opened. Check the details, then press Submit.';
       copy.hidden = false;
     } catch (error) {
-      note.textContent = `The report could not be prepared: ${error.message}. Use Copy report instead.`;
+      note.textContent = `The report could not be prepared: ${error.message}. Use Copy Report instead.`;
       copy.hidden = false;
     } finally { button.disabled = false; }
   });

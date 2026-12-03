@@ -27,7 +27,7 @@
     const error = element('p', { id: 'login-error', class: 'error', role: 'alert' }, message);
     login.replaceChildren(
       element('h2', { id: 'login-heading' }, 'Pair this phone'),
-      element('p', {}, 'On your PC, open StreamBridge, go to Start here and press Pair a phone. Then type the 6-digit code here.'),
+      element('p', {}, 'On your PC, open StreamBridge, go to Overview and press Pair a Phone. Then type the 6-digit code here.'),
       form, error,
       element('p', { class: 'hint' }, 'Tip: add this page to your home screen to open it like an app.'),
     );

@@ -99,11 +99,13 @@ export const test = base.extend<{ isolatedServerUrl: string }>({
     // The menu shows one group's pages at a time. Most tests click straight to a page by name, so they see every page;
     // menu tests remove this style (style[data-test-nav-expanded]) to check the real folding.
     // Long pages split into tabs; html[data-all-tabs] shows every tab so tests reach any field. Tab tests remove it.
+    // Most tests check the review-first save flow (stage, Save with Backup, Restart), so Save Right Away starts off here.
+    await page.addInitScript(() => { try { if (localStorage.getItem('thsv.wizard.saveRightAway') === null) localStorage.setItem('thsv.wizard.saveRightAway', 'off'); } catch { /* storage blocked */ } });
     await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
       document.documentElement.dataset.allTabs = '';
       const style = document.createElement('style');
       style.dataset.testNavExpanded = '';
-      style.textContent = '.workspace>nav [data-nav-member].nav-collapsed:not(.hidden):not(.mode-hidden){display:flex!important}';
+      style.textContent = '.workspace>nav [data-nav-member].nav-collapsed:not(.hidden):not(.mode-hidden),.workspace>nav [data-view].nav-merged:not(.hidden):not(.mode-hidden){display:flex!important}';
       document.head.append(style);
     }));
     await use(page);

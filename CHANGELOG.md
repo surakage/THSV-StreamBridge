@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- Changed: Save Right Away. A change is saved with a backup as soon as you press Save, and StreamBridge applies it after a 15-second countdown (Apply Now or Later). It waits while you are live. Turn it off under Start Here > Unsaved Changes to review changes first, as before.
+- Changed: pages that belong together share one menu item with a switch at the top: Platforms | Facebook, Streamer.bot Connection | Import, and Health's Checks | Live | Repair.
+- Changed: Chat Overlay keeps style, size and colours on screen; names, chat events and ignored names fold under More Options. The five style cards no longer squeeze their text, and fields line up by their titles.
+- Changed: help text points to the current page and button names (for example "Scene Connections", "Diagnostics", "Discord > Webhooks").
+- Fixed: timer names in the Timed Actions list were dark on dark.
 - Fixed: in Scene lights, lights found with Find My Lights could vanish a moment later when the saved list finished loading.
 - Fixed: release summary figures wrap instead of pushing the page sideways, and its labels use Title Case.
 - Fixed: switching tabs on a page no longer shows an "applied in this page" pop-up.
