@@ -3,7 +3,7 @@
   "packageKind": "executable",
   "author": "THSV StreamBridge",
   "description": "The first real person to chat on each platform each stream gets a spot on a small on-stream card, with an all-time times-first count.",
-  "changelog": "4.1.172: aligned with THSV StreamBridge 4.1.172, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 4.1.20: new Chat First extension with one first-chatter spot per platform per stream, podium, row and column layouts, an all-time times-first count and an optional chat message.",
+  "changelog": "4.1.173: aligned with THSV StreamBridge 4.1.173, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 4.1.20: new Chat First extension with one first-chatter spot per platform per stream, podium, row and column layouts, an all-time times-first count and an optional chat message.",
   "permissions": [
     "events.subscribe",
     "state.private",
@@ -21,11 +21,11 @@
     "contractVersion": "2.0.0-preview.1",
     "moduleId": "thsv.chat-first",
     "name": "Chat First",
-    "version": "4.1.172",
+    "version": "4.1.173",
     "minimumCoreVersion": "2.0.0-preview.1",
     "maximumTestedCoreVersion": "2.0.0-preview.1",
-    "minimumBridgeVersion": "4.1.172",
-    "maximumTestedBridgeVersion": "4.1.172",
+    "minimumBridgeVersion": "4.1.173",
+    "maximumTestedBridgeVersion": "4.1.173",
     "dependencies": [],
     "requiredCapabilities": [],
     "configurationSchema": "schemas/config.json",
@@ -63,7 +63,7 @@
     {
       "path": "dist/index.js",
       "size": 16567,
-      "sha256": "844ee777d8610d05e6ccfc77b277a366506b7eb382a42169111d93301c87a28e"
+      "sha256": "376a02cf2fca8487bfcafc4497753bfae4c2e18bf69c572efbbe84fe0b9f72a5"
     },
     {
       "path": "schemas/config.json",

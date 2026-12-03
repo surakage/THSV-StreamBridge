@@ -1,6 +1,6 @@
 # Live Beacon
 
-**Module:** `thsv.live-beacon` · **Version:** `4.1.172` · **Built in (extension)**
+**Module:** `thsv.live-beacon` · **Version:** `4.1.173` · **Built in (extension)**
 
 Announces selected live platforms with title, category, profile picture, category art and preview imagery, including shared metadata during multistreams.
 
