@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-- Changed: long help text shows two lines with Show More instead of a wall of text, across StreamBridge. Help under a field opens while you use the field, and its full text is its tooltip. The Share One Source note is one line.
+- Changed: long help text shows two lines with Show More instead of a wall of text, across StreamBridge. Help under a field and section summaries show one line, which opens while you use the field and is its tooltip. A help line repeated under several fields shows once per section. The Share One Source note is one line.
 - Changed: every extension's buttons are one or two words in Title Case (for example Save All, Show Template, Copy URL, Save Grants, Refresh Actions, Start Giveaway, Draw Winner, Redraw, Refund, Jukebox Remote). Add buttons in lists read Add Sound, Add Gate, Add Timer. Guides use the new names.
 - Changed: extension overlays with several sizes or labels (redemption cards, Viewer Spotlight, Stream Labels) show one size picker and one link with one Copy button instead of a link per size. The shared-page note is two lines under Share One Source.
 - Fixed: extension overlay links put Copy beside each link with space between rows, so a Copy button no longer presses against the next link's name.

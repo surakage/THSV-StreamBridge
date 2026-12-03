@@ -1023,3 +1023,17 @@ test('long help text shows two lines and opens with Show More', async ({ page })
   await expect(inner).toHaveClass(/expanded/);
   await expect(note.getByRole('button', { name: 'Show Less' })).toBeVisible();
 });
+
+test('the same help line under several fields shows once per section', async ({ page }) => {
+  await unlock(page);
+  await page.evaluate(() => (window as unknown as { activatePanel: (id: string) => boolean }).activatePanel('addons'));
+  await page.evaluate(() => {
+    const section = document.createElement('section');
+    section.id = 'repeat-help-sample';
+    section.innerHTML = '<small>Add, rename or test webhooks under Discord Webhooks.</small><small>Add, rename or test webhooks under Discord Webhooks.</small>';
+    document.querySelector('.view[data-panel="addons"]')?.append(section);
+  });
+  const help = page.locator('#repeat-help-sample small');
+  await expect(help.nth(0)).toBeVisible();
+  await expect(help.nth(1)).toBeHidden();
+});
