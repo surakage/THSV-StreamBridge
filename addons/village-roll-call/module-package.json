@@ -3,7 +3,7 @@
   "packageKind": "executable",
   "author": "THSV StreamBridge",
   "description": "Runs cross-platform daily check-ins using Twitch/Kick rewards and YouTube/TikTok Viewer Foundation points.",
-  "changelog": "4.1.173: aligned with THSV StreamBridge 4.1.173, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 2.5.1: initial release with stable-ID daily uniqueness, configurable calendar time zone, monthly rollover, simulator-safe previews, and a bounded hosted leaderboard card.",
+  "changelog": "4.1.174: aligned with THSV StreamBridge 4.1.174, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 2.5.1: initial release with stable-ID daily uniqueness, configurable calendar time zone, monthly rollover, simulator-safe previews, and a bounded hosted leaderboard card.",
   "permissions": [
     "events.subscribe",
     "state.private",
@@ -24,11 +24,11 @@
     "contractVersion": "2.0.0-preview.1",
     "moduleId": "thsv.village-roll-call",
     "name": "Roll Call",
-    "version": "4.1.173",
+    "version": "4.1.174",
     "minimumCoreVersion": "2.0.0-preview.1",
     "maximumTestedCoreVersion": "2.0.0-preview.1",
-    "minimumBridgeVersion": "4.1.173",
-    "maximumTestedBridgeVersion": "4.1.173",
+    "minimumBridgeVersion": "4.1.174",
+    "maximumTestedBridgeVersion": "4.1.174",
     "dependencies": [
       "thsv.viewer-foundation"
     ],
@@ -74,7 +74,7 @@
     {
       "path": "dist/index.js",
       "size": 16771,
-      "sha256": "8f0eabb29ce748c24cabb8281dc538bb1b5da0cdd45d6a715a3b8612d3a974cb"
+      "sha256": "97e3080844e08fb5f6dc5633df1a6cef72e9b924e918e9bee88b30a400d674c4"
     },
     {
       "path": "schemas/config.json",
