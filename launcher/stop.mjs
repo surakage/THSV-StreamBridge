@@ -23,7 +23,8 @@ try {
   process.exit(0);
 }
 if (!response.ok) throw new Error(`Authenticated shutdown failed (${String(response.status)}).`);
-const shutdownTimeoutMs = 15_000;
+// Matches the launcher's start window: a busy PC can take 20+ s to let go of the process after the core stops.
+const shutdownTimeoutMs = 90_000;
 const deadline = Date.now() + shutdownTimeoutMs;
 while (Date.now() < deadline) {
   if ((pid === undefined || !isAlive(pid)) && !await isServerReachable()) break;

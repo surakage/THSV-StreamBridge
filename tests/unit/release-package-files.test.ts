@@ -309,7 +309,7 @@ describe('public release scripts', () => {
     expect(source).toContain('Authenticated localhost shutdown remains available without a PID record.');
     expect(source).toContain("fetch(`${baseUrl}/shutdown`");
     expect(source).toContain('if (pid !== undefined && isAlive(pid))');
-    expect(source).toContain('const shutdownTimeoutMs = 15_000');
+    expect(source).toContain('const shutdownTimeoutMs = 90_000');
   });
 
   it('gives a slow StreamBridge start enough time before giving up on it', async () => {

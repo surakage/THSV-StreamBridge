@@ -17,7 +17,7 @@ if (record.product !== 'THSV StreamBridge' || recordedRoot !== installRoot) thro
 const deleteEverything = process.argv.includes('--delete-user-data');
 if (deleteEverything && !process.argv.includes('--confirm-delete-everything')) throw new Error('Deleting creator data requires both --delete-user-data and --confirm-delete-everything.');
 const deferredCleanup = new Set();
-const stopResult = spawnSync(process.execPath, [join(installRoot, 'launcher', 'stop.mjs')], { stdio: 'inherit', timeout: 20_000 });
+const stopResult = spawnSync(process.execPath, [join(installRoot, 'launcher', 'stop.mjs')], { stdio: 'inherit', timeout: 100_000 });
 if (stopResult.status !== 0) throw new Error(`StreamBridge could not be stopped safely; uninstall was cancelled before application files were removed.${stopResult.error ? ` ${stopResult.error.message}` : ''}`);
 removeConvenienceShortcuts();
 // The public uninstall wrapper removes itself after this process exits. Deleting the

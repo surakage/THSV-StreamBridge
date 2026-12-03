@@ -39,7 +39,13 @@ await writeFile(installLockPath, `${String(process.pid)}\n`, { encoding: 'ascii'
 process.once('exit', () => { try { rmSync(installLockPath, { force: true }); } catch { /* Best effort during process exit. */ } });
 
 const preUpgradeReadiness = previousRecord === undefined ? { available: false, reason: 'clean-install' } : await captureInstalledReadiness(installRoot);
-await stopInstalledBridge(installRoot);
+try {
+  await stopInstalledBridge(installRoot);
+} catch (error) {
+  // Nothing has been replaced yet, so bring the current version back instead of leaving the streamer without StreamBridge.
+  if (startAfterInstall && previousRecord !== undefined) restartCurrentBridge(installRoot);
+  throw error;
+}
 await mkdir(installRoot, { recursive: true });
 await migrateLegacyAddOns(installRoot, previousRecord?.activeVersion);
 const transactionRoot = join(installRoot, `.install-${randomUUID()}`);
@@ -389,8 +395,34 @@ async function renameWithRetry(source, destination) {
 async function stopInstalledBridge(root) {
   const runtime = join(root, 'runtime', 'node.exe'); const script = join(root, 'launcher', 'stop.mjs');
   if (!await exists(runtime) || !await exists(script)) return;
-  const result = spawnSync(runtime, [script], { cwd: root, encoding: 'utf8', timeout: 20_000, windowsHide: true });
-  if (result.status !== 0) throw new Error(`The existing StreamBridge could not be stopped safely; installation was cancelled before replacing application files. ${result.error?.message || result.stderr || result.stdout || ''}`.trim());
+  const result = spawnSync(runtime, [script], { cwd: root, encoding: 'utf8', timeout: 100_000, windowsHide: true });
+  if (result.status === 0) return;
+  // Older stop.mjs copies give up after 15 s even though the process usually exits a few seconds later.
+  if (await waitForRecordedBridgeExit(root, 90_000)) return;
+  throw new Error(`The existing StreamBridge could not be stopped safely; installation was cancelled before replacing application files. ${result.error?.message || result.stderr || result.stdout || ''}`.trim());
+}
+
+async function waitForRecordedBridgeExit(root, timeoutMs) {
+  let pid;
+  try { pid = Number((await readFile(join(root, 'data', 'runtime', 'streambridge.pid'), 'utf8')).trim()); } catch { return false; }
+  if (!Number.isInteger(pid) || pid < 1) return false;
+  const deadline = Date.now() + timeoutMs;
+  while (isProcessAlive(pid)) {
+    if (Date.now() >= deadline) return false;
+    await delay(250);
+  }
+  return true;
+}
+
+function isProcessAlive(pid) { try { process.kill(pid, 0); return true; } catch { return false; } }
+
+function restartCurrentBridge(root) {
+  const runtime = join(root, 'runtime', 'node.exe'); const script = join(root, 'launcher', 'start.mjs');
+  // The install lock makes start.mjs refuse to run, and nothing was changed, so it is safe to lift it now.
+  try { rmSync(installLockPath, { force: true }); } catch { /* start.mjs reports the lock itself. */ }
+  const result = spawnSync(runtime, [script, '--wait'], { cwd: root, encoding: 'utf8', timeout: 120_000, windowsHide: true });
+  if (result.status === 0) process.stderr.write('The update was cancelled, so the current StreamBridge version was started again.\n');
+  else process.stderr.write(`Warning: the update was cancelled and the current StreamBridge version could not restart automatically. ${result.error?.message || result.stderr || result.stdout || ''}\n`);
 }
 
 async function protectPrivateDirectory(path) {
