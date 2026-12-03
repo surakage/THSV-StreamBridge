@@ -430,19 +430,28 @@
       showWizardFeedback(`${error.message} ${words('Check Scene connections, or use Copy URL.')}`, 'warning', button);
     } finally { button.disabled = false; }
   };
+  // The single-source cards (Alerts, Chat Overlay, Closed Captions) get the same button beside Copy source URL.
+  const SOURCE_COPY_BUTTONS = [['[data-copy-overlay-url="alert-source-url"]', 'core-alerts'], ['[data-copy-overlay-url="chat-source-url"]', 'core-chat'], ['#copy-live-captions-url', 'core-live-captions']];
+  const addAppButton = (id) => {
+    const add = document.createElement('button');
+    add.type = 'button';
+    add.className = 'compact';
+    add.dataset.overlayAddApp = id;
+    add.dataset.tone = 'main';
+    add.textContent = typeof overlayToolWords === 'function' ? overlayToolWords('Add to OBS') : 'Add to OBS';
+    add.addEventListener('click', () => void addOneToApp(add));
+    return add;
+  };
   const addAppButtons = (root) => {
     if (typeof overlaySourceCatalog !== 'function' || !root.querySelectorAll) return;
+    for (const [selector, id] of SOURCE_COPY_BUTTONS) {
+      const copy = root.querySelector(selector);
+      if (copy && !copy.parentElement.querySelector(`[data-overlay-add-app="${id}"]`)) copy.before(addAppButton(id));
+    }
     for (const actions of root.querySelectorAll('.overlay-card-actions')) {
       const test = actions.querySelector('[data-overlay-test]');
       if (!test || actions.querySelector('[data-overlay-add-app]')) continue;
-      const add = document.createElement('button');
-      add.type = 'button';
-      add.className = 'compact';
-      add.dataset.overlayAddApp = test.dataset.overlayTest;
-      add.dataset.tone = 'main';
-      add.textContent = typeof overlayToolWords === 'function' ? overlayToolWords('Add to OBS') : 'Add to OBS';
-      add.addEventListener('click', () => void addOneToApp(add));
-      actions.prepend(add);
+      actions.prepend(addAppButton(test.dataset.overlayTest));
     }
   };
   // Timed actions start from a ready-made timer: one click fills the form, then edit the words and Save.

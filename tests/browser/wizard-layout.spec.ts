@@ -988,4 +988,7 @@ test('timers start from a ready-made one, widgets add to OBS in one click, butto
   await card.getByRole('button', { name: 'Add to OBS' }).click();
   await expect.poll(() => (added as { sceneName?: string } | undefined)?.sceneName).toBe('StreamBridge Overlays');
   expect((added as { sources: { width: number }[] }).sources).toHaveLength(1);
+  await page.getByRole('button', { name: 'Alerts', exact: true }).click();
+  await page.locator('[data-panel="alerts"] [data-overlay-add-app="core-alerts"]').click();
+  await expect.poll(() => (added as { sources: { name: string; width: number }[] }).sources[0]?.width).toBe(1920);
 });
