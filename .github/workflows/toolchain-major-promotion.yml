@@ -83,7 +83,7 @@ jobs:
           $validation | Add-Member -NotePropertyName artifacts -NotePropertyValue $artifactEvidence
           [System.IO.File]::WriteAllText('artifacts\toolchain-promotion\canary-evidence.json', ($validation | ConvertTo-Json -Depth 8), [System.Text.UTF8Encoding]::new($false))
       - name: Set up supported release runtime
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
           cache: npm

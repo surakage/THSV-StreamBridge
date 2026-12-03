@@ -70,7 +70,7 @@ async function startStreamingTools() {
     process.stdout.write('Streamer.bot and THSV StreamBridge are already ready. No restart was needed.\n');
   } else {
     await writeStartupProgress('starting-bridge', 'Starting or repairing StreamBridge.');
-    runLauncher(join(launcherRoot, 'start.mjs'), ['--wait'], 45_000);
+    runLauncher(join(launcherRoot, 'start.mjs'), ['--wait'], 200_000);
     const deadline = Date.now() + 15_000;
     while (Date.now() < deadline && !await bridgeReady(baseUrl)) await new Promise((resolveDelay) => setTimeout(resolveDelay, 250));
     if (!await bridgeReady(baseUrl)) {
