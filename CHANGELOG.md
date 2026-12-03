@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Fixed: in Scene lights, lights found with Find My Lights could vanish a moment later when the saved list finished loading.
+- Fixed: release summary figures wrap instead of pushing the page sideways, and its labels use Title Case.
 - Fixed: switching tabs on a page no longer shows an "applied in this page" pop-up.
 - Fixed: long words (for example in German) wrap inside their card and the side menu instead of spilling past the edge.
 - Changed: dropdowns have their own arrow, set in from the rounded edge instead of pressed against it.

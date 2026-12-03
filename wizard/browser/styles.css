@@ -1950,3 +1950,4 @@ select:not([multiple]):not([size]):not(.segmented-source):hover,select:not([mult
 @media (max-width:1100px){.unlock-section:first-child{padding-right:0}}
 .view :is(h2,h3,h4,legend,label,p,small),.view button:not(.page-tab){overflow-wrap:break-word}
 .workspace>nav>*,.workspace>nav .nav{flex-shrink:0}.workspace>nav [data-view]{overflow-wrap:break-word;white-space:normal;line-height:1.25}
+.stat{min-width:0}.stat strong{overflow-wrap:anywhere}
