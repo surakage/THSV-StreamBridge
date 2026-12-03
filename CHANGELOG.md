@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Changed: on/off choices use switches in more places: Alerts events, Streamer.bot Import features, first-time platform picks and Use This Theme on All Overlays. Tick boxes stay only for checklists and confirmations.
+- Changed: Streamer.bot Connection shows the launcher essentials; the StreamBridge folder, Stream Deck target and desktop shortcut sit under More Options.
+- Changed: Alerts replaces the long Speaker.bot note with one line pointing to Voice Relay.
 - Changed: Streamer.bot Import is three steps: Download the Import, Import It in Streamer.bot, Verify Import. The feature list folds under Choose Features, and the repair buttons only show when something needs repairing.
 - Changed: guided setup is six steps; the Welcome step that was always ticked is gone.
 - Changed: Overlays keeps Starter Scenes and Save Power under More Options, so the page opens on the overlays themselves.

@@ -8707,5 +8707,6 @@
  "Press Verify Import": "Appuyez sur Vérifier l'import",
  "Verify Import": "Vérifier l'import",
  "Safe to make again: your StreamBridge actions update instead of doubling up.": "Vous pouvez le refaire : vos actions StreamBridge sont mises à jour au lieu d'être doublées.",
- "Leave these as they are unless you want fewer actions in Streamer.bot.": "Laissez-les ainsi sauf si vous voulez moins d'actions dans Streamer.bot."
+ "Leave these as they are unless you want fewer actions in Streamer.bot.": "Laissez-les ainsi sauf si vous voulez moins d'actions dans Streamer.bot.",
+  "Spoken thank-yous are set up in Extensions > Voice & Language > Voice Relay.": "Les remerciements vocaux se règlent dans Extensions > Voix et langue > Voice Relay."
 }

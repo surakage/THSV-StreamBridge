@@ -83,6 +83,8 @@ test('wizard presents the safe Streamer.bot launcher as a guided connection work
   await expect(page.getByRole('heading', { name: 'Program List' })).toBeVisible();
   await expect(page.getByLabel('OBS Executable')).toBeVisible();
   await expect(page.getByLabel('Speaker.bot Executable')).toBeVisible();
+  // Folders and shortcuts fold under More Options so the launcher shows only what setup needs.
+  await page.locator('details.launcher-extra > summary').click();
   await expect(page.getByRole('button', { name: 'Review Paths & Create Desktop Shortcut' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Open Installed Folder' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Copy Stream Deck Target' })).toBeVisible();

@@ -8722,5 +8722,6 @@
  "Press Verify Import": "点击“验证导入”",
  "Verify Import": "验证导入",
  "Safe to make again: your StreamBridge actions update instead of doubling up.": "可以放心重新生成：StreamBridge 动作会更新而不会重复。",
- "Leave these as they are unless you want fewer actions in Streamer.bot.": "除非想减少 Streamer.bot 中的动作，否则保持不变即可。"
+ "Leave these as they are unless you want fewer actions in Streamer.bot.": "除非想减少 Streamer.bot 中的动作，否则保持不变即可。",
+  "Spoken thank-yous are set up in Extensions > Voice & Language > Voice Relay.": "语音感谢在“扩展 > 语音与语言 > Voice Relay”中设置。"
 }

@@ -8718,5 +8718,6 @@
  "Press Verify Import": "「インポートを確認」を押す",
  "Verify Import": "インポートを確認",
  "Safe to make again: your StreamBridge actions update instead of doubling up.": "何度作り直しても安全です。StreamBridge のアクションは重複せず更新されます。",
- "Leave these as they are unless you want fewer actions in Streamer.bot.": "Streamer.bot のアクションを減らしたい場合以外はそのままで大丈夫です。"
+ "Leave these as they are unless you want fewer actions in Streamer.bot.": "Streamer.bot のアクションを減らしたい場合以外はそのままで大丈夫です。",
+  "Spoken thank-yous are set up in Extensions > Voice & Language > Voice Relay.": "読み上げのお礼は「拡張機能 > 音声と言語 > Voice Relay」で設定します。"
 }

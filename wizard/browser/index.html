@@ -136,10 +136,6 @@
   <section class="transaction streamerbot-launcher-card" aria-labelledby="streamerbot-launcher-title">
     <div class="title-row"><div><h3 id="streamerbot-launcher-title">Launcher</h3><p>Only checks known folders. Never closes other programs.</p></div><span id="streamerbot-launcher-badge" class="status-badge">Checking</span></div>
     <label class="full-row">Streamer.bot Executable<input id="streamerbot-executable" type="text" readonly placeholder="Not selected"><small id="streamerbot-port">WebSocket port loads from your StreamBridge configuration.</small></label>
-    <div class="streamerbot-path-grid">
-      <label>Installed StreamBridge Folder<input id="streambridge-install-path" type="text" readonly></label>
-      <label>Stream Deck One-Button Target<input id="streamdeck-launch-target" type="text" readonly><small>In Stream Deck, add <strong>System → Open</strong> and select this file.</small></label>
-    </div>
     <details class="form-section sub-section launcher-apps-section" data-disclosure-key="panel:streamerbot:launch-apps"><summary><span><strong>Startup Programs</strong><small>Pick the apps to start with Streamer.bot.</small></span></summary><section class="optional-launcher-apps" aria-labelledby="optional-launcher-title">
       <div><h4 id="optional-launcher-title">Program List</h4><p>Pick the app file for each program you use. Kept after updates.</p></div>
       <article class="optional-launcher-app" data-optional-app="obs">
@@ -195,10 +191,18 @@
       <button id="choose-streamerbot" type="button" class="ghost">Choose Streamer.bot.exe</button>
       <button id="start-streaming-tools" type="button">Start All Streaming Tools</button>
       <button id="start-streamerbot-safe" type="button" class="ghost">Start Streamer.bot Only</button>
+    </div>
+    <details class="more-options launcher-extra" data-disclosure-key="fold:launcher-shortcuts"><summary>More Options</summary>
+    <div class="streamerbot-path-grid">
+      <label>Installed StreamBridge Folder<input id="streambridge-install-path" type="text" readonly></label>
+      <label>Stream Deck One-Button Target<input id="streamdeck-launch-target" type="text" readonly><small>In Stream Deck, add <strong>System → Open</strong> and select this file.</small></label>
+    </div>
+    <div class="button-row">
       <button id="create-streamerbot-shortcut" type="button" class="ghost">Review Paths &amp; Create Desktop Shortcut</button>
       <button id="open-streambridge-folder" type="button" class="ghost">Open Installed Folder</button>
       <button id="copy-streamdeck-target" type="button" class="ghost">Copy Stream Deck Target</button>
     </div>
+    </details>
     <p id="streamerbot-launcher-state" class="notice" role="status" aria-live="polite" aria-atomic="true">Checking safe-launch configuration…</p>
   </section>
   
@@ -574,7 +578,7 @@
 <section class="view hidden" data-panel="alerts">
   <div class="title-row"><div><h2>Alerts</h2><p>Pick a platform, then an event, to change how it looks.</p></div></div>
   <p class="notice"><strong>Preview is always simulated.</strong> It never charges, subscribes, raids, or posts to chat. Ko-fi, Streamlabs and StreamElements donation previews are available.</p>
-  <p class="notice"><strong>Speaker.bot is opt-in.</strong> Visual thank-yous are configured here. Spoken thank-yous, viewer-message speech, thresholds, filtering, and queue controls are configured under <strong>Extensions &gt; Voice &amp; Language &gt; Voice Relay</strong>, so a disconnected voice service can never block the browser alert.</p>
+  <p class="hint alert-voice-hint">Spoken thank-yous are set up in Extensions &gt; Voice &amp; Language &gt; Voice Relay.</p>
   <details class="form-section"><summary>Donations</summary><div class="detail-grid">
     <div class="full-row notice"><strong>Connect the service in Streamer.bot before turning it on here.</strong> StreamBridge does not log in to payment providers or store their API tokens.</div>
     <div><h3>Built-in Ko-fi</h3><p>Create the verified Ko-fi webhook through the Streamer.bot website, include Ko-fi Donations in your universal Streamer.bot import, and attach <strong>Integrations &gt; Ko-Fi &gt; Donation</strong> to its intake action. Enable the provider below when ready.</p><a href="https://docs.streamer.bot/guide/integrations/ko-fi" target="_blank" rel="noreferrer noopener">Official Ko-fi setup guide</a></div>
