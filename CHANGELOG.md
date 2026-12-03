@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+- Changed: Streamer.bot Import is three steps: Download the Import, Import It in Streamer.bot, Verify Import. The feature list folds under Choose Features, and the repair buttons only show when something needs repairing.
+- Changed: guided setup is six steps; the Welcome step that was always ticked is gone.
+- Changed: Overlays keeps Starter Scenes and Save Power under More Options, so the page opens on the overlays themselves.
+- Changed: Scene Connections saves with one press of Save Connection, without a separate tick box, and its finder, profiles, backup and activity tools sit together under Advanced.
+- Changed: the page switch at the top hides when only one of its pages is in use, and always shows the page you are on.
+- Changed: Platforms no longer repeats a link to Facebook; it is in the switch at the top.
+- Fixed: unlocking no longer shows an "applied in this page" pop-up.
 - Changed: Save Right Away. A change is saved with a backup as soon as you press Save, and StreamBridge applies it after a 15-second countdown (Apply Now or Later). It waits while you are live. Turn it off under Start Here > Unsaved Changes to review changes first, as before.
 - Changed: pages that belong together share one menu item with a switch at the top: Platforms | Facebook, Streamer.bot Connection | Import, and Health's Checks | Live | Repair.
 - Changed: Chat Overlay keeps style, size and colours on screen; names, chat events and ignored names fold under More Options. The five style cards no longer squeeze their text, and fields line up by their titles.

@@ -8709,5 +8709,12 @@
  "Something needs attention (see Diagnostics)": "Algo necesita atención (mira Probar y terminar)",
  "Something needs attention (see Diagnostics); {0} open in OBS or a browser.": "Algo necesita atención (mira «Probar y terminar»); {0} abiertos en OBS o en un navegador.",
  "Saved with a backup.": "Guardado con copia.",
- "Pick a timer on the left, or press Add Timer.": "Elige un temporizador a la izquierda o pulsa Añadir temporizador."
+ "Pick a timer on the left, or press Add Timer.": "Elige un temporizador a la izquierda o pulsa Añadir temporizador.",
+ "Six quick steps. You can change anything later.": "Seis pasos rápidos. Puedes cambiar todo después.",
+ "Download the import": "Descarga la importación",
+ "Import it in Streamer.bot": "Impórtala en Streamer.bot",
+ "Press Verify Import": "Pulsa Verificar importación",
+ "Verify Import": "Verificar importación",
+ "Safe to make again: your StreamBridge actions update instead of doubling up.": "Puedes crearla de nuevo: tus acciones de StreamBridge se actualizan en vez de duplicarse.",
+ "Leave these as they are unless you want fewer actions in Streamer.bot.": "Déjalas así salvo que quieras menos acciones en Streamer.bot."
 }
