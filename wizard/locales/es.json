@@ -8000,5 +8000,6 @@
  "Action renamed": "Acción renombrada",
  "Not checked yet": "Aún sin comprobar",
  "Every {0} min · On": "Cada {0} min · Activado",
- "Every {0} min · Off": "Cada {0} min · Desactivado"
+ "Every {0} min · Off": "Cada {0} min · Desactivado",
+ "Ready to save independent non-repeating rotations for {0} platform.": "Listo para guardar rotaciones independientes sin repeticiones para {0} plataformas."
 }

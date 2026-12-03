@@ -8007,5 +8007,6 @@
  "Action renamed": "动作已重命名",
  "Not checked yet": "尚未检查",
  "Every {0} min · On": "每 {0} 分钟 · 开",
- "Every {0} min · Off": "每 {0} 分钟 · 关"
+ "Every {0} min · Off": "每 {0} 分钟 · 关",
+ "Ready to save independent non-repeating rotations for {0} platform.": "可以为 {0} 个平台保存各自独立、不重复的轮播。"
 }

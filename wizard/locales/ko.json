@@ -8003,5 +8003,6 @@
  "Action renamed": "액션 이름 변경됨",
  "Not checked yet": "아직 확인 안 됨",
  "Every {0} min · On": "{0}분마다 · 켜짐",
- "Every {0} min · Off": "{0}분마다 · 꺼짐"
+ "Every {0} min · Off": "{0}분마다 · 꺼짐",
+ "Ready to save independent non-repeating rotations for {0} platform.": "플랫폼 {0}개에 대해 반복 없는 독립 순환을 저장할 준비가 됐어요."
 }

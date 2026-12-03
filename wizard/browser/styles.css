@@ -1851,3 +1851,41 @@ textarea{border-radius:var(--radius-sm);padding:10px 12px}
 /* Cards inside cards lose their extra frame so pages stop looking like nested boxes. */
 .transaction .transaction{border:0;padding:0;background:transparent}
 :root[data-theme="light"] .brand-logo{filter:brightness(.78) saturate(1.2)}
+
+/* ---------- SprigCast colors (2026-12): Night Canopy for Dark, Morning Canopy cream for Light ----------
+   Values come from SprigCast's own theme (app/theme.py palette "slothbloom" and "morning"), so both apps match. */
+:root:not([data-theme="light"]){
+  --page:#0a0e0c;--page-accent:#0a0e0c;--text:#e6ede8;--muted:#a2b0a8;--subtle:#a2b0a8;--small:#a2b0a8;
+  --surface:#1a241f;--panel:#1a241f;--section:#202c26;--code:#0b0f0d;--border:#465850;--section-rule:#2a3630;
+  --input:#0b0f0d;--input-border:#6f867a;--button:#4fd88f;--button-hover:#6be3a3;--button-text:#07130d;--accent:#4fd88f;
+  --raised:#2e3c35;--raised-hover:#384840;--raised-edge:#566860;
+  --active:#214030;--active-text:#bff3d6;--nav:#d2dcd6;--nav-hover:#26322c;--nav-picked:#214030;--nav-picked-text:#bff3d6;
+  --eyebrow:#4fd88f;--badge-bg:#214030;--badge-border:#3b7a55;--badge-text:#bff3d6;
+  --owned-bg:#214030;--owned-text:#bff3d6;--owned-border:#3b7a55;--notice:#202c26;--warn-text:#e6c55a;--bad-text:#f2665e
+}
+:root[data-theme="light"]{
+  --page:#ddc488;--page-accent:#ddc488;--text:#102817;--muted:#343b37;--subtle:#343b37;--small:#343b37;
+  --surface:#ecdfbe;--panel:#ecdfbe;--section:#f2e8d2;--code:#e5d3a6;--border:#c59c3a;--section-rule:#dac081;
+  --input:#fdfdfc;--input-border:#a1812f;--button:#1f7145;--button-hover:#1c7747;--button-text:#ffffff;--accent:#17603a;
+  --raised:#f8f5f0;--raised-hover:#f4f1e9;--raised-edge:#889b93;
+  --active:#b8e0cb;--active-text:#0b210f;--nav:#15281c;--nav-hover:#e5d3a6;--nav-picked:#216944;--nav-picked-text:#f6fbf8;
+  --eyebrow:#17603a;--badge-bg:#b8e0cb;--badge-border:#1f7145;--badge-text:#0b210f;
+  --owned-bg:#b8e0cb;--owned-text:#0b210f;--owned-border:#1f7145;--notice:#f2e8d2;--warn-text:#776118;--bad-text:#a21d16
+}
+button{background:var(--button);color:var(--button-text)}
+button:not(.ghost):not(.nav):not(.addon-tab):not(.segmented-option):hover{background:var(--button-hover)}
+button.ghost,.button-link.ghost{background:var(--raised);color:var(--text);border:1px solid var(--raised-edge)}
+button.ghost:hover,.button-link.ghost:hover{background:var(--raised-hover)}
+.view{background:var(--panel);border-color:var(--border)}
+.transaction,.form-section,.main-feature-hub .main-feature-grid,.timed-action-form,.entity-list,.entity-editor-panel{background:var(--section);border-color:var(--section-rule)}
+.notice{background:var(--notice);color:var(--text)}
+.workspace>nav .nav.active,.workspace>nav [data-nav-member].active{background:var(--nav-picked);color:var(--nav-picked-text)}
+.skip-link,a.button-link:not(.ghost),#licence-buy{color:var(--button-text)}
+.workspace>nav .nav-group.active .nav-icon{color:var(--accent)}
+/* The StreamBridge mark takes the accent color, so it matches SprigCast's green in both modes. */
+.brand-logo{background:var(--accent);-webkit-mask:url(/wizard/streambridge-logo.svg) center/contain no-repeat;mask:url(/wizard/streambridge-logo.svg) center/contain no-repeat;object-position:-9999px 0}
+:root[data-theme="light"] .brand-logo{filter:none}
+/* Timed actions: Save and Cancel sit at the end of the card, never floating over the fields. */
+#timed-action-form .timed-save-row{position:static;border-width:1px 0 0;border-radius:0;background:transparent;padding:16px 0 0}
+/* Health rows show their whole text: nothing cut to two lines. */
+.ready-row-copy small{display:block;-webkit-line-clamp:unset;overflow:visible}

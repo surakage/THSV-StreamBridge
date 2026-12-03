@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Changed: the Setup Wizard uses SprigCast's colors: Night Canopy greens in Dark and Morning Canopy cream in Light, with SprigCast's green buttons and highlights. Timed actions' Save and Cancel no longer float over the fields, Health rows show their full text, and "1 platforms" now reads "1 platform".
 - Changed: the Setup Wizard header now shows the StreamBridge mark from the website (the circle with the bridge arch over stream waves) instead of the old app icon.
 
 ## [4.1.173] - 2026-12-03
