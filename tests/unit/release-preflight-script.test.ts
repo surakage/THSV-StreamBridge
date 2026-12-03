@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { afterEach, describe, expect, it } from 'vitest';
+import { powershellMissing } from './support/powershell.js';
 
 const roots: string[] = [];
 afterEach(async () => { for (const root of roots.splice(0)) await rm(root, { recursive: true, force: true }); });
@@ -14,7 +15,7 @@ const policy = process.platform === 'win32' ? ['-ExecutionPolicy', 'Bypass'] : [
 function runScript(script: string, args: string[]) { return spawnSync(executable, ['-NoProfile', '-NonInteractive', ...policy, '-File', script, ...args], { encoding: 'utf8' }); }
 
 // Each case starts PowerShell, which can take well over 15 seconds to cold-start on a busy CI runner.
-describe('release preflight scripts', { timeout: 60_000 }, () => {
+describe.skipIf(powershellMissing)('release preflight scripts', { timeout: 60_000 }, () => {
   it('selects the prior verified release without YAML quoting or network access', async () => {
     const root = await mkdtemp(join(tmpdir(), 'thsv-release-list-')); roots.push(root);
     const releases = join(root, 'releases.json');

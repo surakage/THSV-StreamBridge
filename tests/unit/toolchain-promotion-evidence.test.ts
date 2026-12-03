@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { promisify, stripVTControlCharacters } from 'node:util';
 import { describe, expect, it } from 'vitest';
+import { powershellMissing } from './support/powershell.js';
 
 const run = promisify(execFile);
 const script = resolve('scripts/test-toolchain-promotion-evidence.ps1');
@@ -31,7 +32,9 @@ async function createEvidenceFixture(): Promise<string> {
 
 async function validate(root: string): Promise<string> {
   try {
-    const { stdout } = await run(powershell, ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', script, '-EvidenceRoot', root, '-RunIdsCsv', runIds.join(','), '-ExpectedHeadShasCsv', headShas.join(',')]);
+    // Read the result as JSON: PowerShell's table view prints nothing when the console has no width (TERM=linux without a terminal).
+    const quote = (value: string) => `'${value.replaceAll("'", "''")}'`;
+    const { stdout } = await run(powershell, ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-Command', `& ${quote(script)} -EvidenceRoot ${quote(root)} -RunIdsCsv ${quote(runIds.join(','))} -ExpectedHeadShasCsv ${quote(headShas.join(','))} | ConvertTo-Json -Depth 8 -Compress`]);
     return stdout;
   } catch (error) {
     const failure = error as Error & { stderr?: string; stdout?: string };
@@ -43,9 +46,11 @@ async function validate(root: string): Promise<string> {
   }
 }
 
-describe('toolchain promotion evidence', () => {
+describe.skipIf(powershellMissing)('toolchain promotion evidence', () => {
   it('accepts three complete runs with all three passing isolated lanes', async () => {
-    await expect(validate(await createEvidenceFixture())).resolves.toContain('True');
+    const result = JSON.parse(await validate(await createEvidenceFixture())) as { passed?: boolean; runs?: unknown[] };
+    expect(result.passed).toBe(true);
+    expect(result.runs).toHaveLength(3);
   });
 
   it('rejects a lane whose production manifest changed', async () => {

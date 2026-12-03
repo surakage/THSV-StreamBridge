@@ -4,6 +4,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
+import { powershellMissing } from './support/powershell.js';
 import { strToU8, zipSync } from 'fflate';
 
 const roots: string[] = [];
@@ -12,7 +13,7 @@ const executable = process.platform === 'win32' ? 'powershell.exe' : 'pwsh';
 const policy = process.platform === 'win32' ? ['-ExecutionPolicy', 'Bypass'] : [];
 
 // Starts PowerShell, which can take well over 15 seconds to cold-start on a busy CI runner.
-describe('release evidence manifest', { timeout: 60_000 }, () => {
+describe.skipIf(powershellMissing)('release evidence manifest', { timeout: 60_000 }, () => {
   it('records exact asset hashes plus lifecycle and startup evidence', async () => {
     const root = await mkdtemp(join(tmpdir(), 'thsv-release-evidence-')); roots.push(root);
     const packages = join(root, 'packages'); const output = join(root, 'output'); const lifecycle = join(root, 'lifecycle.json'); const startup = join(root, 'startup.json'); const sbom = join(root, 'THSV-StreamBridge-v4.0.9.cdx.json');

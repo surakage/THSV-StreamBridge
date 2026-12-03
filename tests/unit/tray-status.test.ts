@@ -1,5 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
+import { powershellMissing } from './support/powershell.js';
 
 const executable = process.platform === 'win32' ? 'powershell.exe' : 'pwsh';
 const policy = process.platform === 'win32' ? ['-ExecutionPolicy', 'Bypass'] : [];
@@ -10,7 +11,7 @@ function evaluate(lastSignature: string, lastNotifiedAt: string, now: string, ac
 }
 
 // Each case starts PowerShell, which can take well over 15 seconds to cold-start on a busy CI runner.
-describe('tray acceptance reminder evaluation', { timeout: 60_000 }, () => {
+describe.skipIf(powershellMissing)('tray acceptance reminder evaluation', { timeout: 60_000 }, () => {
   it('notifies on first attention and suppresses an unchanged reminder during cooldown', () => {
     const first = evaluate('', '0001-01-01T00:00:00Z', '2026-08-21T12:00:00Z');
     expect(first).toMatchObject({ attention: 1, visible: true, shouldNotify: true });
@@ -37,7 +38,7 @@ function watchdog(flags: readonly string[], now: string, failingSince = '0001-01
   return JSON.parse(result.stdout.trim()) as { failingSince: string; shouldRestart: boolean; reason: string };
 }
 
-describe('tray bridge watchdog', { timeout: 60_000 }, () => {
+describe.skipIf(powershellMissing)('tray bridge watchdog', { timeout: 60_000 }, () => {
   it('restarts a running Bridge that has not answered for a minute while offline', () => {
     const first = watchdog(['-ProcessAlive'], '2026-10-28T16:02:00Z');
     expect(first).toMatchObject({ shouldRestart: false, reason: 'waiting' });
