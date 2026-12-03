@@ -947,3 +947,27 @@ test('Extensions search and On / Off chips narrow the extension groups', async (
   await page.locator('[data-feature-filter="all"]').click();
   await expect(page.locator('.main-feature-card[data-feature-state]:visible')).toHaveCount(total);
 });
+
+test('long pages split into tabs and rare settings fold under More options', async ({ page }) => {
+  await unlock(page);
+  await page.evaluate(() => delete document.documentElement.dataset.allTabs);
+  await page.getByRole('button', { name: 'Scene connections', exact: true }).click();
+  const panel = page.locator('[data-panel="scene-connections"]');
+  const tabs = panel.getByRole('tablist', { name: 'Page parts' });
+  await expect(tabs.getByRole('tab')).toHaveText(['Connections', 'Scene lights']);
+  await expect(tabs.getByRole('tab', { name: 'Connections' })).toHaveAttribute('aria-selected', 'true');
+  await expect(panel.locator('#key-lights')).toBeHidden();
+  await tabs.getByRole('tab', { name: 'Scene lights' }).click();
+  await expect(panel.locator('#key-lights')).toBeVisible();
+  await expect(panel.locator('.direct-connections-card')).toBeHidden();
+  // Jumping to a field on a hidden tab switches to that tab.
+  await panel.locator('#direct-connection-form [name="name"]').evaluate((input) => (input as HTMLInputElement).focus());
+  await expect(panel.locator('.direct-connections-card')).toBeVisible();
+  await expect(tabs.getByRole('tab', { name: 'Connections' })).toHaveAttribute('aria-selected', 'true');
+  const more = panel.locator('#direct-connection-form > details.more-options');
+  await expect(more.locator('summary')).toHaveText('More options');
+  await expect(panel.getByLabel('Latency warning threshold')).toBeHidden();
+  await more.locator('summary').click();
+  await expect(panel.getByLabel('Latency warning threshold')).toBeVisible();
+  await expect(panel.getByLabel('Protect and save this connection on this computer')).toBeVisible();
+});

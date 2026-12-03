@@ -7997,5 +7997,18 @@
  "Not checked yet": "Noch nicht geprüft",
  "Every {0} min · On": "Alle {0} Min. · An",
  "Every {0} min · Off": "Alle {0} Min. · Aus",
- "Ready to save independent non-repeating rotations for {0} platform.": "Bereit, unabhängige Rotationen ohne Wiederholung für {0} Plattformen zu speichern."
+ "Ready to save independent non-repeating rotations for {0} platform.": "Bereit, unabhängige Rotationen ohne Wiederholung für {0} Plattformen zu speichern.",
+ "Backups": "Sicherungen",
+ "Screenshots": "Screenshots",
+ "Chat look": "Chat-Aussehen",
+ "Browser source": "Browserquelle",
+ "Set up": "Einrichten",
+ "Theme": "Design",
+ "Live health": "Live-Zustand",
+ "Rehearsal": "Probelauf",
+ "Timeline": "Zeitleiste",
+ "Report": "Bericht",
+ "Triggers": "Auslöser",
+ "Build": "Build",
+ "Page parts": "Seitenteile"
 }

@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - Changed: the Setup Wizard uses SprigCast's colors: Night Canopy greens in Dark and Morning Canopy cream in Light, with SprigCast's green buttons and highlights. Timed actions' Save and Cancel no longer float over the fields, Health rows show their full text, and "1 platforms" now reads "1 platform".
+- Changed: long Setup Wizard pages split into tabs so only one part shows at a time (for example Start here: Today, Your StreamBridge, Backups; Scene connections: Connections, Scene lights; Discord: Webhooks, Screenshots). Your last tab on each page is remembered, and a button that jumps to a setting opens its tab. Settings most people never change (such as the credential reminder and latency warning, or the Discord screenshot name and picture) fold under More options. Nothing was removed.
 - Changed: the Setup Wizard header now shows the StreamBridge mark from the website (the circle with the bridge arch over stream waves) instead of the old app icon.
 
 ## [4.1.173] - 2026-12-03

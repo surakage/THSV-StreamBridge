@@ -8004,5 +8004,18 @@
  "Not checked yet": "아직 확인 안 됨",
  "Every {0} min · On": "{0}분마다 · 켜짐",
  "Every {0} min · Off": "{0}분마다 · 꺼짐",
- "Ready to save independent non-repeating rotations for {0} platform.": "플랫폼 {0}개에 대해 반복 없는 독립 순환을 저장할 준비가 됐어요."
+ "Ready to save independent non-repeating rotations for {0} platform.": "플랫폼 {0}개에 대해 반복 없는 독립 순환을 저장할 준비가 됐어요.",
+ "Backups": "백업",
+ "Screenshots": "스크린샷",
+ "Chat look": "채팅 모양",
+ "Browser source": "브라우저 소스",
+ "Set up": "설정하기",
+ "Theme": "테마",
+ "Live health": "라이브 상태",
+ "Rehearsal": "리허설",
+ "Timeline": "타임라인",
+ "Report": "보고서",
+ "Triggers": "트리거",
+ "Build": "빌드",
+ "Page parts": "페이지 항목"
 }

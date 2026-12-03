@@ -8003,5 +8003,18 @@
  "Not checked yet": "未確認",
  "Every {0} min · On": "{0} 分ごと · オン",
  "Every {0} min · Off": "{0} 分ごと · オフ",
- "Ready to save independent non-repeating rotations for {0} platform.": "{0} 個のプラットフォームで、重複なしの独立したローテーションを保存できます。"
+ "Ready to save independent non-repeating rotations for {0} platform.": "{0} 個のプラットフォームで、重複なしの独立したローテーションを保存できます。",
+ "Backups": "バックアップ",
+ "Screenshots": "スクリーンショット",
+ "Chat look": "チャットの見た目",
+ "Browser source": "ブラウザソース",
+ "Set up": "設定する",
+ "Theme": "テーマ",
+ "Live health": "ライブの状態",
+ "Rehearsal": "リハーサル",
+ "Timeline": "タイムライン",
+ "Report": "レポート",
+ "Triggers": "トリガー",
+ "Build": "ビルド",
+ "Page parts": "ページの項目"
 }

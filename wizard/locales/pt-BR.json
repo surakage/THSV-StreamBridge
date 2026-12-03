@@ -8002,5 +8002,18 @@
  "Not checked yet": "Ainda não verificado",
  "Every {0} min · On": "A cada {0} min · Ligado",
  "Every {0} min · Off": "A cada {0} min · Desligado",
- "Ready to save independent non-repeating rotations for {0} platform.": "Pronto para salvar rotações independentes sem repetição para {0} plataformas."
+ "Ready to save independent non-repeating rotations for {0} platform.": "Pronto para salvar rotações independentes sem repetição para {0} plataformas.",
+ "Backups": "Backups",
+ "Screenshots": "Capturas de tela",
+ "Chat look": "Visual do chat",
+ "Browser source": "Fonte de navegador",
+ "Set up": "Configurar",
+ "Theme": "Tema",
+ "Live health": "Saúde da live",
+ "Rehearsal": "Ensaio",
+ "Timeline": "Linha do tempo",
+ "Report": "Relatório",
+ "Triggers": "Gatilhos",
+ "Build": "Build",
+ "Page parts": "Partes da página"
 }

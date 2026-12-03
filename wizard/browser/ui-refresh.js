@@ -169,7 +169,7 @@
   // separate steps instead of one long scroll. Pages with fewer than three titled parts are left alone.
   const sectionTitle = (section) => section.querySelector(':scope > .title-row h3, :scope > h3, :scope > summary strong, :scope > .title-row h4');
   const outlinePage = (panel) => {
-    if (panel.dataset.outline === 'off' || panel.querySelector(':scope > .page-sections')) return;
+    if (panel.dataset.outline === 'off' || PAGE_TABS[panel.dataset.panel] || panel.querySelector(':scope > .page-sections')) return;
     const parts = [...panel.querySelectorAll(':scope > section.transaction, :scope > details.transaction')].filter((section) => sectionTitle(section)?.textContent.trim());
     if (parts.length < 3) return;
     const bar = document.createElement('nav');
@@ -202,6 +202,184 @@
     const heading = panel.querySelector(':scope > .title-row, :scope > .page-header, :scope > h2');
     if (heading) heading.after(bar); else panel.prepend(bar);
   };
+  // Page tabs. Long pages split into a few tabs so only one part shows at a time. Each tab lists the
+  // page's own blocks by selector; blocks no tab names (headers, notices, save rows) stay on every tab.
+  // Nothing is removed: a hidden tab's blocks get data-tab-hidden, and focusing or scrolling to anything
+  // inside one switches to its tab first. html[data-all-tabs] shows every tab at once.
+  const PAGE_TABS = {
+    'overview': [
+      ['today', 'Today', ':scope > .streaming-app-strip, :scope > .update-strip, :scope > .connection-center, :scope > .go-live-check, :scope > #overview-cards'],
+      ['account', 'Your StreamBridge', ':scope > .start-group:not(.start-group-wide)'],
+      ['backups', 'Backups', ':scope > .start-group-wide'],
+    ],
+    'scene-connections': [
+      ['connections', 'Connections', ':scope > .direct-connections-card'],
+      ['lights', 'Scene lights', ':scope > #key-lights'],
+    ],
+    'streamerbot-import': [
+      ['import', 'Import', ':scope > .universal-import-card'],
+      ['imported', 'Imported', ':scope > details.form-section'],
+    ],
+    'command-sync': [
+      ['viewers', 'Viewer commands', ':scope > .command-directory-card:nth-of-type(1)'],
+      ['mods', 'Moderator commands', ':scope > .command-directory-card:nth-of-type(2)'],
+    ],
+    'discord': [
+      ['webhooks', 'Webhooks', ':scope > #discord-webhooks'],
+      ['screenshots', 'Screenshots', ':scope > #discord-screenshots'],
+    ],
+    'chat-overlay': [
+      ['look', 'Chat look', ':scope > #chat-overlay-form'],
+      ['source', 'Browser source', ':scope > div.transaction'],
+    ],
+    'overlay-widgets': [
+      ['setup', 'Set up', ':scope > #overlay-setup-assistant'],
+      ['theme', 'Theme', ':scope > #overlay-theme'],
+    ],
+    'live-captions': [
+      ['captions', 'Captions', ':scope > #live-captions-form'],
+      ['source', 'Browser source', ':scope > div.transaction'],
+    ],
+    'alerts': [
+      ['alerts', 'Alerts', ':scope > .alert-platform-guide, :scope > .alert-editor'],
+      ['settings', 'Settings', ':scope > #alert-global-form, :scope > details.form-section'],
+    ],
+    'addons': [
+      ['extensions', 'Extensions', '#addon-list > .main-feature-hub'],
+      ['app', 'Streaming app', '#addon-list > .broadcast-app-compatibility'],
+    ],
+    'viewer-foundation': [
+      ['settings', 'Settings', '.viewer-foundation-integration > .addon-settings-shell'],
+      ['points', 'Points list', '.viewer-foundation-integration > .points-manager'],
+      ['advanced', 'Advanced', '.viewer-foundation-integration > details.form-section:not(.addon-step)'],
+    ],
+    'community-analytics': [
+      ['snapshot', 'Snapshot', '.community-analytics-integration > .analytics-admin'],
+      ['settings', 'Settings', '.community-analytics-integration > .addon-settings-shell'],
+      ['recaps', 'Monthly Recaps', ':scope > section.transaction'],
+    ],
+    'live-confidence': [
+      ['installed', 'Installed', '.operations-grid > section:nth-of-type(1)'],
+      ['health', 'Live health', '.operations-grid > section:nth-of-type(2)'],
+      ['rehearsal', 'Rehearsal', '.operations-grid > section:nth-of-type(3)'],
+      ['timeline', 'Timeline', '.operations-grid > section:nth-of-type(4)'],
+      ['report', 'Report', '.operations-grid > section:nth-of-type(5)'],
+    ],
+    'troubleshooting': [
+      ['triggers', 'Triggers', ':scope > section.transaction:nth-of-type(1)'],
+      ['build', 'Build', ':scope > section.transaction:nth-of-type(2)'],
+      ['advanced', 'Advanced', ':scope > details.diagnostics-advanced'],
+      ['developer', 'Developer', ':scope > section.transaction:nth-of-type(3)'],
+    ],
+  };
+  const TAB_STORE = 'thsv.streambridge.wizard.page-tab.v1';
+  const savedTabs = (() => { try { return JSON.parse(sessionStorage.getItem(TAB_STORE) ?? '{}') ?? {}; } catch { return {}; } })();
+  const saveTab = (view, key) => { savedTabs[view] = key; try { sessionStorage.setItem(TAB_STORE, JSON.stringify(savedTabs)); } catch { /* Private window. */ } };
+  const absent = (element) => element.hidden || element.classList.contains('hidden') || element.classList.contains('mode-hidden');
+  const tabParts = (panel) => (PAGE_TABS[panel.dataset.panel] ?? [])
+    .map(([key, label, selector]) => ({ key, label, elements: [...panel.querySelectorAll(selector)].filter((element) => !absent(element)) }))
+    .filter((tab) => tab.elements.length);
+  const showTab = (panel, key, { opened = false } = {}) => {
+    const tabs = tabParts(panel);
+    for (const tab of tabs) {
+      const on = tab.key === key;
+      for (const element of tab.elements) {
+        element.dataset.tabPane = tab.key;
+        element.toggleAttribute('data-tab-hidden', !on);
+        if (on && opened && element.tagName === 'DETAILS') element.open = true;
+      }
+    }
+    for (const button of panel.querySelectorAll(':scope > .page-tabs [role="tab"]')) {
+      const on = button.dataset.tab === key;
+      button.setAttribute('aria-selected', String(on));
+      button.tabIndex = on ? 0 : -1;
+    }
+  };
+  const buildTabs = (panel) => {
+    if (!PAGE_TABS[panel.dataset.panel]) return;
+    const tabs = tabParts(panel);
+    let bar = panel.querySelector(':scope > .page-tabs');
+    if (tabs.length < 2) {
+      bar?.remove();
+      for (const element of panel.querySelectorAll('[data-tab-hidden]')) element.removeAttribute('data-tab-hidden');
+      return;
+    }
+    const signature = tabs.map((tab) => tab.key).join(' ');
+    if (!bar || bar.dataset.tabs !== signature) {
+      bar?.remove();
+      bar = document.createElement('div');
+      bar.className = 'page-tabs';
+      bar.setAttribute('role', 'tablist');
+      bar.setAttribute('aria-label', 'Page parts');
+      bar.dataset.tabs = signature;
+      for (const tab of tabs) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'page-tab';
+        button.setAttribute('role', 'tab');
+        button.dataset.tab = tab.key;
+        button.textContent = tab.label;
+        button.addEventListener('click', () => { saveTab(panel.dataset.panel, tab.key); showTab(panel, tab.key, { opened: true }); });
+        bar.append(button);
+      }
+      bar.addEventListener('keydown', (event) => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        const buttons = [...bar.querySelectorAll('[role="tab"]')];
+        const index = buttons.indexOf(document.activeElement);
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + buttons.length) % buttons.length;
+        event.preventDefault();
+        buttons[next].focus();
+        buttons[next].click();
+      });
+      const heading = panel.querySelector(':scope > .page-header, :scope > .title-row');
+      if (heading) heading.after(bar); else panel.prepend(bar);
+    }
+    const picked = panel.querySelector(':scope > .page-tabs [aria-selected="true"]')?.dataset.tab ?? savedTabs[panel.dataset.panel];
+    showTab(panel, tabs.some((tab) => tab.key === picked) ? picked : tabs[0].key);
+  };
+  // Anything that jumps to a field (a Fix button, a search result, a test) lands on that field's tab first.
+  const revealTab = (element) => {
+    const pane = element instanceof Element ? element.closest('[data-tab-hidden]') : null;
+    const panel = pane?.closest('.view[data-panel]');
+    if (!pane || !panel) return;
+    showTab(panel, pane.dataset.tabPane);
+  };
+  for (const [prototype, name] of [[Element.prototype, 'scrollIntoView'], [HTMLElement.prototype, 'focus']]) {
+    const original = prototype[name];
+    prototype[name] = function (...args) { revealTab(this); return original.apply(this, args); };
+  }
+  let tabsQueued = false;
+  const queueTabs = () => {
+    if (tabsQueued) return;
+    tabsQueued = true;
+    requestAnimationFrame(() => { tabsQueued = false; for (const panel of document.querySelectorAll('.view[data-panel]')) buildTabs(panel); });
+  };
+  // More options. Settings most people never change fold away below the everyday ones. The fields stay in
+  // their form, so saving works as before, and an invalid folded field opens its fold on submit.
+  const FOLDS = [
+    { form: '#direct-connection-form', key: 'scene-connections', fields: ['[name="rotationReminderDays"]', '[name="latencyWarningMs"]', '[name="enabled"]'], before: ':scope > .button-row' },
+    { form: '#discord-screenshots-form', key: 'discord-screenshots', fields: ['#discord-screenshots-username', '#discord-screenshots-avatar', '#discord-screenshots-window', '#discord-screenshots-as-viewer'], before: ':scope > .screenshot-capture' },
+  ];
+  const foldRareSettings = () => {
+    for (const fold of FOLDS) {
+      const form = document.querySelector(fold.form);
+      if (!form || form.querySelector(':scope > .more-options')) continue;
+      const rows = fold.fields.map((selector) => form.querySelector(selector)?.closest('label')).filter(Boolean);
+      if (!rows.length) continue;
+      const details = document.createElement('details');
+      details.className = 'more-options full-row facebook-full';
+      details.dataset.disclosureKey = `fold:${fold.key}`;
+      const summary = document.createElement('summary');
+      summary.textContent = 'More options';
+      const grid = document.createElement('div');
+      grid.className = `${form.className} more-options-grid`;
+      details.append(summary, grid);
+      (form.querySelector(fold.before) ?? rows.at(-1).nextSibling)?.before(details);
+      if (!details.isConnected) form.append(details);
+      grid.append(...rows);
+      details.addEventListener('invalid', () => { details.open = true; }, true);
+    }
+  };
   const enhance = (root) => {
     for (const select of root.querySelectorAll('.addon-setting select:not([data-segmented]):not([data-scene-catalog-select])')) segment(select);
     for (const input of root.querySelectorAll('input[type="number"]:not([data-stepper])')) {
@@ -215,10 +393,12 @@
   const start = () => {
     enhance(document);
     buildHeaderMenu();
+    foldRareSettings();
     decorateNav(document);
-    for (const panel of document.querySelectorAll('.view[data-panel]')) outlinePage(panel);
+    for (const panel of document.querySelectorAll('.view[data-panel]')) { buildTabs(panel); outlinePage(panel); }
     new MutationObserver((records) => {
       decorateNav(document);
+      queueTabs();
       for (const record of records) for (const node of record.addedNodes) if (node instanceof Element) enhance(node.matches('input') ? node.parentElement ?? node : node);
     }).observe(document.body, { childList: true, subtree: true });
   };

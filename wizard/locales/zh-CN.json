@@ -8008,5 +8008,18 @@
  "Not checked yet": "尚未检查",
  "Every {0} min · On": "每 {0} 分钟 · 开",
  "Every {0} min · Off": "每 {0} 分钟 · 关",
- "Ready to save independent non-repeating rotations for {0} platform.": "可以为 {0} 个平台保存各自独立、不重复的轮播。"
+ "Ready to save independent non-repeating rotations for {0} platform.": "可以为 {0} 个平台保存各自独立、不重复的轮播。",
+ "Backups": "备份",
+ "Screenshots": "截图",
+ "Chat look": "聊天外观",
+ "Browser source": "浏览器来源",
+ "Set up": "设置",
+ "Theme": "主题",
+ "Live health": "直播状态",
+ "Rehearsal": "彩排",
+ "Timeline": "时间线",
+ "Report": "报告",
+ "Triggers": "触发器",
+ "Build": "版本",
+ "Page parts": "页面部分"
 }
