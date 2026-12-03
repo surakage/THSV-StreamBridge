@@ -73,13 +73,13 @@ describe('wizard launcher package', () => {
     expect(script).toContain('Recheck due soon');
     expect(script).toContain('PRE_STREAM_HISTORY_LIMIT=5');
     expect(script).toContain('Changed · recheck');
-    expect(shell).toContain('Build fingerprint &amp; provenance');
-    expect(shell).toContain('Automation canary freshness');
+    expect(shell).toContain('Build Info');
+    expect(shell).toContain('Canary Checks');
     expect(script).toContain('renderReleaseCanaryFreshness');
-    expect(shell).toContain('Expected OBS sources by scene');
+    expect(shell).toContain('Expected Sources');
     expect(shell).toContain('Review paths &amp; create desktop shortcut');
     expect(shell).toContain('id="refresh-config-backups"');
-    expect(shell).toContain('Go back to an earlier save');
+    expect(shell).toContain('Earlier Saves');
     expect(script).toContain("api('/wizard/api/configuration/backups')");
     expect(script).toContain("api('/wizard/api/configuration/backups/restore'");
     expect(shell).toContain('Clear crash pause');
@@ -130,7 +130,7 @@ describe('wizard launcher package', () => {
     expect(script).toContain("responseMode:'none',messages:{},note:'Viewer Spotlight owns");
     expect(script).toContain("'shoutout-basic'");
     expect(script).toContain("'commands-help':{name:'commands'");
-    expect(shell).toContain('Available viewer commands');
+    expect(shell).toContain('Viewer Commands');
     expect(script).toContain("api('/wizard/api/commands/directory')");
     expect(script).toContain("'/wizard/api/commands/directory/export'");
     expect(script).not.toContain('<option value="chat-play-control">');
@@ -194,8 +194,8 @@ describe('wizard launcher package', () => {
     expect(shell).toContain('id="chat-dock-url"');
     expect(script).toContain("kind:'chat-overlay'");
     expect(script).toContain('showProfilePictures');
-    expect(shell).toContain('Events in chat');
-    expect(shell).toContain('Platform event limits');
+    expect(shell).toContain('Chat Events');
+    expect(shell).toContain('Event Limits');
     expect(script).toContain('eventLimitYoutube');
     expect(script).toContain('chatPlatformEventDefinitions');
     expect(script).toContain('events.platformEvents[platform]');
