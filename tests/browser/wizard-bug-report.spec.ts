@@ -9,6 +9,7 @@ test('Report a bug downloads the sanitized support file and opens the pre-filled
   // Record the GitHub link instead of leaving the test page.
   await page.evaluate(`window.__opened = []; window.open = (url) => { window.__opened.push(String(url)); return null; };`);
 
+  await page.getByRole('button', { name: 'More', exact: true }).click();
   await page.getByRole('button', { name: 'Report a bug' }).click();
   const dialog = page.getByRole('dialog', { name: 'Report a bug' });
   await expect(dialog).toBeVisible();

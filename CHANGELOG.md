@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- Changed: the Setup Wizard has a new, calmer look. The header shows the StreamBridge logo and name, Restart, Control Panel, language, theme and a ⋯ menu (Guided setup and Report a bug moved there). The side menu has six groups (Home, Connections, Chat, On stream, Extensions, Health); only the open group lists its pages. Buttons and fields share one 40 px height, and cards, spacing and colors are the same on every page in dark and light themes. Nothing was removed.
+
+- Changed: Timed actions is one tidy card. Add timer sits at the top right; name, timing, where to post, messages and "Only while I'm live" are on screen; templates, safety rules and the Streamer.bot action fold under More options. Save and Cancel sit bottom right, and the timer list shows "Every 15–30 min · On".
+
+- Changed: Extensions has a search box and All / On / Off chips, and each extension group is one row with its status and buttons on the right. The numbered "Quick setup" strips are gone from every page, page buttons sit to the right of each page title, and cards no longer sit inside extra frames.
+
 ## [4.1.172] - 2026-12-02
 
 - Fixed: Restart in the Setup Wizard (and the tray's Restart) could leave StreamBridge stopped on a busy PC. The launcher gave StreamBridge 15 seconds to start, then stopped it and gave up, but a cold start took 38 seconds on 2026-12-02. It now waits up to 90 seconds, and one-button startup and the Wizard wait long enough for it.
