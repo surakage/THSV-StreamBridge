@@ -8796,5 +8796,13 @@
   "Make Blooms": "블룸 만들기",
   "Remove Blooms": "블룸 제거",
   "Open Widgets": "위젯 열기",
-  "Open Settings": "설정 열기"
+  "Open Settings": "설정 열기",
+  "{0} command": "명령어 {0}개",
+  "{0} commands": "명령어 {0}개",
+  "{0} public command": "공개 명령어 {0}개",
+  "{0} public commands": "공개 명령어 {0}개",
+  "{0} moderator command": "모더레이터 명령어 {0}개",
+  "{0} moderator commands": "모더레이터 명령어 {0}개",
+  "Webhook added. Saving…": "웹후크를 추가했습니다. 저장 중…",
+  "Refresh Scenes": "장면 새로 고침"
 }

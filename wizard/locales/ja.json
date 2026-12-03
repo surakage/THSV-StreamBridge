@@ -8795,5 +8795,13 @@
   "Make Blooms": "ブルームを作成",
   "Remove Blooms": "ブルームを削除",
   "Open Widgets": "ウィジェットを開く",
-  "Open Settings": "設定を開く"
+  "Open Settings": "設定を開く",
+  "{0} command": "コマンド {0} 件",
+  "{0} commands": "コマンド {0} 件",
+  "{0} public command": "公開コマンド {0} 件",
+  "{0} public commands": "公開コマンド {0} 件",
+  "{0} moderator command": "モデレーター用コマンド {0} 件",
+  "{0} moderator commands": "モデレーター用コマンド {0} 件",
+  "Webhook added. Saving…": "Webhook を追加しました。保存中…",
+  "Refresh Scenes": "シーンを更新"
 }

@@ -8789,5 +8789,13 @@
   "Make Blooms": "Blooms erstellen",
   "Remove Blooms": "Blooms entfernen",
   "Open Widgets": "Widgets öffnen",
-  "Open Settings": "Einstellungen öffnen"
+  "Open Settings": "Einstellungen öffnen",
+  "{0} command": "{0} Befehl",
+  "{0} commands": "{0} Befehle",
+  "{0} public command": "{0} öffentlicher Befehl",
+  "{0} public commands": "{0} öffentliche Befehle",
+  "{0} moderator command": "{0} Moderator-Befehl",
+  "{0} moderator commands": "{0} Moderator-Befehle",
+  "Webhook added. Saving…": "Webhook hinzugefügt. Wird gespeichert…",
+  "Refresh Scenes": "Szenen aktualisieren"
 }

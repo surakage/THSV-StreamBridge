@@ -359,6 +359,7 @@
   // their form, so saving works as before, and an invalid folded field opens its fold on submit.
   const FOLDS = [
     { form: '#direct-connection-form', key: 'scene-connections', fields: ['[name="rotationReminderDays"]', '[name="latencyWarningMs"]', '[name="enabled"]'], before: ':scope > .button-row' },
+    { form: '#live-captions-form .detail-grid', key: 'live-captions-tuning', fields: ['[name="minimumConfidence"]', '[name="alternativeConfidenceTolerance"]', '[name="useAlternatives"]', '[name="accentCorrections"]', '[name="maximumCharacters"]', '[name="durationSeconds"]', '[name="repeatSuppressionSeconds"]'], before: ':scope > p.notice' },
     { form: '#discord-screenshots-form', key: 'discord-screenshots', fields: ['#discord-screenshots-username', '#discord-screenshots-avatar', '#discord-screenshots-window', '#discord-screenshots-as-viewer'], before: ':scope > .screenshot-capture' },
   ];
   // Chat Overlay: style, size and colours stay on screen; names, events and ignored names fold under More Options.

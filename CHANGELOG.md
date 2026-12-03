@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Fixed: Scene Roles shows its scene pickers even when you open it before Extensions; it was blank until then.
+- Changed: Add Webhook on Discord saves straight away; no second Save Webhooks press.
+- Changed: Commands drops the four-step strip (commands set themselves up) and folds sharing under Share List. Counts read "1 command" and "4 commands" instead of "command(s)".
+- Changed: Closed Captions keeps the on/off switch and swear-word filter in view; confidence, accent corrections and timing fold under More Options.
 - Changed: button names are one or two words across the Setup Wizard (for example Save, Copy URL, Download Import, Pair Phone, Check Updates, Export Report). Help guides use the new names.
 - Changed: button colors show importance and stand out in Dark and Light: the page's main action in the accent, Save in green, Test and Check in sky blue, Delete, Remove and Repair in red, and the rest as raised buttons with a clear edge.
 - Fixed: buttons no longer touch each other or the text under them (for example Add to OBS and Copy URL on Alerts, Save and Discard, Make and Remove Scenes).

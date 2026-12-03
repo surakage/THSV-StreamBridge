@@ -258,6 +258,8 @@ test('wizard exposes automatic commands and one shared non-repeating timed-messa
   await page.locator('#expand-command-directory').click();
   const commandRows = page.locator('.command-center-list article');
   expect(await commandRows.count()).toBeGreaterThan(0);
+  // Sharing folds under Share List; open it to check where it sits.
+  await page.locator('details.command-directory-share > summary').click();
   const commandLayout = await page.locator('[data-disclosure-key="panel:command-sync:viewer-directory"]').evaluate((card) => {
     const catalog = card.querySelector('#command-directory-catalog')?.getBoundingClientRect();
     const sharing = card.querySelector('.command-directory-sharing')?.getBoundingClientRect();
