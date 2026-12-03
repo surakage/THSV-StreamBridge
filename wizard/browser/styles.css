@@ -2020,3 +2020,11 @@ button[data-tone][data-tone]:disabled{filter:saturate(.45);opacity:.62;box-shado
 /* Tips off (the default): help under settings and section titles hides; warnings and status lines stay. */
 :root:not([data-tips="on"]) .field-help{display:none}
 :root .tips-toggle[aria-pressed="true"]{background:var(--button);color:var(--button-ink,#07130d);border-color:var(--button)}
+/* Discord Screenshots: automatic shot switches in tidy columns instead of a ragged wrap. */
+.screenshot-trigger-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px 16px;align-items:center}
+.screenshot-trigger-list>.screenshot-trigger-heading{grid-column:1/-1;font-weight:700}
+.screenshot-trigger-list>label.check{margin:0}
+/* Links in help text use the theme's accent instead of the browser's default blue. */
+.workspace a:not(.button-link):not([class*="button"]):not(.nav){color:var(--accent);text-underline-offset:2px}
+/* Empty status lines and notices take no room until they have something to say. */
+.view :is(p, div, small).notice:empty,.view p[role="status"]:empty,.view p:empty{margin:0;padding:0;min-height:0;border:0}

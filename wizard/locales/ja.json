@@ -8866,5 +8866,16 @@
   "In SprigCast, turn on Keep running when hidden.": "SprigCast では Keep running when hidden をオンにします。",
   "Show Less": "表示を減らす",
   "Hide the help under each setting": "各設定の説明を隠す",
-  "Show help under each setting": "各設定の説明を表示"
+  "Show help under each setting": "各設定の説明を表示",
+  "A spare way in if the launchers stop working. A copy is saved in the StreamBridge folder.": "ランチャーが動かないときの予備の入り口です。コピーは StreamBridge フォルダーにあります。",
+  "Facebook needs your own free Meta app. It stays private, so it needs no review.": "Facebook には自分専用の無料 Meta アプリが必要です。非公開なので審査は不要です。",
+  "From 5.0 the free plan connects two platforms. Pick yours; it applies on the next start.": "5.0 から無料プランは2つのプラットフォームに接続します。選んだ内容は次回起動時に反映されます。",
+  "Includes your settings and looks. Never passwords, tokens or links.": "設定と見た目を含みます。パスワード、トークン、リンクは含みません。",
+  "Pick a backup or export and choose what to bring back. It applies on restart.": "バックアップかエクスポートを選び、戻す内容を選びます。再起動で反映されます。",
+  "Preview lists every file. The bundle leaves out secrets, settings files, viewer data and chat.": "プレビューで全ファイルを確認できます。秘密情報、設定ファイル、視聴者データ、チャットは含みません。",
+  "Monthly rankings combine First Five, Fan Crown, Roll Call, Chat Play and lurks. Points and lifetime totals stay.": "月間ランキングは First Five、Fan Crown、Roll Call、Chat Play、lurk を合算します。ポイントと通算は残ります。",
+  "All-Tools Launcher": "全ツール起動",
+  "Streamer.bot Launcher": "Streamer.bot 起動",
+  "Desktop Command": "デスクトップコマンド",
+  "Streamer.bot Path": "Streamer.bot のパス"
 }

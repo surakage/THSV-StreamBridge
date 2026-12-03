@@ -8867,5 +8867,16 @@
   "In SprigCast, turn on Keep running when hidden.": "SprigCast에서는 Keep running when hidden을 켜세요.",
   "Show Less": "간단히 보기",
   "Hide the help under each setting": "각 설정 아래 도움말 숨기기",
-  "Show help under each setting": "각 설정 아래 도움말 보기"
+  "Show help under each setting": "각 설정 아래 도움말 보기",
+  "A spare way in if the launchers stop working. A copy is saved in the StreamBridge folder.": "런처가 작동하지 않을 때 쓰는 예비 입구입니다. 사본은 StreamBridge 폴더에 있습니다.",
+  "Facebook needs your own free Meta app. It stays private, so it needs no review.": "Facebook에는 나만의 무료 Meta 앱이 필요합니다. 비공개라 검토가 필요 없습니다.",
+  "From 5.0 the free plan connects two platforms. Pick yours; it applies on the next start.": "5.0부터 무료 플랜은 플랫폼 두 개를 연결합니다. 고른 내용은 다음 시작 때 적용됩니다.",
+  "Includes your settings and looks. Never passwords, tokens or links.": "설정과 디자인이 들어갑니다. 비밀번호, 토큰, 링크는 들어가지 않습니다.",
+  "Pick a backup or export and choose what to bring back. It applies on restart.": "백업이나 내보내기를 고르고 되돌릴 항목을 고르세요. 다시 시작하면 적용됩니다.",
+  "Preview lists every file. The bundle leaves out secrets, settings files, viewer data and chat.": "미리보기에서 모든 파일을 보여 줍니다. 비밀 정보, 설정 파일, 시청자 데이터, 채팅은 빠집니다.",
+  "Monthly rankings combine First Five, Fan Crown, Roll Call, Chat Play and lurks. Points and lifetime totals stay.": "월간 순위는 First Five, Fan Crown, Roll Call, Chat Play, lurk를 합칩니다. 포인트와 누적 기록은 유지됩니다.",
+  "All-Tools Launcher": "전체 도구 실행기",
+  "Streamer.bot Launcher": "Streamer.bot 실행기",
+  "Desktop Command": "바탕 화면 명령",
+  "Streamer.bot Path": "Streamer.bot 경로"
 }

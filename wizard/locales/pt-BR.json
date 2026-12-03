@@ -8865,5 +8865,16 @@
   "In SprigCast, turn on Keep running when hidden.": "No SprigCast, ative Keep running when hidden.",
   "Show Less": "Mostrar menos",
   "Hide the help under each setting": "Ocultar a ajuda de cada configuração",
-  "Show help under each setting": "Mostrar a ajuda de cada configuração"
+  "Show help under each setting": "Mostrar a ajuda de cada configuração",
+  "A spare way in if the launchers stop working. A copy is saved in the StreamBridge folder.": "Um acesso reserva se os iniciadores pararem. Há uma cópia na pasta do StreamBridge.",
+  "Facebook needs your own free Meta app. It stays private, so it needs no review.": "O Facebook precisa do seu próprio app Meta gratuito. Ele é privado, então não precisa de revisão.",
+  "From 5.0 the free plan connects two platforms. Pick yours; it applies on the next start.": "A partir da 5.0 o plano grátis conecta duas plataformas. Escolha as suas; vale no próximo início.",
+  "Includes your settings and looks. Never passwords, tokens or links.": "Inclui suas configurações e visuais. Nunca senhas, tokens ou links.",
+  "Pick a backup or export and choose what to bring back. It applies on restart.": "Escolha um backup ou exportação e o que restaurar. Vale ao reiniciar.",
+  "Preview lists every file. The bundle leaves out secrets, settings files, viewer data and chat.": "A prévia lista cada arquivo. O pacote deixa de fora segredos, arquivos de configuração, dados de espectadores e chat.",
+  "Monthly rankings combine First Five, Fan Crown, Roll Call, Chat Play and lurks. Points and lifetime totals stay.": "Os rankings mensais somam First Five, Fan Crown, Roll Call, Chat Play e lurks. Pontos e totais ficam.",
+  "All-Tools Launcher": "Iniciador de tudo",
+  "Streamer.bot Launcher": "Iniciador do Streamer.bot",
+  "Desktop Command": "Comando da área de trabalho",
+  "Streamer.bot Path": "Caminho do Streamer.bot"
 }
