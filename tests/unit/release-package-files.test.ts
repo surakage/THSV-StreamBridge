@@ -312,6 +312,15 @@ describe('public release scripts', () => {
     expect(source).toContain('const shutdownTimeoutMs = 15_000');
   });
 
+  it('gives a slow StreamBridge start enough time before giving up on it', async () => {
+    // 2026-12-02: a creator PC needed 38 s, the 15 s limit killed StreamBridge mid-start and left it down.
+    const start = await readFile('launcher/start.mjs', 'utf8');
+    expect(start).toContain('const BRIDGE_HEALTH_TIMEOUT_MS = 90_000;');
+    expect(start).toContain('waitForHealth(baseUrl, childPid, port, BRIDGE_HEALTH_TIMEOUT_MS)');
+    expect(await readFile('launcher/start-streaming-tools.mjs', 'utf8')).toContain("runLauncher(join(launcherRoot, 'start.mjs'), ['--wait'], 200_000);");
+    expect(await readFile('wizard/browser/app.js', 'utf8')).toContain('async function waitForBridgeRestart(timeoutMs=200_000)');
+  });
+
   it('opens the configured wizard only after verifying the loopback service identity', async () => {
     const source = await readFile('launcher/open-wizard.mjs', 'utf8');
     expect(source).toContain("readFile(configPath, 'utf8')");

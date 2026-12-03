@@ -21,6 +21,7 @@ const openWizard = process.argv.includes('--open-wizard');
 const guidedWizard = process.argv.includes('--guided');
 const waitOnly = process.argv.includes('--wait');
 const restartRequested = process.argv.includes('--restart');
+const BRIDGE_HEALTH_TIMEOUT_MS = 90_000;
 const startupStartedAt = Date.now();
 const startupRunId = validRunId(process.env['THSV_STARTUP_RUN_ID']) ?? randomUUID();
 let currentPhase = 'initializing';
@@ -150,7 +151,9 @@ async function launchBridgeAttempt({ entrypoint, appRoot, childEnvironment, stdo
   child.unref();
   await writeFile(pidPath, `${String(childPid)}\n`, { encoding: 'ascii' });
   await writeStartupProgress('waiting-for-health', `Waiting for StreamBridge health (attempt ${String(attempt)} of 2).`, { attempt, pid: childPid, port });
-  try { await waitForHealth(baseUrl, childPid, port, 15_000); }
+  // A cold start can take well over 15 s on a busy creator PC (38 s seen on 2026-12-02); the old 15 s limit killed a
+  // StreamBridge that was still starting and left it down. Waiting longer is safe: a process that exits is caught at once.
+  try { await waitForHealth(baseUrl, childPid, port, BRIDGE_HEALTH_TIMEOUT_MS); }
   catch (error) {
     if (isAlive(childPid) && isOurRuntimeProcess(childPid)) {
       try { process.kill(childPid, 'SIGTERM'); } catch { /* The owned child already stopped. */ }
