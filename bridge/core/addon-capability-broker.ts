@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { createHash, randomUUID } from 'node:crypto';
 import { readdir, readFile, rename, stat } from 'node:fs/promises';
 import { resolve, sep } from 'node:path';
@@ -15,6 +16,7 @@ import { archiveTrackerRollover } from '../services/monthly-tracker-reports.js';
 import type { Logger } from '../services/logger.js';
 import { addOnRelayAuthorizer } from '../services/addon-relay-authorizer.js';
 import { VOICE_RELAY_MODULE_ID, VOICE_RELAY_SPEAK_ACTION_ID } from '../contracts/voice-relay-handoff.js';
+import { overlayChatMessage, overlayOutputPlan, type OverlayOutputMode } from './overlay-chat-fallback.js';
 
 const MODULE_ID = /^[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)+$/u;
 const ACTION_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu;
@@ -178,6 +180,9 @@ export interface ModuleCapabilityGrant {
   readonly permissions: readonly AddOnPermissionV2[];
   readonly approvedActionIds: readonly string[];
 }
+const OVERLAY_CHAT_PLATFORMS = ['twitch', 'youtube', 'kick', 'tiktok', 'facebook'] as const;
+type OverlayChatPlatform = typeof OVERLAY_CHAT_PLATFORMS[number];
+
 interface ActiveModuleCapabilityGrant extends ModuleCapabilityGrant { readonly generation: number; readonly dependencies: readonly string[] }
 
 export interface AddOnCapabilityBrokerDependencies {
@@ -202,6 +207,15 @@ export interface AddOnCapabilityBrokerDependencies {
   readonly streamingLive?: () => boolean | undefined;
   /** The creator's configured community name; blank falls back to the broadcaster channel name. Read on every access. */
   readonly communityName?: () => string;
+  /**
+   * Overlay results in chat: the creator's choice per extension, whether one of its overlay pages is open now,
+   * and the platforms that are live (for results with no chat message behind them, such as a timed reminder).
+   */
+  readonly overlayOutput?: {
+    mode(moduleId: string): OverlayOutputMode;
+    overlayOpen(moduleId: string): boolean;
+    livePlatforms(): readonly string[];
+  };
   /** The shared Discord webhook list. Add-ons only ever pass an ID; the URL never leaves it. */
   readonly discordWebhooks?: {
     options(): readonly AddOnDiscordWebhookV2[];
@@ -291,6 +305,9 @@ export class AddOnCapabilityBroker {
   private readonly liveApprovedActionIds = new Map<string, readonly string[]>();
   /** Each add-on's current settings. The Control Panel can change a few fields while it runs. */
   private readonly liveSettings = new Map<string, Readonly<Record<string, unknown>>>();
+  /** The event an extension is handling now, so an overlay result sent to chat goes back to the chat it came from. */
+  private readonly trigger = new AsyncLocalStorage<Pick<NormalizedEvent, 'platform' | 'metadata'>>();
+  private readonly lastOverlayChat = new Map<string, { readonly message: string; readonly at: number }>();
   private viewerFoundationProvider: { readonly grant: ActiveModuleCapabilityGrant; readonly provider: ViewerFoundationProviderV1 } | undefined;
   private readonly viewerDeletionListeners = new Map<string, Set<ViewerDeletionListener>>();
   private communityAnalyticsProvider: { readonly grant: ActiveModuleCapabilityGrant; readonly provider: CommunityAnalyticsProviderV1 } | undefined;
@@ -420,6 +437,11 @@ export class AddOnCapabilityBroker {
   }
 
   /** Remembers the broadcaster channel of a live platform event so add-ons can name the community without configuration. */
+  /** Runs an extension's event handler (and the timers it starts) with the event as its trigger. */
+  public runWithTrigger<T>(event: Pick<NormalizedEvent, 'platform' | 'metadata'>, callback: () => T): T {
+    return this.trigger.run(event, callback);
+  }
+
   public observeEvent(event: Pick<NormalizedEvent, 'platform' | 'channel' | 'metadata'>): void {
     if (event.metadata.simulated || !COMMUNITY_CHANNEL_PLATFORMS.has(event.platform)) return;
     const name = event.channel.name.replace(/[\p{Cc}\s]+/gu, ' ').trim().slice(0, 60);
@@ -755,6 +777,13 @@ export class AddOnCapabilityBroker {
     if (!OVERLAY_TOPIC_SUFFIX.test(suffix)) throw new Error(`Overlay topic must begin with ${grant.moduleId}. and use dotted identifiers.`);
     const parsed = parseRecord(payload, 'Overlay payload'); assertBoundedJson(parsed, 'Overlay payload');
     const parsedOptions = options === undefined ? undefined : overlayPublishOptionsSchema.parse(options);
+    const chatMessage = overlayChatMessage(grant.moduleId, topic, parsed, this.liveSettings.get(grant.moduleId) ?? {});
+    if (chatMessage !== undefined && this.dependencies.overlayOutput !== undefined) {
+      const output = this.dependencies.overlayOutput;
+      const plan = overlayOutputPlan(output.mode(grant.moduleId), output.overlayOpen(grant.moduleId));
+      if (plan.chat) void this.sendOverlayResultToChat(grant.moduleId, chatMessage, parsed);
+      if (!plan.overlay) { this.record(grant.moduleId, 'overlay.publish', 'granted'); return; }
+    }
     if (this.dependencies.publishOverlay === undefined) return this.deny(grant.moduleId, 'overlay.publish', 'overlay.publish', 'The hosted add-on overlay contract is not available yet.');
     try {
       if (parsedOptions === undefined) await this.dependencies.publishOverlay(grant.moduleId, topic, parsed);
@@ -1038,6 +1067,35 @@ export class AddOnCapabilityBroker {
       throw error;
     }
     finally { activity.pending -= 1; activity.controllers.delete(controller); }
+  }
+
+  /**
+   * Says an overlay result in chat for the creator (their own choice in the wizard, so no chat.send grant is
+   * needed). It goes to the chat that triggered it, or to every live platform for a result with no chat behind
+   * it. The same message from the same extension within 20 seconds is said once, so a panel that redraws does
+   * not repeat itself. Test events are never posted.
+   */
+  private async sendOverlayResultToChat(moduleId: string, message: string, payload: Readonly<Record<string, unknown>>): Promise<void> {
+    const route = this.dependencies.routeOutboundMessage; const output = this.dependencies.overlayOutput;
+    if (route === undefined || output === undefined) return;
+    const trigger = this.trigger.getStore();
+    if (trigger?.metadata.simulated === true) return;
+    const now = Date.now(); const last = this.lastOverlayChat.get(moduleId);
+    if (last !== undefined && last.message === message && now - last.at < 20_000) return;
+    this.lastOverlayChat.set(moduleId, { message, at: now });
+    const sourcePlatform = OVERLAY_CHAT_PLATFORMS.find((platform) => platform === trigger?.platform) ?? OVERLAY_CHAT_PLATFORMS.find((platform) => platform === payload['platform']);
+    const live = output.livePlatforms().filter((platform): platform is OverlayChatPlatform => (OVERLAY_CHAT_PLATFORMS as readonly string[]).includes(platform));
+    const request: AddOnOutboundMessageRequestV2 = sourcePlatform !== undefined
+      ? { message, routing: 'source', sourcePlatform, overflow: 'split' }
+      : { message, routing: 'selected', selectedPlatforms: live, overflow: 'split' };
+    if (request.routing === 'selected' && live.length === 0) return;
+    const controller = new AbortController(); const timer = setTimeout(() => { controller.abort(); }, 30_000);
+    try {
+      const deliveries = await route(request, controller.signal);
+      this.logger.info('Overlay result sent to chat', { moduleId, routing: request.routing, platforms: deliveries.filter((delivery) => delivery.accepted).map((delivery) => delivery.platform) });
+    }
+    catch (error) { this.logger.warn('Overlay result could not be sent to chat', { moduleId, error }); }
+    finally { clearTimeout(timer); }
   }
 
   private discordWebhooks(grant: ActiveModuleCapabilityGrant): readonly AddOnDiscordWebhookV2[] {

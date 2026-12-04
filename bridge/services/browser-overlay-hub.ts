@@ -398,6 +398,14 @@ export class BrowserOverlayHub {
     const visibility = [...this.hostVisibility.values()].flatMap((entries) => [...entries.values()]);
     return { enabled: this.config.enabled, clients: this.sockets.clients.size, addOnClients, addOnSeenAt: Object.fromEntries(this.addOnSeenAt), hostVisibility: { supported: visibility.some((entry) => entry.host === 'obs'), obsSources: visibility.filter((entry) => entry.host === 'obs'), visibleObsSources: visibility.filter((entry) => entry.host === 'obs' && entry.visible).length }, published: this.published, addOnPublished: this.addOnPublished, liveCaptionsPublished: this.liveCaptionsPublished, addOnLifecycleReports: this.addOnLifecycleReports, retainedLabelSnapshots: this.retainedLabelMessages.size, livePlatforms: [...this.livePlatforms], lifecycleSubscribers: [...this.lifecycleListeners.values()].reduce((total, listeners) => total + listeners.size, 0), presentationPolicy: MAIN_FEATURE_PRESENTATION_POLICY, presentationQueue: { active: this.activePresentation === undefined ? null : { owner: this.activePresentation.owner, topic: this.activePresentation.topic, lane: this.activePresentation.lane, durationMs: this.activePresentation.durationMs, queuedAt: new Date(this.activePresentation.queuedAt).toISOString() }, queued: this.presentationQueue.map((entry) => ({ owner: entry.owner, topic: entry.topic, lane: entry.lane, durationMs: entry.durationMs, queuedAt: new Date(entry.queuedAt).toISOString() })), gapMs: this.config.overlayGapMs } };
   }
+  /** Is a page for this extension open now (in OBS, SprigCast or a browser)? */
+  public addOnOverlayOpen(moduleId: string): boolean {
+    for (const subscriptions of this.addOnSubscriptions.values()) if ((subscriptions.get(moduleId)?.size ?? 0) > 0) return true;
+    return false;
+  }
+
+  public livePlatformList(): readonly string[] { return [...this.livePlatforms]; }
+
   public clientConfig(): BrowserOverlayConfig { return { ...this.config }; }
 
   /** Open overlays restyle straight away. A page that opens later reads the saved theme itself. */

@@ -189,13 +189,15 @@ async function loadAddOns() {
   status.setAttribute('aria-busy', 'true');
   status.textContent = 'Verifying installed extensions...';
   try {
-    const [result, runtime, sceneCatalog, discordWebhooks, streamingApp] = await Promise.all([
+    const [result, runtime, sceneCatalog, discordWebhooks, streamingApp, overlayOutput] = await Promise.all([
       api('/wizard/api/addons'),
       fetchAddOnRuntimeDiagnostics(),
       api('/wizard/api/scene-catalog').catch(() => null),
       api('/wizard/api/discord-webhooks').catch(() => null),
       api('/wizard/api/streaming-app').catch(() => null),
+      api('/wizard/api/overlay-output').catch(() => null),
     ]);
+    state.overlayOutput = overlayOutputMap(overlayOutput);
     state.sceneCatalog = sceneCatalog;
     state.streamingApp = streamingApp;
     state.discordWebhooks = Array.isArray(discordWebhooks?.webhooks) ? discordWebhooks.webhooks : [];
@@ -1047,6 +1049,31 @@ function addOnSectionTitle(title) {
   const normalized = String(title).replace(/^\s*\d+\s*[.)-]\s*/u, '').trim();
   return normalized.toLocaleLowerCase() === 'start here' ? 'Essentials' : normalized;
 }
+
+// Results: an extension that shows its result on an overlay can say it in chat instead, for creators who do
+// not add every overlay page to their scenes. Auto uses chat whenever none of its overlay pages is open.
+const OVERLAY_OUTPUT_CHOICES = Object.freeze([['auto', 'Auto'], ['overlay', 'Overlay'], ['chat', 'Chat'], ['both', 'Both']]);
+function overlayOutputMap(result) {
+  const map = {};
+  for (const entry of Array.isArray(result?.extensions) ? result.extensions : []) if (entry && typeof entry.moduleId === 'string') map[entry.moduleId] = entry;
+  return map;
+}
+function renderOverlayOutputChoice(addOn) {
+  const entry = state.overlayOutput?.[addOn.moduleId];
+  if (!entry) return '';
+  const options = OVERLAY_OUTPUT_CHOICES.map(([value, label]) => `<option value="${value}"${entry.mode === value ? ' selected' : ''}>${label}</option>`).join('');
+  return `<section class="overlay-output" data-overlay-output-card="${safe(addOn.moduleId)}"><div class="title-row"><div><h4>Results</h4><p>${safe(entry.sends)}</p></div><label>Show Results<select data-overlay-output="${safe(addOn.moduleId)}">${options}</select></label></div><small class="hint">Auto posts in chat when no overlay page for this extension is open. Chat goes back to the platform it came from.</small><p class="notice overlay-output-state" role="status" aria-live="polite"></p></section>`;
+}
+document.addEventListener('change', (event) => {
+  const select = event.target.closest?.('[data-overlay-output]');
+  if (!select) return;
+  const moduleId = select.dataset.overlayOutput; const note = select.closest('.overlay-output')?.querySelector('.overlay-output-state');
+  select.disabled = true; if (note) note.textContent = 'Saving…';
+  void api('/wizard/api/overlay-output', { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ moduleId, mode: select.value }) })
+    .then((result) => { state.overlayOutput = overlayOutputMap(result); if (note) note.textContent = 'Saved.'; })
+    .catch((error) => { if (note) note.textContent = error.message; select.value = state.overlayOutput?.[moduleId]?.mode || 'auto'; })
+    .finally(() => { select.disabled = false; });
+});
 
 function renderAddOnSettings(addOn) {
   const entries = orderedAddOnProperties(addOn);
@@ -2299,7 +2326,7 @@ function renderAddOns() {
     const packageDetails = rejected ? '' : `<details class="form-section addon-package-details" data-disclosure-key="${safe(`addon:${addOn.moduleId}:package-details`)}"><summary><span><strong>Package and publisher details</strong><small>Permissions, source, updates, release notes, and security information.</small></span></summary><div class="addon-step-body"><p><strong>Publisher:</strong> ${safe(addOn.author)}</p><p><strong>Package type:</strong> ${safe(addOn.packageKind)}</p><p><strong>Permissions:</strong> ${safe(permissions)}</p>${trustLinks}${liveChatWarning}${providerWarning}${viewerWarning}${addOn.packageKind === 'executable' ? '<p class="notice">Built in and updated with StreamBridge. It can only do what is listed above and run the actions you approve.</p>' : ''}${addOn.changelog ? `<details data-disclosure-key="${safe(`addon:${addOn.moduleId}:release-notes`)}"><summary>Release notes</summary><p>${safe(addOn.changelog)}</p></details>` : ''}</div></details>`;
     const maintenance = rejected ? '' : `<details class="form-section addon-maintenance" data-disclosure-key="${safe(`addon:${addOn.moduleId}:maintenance`)}"><summary><span><strong>${bridgeManaged ? 'Advanced component maintenance' : 'Enable, disable, or uninstall'}</strong><small>${bridgeManaged ? `This component normally stays managed inside ${safe(feature.name)}.` : 'Routine maintenance and removal controls.'}</small></span></summary><div class="addon-step-body">${bridgeManaged ? `<p class="notice"><strong>Bridge-managed component:</strong> disabling or uninstalling this package degrades ${safe(feature.name)} but does not erase its private settings.</p>` : ''}<div class="button-row">${toggle}<button type="button" class="danger" data-remove-addon="${safe(addOn.moduleId)}">Uninstall</button></div><small>Enable and disable changes require a bridge restart. Uninstall preserves private settings for a later reinstall.</small></div></details>`;
     return `<article class="item addon-card ${rejected ? 'muted' : ''}" data-addon-id="${safe(addOn.moduleId)}"><div class="addon-card-header"><div><p class="addon-kicker">${bridgeManaged ? `${safe(feature.name)} component` : 'Installed extension'}</p><h3 title="${safe(`${addOn.name} ${addOn.version}`)}"><span>${safe(addOn.name)}</span> <small>${safe(addOn.version)}</small></h3><p class="addon-version">${safe(addOn.moduleId)}</p></div><div class="addon-card-status">${proBadge(addOn.moduleId)}${worksWithBadge(addOn.moduleId)}<span class="badge">${rejected ? 'Rejected' : (addOn.enabled ? 'Enabled' : 'Disabled')}</span>${renderAddOnRuntimeStatus(addOn)}</div></div><p class="addon-description">${safe(addOn.description)}</p>${renderAddOnRuntimeSummary(addOn)}${rejected ? '' : renderAddOnQuickSummary(addOn, Boolean(fields))}${updateNotice}${rejected ? `<p class="error">${safe(addOn.error)}</p>` : ''}${renderAddOnTabs(addOn, [
-      ['settings', 'Settings', `${setupGuide}${!rejected && !fields ? '<p class="notice">This component has no creator-editable settings. Use its other tabs to connect and test it.</p>' : ''}${settings}${rejected || typeof renderStreamInfoTools !== 'function' ? '' : renderStreamInfoTools(addOn)}`],
+      ['settings', 'Settings', `${rejected ? '' : renderOverlayOutputChoice(addOn)}${setupGuide}${!rejected && !fields ? '<p class="notice">This component has no creator-editable settings. Use its other tabs to connect and test it.</p>' : ''}${settings}${rejected || typeof renderStreamInfoTools !== 'function' ? '' : renderStreamInfoTools(addOn)}`],
       ['streamerbot', 'Streamer.bot', `${triggerReadiness}${actionGrant}`],
       ['overlay', 'Overlay', overlayTools],
       ['data', 'Data', viewerAdministration],

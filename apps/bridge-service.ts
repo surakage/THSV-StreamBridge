@@ -16,6 +16,7 @@ import { StructuredLogger } from '../bridge/services/logger.js';
 import { FileDeduplicationStore, NoopDeduplicationStore } from '../bridge/services/deduplication-store.js';
 import { resolveControlToken } from '../bridge/services/control-token.js';
 import { BrowserOverlayHub } from '../bridge/services/browser-overlay-hub.js';
+import { OverlayOutputStore } from '../bridge/services/overlay-output-store.js';
 import { setOverlayLanguage } from '../bridge/core/browser-overlay.js';
 import { buildNormalizedEvent } from '../bridge/adapters/normalization.js';
 import { createInstalledModuleRegistry } from '../bridge/core/installed-modules.js';
@@ -213,7 +214,9 @@ const dockOutboundRouter = new OutboundMessageRouter({ send: async (platform, me
   }, signal);
 } });
 const localAudioFolders = new LocalAudioFolderService();
+const overlayOutput = new OverlayOutputStore(join(dataRoot, 'configuration', 'overlay-output.json'));
 const capabilityBroker = new AddOnCapabilityBroker(logger, addOnStateRoot, {
+  overlayOutput: { mode: (moduleId) => overlayOutput.mode(moduleId), overlayOpen: (moduleId) => overlayHub.addOnOverlayOpen(moduleId), livePlatforms: () => overlayHub.livePlatformList() },
   sceneRoles: () => config.sceneRoles,
   ...(streamerBotInspector === undefined ? {} : { runStreamerBotAction: (actionId, argumentsValue, signal) => streamerBotInspector.runApprovedAction(actionId, argumentsValue, signal), administerReward: (request) => streamerBotInspector.requestRewardAdministration(request) }),
   prepareStreamerBotAction: (moduleId, actionId, argumentsValue) => voiceRelayHandoff.prepare(moduleId, actionId, argumentsValue, config.streamerbot.testMode),
@@ -813,6 +816,7 @@ try {
   await scheduledReliabilityPreflight.start();
   server.useClipVideo(clipVideo);
   server.useClipWindow(clipWindow);
+  server.useOverlayOutput(overlayOutput);
   await server.start();
   await phoneRemote.start().catch((error: unknown) => logger.warn('Phone Control Panel could not start', { error }));
   dataBackups.start();
