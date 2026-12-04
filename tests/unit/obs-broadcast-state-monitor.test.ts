@@ -101,3 +101,39 @@ describe('OBS broadcast state monitor with push signals', () => {
     monitor.stop(); expect(unsubscribe).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('OBS broadcast state monitor never stays live by mistake', () => {
+  it('keeps the live state when a start step fails, so the stop is still noticed (Dec 3: Streamer.bot was offline)', async () => {
+    vi.useFakeTimers();
+    let active = true;
+    const onStarted = vi.fn(async () => { throw new Error('Output streamerbot is not connected'); });
+    const onStopped = vi.fn(async () => undefined);
+    const monitor = new ObsBroadcastStateMonitor({ query: async () => active, onStarted, onStopped, logger: silentLogger, intervalMs: 1_000 });
+    await monitor.start();
+    expect(monitor.live()).toBe(true);
+    await vi.advanceTimersByTimeAsync(3_000);
+    expect(onStarted).toHaveBeenCalledOnce();
+    active = false; await vi.advanceTimersByTimeAsync(1_000);
+    expect(onStopped).toHaveBeenCalledOnce();
+    expect(monitor.live()).toBe(false);
+    monitor.stop();
+  });
+
+  it('ends the session when the app stops answering for 5 minutes while live (a broken pairing)', async () => {
+    vi.useFakeTimers();
+    let failure: Error | undefined;
+    const onStopped = vi.fn(async () => undefined);
+    const monitor = new ObsBroadcastStateMonitor({ query: async () => { if (failure) throw failure; return true; }, onStarted: async () => undefined, onStopped, logger: silentLogger, intervalMs: 15_000 });
+    await monitor.start();
+    failure = new Error('SprigCast no longer knows StreamBridge. Pair again.');
+    await vi.advanceTimersByTimeAsync(285_000);
+    expect(onStopped).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(30_000);
+    expect(onStopped).toHaveBeenCalledOnce();
+    expect(monitor.live()).toBe(false);
+    // Answering again while live starts a fresh session.
+    failure = undefined; await vi.advanceTimersByTimeAsync(15_000);
+    expect(monitor.live()).toBe(true);
+    monitor.stop();
+  });
+});
