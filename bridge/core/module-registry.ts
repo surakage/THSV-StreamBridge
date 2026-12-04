@@ -133,7 +133,7 @@ export class ModuleRegistry {
       if (!state.module.manifest.eventSubscriptions.includes(event.eventType)) continue;
       if (!listensToPlatform(state.module.settings, event.platform)) continue;
       if (commandTarget !== undefined && state.module.manifest.commandsProvided.length > 0 && moduleId !== commandTarget) continue;
-      try { await this.runWithIsolation(state.module, 'event handler', () => state.module.onEvent?.(event, state.context)); }
+      try { await this.runWithIsolation(state.module, 'event handler', () => this.broker.runWithTrigger(event, () => state.module.onEvent?.(event, state.context))); }
       catch (error) {
         // A slow handler (for example a chat post that waits on several platforms) only delays this module; the work
         // still finishes in the background. Stopping the module for it would break it for the rest of the stream, so a
@@ -243,7 +243,7 @@ export class ModuleRegistry {
     if (parsed.operation === 'action' && controlEvent !== undefined) {
       if (state.module.onEvent === undefined || !state.module.manifest.eventSubscriptions.includes(controlEvent.eventType)) throw new Error('That extension has no controls here.');
       const onEvent = state.module.onEvent.bind(state.module);
-      await withTimeout(onEvent(controlEvent, state.context), this.optionalModuleTimeoutMs, `${state.module.manifest.name} controls`);
+      await withTimeout(this.broker.runWithTrigger(controlEvent, () => onEvent(controlEvent, state.context)), this.optionalModuleTimeoutMs, `${state.module.manifest.name} controls`);
       return Object.freeze({});
     }
     if (state.module.controlPanel !== undefined) {

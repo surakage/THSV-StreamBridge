@@ -55,6 +55,7 @@ import type { PhoneRemoteService } from './phone-remote-server.js';
 import { PhoneFirewallError } from './phone-firewall.js';
 import { MeldLoopback, MeldLoopbackError } from './meld-loopback.js';
 import { SignInStartError, type SignInStartService } from './sign-in-start-service.js';
+import type { OverlayOutputStore } from './overlay-output-store.js';
 import { STREAMBRIDGE_VERSION } from '../version.js';
 import { readMonthlyTrackerReports } from './monthly-tracker-reports.js';
 import { StreamInfoError } from './stream-info-service.js';
@@ -161,6 +162,9 @@ export class DiagnosticsServer {
   /** Clips in a SprigCast video source: the Check and Set it up for me buttons in the clip extensions' settings. */
   public useClipVideo(clipVideo: SprigCastClipVideo): void { this.clipVideo = clipVideo; }
   private clipWindow: EdgeClipWindow | undefined;
+  private overlayOutput: OverlayOutputStore | undefined;
+  /** Overlay results in chat: the Results choice on each extension that can say its overlay result in chat. */
+  public useOverlayOutput(store: OverlayOutputStore): void { this.overlayOutput = store; }
   public useClipWindow(clipWindow: EdgeClipWindow): void { this.clipWindow = clipWindow; }
   private readonly overlayAssetDirectory: string;
   private readonly overlayThemeFile: string;
@@ -372,6 +376,21 @@ export class DiagnosticsServer {
           if (typeof input['enabled'] !== 'boolean') return this.reply(response, 400, { error: 'Choose on or off.' });
           if (input['enabled'] && input['approvedByCreator'] !== true) return this.reply(response, 403, { error: 'Installing updates by themselves needs your approval.' });
           return this.reply(response, 200, await this.idleUpdates.setEnabled(input['enabled']));
+        }
+      }
+      if (this.overlayOutput !== undefined && requestPath === '/wizard/api/overlay-output') {
+        if (request.method === 'GET') {
+          release = this.guard.acquire(request, false);
+          return this.reply(response, 200, { extensions: this.overlayOutput.list() });
+        }
+        if (request.method === 'PUT') {
+          release = this.guard.acquire(request, true);
+          const input = JSON.parse((await readBody(request, 512)).text) as Record<string, unknown>;
+          const moduleId = typeof input['moduleId'] === 'string' ? input['moduleId'] : '';
+          try { await this.overlayOutput.set(moduleId, input['mode']); }
+          catch (error) { return this.reply(response, 400, { error: error instanceof Error ? error.message : String(error) }); }
+          this.logger.info('Extension results choice saved', { moduleId, mode: input['mode'] });
+          return this.reply(response, 200, { extensions: this.overlayOutput.list() });
         }
       }
       if (this.signInStart !== undefined && requestPath === '/wizard/api/sign-in-start') {
