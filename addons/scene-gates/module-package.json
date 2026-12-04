@@ -3,7 +3,7 @@
   "packageKind": "executable",
   "author": "THSV StreamBridge",
   "description": "Keeps chosen commands and Twitch rewards usable only on the scenes you pick (Kick gets a chat reply check), and turns everything back on when the stream ends.",
-  "changelog": "4.1.174: aligned with THSV StreamBridge 4.1.174, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 4.0.49: initial release with scene-based gates for Streamer.bot commands and Twitch rewards (hidden on the wrong scene), a Check action for Kick and other platforms, change-only updates, and everything turned back on when the stream ends.",
+  "changelog": "4.1.175: aligned with THSV StreamBridge 4.1.175, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 4.0.49: initial release with scene-based gates for Streamer.bot commands and Twitch rewards (hidden on the wrong scene), a Check action for Kick and other platforms, change-only updates, and everything turned back on when the stream ends.",
   "permissions": [
     "events.subscribe",
     "streamerbot.run-approved-action",
@@ -21,11 +21,11 @@
     "contractVersion": "2.0.0-preview.1",
     "moduleId": "thsv.scene-gates",
     "name": "Scene Gates",
-    "version": "4.1.174",
+    "version": "4.1.175",
     "minimumCoreVersion": "2.0.0-preview.1",
     "maximumTestedCoreVersion": "2.0.0-preview.1",
-    "minimumBridgeVersion": "4.1.174",
-    "maximumTestedBridgeVersion": "4.1.174",
+    "minimumBridgeVersion": "4.1.175",
+    "maximumTestedBridgeVersion": "4.1.175",
     "dependencies": [],
     "requiredCapabilities": [],
     "configurationSchema": "schemas/config.json",
@@ -73,7 +73,7 @@
     {
       "path": "dist/index.js",
       "size": 15570,
-      "sha256": "873dbb799507a7c045af3550a3fea24bc495c97e60e4d90ba1729d1c3fcdde73"
+      "sha256": "4caefaa91f0b217c9ad68083a0371815d4190634ee65f26c2732be2ca3dd504a"
     },
     {
       "path": "schemas/config.json",

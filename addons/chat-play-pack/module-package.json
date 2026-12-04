@@ -3,7 +3,7 @@
   "packageKind": "executable",
   "author": "THSV StreamBridge",
   "description": "Adds cross-platform solo games, shared rounds, viewer duels, points that are never awarded twice, optional OpenTDB trivia, and dictionary-checked Unscramble.",
-  "changelog": "4.1.174: aligned with THSV StreamBridge 4.1.174, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 2.4.3: initial release.",
+  "changelog": "4.1.175: aligned with THSV StreamBridge 4.1.175, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 2.4.3: initial release.",
   "permissions": [
     "events.subscribe",
     "state.private",
@@ -25,11 +25,11 @@
     "contractVersion": "2.0.0-preview.1",
     "moduleId": "thsv.chat-play-pack",
     "name": "Chat Play Pack",
-    "version": "4.1.174",
+    "version": "4.1.175",
     "minimumCoreVersion": "2.0.0-preview.1",
     "maximumTestedCoreVersion": "2.0.0-preview.1",
-    "minimumBridgeVersion": "4.1.174",
-    "maximumTestedBridgeVersion": "4.1.174",
+    "minimumBridgeVersion": "4.1.175",
+    "maximumTestedBridgeVersion": "4.1.175",
     "dependencies": [
       "thsv.viewer-foundation"
     ],
@@ -127,7 +127,7 @@
     {
       "path": "dist/index.js",
       "size": 48635,
-      "sha256": "73dea54693ab60417e4b662d04bc72c49db90eec19824aafba024e7a5ac0ff1f"
+      "sha256": "87eabde51255b51d3dca706c5c34e26b21394c3ea7d69d857394b5b7471cc014"
     },
     {
       "path": "schemas/config.json",

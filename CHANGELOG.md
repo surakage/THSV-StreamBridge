@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [4.1.175] - 2026-12-04
+
 - Added: overlays are optional for extensions that show a result on screen. A Results choice (Auto, Overlay, Chat, Both) on Chatter Greeting, Chat First, First Five, Fan Crown, Roll Call, Hydration Station, Viewer Spotlight and Accessibility Captions posts the result in chat instead. Auto, the default, uses chat whenever none of that extension's overlay pages is open. Chat goes back to the platform whose chat triggered it, or to every live platform for timed reminders. Test events never post.
 - Fixed: an update no longer fails when StreamBridge takes more than 15 seconds to close. Stop now waits up to 90 seconds, like Start, and the installer also waits for an older version that gives up early.
 - Fixed: if an update is cancelled before any files change, the installer starts your current StreamBridge again instead of leaving it stopped.
