@@ -136,4 +136,23 @@ describe('OBS broadcast state monitor never stays live by mistake', () => {
     expect(monitor.live()).toBe(true);
     monitor.stop();
   });
+
+  it('ends a held session by hand, and starts again at once if the app is really still streaming (Dec 4: no way out)', async () => {
+    vi.useFakeTimers();
+    let active = false;
+    const onStarted = vi.fn(async () => undefined);
+    const onStopped = vi.fn(async () => { throw new Error('Output streamerbot is not connected'); });
+    const monitor = new ObsBroadcastStateMonitor({ query: async () => active, onStarted, onStopped, logger: silentLogger, intervalMs: 10_000 });
+    await monitor.start();
+    await monitor.endSession();
+    expect(onStopped).toHaveBeenCalledOnce();
+    expect(monitor.live()).toBe(false);
+    expect(onStarted).not.toHaveBeenCalled();
+    active = true;
+    await monitor.endSession();
+    expect(onStopped).toHaveBeenCalledTimes(2);
+    expect(onStarted).toHaveBeenCalledOnce();
+    expect(monitor.live()).toBe(true);
+    monitor.stop();
+  });
 });

@@ -63,6 +63,20 @@ export class ObsBroadcastStateMonitor {
     this.unsubscribe?.(); this.unsubscribe = undefined;
   }
 
+  /**
+   * The creator ended the session by hand (Wizard End Session): every stop step runs, as when the app stops streaming.
+   * If the app really is still streaming, the next answer starts a fresh session.
+   */
+  public async endSession(): Promise<void> {
+    this.state = 'inactive';
+    this.options.logger.warn('Live session ended by hand in the Wizard');
+    // A later step failing (Streamer.bot offline) must not undo the part that already closed the session.
+    try { await this.options.onStopped(); }
+    catch (error) { this.options.logger.warn('A step after the session was ended by hand failed', { error }); }
+    // Ask the app at once, so a stream that is really still on starts again before the Wizard is told it ended.
+    if (this.timer !== undefined) await this.sample();
+  }
+
   /** true while the streaming app is live, false when it is not, undefined until the first answer. */
   public live(): boolean | undefined { return this.state === 'unknown' ? undefined : this.state === 'active'; }
 

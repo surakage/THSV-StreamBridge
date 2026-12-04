@@ -567,6 +567,7 @@ export class DirectSceneConnectionManager {
 
   private async watchLoop(profile: ResolvedBroadcastConnection, signal: AbortSignal): Promise<void> {
     let failures = 0;
+    let refusals = 0;
     while (!signal.aborted) {
       if (profile.maintenanceUntil !== undefined && Date.parse(profile.maintenanceUntil) > Date.now()) { this.pauseForMaintenance(profile); await delay(Math.min(this.pausePollMs, Math.max(250, Date.parse(profile.maintenanceUntil) - Date.now())), undefined, { signal }).catch(() => undefined); continue; }
       const application = await this.applicationState?.(profile).catch(() => ({ configured: false, running: true }));
@@ -585,11 +586,14 @@ export class DirectSceneConnectionManager {
       }
       this.resume(profile);
       try {
-        this.setState(profile, 'connecting'); const instance = this.createClient(profile); const startedAt = Date.now(); const snapshot = await catalogSnapshot(instance); this.recordSnapshot(profile, Date.now() - startedAt, snapshot.scenes.length); this.lastSnapshotSignatures.set(profile.id, snapshotSignature(snapshot)); this.listener?.(profile.provider, snapshot); this.setState(profile, 'connected'); failures = 0;
+        this.setState(profile, 'connecting'); const instance = this.createClient(profile); const startedAt = Date.now(); const snapshot = await catalogSnapshot(instance); this.recordSnapshot(profile, Date.now() - startedAt, snapshot.scenes.length); this.lastSnapshotSignatures.set(profile.id, snapshotSignature(snapshot)); this.listener?.(profile.provider, snapshot); this.setState(profile, 'connected'); failures = 0; refusals = 0;
         const applicationClosed = await this.watchUntilApplicationCloses(profile, instance, signal);
         if (applicationClosed) continue;
       } catch (error) {
-        if (isActive(signal) && credentialRefused(error)) { failures = 0; this.recordError(profile, error); await this.waitAfterRefusal(profile, application !== undefined && 'processId' in application ? application.processId : undefined, signal); continue; }
+        // One refusal is not proof the key is gone (Dec 3-4: SprigCast turned the same paired key down now and then while
+        // it kept working in between), so try twice more before pausing and asking the creator to pair again.
+        if (isActive(signal) && credentialRefused(error) && refusals < REFUSALS_BEFORE_PAUSE - 1) { refusals += 1; this.recordError(profile, error); this.setState(profile, 'reconnecting'); await delay(this.refusalRetryMs[refusals - 1] ?? 15_000, undefined, { signal }).catch(() => undefined); continue; }
+        if (isActive(signal) && credentialRefused(error)) { failures = 0; refusals = 0; this.recordError(profile, error); await this.waitAfterRefusal(profile, application !== undefined && 'processId' in application ? application.processId : undefined, signal); continue; }
         if (isActive(signal)) { failures += 1; this.recordError(profile, error); this.setState(profile, 'reconnecting'); }
       }
       if (isActive(signal)) await delay(reconnectDelayMs(failures), undefined, { signal }).catch(() => undefined);
@@ -605,7 +609,7 @@ export class DirectSceneConnectionManager {
    */
   private async waitAfterRefusal(profile: ResolvedBroadcastConnection, processId: number | undefined, signal: AbortSignal): Promise<void> {
     const current = this.runtimes.get(profile.id) ?? { profile, reconnectCount: 0 };
-    const pauseReason = profile.provider === 'sprigcast' ? `SprigCast didn't accept StreamBridge's key. Pair again: ${SPRIGCAST_PAIR_AGAIN}` : `${providerLabel(profile.provider)} didn't accept the saved password. Edit the connection under Scene connections with the current password.`;
+    const pauseReason = profile.provider === 'sprigcast' ? `SprigCast turned down StreamBridge's key ${String(REFUSALS_BEFORE_PAUSE)} times in a row. StreamBridge tries again when SprigCast restarts. If StreamBridge is missing from SprigCast's Paired Devices, pair again: ${SPRIGCAST_PAIR_AGAIN}` : `${providerLabel(profile.provider)} didn't accept the saved password. Edit the connection under Scene connections with the current password.`;
     this.runtimes.set(profile.id, { ...current, state: 'paused', pauseReason });
     this.recordEvent(profile, 'paused', { detail: 'Sign-in refused; no more tries until the app restarts or the connection is paired or edited again.' });
     const waitedSince = Date.now();
@@ -638,6 +642,8 @@ export class DirectSceneConnectionManager {
       if (application?.configured === true && !application.running) return;
     }
   }
+  /** The waits between refused sign-ins before a connection pauses; replaceable in tests. */
+  public refusalRetryMs: readonly number[] = [5_000, 15_000];
   /** Where SprigCast's API listens right now (its connection.json); replaceable in tests. */
   public sprigcastFile: () => SprigCastConnectionFile | undefined = () => sprigcastConnectionFile();
   private pauseForSprigCast(profile: ResolvedBroadcastConnection): void { const current = this.runtimes.get(profile.id); const pauseReason = `SprigCast is using this port, so ${providerLabel(profile.provider)} isn't listening there. This connection waits until SprigCast moves off it.`; if (current?.state === 'paused' && current.pauseReason === pauseReason) return; this.runtimes.set(profile.id, { ...(current ?? { profile, reconnectCount: 0 }), state: 'paused', pauseReason }); this.recordEvent(profile, 'paused', { detail: 'SprigCast holds this port; no sign-in is sent to it.' }); }
@@ -719,6 +725,8 @@ export function sprigcastHoldsPort(url: string, file: SprigCastConnectionFile | 
 }
 /** How long a refused sign-in waits before one more try when the app's process can't be watched. */
 export const REFUSED_RETRY_MS = 10 * 60_000;
+/** Refusals in a row before a connection pauses, and the waits between them (a refusal can be brief while the app starts). */
+export const REFUSALS_BEFORE_PAUSE = 3;
 const SPRIGCAST_PAIR_AGAIN = 'in SprigCast open Settings › Connections › Pair a device, then type the 6-digit code under Scene connections.';
 /** The app refused the saved password or key (close code 4009, or a password it asks for and none is saved). */
 export function credentialRefused(error: unknown): boolean {

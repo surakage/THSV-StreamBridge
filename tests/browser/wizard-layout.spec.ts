@@ -208,7 +208,7 @@ test('direct scene profiles stay secret and identify native versus fallback test
   await expect(page.locator('#direct-connection-discovery')).toContainText('ws://127.0.0.1:4457');
   await page.getByRole('button', { name: 'Test Apps' }).click();
   await expect(page.locator('#broadcast-vendor-acceptance')).toContainText('obs64.exe · PID 44');
-  await page.getByRole('button', { name: 'Test direct' }).click();
+  await page.getByRole('button', { name: 'Test', exact: true }).click();
   await expect(page.locator('#direct-connections-state')).toContainText('Native direct connection');
   await page.getByRole('button', { name: 'Edit' }).click();
   await expect(page.locator('#direct-connection-form input[name="credential"]')).toHaveValue('');

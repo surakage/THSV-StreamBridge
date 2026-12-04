@@ -9102,5 +9102,6 @@
   "Old commands:": "旧命令：",
   "existing Streamer.bot commands can stay while you test. Turn off duplicates once these work live.": "测试期间可保留现有的 Streamer.bot 命令。这些在直播中可用后，请关闭重复的命令。",
   "The commands below already work through your THSV chat actions, and no two features can share a command.": "下方命令已通过你的 THSV 聊天动作生效，且两个功能不能共用同一命令。",
-  "It gets stream events through StreamBridge. Keep your platform triggers on the main THSV actions.": "它通过 StreamBridge 接收直播事件。请把平台触发器保留在主 THSV 动作上。"
+  "It gets stream events through StreamBridge. Keep your platform triggers on the main THSV actions.": "它通过 StreamBridge 接收直播事件。请把平台触发器保留在主 THSV 动作上。",
+ "Snooze": "暂停提醒"
 }

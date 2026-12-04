@@ -581,7 +581,7 @@ class SprigCastSession {
       return new SprigCastSession(socket, url, api);
     } catch (error) {
       if (socket.readyState < WebSocket.CLOSING) socket.terminate();
-      if (error instanceof Error && /\(4009/u.test(error.message)) throw new Error(`SprigCast no longer knows StreamBridge. The device may have been removed in SprigCast under Settings › Connections, or the password changed. Pair again: ${SPRIGCAST_PAIR_HELP}`, { cause: error });
+      if (error instanceof Error && /\(4009/u.test(error.message)) throw new Error(`SprigCast turned down StreamBridge's key (4009). If StreamBridge is missing from SprigCast's Paired Devices under Settings › Connections, pair again: ${SPRIGCAST_PAIR_HELP}`, { cause: error });
       throw error;
     }
   }
