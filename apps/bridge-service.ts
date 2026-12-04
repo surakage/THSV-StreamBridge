@@ -817,6 +817,7 @@ try {
   server.useClipVideo(clipVideo);
   server.useClipWindow(clipWindow);
   server.useOverlayOutput(overlayOutput);
+  server.useLiveSessionEnd(async () => { await obsBroadcastMonitor.endSession(); });
   await server.start();
   await phoneRemote.start().catch((error: unknown) => logger.warn('Phone Control Panel could not start', { error }));
   dataBackups.start();

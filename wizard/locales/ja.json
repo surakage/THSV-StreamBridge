@@ -9098,5 +9098,6 @@
   "Old commands:": "古いコマンド：",
   "existing Streamer.bot commands can stay while you test. Turn off duplicates once these work live.": "既存の Streamer.bot コマンドはテスト中は残しても構いません。配信で動くようになったら重複をオフにします。",
   "The commands below already work through your THSV chat actions, and no two features can share a command.": "下のコマンドは THSV のチャットアクションですでに動きます。2つの機能が同じコマンドを使うことはできません。",
-  "It gets stream events through StreamBridge. Keep your platform triggers on the main THSV actions.": "配信イベントは StreamBridge 経由で届きます。プラットフォームのトリガーはメインの THSV アクションに付けたままにします。"
+  "It gets stream events through StreamBridge. Keep your platform triggers on the main THSV actions.": "配信イベントは StreamBridge 経由で届きます。プラットフォームのトリガーはメインの THSV アクションに付けたままにします。",
+ "Snooze": "スヌーズ"
 }

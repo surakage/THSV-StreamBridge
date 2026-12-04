@@ -9096,5 +9096,6 @@
   "Old commands:": "Comandos antiguos:",
   "existing Streamer.bot commands can stay while you test. Turn off duplicates once these work live.": "los comandos actuales de Streamer.bot pueden quedarse mientras pruebas. Desactiva los duplicados cuando estos funcionen en directo.",
   "The commands below already work through your THSV chat actions, and no two features can share a command.": "Los comandos de abajo ya funcionan con tus acciones de chat THSV, y dos funciones no pueden compartir un comando.",
-  "It gets stream events through StreamBridge. Keep your platform triggers on the main THSV actions.": "Recibe los eventos del directo mediante StreamBridge. Deja los disparadores de plataforma en las acciones THSV principales."
+  "It gets stream events through StreamBridge. Keep your platform triggers on the main THSV actions.": "Recibe los eventos del directo mediante StreamBridge. Deja los disparadores de plataforma en las acciones THSV principales.",
+ "Snooze": "Posponer"
 }

@@ -9099,5 +9099,6 @@
   "Old commands:": "예전 명령:",
   "existing Streamer.bot commands can stay while you test. Turn off duplicates once these work live.": "기존 Streamer.bot 명령은 테스트하는 동안 그대로 둬도 됩니다. 방송에서 잘 되면 중복은 끄세요.",
   "The commands below already work through your THSV chat actions, and no two features can share a command.": "아래 명령은 이미 THSV 채팅 액션으로 작동하며, 두 기능이 한 명령을 함께 쓸 수 없습니다.",
-  "It gets stream events through StreamBridge. Keep your platform triggers on the main THSV actions.": "방송 이벤트는 StreamBridge로 받습니다. 플랫폼 트리거는 주 THSV 액션에 그대로 두세요."
+  "It gets stream events through StreamBridge. Keep your platform triggers on the main THSV actions.": "방송 이벤트는 StreamBridge로 받습니다. 플랫폼 트리거는 주 THSV 액션에 그대로 두세요.",
+ "Snooze": "스누즈"
 }

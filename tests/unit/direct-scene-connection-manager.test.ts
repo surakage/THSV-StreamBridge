@@ -64,7 +64,7 @@ describe('direct scene connection manager', () => {
     await manager.stop();
   });
 
-  it('stops trying a refused key until the app restarts, so its log never fills with refused sign-ins', async () => {
+  it('stops trying a refused key after three refusals in a row until the app restarts, so its log never fills with refused sign-ins', async () => {
     const root = await mkdtemp(join(tmpdir(), 'thsv-direct-refused-')); roots.push(root);
     const vault = new BroadcastConnectionVaultService(root, 'win32', protector); await vault.start();
     await vault.save({ name: 'SprigCast', provider: 'sprigcast', url: 'ws://127.0.0.1:4456/sprigcast', enabled: true });
@@ -73,14 +73,31 @@ describe('direct scene connection manager', () => {
     const getSceneList = vi.fn(async () => { if (!accepted) throw refused; return { connectionId: 'sprig', connectionName: 'SprigCast', scenes: ['Live'] }; });
     const watchChanges = async (_onChange: () => void, signal: AbortSignal): Promise<void> => await new Promise<void>((resolve) => signal.addEventListener('abort', () => resolve(), { once: true }));
     const manager = new DirectSceneConnectionManager(vault, [], () => ({ getSceneList, watchChanges }), undefined, async () => ({ configured: true, running: true, processId }), 5);
+    manager.refusalRetryMs = [1, 1];
     await manager.start(vi.fn());
     await vi.waitFor(() => expect((manager.status() as { connections: Array<{ state: string }> }).connections[0]?.state).toBe('paused'));
     await new Promise((resolve) => setTimeout(resolve, 60));
-    expect(getSceneList).toHaveBeenCalledTimes(1);
-    expect((manager.status() as { connections: Array<{ pauseReason: string }> }).connections[0]?.pauseReason).toContain('Pair again');
+    expect(getSceneList).toHaveBeenCalledTimes(3);
+    expect((manager.status() as { connections: Array<{ pauseReason: string }> }).connections[0]?.pauseReason).toContain('3 times in a row');
     accepted = true; processId = 43;
     await vi.waitFor(() => expect((manager.status() as { connections: Array<{ state: string }> }).connections[0]?.state).toBe('connected'));
+    expect(getSceneList).toHaveBeenCalledTimes(4);
+    await manager.stop();
+  });
+
+  it('does not ask to pair again when a refusal is only brief (Dec 3-4: the same key worked in between)', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'thsv-direct-brief-')); roots.push(root);
+    const vault = new BroadcastConnectionVaultService(root, 'win32', protector); await vault.start();
+    await vault.save({ name: 'SprigCast', provider: 'sprigcast', url: 'ws://127.0.0.1:4456/sprigcast', enabled: true });
+    let calls = 0;
+    const getSceneList = vi.fn(async () => { calls += 1; if (calls === 1) throw new Error('refused', { cause: new Error('SprigCast closed the connection (4009: Wrong password.).') }); return { connectionId: 'sprig', connectionName: 'SprigCast', scenes: ['Live'] }; });
+    const watchChanges = async (_onChange: () => void, signal: AbortSignal): Promise<void> => await new Promise<void>((resolve) => signal.addEventListener('abort', () => resolve(), { once: true }));
+    const manager = new DirectSceneConnectionManager(vault, [], () => ({ getSceneList, watchChanges }), undefined, async () => ({ configured: true, running: true, processId: 42 }), 5);
+    manager.refusalRetryMs = [1, 1];
+    await manager.start(vi.fn());
+    await vi.waitFor(() => expect((manager.status() as { connections: Array<{ state: string }> }).connections[0]?.state).toBe('connected'));
     expect(getSceneList).toHaveBeenCalledTimes(2);
+    expect((manager.status() as { connections: Array<{ pauseReason?: string }> }).connections[0]?.pauseReason).toBeUndefined();
     await manager.stop();
   });
 

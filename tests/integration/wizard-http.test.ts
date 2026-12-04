@@ -82,6 +82,14 @@ describe('wizard HTTP surface', () => {
     expect(await shutdownResponse.text()).toContain('will not shut down while a platform is live');
     await new Promise((resolve) => setImmediate(resolve));
     expect(shutdownRequests).toHaveLength(0);
+    // End Session: the stream really ended but StreamBridge never heard, so the creator closes it from the Wizard.
+    server.useLiveSessionEnd(async () => { await bridge.endRecoveredLiveSession(); await bridge.endLiveSessionEverywhere(['twitch'], 'obs'); });
+    expect((await fetch(`${baseUrl}/wizard/api/live-session/end`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })).status).toBe(401);
+    const ended = await fetch(`${baseUrl}/wizard/api/live-session/end`, { method: 'POST', headers, body: '{}' });
+    expect(ended.status).toBe(200);
+    expect(await ended.json()).toMatchObject({ ended: ['twitch'], livePlatforms: [] });
+    const restartAfter = await fetch(`${baseUrl}/wizard/api/restart`, { method: 'POST', headers, body: JSON.stringify({ approvedByCreator: true }) });
+    expect(restartAfter.status).toBe(202);
   });
 
   it('protects and accepts a creator-approved offline Bridge restart', async () => {

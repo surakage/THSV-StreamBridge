@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- Fixed: StreamBridge no longer stays "live" after a stream ends when a step at the start failed (for example Streamer.bot being offline). It also ends the session if the streaming app stops answering for 5 minutes mid-stream, so timed messages stop and safe restarts work again.
+- Added: when a restart is refused because StreamBridge still thinks you're live but your stream has ended, the Wizard offers End Session to close it, then restarts. If your streaming app is really still live, the session starts again at once.
+- Fixed: a single refused sign-in from SprigCast no longer tells you to pair again. StreamBridge tries twice more first, and the message now says to pair again only if StreamBridge is missing from SprigCast's Paired Devices.
+- Fixed: on Scene connection cards, the status text no longer touches the buttons below it. "Test direct" is now "Test", and Snooze shows Resume while alerts are paused.
+
 ## [4.1.175] - 2026-12-04
 
 - Added: overlays are optional for extensions that show a result on screen. A Results choice (Auto, Overlay, Chat, Both) on Chatter Greeting, Chat First, First Five, Fan Crown, Roll Call, Hydration Station, Viewer Spotlight and Accessibility Captions posts the result in chat instead. Auto, the default, uses chat whenever none of that extension's overlay pages is open. Chat goes back to the platform whose chat triggered it, or to every live platform for timed reminders. Test events never post.

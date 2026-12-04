@@ -166,6 +166,9 @@ export class DiagnosticsServer {
   /** Overlay results in chat: the Results choice on each extension that can say its overlay result in chat. */
   public useOverlayOutput(store: OverlayOutputStore): void { this.overlayOutput = store; }
   public useClipWindow(clipWindow: EdgeClipWindow): void { this.clipWindow = clipWindow; }
+  private endLiveSession: (() => Promise<void>) | undefined;
+  /** End Session in the Wizard: closes a live session StreamBridge still holds after the stream really ended. */
+  public useLiveSessionEnd(end: () => Promise<void>): void { this.endLiveSession = end; }
   private readonly overlayAssetDirectory: string;
   private readonly overlayThemeFile: string;
   private readonly clipMediaCacheDirectory: string;
@@ -854,6 +857,12 @@ export class DiagnosticsServer {
         release = this.guard.acquire(request, true);
         const body = await readBody(request, 512);
         return this.reply(response, 200, await this.wizard.startAllStreamingTools(JSON.parse(body.text) as unknown));
+      }
+      if (request.method === 'POST' && request.url === '/wizard/api/live-session/end' && this.endLiveSession !== undefined) {
+        release = this.guard.acquire(request, true);
+        const before = activeLivePlatforms(this.target.diagnostics());
+        await this.endLiveSession();
+        return this.reply(response, 200, { ended: before, livePlatforms: activeLivePlatforms(this.target.diagnostics()) });
       }
       if (request.method === 'POST' && request.url === '/wizard/api/restart' && this.wizard !== undefined) {
         release = this.guard.acquire(request, true);

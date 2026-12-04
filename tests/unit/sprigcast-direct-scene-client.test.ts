@@ -112,7 +112,7 @@ describe('SprigCast direct scene client (its own API, never the OBS door)', () =
 
   it('explains a wrong password and a missing one', async () => {
     const fake = await fakeSprigCast(() => ({}), 'right');
-    await expect(new SprigCastDirectSceneClient(fake.url, 'wrong', 2_000).getSceneList()).rejects.toThrow(/no longer knows StreamBridge.*Pair a device/u);
+    await expect(new SprigCastDirectSceneClient(fake.url, 'wrong', 2_000).getSceneList()).rejects.toThrow(/turned down StreamBridge's key.*Pair a device/u);
     await expect(new SprigCastDirectSceneClient(fake.url, '', 2_000).getSceneList()).rejects.toThrow(/needs to be paired.*Pair a device/u);
   });
 
