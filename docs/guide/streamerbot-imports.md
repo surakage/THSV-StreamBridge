@@ -26,7 +26,7 @@ This page shows where both are, how to import them in Streamer.bot, and what to 
    - **Integrations**: built-in integrations such as Ko-fi. They can be ticked once the integration is turned on.
 3. Select **Match Enabled** to tick everything you have turned on. Or select **Clear Optional** and tick features by hand. The line next to the buttons shows how many packages and actions you picked.
 4. Select **Download Import**.
-5. Your browser downloads one file called `THSV-StreamBridge-Universal-Setup-<version>.sb` (for example `THSV-StreamBridge-Universal-Setup-4.1.176.sb`). It goes to your browser's normal download folder, usually **Downloads**. The wizard shows "Downloaded ... : N actions" when it is done.
+5. Your browser downloads one file called `THSV-StreamBridge-Universal-Setup-<version>.sb` (for example `THSV-StreamBridge-Universal-Setup-4.1.177.sb`). It goes to your browser's normal download folder, usually **Downloads**. The wizard shows "Downloaded ... : N actions" when it is done.
 
 The file is built on your own PC from the checked files in your StreamBridge install. It keeps the same action IDs every time, so importing a newer one upgrades your actions instead of making copies.
 
@@ -60,8 +60,8 @@ StreamBridge installs to `%LOCALAPPDATA%\THSV StreamBridge`. Each version lives 
 For example:
 
 ```text
-...\app\4.0.48\packages\streamerbot\native-platform-intake\THSV-StreamBridge-Native-Platform-Intake-4.1.176.sb
-...\app\4.0.48\packages\streamerbot\tikfinity-intake\THSV-StreamBridge-TikFinity-Intake-4.1.176.sb
+...\app\4.0.48\packages\streamerbot\native-platform-intake\THSV-StreamBridge-Native-Platform-Intake-4.1.177.sb
+...\app\4.0.48\packages\streamerbot\tikfinity-intake\THSV-StreamBridge-TikFinity-Intake-4.1.177.sb
 ```
 
 To get there quickly:
