@@ -1,6 +1,6 @@
 # Clip Library Cache
 
-**Module:** `thsv.clip-library-cache` · **Version:** `4.1.173` · **Built in (extension)**
+**Module:** `thsv.clip-library-cache` · **Version:** `4.1.175` · **Built in (extension)**
 
 The Clip Engine library: one short list of your Twitch clips for Random Clip Player, Clip Courier, Raid Scout and other approved clip tools.
 

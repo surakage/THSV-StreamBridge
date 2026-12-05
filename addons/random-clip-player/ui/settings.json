@@ -10,6 +10,14 @@
     "muted",
     "mutedSceneNames",
     "volume",
+    "coverArt",
+    "coverArtPosition",
+    "coverArtSize",
+    "coverArtOffsetX",
+    "coverArtOffsetY",
+    "clipBorder",
+    "clipBorderColor",
+    "clipBorderWidth",
     "sprigcastVideoSource",
     "cacheVideo",
     "cacheTtlHours",
@@ -55,8 +63,23 @@
       ]
     },
     {
+      "id": "look",
+      "title": "5. Cover art and border",
+      "description": "Show the clip's game box art and a border that joins it. Pick a corner, then move it anywhere with Move across and Move up or down.",
+      "fields": [
+        "coverArt",
+        "coverArtPosition",
+        "coverArtSize",
+        "coverArtOffsetX",
+        "coverArtOffsetY",
+        "clipBorder",
+        "clipBorderColor",
+        "clipBorderWidth"
+      ]
+    },
+    {
       "id": "cache",
-      "title": "5. Optional smoother playback",
+      "title": "6. Optional smoother playback",
       "description": "Download the chosen clip to a small private cache on this computer before it plays.",
       "notice": "Off by default. Only Twitch video over HTTPS is accepted. Files are capped at 50 MB each, 150 MB total, and removed within 24 hours.",
       "fields": [
@@ -67,7 +90,7 @@
     },
     {
       "id": "sprigcast-video",
-      "title": "6. Play clips in SprigCast",
+      "title": "7. Play clips in SprigCast",
       "description": "SprigCast's Web pages can't play Twitch clips (H.264). With this on, each clip plays in a SprigCast video source under the clips page.",
       "sprigcastVideo": true,
       "fields": [
@@ -76,7 +99,7 @@
     },
     {
       "id": "review",
-      "title": "7. Review before enabling",
+      "title": "8. Review before enabling",
       "description": "Confirm the required Streamer.bot actions and browser source.",
       "notice": "Import the Random Clip Player Streamer.bot package, approve only Get Clips and Get Clip Download, and add the clips overlay. Relay Scene Changed from your app so clips start and stop with your scenes.",
       "fields": []
@@ -90,6 +113,48 @@
     "mutedSceneNames": {
       "control": "scene-list",
       "fullRow": true
+    },
+    "coverArtPosition": {
+      "labels": {
+        "top-left": "Top Left",
+        "top-right": "Top Right",
+        "bottom-left": "Bottom Left",
+        "bottom-right": "Bottom Right"
+      },
+      "visibleWhen": {
+        "field": "coverArt",
+        "equals": true
+      }
+    },
+    "coverArtSize": {
+      "visibleWhen": {
+        "field": "coverArt",
+        "equals": true
+      }
+    },
+    "coverArtOffsetX": {
+      "visibleWhen": {
+        "field": "coverArt",
+        "equals": true
+      }
+    },
+    "coverArtOffsetY": {
+      "visibleWhen": {
+        "field": "coverArt",
+        "equals": true
+      }
+    },
+    "clipBorderColor": {
+      "visibleWhen": {
+        "field": "clipBorder",
+        "equals": true
+      }
+    },
+    "clipBorderWidth": {
+      "visibleWhen": {
+        "field": "clipBorder",
+        "equals": true
+      }
     }
   }
 }

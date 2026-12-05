@@ -1114,3 +1114,23 @@ html[data-overlay-orientation="vertical"] .lobby-row { gap: 8px; padding: 6px 9p
 .cc-banner strong { font-size: calc(var(--cc-size) * .2); font-weight: 900; line-height: 1; color: var(--cc-text); text-shadow: 0 4px 0 #0b120d, 0 0 18px rgb(0 0 0 / 60%); }
 .cc-banner span { font-size: calc(var(--cc-size) * .07); font-weight: 800; text-shadow: 0 2px 0 #0b120d; }
 .cc-banner-caught strong { color: var(--cc-accent); } .cc-banner-glimmer strong { color: var(--cc-gold); } .cc-banner-missed strong { color: #ffd2c8; }
+
+/* Clip border and category cover art. The art sits on the clip's own border, so the two read as one frame. */
+.media-shell { border-width: var(--media-frame-width, 2px); max-height: calc(100vh - 2 * clamp(8px, 3vmin, 72px)); }
+/* A tall clip picture must not push the frame (and the art on it) past the bottom of the page. */
+.media-shell video { min-height: 0; }
+.media-shell[data-frame="off"] { border-color: transparent; }
+.media-cover { --cover-edge: calc(-1 * var(--media-frame-width, 2px)); position: absolute; z-index: 3; height: var(--cover-size, 30%); width: auto; aspect-ratio: 3 / 4; object-fit: cover; box-sizing: border-box; border: var(--media-frame-width, 2px) solid var(--media-accent, #a970ff); border-radius: 14px; background: #000; box-shadow: 0 10px 30px rgb(0 0 0 / 45%); pointer-events: none; transition: opacity .28s ease; }
+.media-shell[data-frame="off"] .media-cover { border: 0; }
+.media-shell[data-cover="top-left"] .media-cover { top: calc(var(--cover-edge) + var(--cover-y, 0%)); left: calc(var(--cover-edge) + var(--cover-x, 0%)); }
+.media-shell[data-cover="top-right"] .media-cover { top: calc(var(--cover-edge) + var(--cover-y, 0%)); right: calc(var(--cover-edge) + var(--cover-x, 0%)); }
+.media-shell[data-cover="bottom-left"] .media-cover { bottom: calc(var(--cover-edge) + var(--cover-y, 0%)); left: calc(var(--cover-edge) + var(--cover-x, 0%)); }
+.media-shell[data-cover="bottom-right"] .media-cover { bottom: calc(var(--cover-edge) + var(--cover-y, 0%)); right: calc(var(--cover-edge) + var(--cover-x, 0%)); }
+/* Flush in a corner, the art takes the clip's rounded corner so the border runs straight on. */
+.media-shell[data-cover="top-left"] .media-cover[data-flush="true"] { border-top-left-radius: 22px; }
+.media-shell[data-cover="top-right"] .media-cover[data-flush="true"] { border-top-right-radius: 22px; }
+.media-shell[data-cover="bottom-left"] .media-cover[data-flush="true"] { border-bottom-left-radius: 22px; }
+.media-shell[data-cover="bottom-right"] .media-cover[data-flush="true"] { border-bottom-right-radius: 22px; }
+/* The clip title moves to the other side when the art sits bottom left. */
+.media-shell[data-cover="bottom-left"] .media-title { left: auto; right: 3%; }
+.media-shell.fading .media-cover { opacity: 0; }

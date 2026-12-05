@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { describe, expect, it, vi } from 'vitest';
 // @ts-expect-error plain-JS add-on entrypoint has no type declarations
-import randomClipPlayer, { filterClipsByDuration, mergeClipPools, normalizedSceneName, resetCompletedBag, sceneShouldPlay, selectNextClip } from '../../addons/random-clip-player/dist/index.js';
+import randomClipPlayer, { coverArtUrl, filterClipsByDuration, mergeClipPools, normalizedSceneName, resetCompletedBag, sceneShouldPlay, selectNextClip } from '../../addons/random-clip-player/dist/index.js';
 
 interface Clip { readonly id: string; readonly durationSeconds: number }
 
@@ -153,6 +153,51 @@ describe('Random Clip Player - shared video coordination', () => {
     await player.onEvent({ eventType: 'stream.scene-changed', payload: { sceneName: 'Break' }, metadata: { simulated: false } }, context);
     expect(publish).toHaveBeenCalledWith('thsv.random-clip-player.media.mute', { playbackId: play.playbackId, muted: false });
     await player.stop(context);
+  });
+  async function playOne(settings: Record<string, unknown>, clipFields: Record<string, unknown>): Promise<Record<string, unknown>> {
+    let stored: unknown = {};
+    const publish = vi.fn(async () => undefined);
+    const context = {
+      moduleId: 'thsv.random-clip-player',
+      settings: { automaticSceneNames: ['Break'], mutedSceneNames: [], cacheVideo: false, secondsBetweenClips: 0, ...settings },
+      scenes: { resolve: () => '' },
+      state: { read: async () => stored, write: async (value: unknown) => { stored = value; } },
+      overlay: { publish, onLifecycle: () => () => undefined },
+      mediaSlot: { current: () => ({}), onChange: () => () => undefined },
+      schedule: { after: () => ({}), cancel: () => undefined },
+      streamerbot: { runApprovedAction: vi.fn(async () => ({})) },
+    };
+    const player = randomClipPlayer as { start(context: unknown): Promise<void>; stop(context: unknown): Promise<void>; onEvent(event: unknown, context: unknown): Promise<void> };
+    await player.start(context);
+    await player.onEvent({ eventType: 'stream.scene-changed', payload: { sceneName: 'Break' }, metadata: { simulated: false } }, context);
+    await player.onEvent({ eventType: 'addon.thsv.random-clip-player.clips-received', payload: { clips: [{ id: 'clip-a', durationSeconds: 20, ...clipFields }] } }, context);
+    const pending = (stored as { pendingClipId?: string }).pendingClipId;
+    await player.onEvent({ eventType: 'addon.thsv.random-clip-player.clip-download-received', payload: { clipId: pending, landscapeUrl: 'https://clips.example/a.mp4' } }, context);
+    await vi.waitFor(() => { expect(publish.mock.calls.some((call) => (call as unknown[])[0] === 'thsv.random-clip-player.media.play')).toBe(true); });
+    await player.stop(context);
+    return (publish.mock.calls.find((call) => (call as unknown[])[0] === 'thsv.random-clip-player.media.play') as unknown[])[1] as Record<string, unknown>;
+  }
+  it('sends the category box art and a joined border with each clip', async () => {
+    const play = await playOne({}, { gameId: '509658' });
+    expect(play['coverArt']).toEqual({ url: 'https://static-cdn.jtvnw.net/ttv-boxart/509658-285x380.jpg', position: 'bottom-right', offsetX: 0, offsetY: 0, size: 30 });
+    expect(play['frame']).toEqual({ color: '#a970ff', width: 6 });
+  });
+  it('places the cover art where the creator set it, and leaves it off or the border out when asked', async () => {
+    const placed = await playOne({ coverArtPosition: 'top-left', coverArtOffsetX: 12, coverArtOffsetY: 500, coverArtSize: 45, clipBorderColor: '#ff3366', clipBorderWidth: 3 }, { gameId: '33214' });
+    expect(placed['coverArt']).toMatchObject({ position: 'top-left', offsetX: 12, offsetY: 100, size: 45 });
+    expect(placed['frame']).toEqual({ color: '#ff3366', width: 3 });
+    const bare = await playOne({ coverArt: false, clipBorder: false }, { gameId: '33214' });
+    expect(bare['coverArt']).toBeUndefined();
+    expect(bare['frame']).toEqual({ width: 0 });
+  });
+  it('shows no cover art for a clip without a category', async () => {
+    expect((await playOne({}, {}))['coverArt']).toBeUndefined();
+    expect((coverArtUrl as (value: unknown) => string | undefined)('../evil')).toBeUndefined();
+  });
+  it('keeps a clip category learned earlier when an older shared library sends none', () => {
+    const merged = mergePools([{ id: 'a', durationSeconds: 5 }], [{ id: 'a', durationSeconds: 5, gameId: '1' } as Clip]);
+    expect(merged).toHaveLength(1);
+    expect((merged[0] as Clip & { gameId?: string }).gameId).toBe('1');
   });
   it('stops playing when the broadcast ends even though OBS stays on a clip scene', async () => {
     let stored: unknown = {};

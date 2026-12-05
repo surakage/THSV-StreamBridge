@@ -147,6 +147,7 @@
   const mediaCanvas = document.getElementById('media-canvas');
   const embedMedia = document.getElementById('embed-media');
   const mediaTitle = document.getElementById('media-title');
+  const mediaCover = document.getElementById('media-cover');
   const timerShell = document.getElementById('timer-shell');
   const timerLabel = document.getElementById('timer-label');
   const timerBadge = document.getElementById('timer-badge');
@@ -1772,6 +1773,45 @@
     mediaCanvas.classList.add('hidden');
   }
 
+  // A clip's category box art, joined to the clip's border at the corner the creator picked.
+  // The overlay draws nothing when a clip has no category or Twitch has no picture for it.
+  const COVER_POSITIONS = ['top-left', 'top-right', 'bottom-left', 'bottom-right'];
+  function wholeBetween(value, minimum, maximum, fallback) { return Number.isFinite(value) ? Math.min(maximum, Math.max(minimum, Math.round(value))) : fallback; }
+  function applyMediaFrame(frame) {
+    const value = frame && typeof frame === 'object' ? frame : undefined;
+    if (!value) { mediaShell.style.removeProperty('--media-frame-width'); delete mediaShell.dataset.frame; return; }
+    const width = wholeBetween(value.width, 0, 20, 2);
+    mediaShell.style.setProperty('--media-frame-width', `${String(width)}px`);
+    if (width > 0) mediaShell.style.setProperty('--media-accent', safeColor(value.color, '#a970ff'), 'important');
+    mediaShell.dataset.frame = width > 0 ? 'on' : 'off';
+  }
+  function showMediaCover(cover) {
+    hideMediaCover();
+    const value = cover && typeof cover === 'object' ? cover : undefined;
+    const url = value ? safeUrl(value.url) : undefined;
+    if (!url || !/^https:\/\/static-cdn\.jtvnw\.net\/ttv-boxart\//u.test(url)) return;
+    const position = COVER_POSITIONS.includes(value.position) ? value.position : 'bottom-right';
+    const offsetX = wholeBetween(value.offsetX, -20, 100, 0); const offsetY = wholeBetween(value.offsetY, -20, 100, 0);
+    mediaShell.dataset.cover = position;
+    mediaCover.dataset.flush = offsetX === 0 && offsetY === 0 ? 'true' : 'false';
+    mediaCover.style.setProperty('--cover-x', `${String(offsetX)}%`);
+    mediaCover.style.setProperty('--cover-y', `${String(offsetY)}%`);
+    mediaCover.style.setProperty('--cover-size', `${String(wholeBetween(value.size, 10, 60, 30))}%`);
+    // Twitch gives some categories only an IGDB-sized picture. Try that once, then show nothing.
+    mediaCover.onerror = () => {
+      if (!mediaCover.src.includes('_IGDB-')) { mediaCover.src = mediaCover.src.replace(/-285x380\.jpg$/u, '_IGDB-285x380.jpg'); return; }
+      hideMediaCover();
+    };
+    mediaCover.onload = () => { if (mediaShell.dataset.cover) mediaCover.classList.remove('hidden'); };
+    mediaCover.src = url;
+  }
+  function hideMediaCover() {
+    mediaCover.onload = null; mediaCover.onerror = null;
+    mediaCover.classList.add('hidden');
+    mediaCover.removeAttribute('src');
+    delete mediaShell.dataset.cover;
+  }
+
   function clearMedia(phase) {
     clearTimeout(mediaTimer);
     clearTimeout(mediaFadeTimer);
@@ -1799,6 +1839,8 @@
     mediaTitle.textContent = '';
     mediaTitle.classList.remove('media-title-live');
     mediaTitle.classList.add('hidden');
+    hideMediaCover();
+    applyMediaFrame(undefined);
     mediaShell.classList.remove('fading');
     mediaShell.classList.remove('media-playing');
     mediaShell.classList.remove('media-template-preview');
@@ -1917,6 +1959,8 @@
     mediaShell.style.setProperty('--media-accent', safeColor(style.accentColor, '#7ff5cc'));
     mediaShell.style.setProperty('--media-text', safeColor(style.textColor, '#ffffff'));
     mediaShell.dataset.font = ['broadcast', 'display', 'serif', 'mono'].includes(style.fontFamily) ? style.fontFamily : 'broadcast';
+    applyMediaFrame(payload.frame);
+    showMediaCover(payload.coverArt);
     mediaShell.classList.remove('fading');
     mediaShell.classList.remove('media-playing');
     mediaShell.classList.remove('hidden');
@@ -1950,6 +1994,8 @@
     mediaShell.style.setProperty('--media-background', safeColor(style.backgroundColor, '#101820'));
     mediaShell.style.setProperty('--media-accent', safeColor(style.accentColor, '#7ff5cc'));
     mediaShell.style.setProperty('--media-text', safeColor(style.textColor, '#ffffff'));
+    applyMediaFrame(payload.frame);
+    showMediaCover(payload.coverArt);
     mediaShell.classList.remove('hidden', 'fading');
     mediaShell.classList.add('media-playing', 'media-still');
     reportLifecycle('loading');

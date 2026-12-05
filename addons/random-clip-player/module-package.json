@@ -94,13 +94,13 @@
   "files": [
     {
       "path": "dist/index.js",
-      "size": 33050,
-      "sha256": "aef5d5f038e7a604df85c1992617cdbe35a8c6565dbabfe53aa7ea7687dc881b"
+      "size": 35380,
+      "sha256": "efae5f9c656ea59b341209841455d3b7b7cb39935271ff9a1ba75f3840b07247"
     },
     {
       "path": "schemas/config.json",
-      "size": 3882,
-      "sha256": "f0fa66529fcfc6ede3436730bebbed609f2b06370ed4b99d1b969651f4fa77c2"
+      "size": 5561,
+      "sha256": "d07e52be209090cee2711aaa15dc00a8ec954e6b116619d4d142a374aacf9b6d"
     },
     {
       "path": "migrations/001-interval-to-pause.mjs",
@@ -109,8 +109,8 @@
     },
     {
       "path": "ui/settings.json",
-      "size": 3096,
-      "sha256": "8ff82cb5275f505fe49f7250560202be650a03573b4656cd20d53025f4f24d1a"
+      "size": 4586,
+      "sha256": "2c5107eb5b0b73e0d2eec4e119d47c17626c71eb8555f931c2b6c0845e43e171"
     },
     {
       "path": "README.md",
