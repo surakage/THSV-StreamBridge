@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Fixed: custom fonts in an overlay's Custom CSS now load, whether embedded in the CSS or from Google Fonts. Overlay pages used to block every font that wasn't built in.
+
 ## [4.1.176] - 2026-12-04
 
 - Added: Random Clip Player shows the clip's game box art on the clip, in any corner, at any size, and moved anywhere with Move across and Move up or down. A clip border joins the art so the two read as one frame; change its colour and width, or turn either off. Clips without a category show no art. Re-import the Clip Library Cache package so shared clips carry their category too.

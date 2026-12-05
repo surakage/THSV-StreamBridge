@@ -372,6 +372,8 @@ describe('wizard HTTP surface', () => {
     expect(overlayPage.status).toBe(200);
     expect(overlayPage.headers.get('content-security-policy')).toContain("media-src 'self'");
     expect(overlayPage.headers.get('content-security-policy')).toContain("style-src 'self' 'unsafe-inline'");
+    // Streamers style overlays with their own fonts in Custom CSS (embedded or Google Fonts).
+    expect(overlayPage.headers.get('content-security-policy')).toContain("font-src 'self' data: https://fonts.gstatic.com");
     // The wizard's own live alert preview plays the same uploaded video in-page, so its shell
     // needs the same allowance — this was missed on the first pass and only caught live.
     const wizardShell = await fetch(`${baseUrl}/wizard/`);
