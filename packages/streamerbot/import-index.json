@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "product": "THSV StreamBridge Streamer.bot imports",
-  "bridgeVersion": "4.1.175",
+  "bridgeVersion": "4.1.176",
   "policy": "Canonical imports are regenerated from reviewed package source before every release build.",
   "packages": [
     {
@@ -9,14 +9,14 @@
       "moduleId": "thsv.accessibility-captions",
       "kind": "extension",
       "name": "THSV StreamBridge - Accessibility Captions",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "be2a98965788e7d9a95ad673f56435f3fc6f644e5d78072594b1a3abe00cf6b9",
+      "manifestSha256": "ab7d5fdb8f59d4867b3ba1dd2c34fab5663f85c40bee7dbee543fd44aea6b990",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Accessibility-Captions-4.1.175.sb",
-          "size": 3124,
-          "sha256": "c2ac93f20d8bbd9ce0c43ec0ebdca97742e7e683b2fe7e3a5963fd1bf2c720d8"
+          "filename": "THSV-StreamBridge-Accessibility-Captions-4.1.176.sb",
+          "size": 3128,
+          "sha256": "4b8d38116545ecbac22570f642e3062ea5c56dc12a7aefab4ad07e46e4b88cb8"
         }
       ]
     },
@@ -25,14 +25,14 @@
       "moduleId": "thsv.ad-break-companion",
       "kind": "extension",
       "name": "THSV StreamBridge - Ad Break Companion",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "65ece9991d0df682a94253de1e5ba5f18b781403749f20e5c69fff0bfff5469c",
+      "manifestSha256": "bb1a050d623065e9a8497d12201665678f2f1ce03fbe9c602ec9c260e712c276",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Ad-Break-Companion-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Ad-Break-Companion-4.1.176.sb",
           "size": 5880,
-          "sha256": "f404d695424dcd78adeee56d7f0390b8561922c5c360790cc3b8bb9c91441e0d"
+          "sha256": "5f44265685438dd0a3b10fb7026fc41227440832935b7831efb4f25a89865574"
         }
       ]
     },
@@ -41,14 +41,14 @@
       "moduleId": "thsv.automated-shoutouts",
       "kind": "extension",
       "name": "THSV StreamBridge - Automated Shoutouts",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "ff7bdc59dcc2febb00db0ff84abe03d8967b6c8de58a67e3741d76ab521430d7",
+      "manifestSha256": "0f1678673717c5638cc3cbabe8340f1b658c55344d44e54676db4144482c6f65",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Automated-Shoutouts-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Automated-Shoutouts-4.1.176.sb",
           "size": 5180,
-          "sha256": "662e229431fbe6f782a1ba13463362b1d280e9e01656493895d5f36a76ef3452"
+          "sha256": "01e096ccfea782c6214233d3e4d59c7f811bfac99f019e0982ad64ecbdb10d9f"
         }
       ]
     },
@@ -56,14 +56,14 @@
       "folder": "bridge-launcher",
       "kind": "core",
       "name": "THSV StreamBridge - Bridge Launcher",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "07a9657a6cf69739fcfba78dcce8ae44e7e7a95a294b19b2e5efbd563232d584",
+      "manifestSha256": "9330ea277a57e318e7603a1df3febf78ff6e515032fda215127c06ec9b189ea8",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Bridge-Launcher-4.1.175.sb",
-          "size": 16316,
-          "sha256": "1ca3e620a177c68867b3f44e9826a5e542c02a0a4d98c00d7efeb0109a7d5b63"
+          "filename": "THSV-StreamBridge-Bridge-Launcher-4.1.176.sb",
+          "size": 16320,
+          "sha256": "7fba6dbc681a91a3cde227e30bcaee139d5980dea4fb983828223de925825f56"
         }
       ]
     },
@@ -72,14 +72,14 @@
       "moduleId": "thsv.category-pilot",
       "kind": "extension",
       "name": "THSV StreamBridge - Category Pilot",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "26126b107595e75dd07641b4005c322c23366b076b6925bf94550dcbe368c2f4",
+      "manifestSha256": "7600af16689cad902e73a6b2b6511e03222402a95572190416db918ee340a145",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Category-Pilot-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Category-Pilot-4.1.176.sb",
           "size": 5064,
-          "sha256": "87195da94d81c343dc57a880c928543daeef9d42f5c6708af70833410f051724"
+          "sha256": "04814255c4b334af47ed7493a6beed8fc2597d49d1dce7566b173edab9bd960d"
         }
       ]
     },
@@ -88,14 +88,14 @@
       "moduleId": "thsv.chat-guard",
       "kind": "extension",
       "name": "THSV StreamBridge - Chat Guard",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "d41b32232ec4f759ff53ed2679eb4146aefddfad74839a9688b1f2c1c584bb37",
+      "manifestSha256": "6cd585ef0d16641d87519a3178a5ab4013659ce8cde8afb84ac89dffcd2f54fc",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Chat-Guard-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Chat-Guard-4.1.176.sb",
           "size": 7548,
-          "sha256": "5ad2021950f5112eac73f45d7ae37992c25909cf9e2b2eaac00ca6aa4d3f3619"
+          "sha256": "1f2518c821ee780da91b1bc65071ba2d49e2c27ed6d8ca377e12666c5c513c81"
         }
       ]
     },
@@ -104,14 +104,14 @@
       "moduleId": "thsv.chat-play-pack",
       "kind": "extension",
       "name": "THSV StreamBridge - Chat Play Pack",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "3210ac1513448daf50f819abda3f0d0630b107abe94582f8dfac408668f26650",
+      "manifestSha256": "422c8dd8768d3af2399539dca02ca327c31abc4a432a784044610b1560a99ff8",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Chat-Play-Pack-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Chat-Play-Pack-4.1.176.sb",
           "size": 9924,
-          "sha256": "99a5b0fab1bfb856034ca9d64df1b1f5b71358fcfebfde0ed4a63fd0e4643a0b"
+          "sha256": "bb91766ddd84457fb4923879dde0ac472c68d59ddbe43af3cd485c5b41a3121f"
         }
       ]
     },
@@ -120,14 +120,14 @@
       "moduleId": "thsv.clip-courier",
       "kind": "extension",
       "name": "THSV StreamBridge - Clip Courier",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "b7c04442453fcde0c9d5f582c8ae1f603dba24457098656b3f68ad8840a4b4c1",
+      "manifestSha256": "d97d163d1bce20f90e7cf972d9b573e02732319e072efcfbf76a94a14bce2675",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Clip-Courier-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Clip-Courier-4.1.176.sb",
           "size": 4444,
-          "sha256": "250531233aed02148698105a68051a4dc3924d20ed972ab6851a0efbe223789c"
+          "sha256": "281b9e5f9be73c209c82e9652fb518bf2727a3c9b62b56c850488d7acf3bf248"
         }
       ]
     },
@@ -136,14 +136,14 @@
       "moduleId": "thsv.clip-library-cache",
       "kind": "extension",
       "name": "THSV StreamBridge - Clip Library Cache",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "73b541ee414b21fc49fcd74db076bac522cbed37bdf6a78047e17eeee0bce15b",
+      "manifestSha256": "582b6540ed6ccf361e3afd049210a6946917854b0669a503142125730d6c99f9",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Clip-Library-Cache-4.1.175.sb",
-          "size": 4460,
-          "sha256": "35cec1712e944493c48c291680508faae1c81a0746db4bebcfd12939d49045c4"
+          "filename": "THSV-StreamBridge-Clip-Library-Cache-4.1.176.sb",
+          "size": 4464,
+          "sha256": "e80c09670528689e15bb559a3aabed8d480644cb0f5f791494410a64cebff686"
         }
       ]
     },
@@ -151,14 +151,14 @@
       "folder": "command-administration",
       "kind": "core",
       "name": "THSV StreamBridge - Command Administration",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "f975ceb7ad86aa5fdd6498e055174a47f4b6fd173a6a080b0c82872c8c859c57",
+      "manifestSha256": "380662f710aca76a688048472863711329635bf17f527fdab21f2294e07f4dc5",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Command-Administration-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Command-Administration-4.1.176.sb",
           "size": 3768,
-          "sha256": "c8bc69422ba12e5864f4b26d76afc0779476d8455fcaa8611ea0e7143e746eb7"
+          "sha256": "404d90d4e93abd852c61641abe18d4e18fe2e21e49362ecd30b6b0bb9f2df975"
         }
       ]
     },
@@ -166,14 +166,14 @@
       "folder": "core-receiver",
       "kind": "core",
       "name": "THSV StreamBridge - Core Receiver",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "7dad0b8b2ad0bb9bb3b6666b956faf5432371cd574f10c4ed412d0eca854776b",
+      "manifestSha256": "88e3a51e68523a50c0cb627bcf63f308f170f62a3affa034d27621e972e1f35c",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Core-Receiver-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Core-Receiver-4.1.176.sb",
           "size": 7428,
-          "sha256": "8610603b772531efabb89c7ba6f29c1c5d57f3698714712e7bf845354f02d736"
+          "sha256": "94e2161cec51225b888e6bd0d938b4f96c2f3f6d218e98218acf4c8b8f2e3699"
         }
       ]
     },
@@ -182,14 +182,14 @@
       "moduleId": "thsv.creator-controls",
       "kind": "extension",
       "name": "THSV StreamBridge - Creator Controls",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "b6e2065073135b99a5500546ad6f2589a0dd74ecedc1fa52696c9ca76861e6bd",
+      "manifestSha256": "206c7a39353f243f496ad467459b6a1c6dc23954664df218aefb62e7e583deae",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Creator-Controls-4.1.175.sb",
-          "size": 6180,
-          "sha256": "561ac74387f151c62e5a562288c07aca4d967996860c3b37ac8a7fa63b0fe659"
+          "filename": "THSV-StreamBridge-Creator-Controls-4.1.176.sb",
+          "size": 6176,
+          "sha256": "c7f6ccd6fc243daf8695e29fd69d191eeb1073fd3ebeaf3c09378e7b2b54080f"
         }
       ]
     },
@@ -198,14 +198,14 @@
       "moduleId": "thsv.custom-counter",
       "kind": "extension",
       "name": "THSV StreamBridge - Custom Counter",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "0b18a2bb0141376d892ea8c644420f0f4bbdd586403e5c3636ddc99bc9e6ba6e",
+      "manifestSha256": "85c3fecbdff9d6baf5fa3d1d40fadc8c3d0efcc27f81e19abbbeab2005e0eb03",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Custom-Counter-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Custom-Counter-4.1.176.sb",
           "size": 4428,
-          "sha256": "ceecab8c6dbff4faa20cafbc8a795dfe60e4e92f03c1785ba3976503e16e6b74"
+          "sha256": "62b3fc2264b9755f62d2ed19a5300c31dd0a75012b31eed5665158154fd1570a"
         }
       ]
     },
@@ -214,14 +214,14 @@
       "moduleId": "thsv.face-filters",
       "kind": "extension",
       "name": "THSV StreamBridge - Face Filters",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "4addfd1a55d9f2f3bf823cc44d92fac464f90253f5a6c65dde6175396fd725f9",
+      "manifestSha256": "b03f114a50a347e6bbba692657fec6a9040592659148ec2eb31d45f48bd54e59",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Face-Filters-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Face-Filters-4.1.176.sb",
           "size": 5540,
-          "sha256": "dee1f00fa0038cf256ac4f0c57d10637934289eebab79dbc1799c71340e0766b"
+          "sha256": "8f87ceac11b6e820823cc4f9dc5a26021d6668652ed43899e07380dd27737a64"
         }
       ]
     },
@@ -230,14 +230,14 @@
       "moduleId": "thsv.fan-crown",
       "kind": "extension",
       "name": "THSV StreamBridge - Fan Crown",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "f61e5b895ca64d0efd16bb82b54df4c71463a9bfa74710b6b2df1bcddb28745d",
+      "manifestSha256": "e62348005f724215d015cf7030d0fef19a845ffe56257441d127b8332a826d92",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Fan-Crown-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Fan-Crown-4.1.176.sb",
           "size": 7052,
-          "sha256": "35b7d1703ffb2d0d9fdc2ed2a7694b8d2c5abb93e292364ef917323b6e109b7d"
+          "sha256": "61ac79d6a9ec9e6fd508f8d4de910138ea600593096b44c4730a8e6cf4c618d4"
         }
       ]
     },
@@ -246,14 +246,14 @@
       "moduleId": "thsv.first-five",
       "kind": "extension",
       "name": "THSV StreamBridge - First Five",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "91b386e3144171d5fb8450da2c1c0bb2f60f395dbb825be69fabd2ed6fbbd287",
+      "manifestSha256": "e0980b7224a2b65c87131f6c50ff173171b4b1e68765369199311bdf03d8209f",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-First-Five-4.1.175.sb",
-          "size": 6824,
-          "sha256": "bf6f59794d56d676a7e54bb651ce4216516b86ea4089ec66ec0a28bb693f83d5"
+          "filename": "THSV-StreamBridge-First-Five-4.1.176.sb",
+          "size": 6828,
+          "sha256": "057838f8adfc5dd86cf5e02b2b1058cb30b6b1f5e1e771564d16a38e14b2c519"
         }
       ]
     },
@@ -262,14 +262,14 @@
       "moduleId": "thsv.follower-pulse",
       "kind": "extension",
       "name": "THSV StreamBridge - Follower Pulse",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "18b21b8b13aca0537c528ea16013ab21bb70754294be678da4d354341641429c",
+      "manifestSha256": "3ccad6cc2a7ed57f65d0a7f66bc796ec524bb3adb2fab1d6d8dc2dfc4b0b7cb2",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Follower-Pulse-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Follower-Pulse-4.1.176.sb",
           "size": 9752,
-          "sha256": "016e87897b1cd99c3bbb58aba3ac0dd3668303a012e288a4463d58503d98faa9"
+          "sha256": "5701f41177058f2cc9229cebeed17ffd1628a495ee5bd633d335b1a901088a73"
         }
       ]
     },
@@ -278,14 +278,14 @@
       "moduleId": "thsv.free-game-check",
       "kind": "extension",
       "name": "THSV StreamBridge - Free Game Check",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "5d2b3c0a8235a0338899d6e05a2d9823977d28826dc0545591e02bc79d8a4cbc",
+      "manifestSha256": "dade040355615985607aa1e3e7bacc6b0ae250e6f9f4d69a69623b01d3c404e5",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Free-Game-Check-4.1.175.sb",
-          "size": 5804,
-          "sha256": "99fccd8530b6f88e04f10ad175f6a64b0dc1fb05cf80195cc594dbeea9b41f52"
+          "filename": "THSV-StreamBridge-Free-Game-Check-4.1.176.sb",
+          "size": 5808,
+          "sha256": "c2f57e6d22236f6c42d5484486e4b9ac7957c81dc90b36fe6e68cb23ec0d22a2"
         }
       ]
     },
@@ -294,14 +294,14 @@
       "moduleId": "thsv.kofi-donations",
       "kind": "addon",
       "name": "THSV StreamBridge - Ko-fi Donations",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "f0bc2ad0d0b1c07f428397a6560b3e7d4dea114d5ae4e39473929fa3d2d795e9",
+      "manifestSha256": "ccdb9d168e4a6cb52ab4f57c55ffd86bb74f4c4f889e29e4d74e1385bd497d1b",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-KoFi-Donations-4.1.175.sb",
+          "filename": "THSV-StreamBridge-KoFi-Donations-4.1.176.sb",
           "size": 4116,
-          "sha256": "cf23205e674c02cef8f94f864b1002d272387d1396c10bd52ae4a6d6c555f630"
+          "sha256": "1bf9ffb541643c20fa35ccc5494aababb36164a0d8f04b36821adcd942693f75"
         }
       ]
     },
@@ -310,14 +310,14 @@
       "moduleId": "thsv.live-beacon",
       "kind": "extension",
       "name": "THSV StreamBridge - Live Beacon",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "31699febf89579c438c4a7948ecccd2b2a4b32deada41cb0ac8ea8149ca59d55",
+      "manifestSha256": "e0842b9fec32139735ba3eb493f395474a822fe75e1ed5ba2f8c800926c0f8a8",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Live-Beacon-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Live-Beacon-4.1.176.sb",
           "size": 2792,
-          "sha256": "61bd24ec46a7e218acb0680c8be029001c6c00f750884fc0088244718a258b6d"
+          "sha256": "bd80f99b06e6bb90a0f62aa27793fa95629904178548878fd3238637e5bf3e18"
         }
       ]
     },
@@ -325,14 +325,14 @@
       "folder": "multi-alerts",
       "kind": "core",
       "name": "THSV StreamBridge - Multi-Alerts",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "fe219435bbd2e85826e7524badc0ab9cb5b52941dd217ccac03a26ce1b335726",
+      "manifestSha256": "65a39478932f043237bdf4c2b26a0f84f9ff89a35bbb2d2f780956c900f7c117",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Multi-Alerts-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Multi-Alerts-4.1.176.sb",
           "size": 8232,
-          "sha256": "0a7bf236a0af4f13fcd38280daab8ea0db9bfb16fbdcf28d60abfd39ccd44404"
+          "sha256": "65167d00fc062eace357e4224f362634b25e8e7c6d99b3eb1675c891b54f6e2b"
         }
       ]
     },
@@ -340,14 +340,14 @@
       "folder": "multi-chat",
       "kind": "core",
       "name": "THSV StreamBridge - Multi-Chat",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "d5772e0f3331c89fcbd10af30cc1b1ccdbba58ac3324c53ec7d68a2f1392311f",
+      "manifestSha256": "1f3793cc5f44b195d3b2e2ba59eeedb42e4ae4a866f66da055b63185bdb32782",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Multi-Chat-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Multi-Chat-4.1.176.sb",
           "size": 5492,
-          "sha256": "c43832d57a9f47e74a24e3a56cf7adf43c1b031f7571147a2fa2497a10cfbaeb"
+          "sha256": "d2bb734d6723beb7bd143ff7361bcf9105f09d01962e415e93146a90758815be"
         }
       ]
     },
@@ -355,14 +355,14 @@
       "folder": "multi-commands",
       "kind": "core",
       "name": "THSV StreamBridge - Multi-Commands",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "d75e385b42b026fcbb53b648999d8f7e580cff8b8fbabc6af5103a3e21a8c991",
+      "manifestSha256": "b1f1b79ba11e54539638df2d146dd91f8b67ea88708a9d93ad10082b1f2eae65",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Multi-Commands-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Multi-Commands-4.1.176.sb",
           "size": 7032,
-          "sha256": "2dad1ca4b20d08bd716ae28d7a2caac9051604d953cfcdb22ab4c68160d2a5dd"
+          "sha256": "45faac662069ea3c0bebc1c97c64b8ab3b15ae8d63ceac2bd6f2459815daa157"
         }
       ]
     },
@@ -370,14 +370,14 @@
       "folder": "multi-timed-actions",
       "kind": "core",
       "name": "THSV StreamBridge - Multi-Timed Actions",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "b74e597fa6a99a17d04ade725be420326d429d2b8fa3efac4454cd026e5a8e5d",
+      "manifestSha256": "d8b7cbceb5369ed9437e3515fdcecd8b50ac0b666dedb3c92dd443619cb41c6e",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Multi-Timed-Actions-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Multi-Timed-Actions-4.1.176.sb",
           "size": 9120,
-          "sha256": "0f82411967581c9121502b4d628bfa3e35c6dc9c7f37bd750855ab719d4e9d2d"
+          "sha256": "779b2e757da9bd535bd16cdb9911a6b6e19650e3d691a5a41655781ed333e0fd"
         }
       ]
     },
@@ -385,14 +385,14 @@
       "folder": "native-platform-intake",
       "kind": "core",
       "name": "THSV StreamBridge - Native Platform Intake",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "dcf0dc7aaae9e2a1b7231c7c5ca8ea83647bf02b320f1abd3b62f9aaf78b5b91",
+      "manifestSha256": "b632a52c0578bb7ae0213ba62a87a386f4e3833e94368df81d27dd5306784899",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Native-Platform-Intake-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Native-Platform-Intake-4.1.176.sb",
           "size": 42868,
-          "sha256": "87f1a1f98d02928c8d86d37cb35b6139eb694ebdee7f9502e4a3c73998b000ee"
+          "sha256": "da659714f0e10939cbbae6ed598077a5bf21351f738348d0300cf472089a5f31"
         }
       ]
     },
@@ -401,14 +401,14 @@
       "moduleId": "thsv.quote-vault",
       "kind": "extension",
       "name": "THSV StreamBridge - Quote Vault",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "d2ff394b38abc5efc83c3fe0640322edc7eb17bf36b0346b430b4023524f98e0",
+      "manifestSha256": "00d0d6107cb95529a4d98fac1ea83ec7bf8fdedaf0d2bfebf6bde00b70a894e7",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Quote-Vault-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Quote-Vault-4.1.176.sb",
           "size": 6164,
-          "sha256": "8ed5c30b6b944cef0cac10d47b70a840cc269ef07cddf5e85a7e5cd01ae85c8e"
+          "sha256": "f036af81bde5e171d89b3e787fab7715b8e40b9d9cd23b72390881443481d206"
         }
       ]
     },
@@ -417,14 +417,14 @@
       "moduleId": "thsv.raid-scout",
       "kind": "extension",
       "name": "THSV StreamBridge - Raid Scout",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "a71b7e62a961300ea5976baa4858014c48d1707a81f0771f975ee2e8fc739e6d",
+      "manifestSha256": "25633e248cbd2f4d2047e0ffba1e607a3d280af3b55d16695ed4f616fb1e1a46",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Raid-Scout-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Raid-Scout-4.1.176.sb",
           "size": 41572,
-          "sha256": "2c6a8328fd3b56e5fd995941ae69cb9aeca613f08ffb174558dd4aac604c3fda"
+          "sha256": "88934ff6ed7bc241fab14ef8f1d5757f3fef8de69ccbebcc33298b5c245e0fec"
         }
       ]
     },
@@ -433,14 +433,14 @@
       "moduleId": "thsv.random-clip-player",
       "kind": "extension",
       "name": "THSV StreamBridge - Random Clip Player",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "0203c19a4ca7bfee98d6542d506675214d739b6b6852a696d70af9317bab6751",
+      "manifestSha256": "0d04f0fd7efa6ebcbffaf9e44f8640a8f1686aa14e49dfb59620823c84d5c78e",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Random-Clip-Player-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Random-Clip-Player-4.1.176.sb",
           "size": 7664,
-          "sha256": "814bb54d0812e39a0554053e9d1d6219fe20052e4a9f30e0b55164213c565303"
+          "sha256": "cc8ea42dc2570c64904901fc94b9263bc028e91a0087de79f2db04a2a436c335"
         }
       ]
     },
@@ -448,14 +448,14 @@
       "folder": "reward-administration",
       "kind": "core",
       "name": "THSV StreamBridge - Reward Administration",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "4297f26a8ddf97e69dfba28cf223adede20fea2ddb0a6bf83aa095fa0ba1bdcd",
+      "manifestSha256": "ee5254998d6680c3076c32d7f6e19ea8e9f8c4623f7ee7b9af950ab6e13e2fb3",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Reward-Administration-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Reward-Administration-4.1.176.sb",
           "size": 3588,
-          "sha256": "dfe0131aabc074136c48e9ae249ec69614e5e4b4b29800b03d95d30c610bb1d0"
+          "sha256": "d9774f16467766a78c399efea7b3eb341773ebd4c955af5456c20f89b63f5051"
         }
       ]
     },
@@ -464,14 +464,14 @@
       "moduleId": "thsv.scene-actions",
       "kind": "extension",
       "name": "THSV StreamBridge - Scene Actions",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "325ce0c67f1ed5ccdcb336c680ddfb5b0130d0f8bc4944dd271df22c7e01bf94",
+      "manifestSha256": "0076aaf0bbd21e6d0ab487ec6f21118c5f9963c6ab600eb00738ea49ef5df4f3",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Scene-Actions-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Scene-Actions-4.1.176.sb",
           "size": 7504,
-          "sha256": "3d15d25157d07debb4668883206ef506a5e407978c27cf966180897e00e50250"
+          "sha256": "8f898f9fa161cd33859137645b6be3e848e8fdff42d09d1700e77838ffa86f80"
         }
       ]
     },
@@ -479,14 +479,14 @@
       "folder": "scene-catalog",
       "kind": "core",
       "name": "THSV StreamBridge - Scene Catalog",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "687797950907a282dbb18184a8d7d497379fbc844139bd54826f6d718a9823d1",
+      "manifestSha256": "3a37b22af6bd801e72b9f2cd393d4fb46cf12c408263637c05e16bbedef608d5",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Scene-Catalog-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Scene-Catalog-4.1.176.sb",
           "size": 4472,
-          "sha256": "5b328a87dacc63aa6a89f636845cc80c9fd3813809b1eadf3987ef7c3ef62019"
+          "sha256": "1d030b8f46a66661bef6524ff84b2a36fe0f49750f1bc229b6fea86acee7822a"
         }
       ]
     },
@@ -495,14 +495,14 @@
       "moduleId": "thsv.scene-gates",
       "kind": "extension",
       "name": "THSV StreamBridge - Scene Gates",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "3707d2b7d53de10e04590ffedd41b5b3c4e4aa139db86df613ca00ac786da72b",
+      "manifestSha256": "b912d6b81cd5683acbbc57120ce20dd9443cd1f5ad1a89e787f6416c099e5c3c",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Scene-Gates-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Scene-Gates-4.1.176.sb",
           "size": 7172,
-          "sha256": "754e3e69d4a3aa71bf0ef4e55ae635fec58599fd8b4c785501de2c336fabf96f"
+          "sha256": "58b819b5c604d9ecfbced97f29efd16675f9621785dd70d33b2cf03a04e3abf1"
         }
       ]
     },
@@ -511,14 +511,14 @@
       "moduleId": "thsv.starting-soon-countdown",
       "kind": "extension",
       "name": "THSV StreamBridge - Stream Launch Countdown",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "90a8cc3710c5b469c9fca7a34f33f7bee86a1f2976f4afddb6baeb8a0bc918dc",
+      "manifestSha256": "dc8784c3f917212739c9be7a54835486870a2f789f4a422bbeb704c9c6c5a598",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Stream-Launch-Countdown-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Stream-Launch-Countdown-4.1.176.sb",
           "size": 5188,
-          "sha256": "6b959b24dab5c33b4989ad94d7379ff2d207a1a54a7ba1b5355b09b3cf8df1cc"
+          "sha256": "8da59ba13094e21b9e2eb643bf1a4f306fd96c052b53b323066f10b4b86a05d3"
         }
       ]
     },
@@ -527,14 +527,14 @@
       "moduleId": "thsv.stream-session-guard",
       "kind": "extension",
       "name": "THSV StreamBridge - Stream Break & End Guard",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "dd7392ba50513408c05629fe86b230f33b3feea07a46a74c760008cfd2105119",
+      "manifestSha256": "06b21f0e034e6c5fdc84fd9ec020f740dc634c4339ebef2be0dd077fce7e8c07",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Stream-Break-End-Guard-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Stream-Break-End-Guard-4.1.176.sb",
           "size": 5396,
-          "sha256": "54f8b72e4b660c7767ed6410f30a876a991271a4cd6b38e51b9b790bc56221fa"
+          "sha256": "b4f2717d2ccc6b19c52fdd8dec4fc7cccea8f3f507db54d8cb69bfa3530c5ebb"
         }
       ]
     },
@@ -543,14 +543,14 @@
       "moduleId": "thsv.streamer-punishments",
       "kind": "extension",
       "name": "THSV StreamBridge - Streamer Punishments",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "9a989b88b68271ef74b46f02b9b38ff288fd45e051f1544ede0828a9697fc658",
+      "manifestSha256": "e6bfdfd2276daf7774c58176735d54d241895a7e6df8d0fe636adaea3eb421ac",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Streamer-Punishments-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Streamer-Punishments-4.1.176.sb",
           "size": 4224,
-          "sha256": "eaa214a2e455b02bafcb08725bad9c26381554cd26631997f4c83e1e1a78598c"
+          "sha256": "c4dd184e2c50222ada8cd39537036965d3ead45f66d7775ba6754d999c78a795"
         }
       ]
     },
@@ -559,14 +559,14 @@
       "moduleId": "thsv.subathon-timer",
       "kind": "extension",
       "name": "THSV StreamBridge - Subathon Timer",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "a2022f3be4489ebbe1c5e901a0808dea94f602dd5465a4f1cd30f4f141d38054",
+      "manifestSha256": "98ae65f55f0fa321acd6a09a676a67e7a0ed98e0d6eb1228deda0cc2ab0a4c14",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Subathon-Timer-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Subathon-Timer-4.1.176.sb",
           "size": 4636,
-          "sha256": "7249504327b698650a862773af359081d84d37c4734b87efbe0a9b8c1b599bff"
+          "sha256": "aafbbeb6f6d80e5f15b6cafd6ccbedbed771a0e78f0488f498daee5f11c579a1"
         }
       ]
     },
@@ -574,14 +574,14 @@
       "folder": "tikfinity-intake",
       "kind": "core",
       "name": "THSV StreamBridge - TikFinity Intake",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "a7bd5006bb3af586f33c8f58a86f67e07cd3ec2aed5881162afe957e1363e176",
+      "manifestSha256": "7efdbff6d64cb4cf82b2193e140e496f43eb9f423ea5f43b1417ae52c40b4898",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-TikFinity-Intake-4.1.175.sb",
+          "filename": "THSV-StreamBridge-TikFinity-Intake-4.1.176.sb",
           "size": 6188,
-          "sha256": "b123ed70d281ea414f4aae332019366f5ffa0485561ba7aa98545d820ba9c0fc"
+          "sha256": "0e834d6f9016a9747ef7a6484a7a3f181d89d6e0a1d4968ad36cd4b1595180b7"
         }
       ]
     },
@@ -589,14 +589,14 @@
       "folder": "timed-message-output",
       "kind": "core",
       "name": "THSV StreamBridge - Timed Message Output",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "b9fe5e79680fd8ad3978e6318b09646bada57d2ee7cfc89f6b7723b7fd205251",
+      "manifestSha256": "7a070cf6fd6d28394a57ee602b26d02a077ed22a6d573d28e88d4a718678d85e",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Timed-Message-Output-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Timed-Message-Output-4.1.176.sb",
           "size": 6608,
-          "sha256": "1ef45e8dbe2a839b7a41301b6d4595eed980c80fc48fa486536b3b7057339224"
+          "sha256": "650cd34007d376c988cbe4cab0365e5c377b7b9ab8077624b1b2749da28abeaa"
         }
       ]
     },
@@ -605,14 +605,14 @@
       "moduleId": "thsv.user-translate",
       "kind": "extension",
       "name": "THSV StreamBridge - Translate",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "021e2c171a2fe420c20466c5ee4e16ccd6f4cf80a74d845e6487d5d5c5ee76a8",
+      "manifestSha256": "6c98b5b549edb09be0a1951005f25b39205ceeafb8fb48d0f3cd2a7ba9826ee3",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-User-Translate-4.1.175.sb",
+          "filename": "THSV-StreamBridge-User-Translate-4.1.176.sb",
           "size": 10440,
-          "sha256": "86a394ff7304cb60fbc12e0b54b2e43fc46199f58e4bc697dc39fc907fa64b7c"
+          "sha256": "cd0785c247bd6c520b2830b45385865eb4f2174016a47b5b0e357b7eba565fac"
         }
       ]
     },
@@ -621,14 +621,14 @@
       "moduleId": "thsv.viewer-lobby",
       "kind": "extension",
       "name": "THSV StreamBridge - Viewer Lobby",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "678c0fd02948002ba92322ea0c7e01d41d216e95d19098f21abee366817ac72e",
+      "manifestSha256": "856b24e97567776cfc765024ef18807b06a9ce218fb33df90aa21fcb6817511c",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Viewer-Lobby-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Viewer-Lobby-4.1.176.sb",
           "size": 3796,
-          "sha256": "e834475312f97be5c7704a578c188c07be3da35fff891b1a2a87c11e3531d9ad"
+          "sha256": "e0457609d4374b570c7ff677789c3ceb23ef4f8fc5f3f72ab93f01d6b6590935"
         }
       ]
     },
@@ -637,14 +637,14 @@
       "moduleId": "thsv.viewer-spotlight",
       "kind": "extension",
       "name": "THSV StreamBridge - Viewer Spotlight",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "87f8e158c7c30e90d5b3449c0312087018cd96121e1862564a986d76972c43ff",
+      "manifestSha256": "6a73e49bac9b6b336f706ec3aea3efbc2567cb10f2dce0ebfb25d3c0a4730757",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Viewer-Spotlight-4.1.175.sb",
-          "size": 2368,
-          "sha256": "24f8115710e4f55d1146586d1119e8555c8eef1282aef00f9dd826a7484d048d"
+          "filename": "THSV-StreamBridge-Viewer-Spotlight-4.1.176.sb",
+          "size": 2372,
+          "sha256": "092ea40a882a42f98a66e668496d75e11d8d18128232b047bbeb156a81d2bc20"
         }
       ]
     },
@@ -653,14 +653,14 @@
       "moduleId": "thsv.village-fun-commands",
       "kind": "extension",
       "name": "THSV StreamBridge - Village Fun Commands",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "c027c7e3a04cc29723cabab977dbfe30676ede9f07b69ff4919c945264e682a6",
+      "manifestSha256": "46e15eb423123222e670c2560be365ff1f2e379aab19807c5538607e1bb20dce",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Village-Fun-Commands-4.1.175.sb",
-          "size": 9808,
-          "sha256": "cbb0f075d9698c5a90d33b366ea9edf282dad2fde2b6154cc7e005773a27b444"
+          "filename": "THSV-StreamBridge-Village-Fun-Commands-4.1.176.sb",
+          "size": 9804,
+          "sha256": "c9842ac0e50631f590ea315cfffc30095e7af9cf6231f9ac7c5d78b53c0a8139"
         }
       ]
     },
@@ -669,14 +669,14 @@
       "moduleId": "thsv.village-hydration-station",
       "kind": "extension",
       "name": "THSV StreamBridge - Village Hydration Station",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "50e266f1030c94179928e3d8a9c724e8f26d91a1c22b5b8e5f0ff8b97eb44f07",
+      "manifestSha256": "06d5d4f9fd4a923cc53e02b792ef72a0f59553000794d9eff0ea3b7323811779",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Village-Hydration-Station-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Village-Hydration-Station-4.1.176.sb",
           "size": 5204,
-          "sha256": "4dde51047130b44b22097c91d13df99d64839fab72d45b1be50043997a54ffc0"
+          "sha256": "eea3dcee4b71ab064dcb8275c01ed445d567cfaa41ba373c749ce9fefd1d2750"
         }
       ]
     },
@@ -685,14 +685,14 @@
       "moduleId": "thsv.village-jukebox",
       "kind": "extension",
       "name": "THSV StreamBridge - Village Jukebox",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "27686bec1b2825a7fedd8b42792469fc4cf9ee7f1a6a8820235cf4f1be12c5ce",
+      "manifestSha256": "1cf718f3247ccc5f5753fc465ac418a2d2bf0d9452368b2fbab6f93741d66289",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Village-Jukebox-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Village-Jukebox-4.1.176.sb",
           "size": 15160,
-          "sha256": "a476a54c8f2ed059d2ad2777697e4cbdb0aaa6eb45f9bdee48383d2b474e0058"
+          "sha256": "e9a17f3cfb12106a7bdf308c67e6990905910bba5dcaadc20d2741cbef5a6e17"
         }
       ]
     },
@@ -701,14 +701,14 @@
       "moduleId": "thsv.voice-relay",
       "kind": "extension",
       "name": "THSV StreamBridge - Voice Relay",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "f925c62e0acf941c5ed0aa81a46a94715f0f32a7bcae687be44fdcdfd2f36ed8",
+      "manifestSha256": "3ff0576e6a15592b6136d11fb73211cc7caac7b48017e9dc263211b7696e8353",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Voice-Relay-4.1.175.sb",
+          "filename": "THSV-StreamBridge-Voice-Relay-4.1.176.sb",
           "size": 6664,
-          "sha256": "5e4431973c5d9fd879b87c27cd1f8a0e0d59eb43f6488d395b7d9d2c9a64a525"
+          "sha256": "efc66412faab0ec7aec17c252caf5ad26591702f2d3cac13884ade37edcaf075"
         }
       ]
     },
@@ -716,14 +716,14 @@
       "folder": "wizard-launcher",
       "kind": "core",
       "name": "THSV StreamBridge - Setup Wizard Launcher",
-      "version": "4.1.175",
+      "version": "4.1.176",
       "minimumStreamerBotVersion": "1.0.7",
-      "manifestSha256": "5e8b2cea06752df9c5d2dfff321a8b60fccd06ad179b34c62f4cf7ae82a8d928",
+      "manifestSha256": "7626147de27087e2056a7c8c38faaab66d7b4b3bfcd7cbbf04723d645388f4a8",
       "imports": [
         {
-          "filename": "THSV-StreamBridge-Setup-Wizard-Launcher-4.1.175.sb",
-          "size": 4928,
-          "sha256": "2a54582e38f8ba371db1108d389524357d1adc211e1657eceb04e6adf170e30a"
+          "filename": "THSV-StreamBridge-Setup-Wizard-Launcher-4.1.176.sb",
+          "size": 4932,
+          "sha256": "47c04b520ea7164e0b046195cb1e9eb9e9cf994a3cb93ede51de5b10497c4f66"
         }
       ]
     }

@@ -3,7 +3,7 @@
   "packageKind": "executable",
   "author": "THSV StreamBridge",
   "description": "Viewers spend points on short screen effects or on-camera exercises, with a countdown, a safe scene and monthly totals.",
-  "changelog": "4.1.175: aligned with THSV StreamBridge 4.1.175, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 4.0.36: added Streamer Punishments.",
+  "changelog": "4.1.176: aligned with THSV StreamBridge 4.1.176, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 4.0.36: added Streamer Punishments.",
   "permissions": [
     "events.subscribe",
     "streamerbot.run-approved-action",
@@ -26,11 +26,11 @@
     "contractVersion": "2.0.0-preview.1",
     "moduleId": "thsv.streamer-punishments",
     "name": "Streamer Punishments",
-    "version": "4.1.175",
+    "version": "4.1.176",
     "minimumCoreVersion": "2.0.0-preview.1",
     "maximumTestedCoreVersion": "2.0.0-preview.1",
-    "minimumBridgeVersion": "4.1.175",
-    "maximumTestedBridgeVersion": "4.1.175",
+    "minimumBridgeVersion": "4.1.176",
+    "maximumTestedBridgeVersion": "4.1.176",
     "dependencies": [
       "thsv.viewer-foundation"
     ],
@@ -108,7 +108,7 @@
     {
       "path": "dist/index.js",
       "size": 57113,
-      "sha256": "bcc9d90cb692fe936aa97405e840221969a928ad9bf12b5cdc4d9a53b85b003e"
+      "sha256": "54e0f33b0baae6563fd1a6c5a707a1b3750b1f4c87feb159a54a01cbe8af881b"
     },
     {
       "path": "schemas/config.json",

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [4.1.176] - 2026-12-04
+
 - Added: Random Clip Player shows the clip's game box art on the clip, in any corner, at any size, and moved anywhere with Move across and Move up or down. A clip border joins the art so the two read as one frame; change its colour and width, or turn either off. Clips without a category show no art. Re-import the Clip Library Cache package so shared clips carry their category too.
 - Changed: StreamBridge asks with its own pop-ups instead of the browser's "127.0.0.1:8787 says" boxes, in the Wizard, the Control Panel and the Jukebox remote. Each one has a short title, the details below, and buttons that say what happens (Remove, Restart, Import). A risky choice starts on Cancel.
 - Changed: buttons use SprigCast's colours, one colour per job: green Save/Create/Add, red Remove/Delete, sky blue Test/Apply, amber Defaults/Reset, slate Cancel, violet More, blue Tips. They also share SprigCast's look: pill shaped, a flat fill with a light shade inside the edge, and no top glow.
