@@ -11,11 +11,15 @@
     ['en', 'English'], ['es', 'Español'], ['de', 'Deutsch'], ['fr', 'Français'], ['it', 'Italiano'],
     ['pt-BR', 'Português (Brasil)'], ['ja', '日本語'], ['ko', '한국어'], ['zh-CN', '简体中文'],
   ]);
+  // Languages streamers can pick right now (schemas/config.ts ENABLED_LANGUAGE_CODES). The word lists
+  // stay; add a code here and there to switch a language back on. With one language, no picker shows.
+  // Browser tests switch every language on through window.__thsvEnabledLanguages to keep the word lists covered.
+  const ENABLED = Object.freeze(Array.isArray(window.__thsvEnabledLanguages) ? window.__thsvEnabledLanguages : ['en']);
   const STORAGE_KEY = 'thsv.wizard.language';
   const SKIP = 'script,style,textarea,input,select option[value=""],code,pre,kbd,[data-no-translate],[contenteditable="true"]';
   const ATTRIBUTES = ['placeholder', 'title', 'aria-label'];
 
-  const supported = new Set(LANGUAGES.map(([code]) => code));
+  const supported = new Set(LANGUAGES.map(([code]) => code).filter((code) => ENABLED.includes(code)));
   const stored = (() => { try { return localStorage.getItem(STORAGE_KEY); } catch { return null; } })();
   const language = stored && supported.has(stored) ? stored : 'en';
 
@@ -118,7 +122,7 @@
   }
 
   // Pages such as the Control Panel follow the Wizard's choice without showing their own picker.
-  if (document.currentScript?.dataset.picker !== 'off') addPicker();
+  if (document.currentScript?.dataset.picker !== 'off' && supported.size > 1) addPicker();
   document.documentElement.lang = language;
   if (language === 'en') return;
 
