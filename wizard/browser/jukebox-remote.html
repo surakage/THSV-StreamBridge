@@ -11,7 +11,7 @@
 <section id="workspace" class="hidden">
   <p id="notice" class="blocker hidden" role="status"></p>
   <section class="card now" aria-labelledby="now-heading">
-    <h2 id="now-heading">Now playing</h2>
+    <h2 id="now-heading">Now Playing</h2>
     <div id="now"></div>
     <p id="up-next" class="up-next"></p>
     <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
@@ -23,18 +23,18 @@
     <label class="volume">Volume <input id="volume" type="range" min="0" max="100" step="5"><output id="volume-value"></output></label>
   </section>
   <section class="card" aria-labelledby="queue-heading">
-    <div class="card-head"><h2 id="queue-heading">Up next</h2><span class="head-actions"><button type="button" class="small hidden" id="approve-all" data-op="approve-all" title="Let every waiting video play in its turn">Approve all</button><button type="button" class="ghost small" data-op="clear">Clear</button></span></div>
+    <div class="card-head"><h2 id="queue-heading">Up Next</h2><span class="head-actions"><button type="button" class="small hidden" id="approve-all" data-op="approve-all" title="Let every waiting video play in its turn">Approve All</button><button type="button" class="ghost small" data-op="clear">Clear</button></span></div>
     <p id="review-hint" class="hint hidden">New requests wait here until you approve them, so you can check the title before anything plays on stream.</p>
     <ol id="queue" class="videos"></ol>
   </section>
   <section class="card" aria-labelledby="block-heading">
-    <h2 id="block-heading">Block a video</h2>
+    <h2 id="block-heading">Block a Video</h2>
     <form id="block-form"><input name="video" maxlength="300" placeholder="Paste a YouTube link" autocomplete="off" aria-label="YouTube link to block"><button type="submit" class="ghost">Block</button></form>
   </section>
-  <details class="card" id="history-card"><summary><h2>Played and requested</h2></summary>
-    <button type="button" class="ghost small" id="copy-links">Copy all links</button>
+  <details class="card" id="history-card"><summary><h2>History</h2></summary>
+    <button type="button" class="ghost small" id="copy-links">Copy Links</button>
     <ol id="history" class="videos"></ol>
   </details>
   <p id="result" class="result" role="status" aria-live="polite"></p>
 </section>
-</main><script src="/wizard/jukebox-remote.js"></script><script src="/wizard/i18n.js" data-picker="off"></script></body></html>
+</main><script src="/wizard/dialog.js"></script><script src="/wizard/button-tones.js"></script><script src="/wizard/jukebox-remote.js"></script><script src="/wizard/i18n.js" data-picker="off"></script></body></html>

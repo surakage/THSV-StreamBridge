@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import type { Page } from '@playwright/test';
-import { expect, test } from './fixtures.js';
+import { expect, test, acceptStreamBridgeDialogs } from './fixtures.js';
 import { STREAMBRIDGE_VERSION } from '../../bridge/version.js';
 
 async function unlock(page: Page): Promise<void> {
@@ -638,7 +638,7 @@ test('Your data backs up everything, exports one extension and stages a restore'
   await card.locator(`[data-your-data-restore-backup="${backup}"]`).click();
   await expect(card.locator('.your-data-restore')).toContainText('Old Extension');
   await expect(card.locator('.your-data-choices input[value="thsv.gone"]')).toBeDisabled();
-  page.once('dialog', (dialog) => void dialog.accept());
+  await acceptStreamBridgeDialogs(page, { times: 1 });
   await card.getByRole('button', { name: 'Restore on next start' }).click();
   await expect(card.locator('#your-data-state')).toContainText('1 extension will be restored when StreamBridge restarts');
   await expect(card.locator('.your-data-pending')).toContainText('Restore waiting for a restart');
@@ -781,7 +781,7 @@ test('universal import recovery previews, repairs, restarts, and verifies the tr
   await page.route('**/wizard/api/streamerbot/triggers/backups', async (route) => await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ backups: [] }) }));
   await page.route('**/wizard/api/streamerbot-launcher/start', async (route) => await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ output: 'Streamer.bot is ready.', status: { supported: true, configured: true, executableExists: true, websocketPort: 8081, state: 'ready', optionalApps: {} } }) }));
   await page.route('**/wizard/api/test-all-integrations', async (route) => await route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ready: true, checks: [], suppressed: [] }) }));
-  page.on('dialog', (dialog) => void dialog.accept());
+  await acceptStreamBridgeDialogs(page);
   await unlock(page);
   await page.getByRole('button', { name: 'Streamer.bot Import', exact: true }).click();
   const downloadPromise = page.waitForEvent('download');
@@ -806,7 +806,7 @@ test('Restart Bridge still goes through when another Wizard tab is stuck holding
   await stuck.evaluate(() => { void navigator.locks.request('thsv-streambridge-wizard-mutable', { mode: 'exclusive' }, async () => await new Promise(() => undefined)); });
   await page.bringToFront();
   await page.route('**/health', async (route) => { healthCalls += 1; if (healthCalls <= 2) await route.fulfill({ status: 503, body: 'restarting' }); else await route.continue(); });
-  page.once('dialog', (dialog) => void dialog.accept());
+  await acceptStreamBridgeDialogs(page, { times: 1 });
   await page.locator('#restart-bridge').click();
   await expect(page.locator('#wizard-feedback-message')).toHaveText('StreamBridge restarted. Your saved settings are active.', { timeout: 45_000 });
   expect(restartCalls).toBe(1);
@@ -823,7 +823,7 @@ test('Restart Bridge restarts from the header and reconnects the same tab', asyn
   await expect(page.locator('#restart-bridge')).toBeVisible();
   // The Bridge answers its health check again after a short gap, as during a real restart.
   await page.route('**/health', async (route) => { healthCalls += 1; if (healthCalls <= 2) await route.fulfill({ status: 503, body: 'restarting' }); else await route.continue(); });
-  page.once('dialog', (dialog) => void dialog.accept());
+  await acceptStreamBridgeDialogs(page, { times: 1 });
   await page.locator('#restart-bridge').click();
   await expect(page.locator('#wizard-feedback-message')).toHaveText('StreamBridge restarted. Your saved settings are active.', { timeout: 20_000 });
   expect(restartBody).toEqual({ approvedByCreator: true, reopenWizard: false });

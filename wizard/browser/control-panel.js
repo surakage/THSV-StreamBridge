@@ -92,15 +92,19 @@
       // Pro extensions carry a small label. Nothing is locked by it during the beta.
       if (tab.pro === true) { const pro = element('span', 'pro-tag', 'Pro'); pro.title = 'Part of Pro after the beta. Free for now.'; button.append(' ', pro); }
       if (!tab.available) { offList.append(button); continue; }
-      const name = typeof tab.group === 'string' && tab.group ? tab.group : 'More extensions';
+      const name = typeof tab.group === 'string' && tab.group ? tab.group : 'More Extensions';
       if (!groups.has(name)) groups.set(name, []);
       groups.get(name).push(button);
     }
-    const named = [...groups.keys()].filter((name) => name !== 'More extensions');
+    const named = [...groups.keys()].filter((name) => name !== 'More Extensions');
     const showHeadings = named.length > 0 && groups.size > 1;
-    for (const name of [...named, ...(groups.has('More extensions') ? ['More extensions'] : [])]) {
-      if (showHeadings) { const heading = element('p', 'tab-group', name); heading.setAttribute('role', 'presentation'); nav.append(heading); }
-      for (const button of groups.get(name)) nav.append(button);
+    // Each group is its own titled card, so the sections read apart at a glance (user 2026-12-04).
+    for (const name of [...named, ...(groups.has('More Extensions') ? ['More Extensions'] : [])]) {
+      const section = element('div', 'tab-section'); section.setAttribute('role', 'presentation');
+      if (showHeadings) { const heading = element('p', 'tab-group', name); heading.setAttribute('role', 'presentation'); heading.append(element('span', 'tab-count', String(groups.get(name).length))); section.append(heading); }
+      const list = element('div', 'tab-list'); list.setAttribute('role', 'presentation');
+      for (const button of groups.get(name)) list.append(button);
+      section.append(list); nav.append(section);
     }
     if (offList.childElementCount) { off.append(element('summary', '', `Turned off (${String(offList.childElementCount)})`), offList); nav.append(off); }
     filterTabs(byId('tab-filter')?.value);
@@ -109,10 +113,9 @@
     const words = String(query || '').trim().toLowerCase();
     for (const button of byId('tabs').querySelectorAll('[data-tab]')) button.hidden = words !== '' && !button.textContent.toLowerCase().includes(words);
     const off = byId('tabs').querySelector('.off-tabs'); if (off && words !== '' && off.querySelector('[data-tab]:not([hidden])')) off.open = true;
-    for (const heading of byId('tabs').querySelectorAll('.tab-group')) {
-      let next = heading.nextElementSibling; let visible = false;
-      while (next && next.matches('[data-tab]')) { if (!next.hidden) visible = true; next = next.nextElementSibling; }
-      heading.hidden = !visible;
+    for (const section of byId('tabs').querySelectorAll('.tab-section')) {
+      section.hidden = !section.querySelector('[data-tab]:not([hidden])');
+      const count = section.querySelector('.tab-count'); if (count) count.textContent = String(section.querySelectorAll('[data-tab]:not([hidden])').length);
     }
   }
   function selectedTab() { return state.tabs.find((tab) => tab.moduleId === state.selected); }
@@ -348,7 +351,7 @@
     const settings = element('div', 'settings-area'); settings.id = 'settings-area';
     if (quick.length) {
       const card = element('section', 'card quick-card'); const top = element('div', 'card-top');
-      top.append(element('h3', '', 'Quick controls'), element('span', 'hint', 'Changes save the moment you make them.')); card.append(top);
+      top.append(element('h3', '', 'Quick Controls'), element('span', 'hint', 'Changes save the moment you make them.')); card.append(top);
       const grid = element('div', 'controls'); for (const field of quick) grid.append(fieldControl(field)); card.append(grid); settings.append(card);
     }
     if (lists.length) {
@@ -415,14 +418,17 @@
     finally { state.busy = false; if (source) source.disabled = false; renderLive(); }
   }
 
-  document.addEventListener('click', (event) => {
+  document.addEventListener('click', async (event) => {
     const target = event.target instanceof Element ? event.target : null; if (!target) return;
     const tabButton = target.closest('[data-tab]');
     if (tabButton && !tabButton.disabled) {
-      if (document.querySelector('.fold.dirty') && !confirm('A list in this tab has unsaved changes. Leave without saving?')) return;
+      if (document.querySelector('.fold.dirty') && !await confirmDialog('A list in this tab has unsaved changes. Leave without saving?')) return;
       state.selected = tabButton.dataset.tab; state.status = null; state.message = '';
       try { localStorage.setItem(TAB_KEY, state.selected); } catch { /* Not remembered. */ }
-      renderTabs(); renderPanel(); void refreshStatus(); return;
+      renderTabs(); renderPanel(); void refreshStatus();
+      // On a phone the list sits above the tab: show the picked tab.
+      if (window.matchMedia('(max-width: 46rem)').matches) byId('panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
     }
     const summary = target.closest('.fold > summary');
     if (summary) { const fold = summary.parentElement; const key = fold.dataset.foldKey; setTimeout(() => { if (fold.open) { state.openFolds.add(key); state.closedFolds.delete(key); } else { state.openFolds.delete(key); state.closedFolds.add(key); } }, 0); return; }
@@ -440,7 +446,7 @@
     if (target.closest('[data-remove-chip]')) { const list = target.closest('.chips'); target.closest('.chip').remove(); changed(list); return; }
     const button = target.closest('button[data-action]');
     if (button && !button.closest('form.action-form')) {
-      if (button.dataset.confirm && !confirm(button.dataset.confirm)) return;
+      if (button.dataset.confirm && !await confirmDialog(button.dataset.confirm)) return;
       void run(button.dataset.action, button.dataset.values ? JSON.parse(button.dataset.values) : undefined, button);
     }
   });
@@ -448,14 +454,14 @@
     if (event.key === 'Enter' && event.target instanceof Element && event.target.closest('[data-quick]') && event.target.matches('input:not([type=checkbox]):not([type=radio])')) { event.preventDefault(); scheduleQuick(event.target.closest('[data-quick]'), 0); return; }
     if (event.key === 'Enter' && event.target instanceof Element && event.target.matches('[data-chip-input]')) { event.preventDefault(); addChip(event.target.closest('.chips')); }
   });
-  document.addEventListener('submit', (event) => {
+  document.addEventListener('submit', async (event) => {
     const form = event.target; if (!(form instanceof HTMLFormElement)) return;
     if (form.id === 'login-form') {
       event.preventDefault(); const token = byId('token').value.trim(); byId('token').value = '';
       authenticate(token).then(() => { byId('login-error').textContent = ''; }, (error) => { byId('login-error').textContent = error.message; }); return;
     }
     if (form.classList.contains('action-form')) {
-      event.preventDefault(); if (form.dataset.confirm && !confirm(form.dataset.confirm)) return;
+      event.preventDefault(); if (form.dataset.confirm && !await confirmDialog(form.dataset.confirm)) return;
       const values = {}; for (const input of form.querySelectorAll('input')) values[input.name] = input.dataset.kind === 'number' ? Number(input.value) : input.value.trim();
       void run(form.dataset.action, values, form.querySelector('button')); return;
     }

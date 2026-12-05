@@ -1441,14 +1441,14 @@ async function changePoints(button) {
 async function deletePointsViewer(button) {
   const row = button.closest('[data-points-viewer]'); const viewerId = row?.dataset.pointsViewer; if (!viewerId) return;
   const name = row.dataset.pointsName || 'this viewer';
-  if (!confirm(`Delete ${name} from the points list? Their points are gone for good.`)) return;
+  if (!await confirmDialog(`Delete ${name} from the points list? Their points are gone for good.`)) return;
   try { await pointsAdmin({ operation: 'delete', viewerId, approvedByCreator: true }); pointsStatus(`${name} was deleted.`); await loadPointsList(); } catch (error) { pointsStatus(error.message); }
 }
 
 async function changePendingPoints(button, remove) {
   const row = button.closest('[data-points-pending]'); const key = row?.dataset.pointsPending; if (!key) return;
   try {
-    if (remove) { if (!confirm('Delete this imported name?')) return; await pointsAdmin({ operation: 'pending-delete', key, approvedByCreator: true }); }
+    if (remove) { if (!await confirmDialog('Delete this imported name?')) return; await pointsAdmin({ operation: 'pending-delete', key, approvedByCreator: true }); }
     else await pointsAdmin({ operation: 'pending-set', key, amount: Math.max(0, Math.floor(Number(row.querySelector('[data-points-amount]')?.value) || 0)), approvedByCreator: true });
     await loadPointsList();
   } catch (error) { pointsStatus(error.message); }
@@ -1457,7 +1457,7 @@ async function changePendingPoints(button, remove) {
 async function bulkPoints(event) {
   event.preventDefault(); const form = event.currentTarget;
   const amount = Math.floor(Number(form.elements.amount.value)); const scope = form.elements.scope.value;
-  if (!confirm(`Give ${String(amount)} points to ${scope === 'all' ? 'everyone in the list' : 'everyone seen in the last 3 hours'}?`)) return;
+  if (!await confirmDialog(`Give ${String(amount)} points to ${scope === 'all' ? 'everyone in the list' : 'everyone seen in the last 3 hours'}?`)) return;
   try { const result = await pointsAdmin({ operation: 'bulk-add', amount, scope, sinceMinutes: 180, approvedByCreator: true }); pointsStatus(`Gave ${String(amount)} ${result.currencyName} to ${String(result.viewers)} viewer${result.viewers === 1 ? '' : 's'}.`); await loadPointsList(); }
   catch (error) { pointsStatus(error.message); }
 }
@@ -1539,7 +1539,7 @@ async function previewPointsImport(event) {
 async function applyPointsImport(button) {
   const form = document.querySelector('[data-points-import-form]'); const status = document.querySelector('[data-points-import-status]');
   if (!form || !pointsManager.importRows) return;
-  if (!confirm('Import these points now? You can undo the last import afterwards.')) return;
+  if (!await confirmDialog('Import these points now? You can undo the last import afterwards.')) return;
   button.disabled = true;
   try {
     const result = await pointsAdmin({ operation: 'import', mode: form.elements.mode.value, dryRun: false, approvedByCreator: true, rows: pointsManager.importRows, reason: `Imported ${pointsManager.importName}`.slice(0, 200) });
@@ -1548,7 +1548,7 @@ async function applyPointsImport(button) {
 }
 async function undoPointsImport() {
   const status = document.querySelector('[data-points-import-status]');
-  if (!confirm('Undo the last import and put everyone back the way they were?')) return;
+  if (!await confirmDialog('Undo the last import and put everyone back the way they were?')) return;
   try { const result = await pointsAdmin({ operation: 'undo-import', approvedByCreator: true }); if (status) status.textContent = `Undone. ${String(result.restored)} record${result.restored === 1 ? '' : 's'} put back.`; await loadPointsList(); }
   catch (error) { if (status) status.textContent = error.message; }
 }
@@ -1717,7 +1717,7 @@ async function runJukeboxKeyTest(button) {
   } catch (error) { say(error.message); }
   finally { button.disabled = false; }
 }
-document.addEventListener('click', (event) => {
+document.addEventListener('click', async (event) => {
   const target = event.target instanceof Element ? event.target : null;
   const remote = target?.closest('[data-open-jukebox-remote]'); if (remote) { void openJukeboxRemote(remote); return; }
   const copy = target?.closest('[data-jukebox-copy-links]');
@@ -1730,11 +1730,11 @@ document.addEventListener('click', (event) => {
   const keyTest = target?.closest('[data-jukebox-key-test]'); if (keyTest) { void runJukeboxKeyTest(keyTest); return; }
   const button = target?.closest('[data-jukebox-op]'); if (!button) return;
   const operation = button.dataset.jukeboxOp;
-  if (operation === 'clear' && !confirm('Clear the whole queue? Everyone in it gets their points back.')) return;
+  if (operation === 'clear' && !await confirmDialog('Clear the whole queue? Everyone in it gets their points back.')) return;
   const request = { operation };
   if (button.dataset.jukeboxRequest) request.requestId = button.dataset.jukeboxRequest;
   if (button.dataset.jukeboxVideo) { request.video = button.dataset.jukeboxVideo; if (button.dataset.jukeboxTitle) request.title = button.dataset.jukeboxTitle; }
-  if (operation === 'block' && !confirm(`Block "${button.dataset.jukeboxTitle || request.video}"? It will be removed and can never be requested again.`)) return;
+  if (operation === 'block' && !await confirmDialog(`Block "${button.dataset.jukeboxTitle || request.video}"? It will be removed and can never be requested again.`)) return;
   void runJukeboxOperation(request, button);
 });
 document.addEventListener('submit', (event) => {
@@ -2440,7 +2440,7 @@ function renderAddOns() {
 async function installOfficialAddOnUpdate(event) {
   const moduleId = event.currentTarget.dataset.installAddonUpdate;
   const version = event.currentTarget.dataset.installAddonVersion;
-  if (!confirm(`Update ${moduleId} to ${version}? StreamBridge will verify the authenticated release, publisher, compatibility, checksums, and inner package before installing it. Saved settings and state are preserved. Restart StreamBridge after finishing your selected updates.`)) return;
+  if (!await confirmDialog(`Update ${moduleId} to ${version}? StreamBridge will verify the authenticated release, publisher, compatibility, checksums, and inner package before installing it. Saved settings and state are preserved. Restart StreamBridge after finishing your selected updates.`)) return;
   const button = event.currentTarget;
   const status = byId('addon-update-state');
   button.disabled = true;
@@ -2470,7 +2470,7 @@ async function installAllCompatibleAddOnUpdates(event) {
   const updates = (state.addOnUpdates?.addOns || []).filter((entry) => entry.state === 'update-available' && entry.latestVersion);
   if (!updates.length) return;
   const summary = updates.map((entry) => `${entry.moduleId} -> ${entry.latestVersion}`).join('\n');
-  if (!confirm(`Update these ${updates.length} compatible official extension(s)?\n\n${summary}\n\nEvery package will be independently authenticated and verified. Saved settings and state are preserved. StreamBridge will need one restart after the batch finishes.`)) return;
+  if (!await confirmDialog(`Update these ${updates.length} compatible official extension(s)?\n\n${summary}\n\nEvery package will be independently authenticated and verified. Saved settings and state are preserved. StreamBridge will need one restart after the batch finishes.`)) return;
   const button = event.currentTarget;
   const status = byId('addon-update-state');
   button.disabled = true;
@@ -2587,7 +2587,7 @@ async function addViewerFoundationLink(event) {
   if (existing.includes(link)) { viewerAdminOutput('That exact account link already exists.'); return; }
   if (existing.some((value) => { const parts = String(value).split('|'); return parts[1] === platform && parts[2] === userId && parts[0] !== viewerId; })) { viewerAdminOutput('That stable platform account is already assigned to another Viewer Foundation ID.'); return; }
   if (existing.length >= 100) { viewerAdminOutput('Viewer Foundation supports at most 100 explicit account links.'); return; }
-  if (!confirm(`Link ${platform} stable account ${userId} to ${viewerId}? Verify ownership before continuing.`)) return;
+  if (!await confirmDialog(`Link ${platform} stable account ${userId} to ${viewerId}? Verify ownership before continuing.`)) return;
   try { await saveViewerFoundationLinks([...existing, link], { operation: 'link-audit', linkAction: 'add', viewerId, platform, userId, reason: form.elements.reason.value.trim(), approvedByCreator: true }); }
   catch (error) { viewerAdminOutput(error.message); }
 }
@@ -2596,7 +2596,7 @@ async function removeViewerFoundationLink(event) {
   const link = event.currentTarget.dataset.viewerLinkRemove; const parts = String(link || '').split('|');
   if (parts.length !== 3) return;
   const [viewerId, platform, userId] = parts;
-  if (!confirm(`Remove the ${platform} stable account link from ${viewerId}? The viewer may receive a separate platform-scoped identity after restart.`)) return;
+  if (!await confirmDialog(`Remove the ${platform} stable account link from ${viewerId}? The viewer may receive a separate platform-scoped identity after restart.`)) return;
   const existing = [...(viewerFoundationAddOn()?.settings?.accountLinks || [])];
   try { await saveViewerFoundationLinks(existing.filter((value) => value !== link), { operation: 'link-audit', linkAction: 'remove', viewerId, platform, userId, reason: 'Creator removed a verified account link', approvedByCreator: true }); }
   catch (error) { viewerAdminOutput(error.message); }
@@ -2612,7 +2612,7 @@ async function correctViewerFoundationRecord(event) {
   event.preventDefault(); const form = event.currentTarget;
   if (!form.checkValidity()) return form.reportValidity();
   const adjustment = form.elements.adjustment.value; const viewerId = form.elements.viewerId.value.trim();
-  if (!confirm(`Apply the ${adjustment} point correction to ${viewerId}? This changes live private progression state.`)) return;
+  if (!await confirmDialog(`Apply the ${adjustment} point correction to ${viewerId}? This changes live private progression state.`)) return;
   const request = { operation: 'correct', viewerId, adjustment, reason: form.elements.reason.value.trim(), approvedByCreator: true };
   if (adjustment !== 'reset') request.amount = Number(form.elements.amount.value);
   try { await viewerFoundationAdmin(request); } catch (error) { viewerAdminOutput(error.message); }
@@ -2622,7 +2622,7 @@ async function undoViewerFoundationCorrection(event) {
   event.preventDefault(); const form = event.currentTarget;
   if (!form.checkValidity()) return form.reportValidity();
   const auditId = form.elements.auditId.value.trim();
-  if (!confirm(`Undo correction ${auditId}? This succeeds only when no newer point activity changed the balance.`)) return;
+  if (!await confirmDialog(`Undo correction ${auditId}? This succeeds only when no newer point activity changed the balance.`)) return;
   try { await viewerFoundationAdmin({ operation: 'undo-correction', auditId, reason: form.elements.reason.value.trim(), approvedByCreator: true }); form.reset(); }
   catch (error) { viewerAdminOutput(error.message); }
 }
@@ -2631,7 +2631,7 @@ async function deleteViewerFoundationRecord(event) {
   event.preventDefault(); const form = event.currentTarget;
   if (!form.checkValidity()) return form.reportValidity();
   const viewerId = form.elements.viewerId.value.trim();
-  if (!confirm(`Permanently delete Viewer Foundation record ${viewerId}? This cannot be undone.`)) return;
+  if (!await confirmDialog(`Permanently delete Viewer Foundation record ${viewerId}? This cannot be undone.`)) return;
   try {
     const result = await viewerFoundationAdmin({ operation: 'delete', viewerId, approvedByCreator: true });
     if (result.accountLinksRequireRemoval) viewerAdminOutput(`${JSON.stringify(result, null, 2)}\n\nRemove this viewer's entries from Explicit account links, save settings, and restart StreamBridge to complete link-data removal.`);
@@ -2664,7 +2664,7 @@ async function previewViewerFoundationMigration() {
 
 async function applyViewerFoundationMigration() {
   if (!viewerMigrationPreview?.digest || !viewerMigrationPreview.records?.length) return viewerMigrationOutput('Preview the legacy state before importing it.');
-  if (!confirm(`Import the exact ${viewerMigrationPreview.records.length} previewed record(s) with ${viewerMigrationPreview.totalPoints} total points? Existing viewers keep the higher point total.`)) return;
+  if (!await confirmDialog(`Import the exact ${viewerMigrationPreview.records.length} previewed record(s) with ${viewerMigrationPreview.totalPoints} total points? Existing viewers keep the higher point total.`)) return;
   try {
     const result = await api('/wizard/api/viewer-foundation/migration', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ migrationDigest: viewerMigrationPreview.digest, approvedByCreator: true }) });
     viewerMigrationPreview = undefined;
@@ -2720,7 +2720,7 @@ async function deleteCommunityAnalyticsRecord(event) {
   event.preventDefault(); const form = event.currentTarget;
   if (!form.checkValidity()) return form.reportValidity();
   const viewerId = form.elements.viewerId.value.trim();
-  if (!confirm(`Permanently delete Community Analytics record ${viewerId}? Completed aggregate session totals will remain because they contain no viewer identity.`)) return;
+  if (!await confirmDialog(`Permanently delete Community Analytics record ${viewerId}? Completed aggregate session totals will remain because they contain no viewer identity.`)) return;
   try { await communityAnalyticsAdmin({ operation: 'delete', viewerId, approvedByCreator: true }); form.reset(); } catch (error) { analyticsAdminOutput(error.message); }
 }
 
@@ -2860,7 +2860,7 @@ async function importQuoteVaultFile(event) {
     const quotes = quoteRowsFrom(await file.text(), file.name);
     if (!quotes.length) throw new Error('No quotes were found in that file.');
     if (quotes.length > 300) throw new Error(`That file has ${String(quotes.length)} quotes. Import up to 300 at a time.`);
-    if (!confirm(`Add ${String(quotes.length)} quote${quotes.length === 1 ? '' : 's'} from ${file.name} to the library? Quotes you already have are skipped.`)) return;
+    if (!await confirmDialog(`Add ${String(quotes.length)} quote${quotes.length === 1 ? '' : 's'} from ${file.name} to the library? Quotes you already have are skipped.`)) return;
     const result = await quoteVaultAdmin({ operation: 'import', quotes, approvedByCreator: true });
     const parts = [`Added ${String(result.imported)}`];
     if (result.duplicates) parts.push(`${String(result.duplicates)} already in the library`);
@@ -2871,7 +2871,7 @@ async function importQuoteVaultFile(event) {
 }
 
 async function importQuoteVaultFromStreamerBot() {
-  if (!confirm('Import compatible Streamer.bot native quotes into Quote Vault? Existing quotes remain in Streamer.bot and duplicates are linked instead of copied twice.')) return;
+  if (!await confirmDialog('Import compatible Streamer.bot native quotes into Quote Vault? Existing quotes remain in Streamer.bot and duplicates are linked instead of copied twice.')) return;
   try {
     await quoteVaultAdmin({ operation: 'sync-import', approvedByCreator: true });
     const status = document.querySelector('[data-quote-vault-sync-status]');
@@ -2900,7 +2900,7 @@ async function editQuoteVaultQuote(event) {
 async function runQuoteVaultAction(event) {
   const operation = event.currentTarget.dataset.quoteVaultAction;
   const quoteId = Number(event.currentTarget.dataset.quoteId);
-  if (operation === 'delete' && !confirm(`Move quote #${quoteId} to recoverable trash?`)) return;
+  if (operation === 'delete' && !await confirmDialog(`Move quote #${quoteId} to recoverable trash?`)) return;
   try { await quoteVaultAdmin({ operation, quoteId, approvedByCreator: true }); }
   catch (error) { quoteVaultOutput(error.message); }
 }
@@ -2920,7 +2920,7 @@ async function refreshViewerSpotlightStatus() {
 }
 
 async function showViewerSpotlightStreamScore() {
-  if (!confirm('Show the current local Stream Score on the Viewer Spotlight overlay?')) return;
+  if (!await confirmDialog('Show the current local Stream Score on the Viewer Spotlight overlay?')) return;
   try { await viewerSpotlightAdmin({ operation: 'stream-score', approvedByCreator: true }); } catch (error) { spotlightAdminOutput(error.message); }
 }
 
@@ -2928,7 +2928,7 @@ async function displayViewerSpotlightCard(event) {
   event.preventDefault(); const form = event.currentTarget;
   if (!form.checkValidity()) return form.reportValidity();
   const displayName = form.elements.displayName.value.trim();
-  if (!confirm(`Display a live Viewer Spotlight card for ${displayName}?`)) return;
+  if (!await confirmDialog(`Display a live Viewer Spotlight card for ${displayName}?`)) return;
   const avatarUrl = form.elements.avatarUrl.value.trim();
   const request = { operation: 'display', platform: form.elements.platform.value, userId: form.elements.userId.value.trim(), displayName, sendDiscord: form.elements.sendDiscord.checked, approvedByCreator: true };
   if (avatarUrl) request.avatarUrl = avatarUrl;
@@ -2974,7 +2974,7 @@ async function pollFollowerPulseUntilIdle(token, attempts = 0) {
 }
 
 async function reconcileFollowerPulse() {
-  if (!confirm('Start a private Twitch follower snapshot now? It will not post names anywhere.')) return;
+  if (!await confirmDialog('Start a private Twitch follower snapshot now? It will not post names anywhere.')) return;
   try { await followerPulseAdmin({ operation: 'reconcile', approvedByCreator: true }); followerPulsePollToken += 1; window.setTimeout(() => void pollFollowerPulseUntilIdle(followerPulsePollToken), 750); }
   catch (error) { followerPulseOutput(error.message); }
 }
@@ -3050,7 +3050,7 @@ async function nextChatGuardIncidents() {
 
 async function reviewChatGuardIncidentInline(event) {
   const button = event.currentTarget; const decision = button.dataset.chatGuardInlineReview; const incidentId = button.dataset.chatGuardIncidentId;
-  if (!confirm(`Mark this incident as ${decision === 'confirmed' ? 'a confirmed match' : 'a false positive'}? This changes only its private review label.`)) return;
+  if (!await confirmDialog(`Mark this incident as ${decision === 'confirmed' ? 'a confirmed match' : 'a false positive'}? This changes only its private review label.`)) return;
   try { await chatGuardAdmin({ operation: 'review', incidentId, decision, approvedByCreator: true }); await refreshChatGuardDashboard(chatGuardIncidentPage.offset); }
   catch (error) { chatGuardOutput(error.message); }
 }
@@ -3092,12 +3092,12 @@ async function addChatGuardTrustedViewer(event) {
 
 async function removeChatGuardTrustedViewer(event) {
   const button = event.currentTarget; const label = button.dataset.chatGuardTrustLabel || 'this viewer';
-  if (!confirm(`Remove ${label} from Chat Guard's trusted-viewer list?`)) return;
+  if (!await confirmDialog(`Remove ${label} from Chat Guard's trusted-viewer list?`)) return;
   try { await chatGuardAdmin({ operation: 'trust-remove', accountKey: button.dataset.chatGuardTrustRemove, approvedByCreator: true }); await refreshChatGuardStatus(); } catch (error) { chatGuardOutput(error.message); }
 }
 
 async function clearChatGuardObservations() {
-  if (!confirm('Clear all retained Chat Guard incidents, repeat observations, and replay fingerprints? This cannot be undone.')) return;
+  if (!await confirmDialog('Clear all retained Chat Guard incidents, repeat observations, and replay fingerprints? This cannot be undone.')) return;
   try { await chatGuardAdmin({ operation: 'clear', approvedByCreator: true }); await refreshChatGuardDashboard(0); } catch (error) { chatGuardOutput(error.message); }
 }
 
@@ -3117,7 +3117,7 @@ async function createChatGuardPermit(event) {
 }
 
 async function clearChatGuardPermits() {
-  if (!confirm('Clear every active Chat Guard temporary link permit?')) return;
+  if (!await confirmDialog('Clear every active Chat Guard temporary link permit?')) return;
   try { await chatGuardAdmin({ operation: 'clear-permits', approvedByCreator: true }); } catch (error) { chatGuardOutput(error.message); }
 }
 
@@ -3144,7 +3144,7 @@ function villageDrawOutput(value) {
 async function runVillageDrawOperation(event) {
   const operation = event.currentTarget.dataset.villageDrawOperation;
   const labels = { open: 'Start the giveaway with the saved settings?', close: 'Close entries now?', draw: 'Draw a winner now?', redraw: 'Skip the current winner and draw someone else?', end: 'End the giveaway and save it to the history?', cancel: 'Cancel the giveaway and refund every points purchase?' };
-  if (operation !== 'status' && !confirm(labels[operation] || 'Continue?')) return;
+  if (operation !== 'status' && !await confirmDialog(labels[operation] || 'Continue?')) return;
   const request = operation === 'status' ? { operation } : { operation, approvedByCreator: true };
   try {
     const result = await api('/wizard/api/village-draw/admin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(request) });
@@ -3354,7 +3354,7 @@ async function toggleAddOn(event) {
   const button = event.currentTarget;
   const id = button.dataset.toggleAddon;
   const enabled = button.dataset.addonEnabled !== 'true';
-  if (!confirm(`${enabled ? 'Enable' : 'Disable'} extension ${id}? The change takes effect after StreamBridge restarts.`)) return;
+  if (!await confirmDialog(`${enabled ? 'Enable' : 'Disable'} extension ${id}? The change takes effect after StreamBridge restarts.`)) return;
   try {
     await api(`/wizard/api/addons/${encodeURIComponent(id)}/enabled`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ enabled, approvedByCreator: true }) });
     markAddOnRestartRequired(id);
@@ -3373,7 +3373,7 @@ async function toggleFeatureFamily(event) {
   const detail = enabled
     ? 'StreamBridge will install any missing included components and enable the whole group. Existing settings stay preserved.'
     : 'Every installed component owned by this group will be disabled. Saved settings and history stay preserved.';
-  if (!confirm(`${enabled ? 'Enable' : 'Disable'} ${feature.name}? ${detail} One StreamBridge restart is required.`)) return;
+  if (!await confirmDialog(`${enabled ? 'Enable' : 'Disable'} ${feature.name}? ${detail} One StreamBridge restart is required.`)) return;
   button.disabled = true;
   button.textContent = enabled ? 'Enabling group…' : 'Disabling group…';
   try {
@@ -3398,7 +3398,7 @@ async function applyFeatureMigration(event) {
   const enabled = form.elements.enabled?.checked === true;
   const replaceExistingData = form.elements.replaceExistingData?.checked === true;
   const dataWarning = replaceExistingData ? ' Existing component data will be replaced by the retained migration copy.' : '';
-  if (!confirm(`Apply the migration choice for ${moduleId}? Saved migration data will ${importData ? 'be imported' : 'remain in the private inbox'} and the component will ${enabled ? 'be enabled' : 'stay disabled'} after restart.${dataWarning}`)) return;
+  if (!await confirmDialog(`Apply the migration choice for ${moduleId}? Saved migration data will ${importData ? 'be imported' : 'remain in the private inbox'} and the component will ${enabled ? 'be enabled' : 'stay disabled'} after restart.${dataWarning}`)) return;
   try {
     await api(`/wizard/api/addons/${encodeURIComponent(moduleId)}/feature-migration`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ importData, enabled, replaceExistingData, approvedByCreator: true }) });
     markAddOnRestartRequired(moduleId);
@@ -3410,7 +3410,7 @@ async function applyFeatureMigration(event) {
 async function removeAddOn(event) {
   const button = event.currentTarget;
   const id = button.dataset.removeAddon;
-  if (!confirm(`Uninstall ${id}? Its private settings will be preserved, and the change takes effect after StreamBridge restarts.`)) return;
+  if (!await confirmDialog(`Uninstall ${id}? Its private settings will be preserved, and the change takes effect after StreamBridge restarts.`)) return;
   try {
     await api(`/wizard/api/addons/${encodeURIComponent(id)}/remove`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ approvedByCreator: true }) });
     markAddOnRestartRequired(id);
@@ -3573,7 +3573,7 @@ async function saveAddOnActionGrantsFor(id, button) {
   try { live = Boolean((await api('/wizard/api/operations/health')).activeSession); } catch { /* The confirmation below is accurate either way. */ }
   // A running add-on picks up saved approvals immediately (no restart), including removals.
   const warning = `${live ? 'You are currently live. ' : ''}Allow ${id} to dispatch exactly ${actionIds.length} approved Streamer.bot action(s)? This takes effect immediately, and any action removed from the list stops working right away.`;
-  if (!confirm(warning)) return;
+  if (!await confirmDialog(warning)) return;
   try {
     const saved = await api(`/wizard/api/addons/${encodeURIComponent(id)}/action-grants`, { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ actionIds, approvedByCreator: true }) });
     const restartRequired = saved?.restartRequired !== false;

@@ -866,12 +866,9 @@ test('wizard restores a protected configuration draft after the page is reopened
   await page.locator('#login-form button').click();
   await expect(page.locator('#transaction-state')).toContainText('Recovered pending changes from an earlier Wizard tab');
 
-  page.once('dialog', async (dialog) => {
-    expect(dialog.type()).toBe('confirm');
-    expect(dialog.message()).toContain('pending changes will stay protected');
-    await dialog.accept();
-  });
   await page.locator('#lock').click();
+  await expect(page.locator('dialog.thsv-dialog[open]')).toContainText('pending changes will stay protected');
+  await page.locator('dialog.thsv-dialog[open] button[type=submit]').click();
   await expect(page.locator('#login')).toBeVisible();
   await expect(page.locator('#login-state')).toContainText('pending changes are still protected');
   await page.locator('#token').fill(token);

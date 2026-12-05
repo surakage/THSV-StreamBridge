@@ -418,10 +418,19 @@
   // pickers draw their own buttons and are left alone.
   const TONE_SKIP = '.workspace > nav, .page-tabs, .page-switch, .language-menu, .header-more-menu, .alert-tree, .extension-filter-bar, .segmented, .stepper, .header-actions, .wizard-feedback';
   const TONE_SKIP_CLASS = /\b(nav|page-tab|page-switch-tab|entity-item|segmented-option|addon-tab|stepper-button|clamp-toggle|chip|link-button|tab)\b/;
+  // One colour per job, as on SprigCast's colour sheet (user 2026-12-04): a streamer knows what a button does by its
+  // colour before reading it. Green Save/Create/Add/Start, Red Remove/Delete, Sky Blue Apply/Test, Amber Defaults/
+  // Reset, Slate Cancel, Orange Settings, Indigo Search, Violet More/Menu, Blue Details/Help; everything else plain.
   const TONE_WORDS = [
-    ['danger', /^(delete|remove|clear|reset|uninstall|disconnect|revoke|forget|erase|discard|back up and repair|repair|apply repair|unpublish|prune)\b/i],
-    ['save', /^(save|keep)\b/i],
-    ['test', /^(test|check|preview|try|run|refresh|reload|find|detect|scan|send a test|verify)\b/i],
+    ['danger', /^(delete|remove|clear|uninstall|disconnect|revoke|forget|erase|discard|unpublish|prune|sign out|block|end session)\b/i],
+    ['defaults', /^(reset|defaults|restore defaults|use defaults)\b/i],
+    ['cancel', /^(cancel|back|later|not now|skip|close)\b/i],
+    ['save', /^(save|keep|create|add|start|go live|install|enable|connect|activate|import|approve|update now|unlock|pair)\b/i],
+    ['test', /^(test|apply|check|preview|try|verify|send a test|repair|back up and repair|apply repair)\b/i],
+    ['settings', /^(settings|options|configure|set up)\b/i],
+    ['search', /^(search|find|detect|scan)\b/i],
+    ['menu', /^(more|menu)\b/i],
+    ['info', /^(details|tips|help|learn|guide|info|show more|show less)\b/i],
   ];
   const toneButtons = (root) => {
     const buttons = root instanceof HTMLButtonElement ? [root] : root.querySelectorAll ? root.querySelectorAll('button:not([data-tone])') : [];
@@ -429,7 +438,7 @@
       if (button.dataset.tone || TONE_SKIP_CLASS.test(button.className) || button.closest(TONE_SKIP) || button.getAttribute('role') === 'tab' || button.getAttribute('role') === 'option') continue;
       const words = button.textContent.trim();
       const match = button.classList.contains('danger') ? 'danger' : TONE_WORDS.find(([, pattern]) => pattern.test(words))?.[0];
-      button.dataset.tone = match ?? (button.classList.contains('ghost') ? 'plain' : button.type === 'submit' ? 'save' : 'main');
+      button.dataset.tone = match ?? (button.type === 'submit' && !button.classList.contains('ghost') ? 'save' : 'plain');
     }
   };
   // Header icons: one drawn line set (the menu's own style) instead of text symbols, and each icon-only button is

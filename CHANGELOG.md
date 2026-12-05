@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+- Changed: StreamBridge asks with its own pop-ups instead of the browser's "127.0.0.1:8787 says" boxes, in the Wizard, the Control Panel and the Jukebox remote. Each one has a short title, the details below, and buttons that say what happens (Remove, Restart, Import). A risky choice starts on Cancel.
+- Changed: buttons use SprigCast's colours, one colour per job: green Save/Create/Add, red Remove/Delete, sky blue Test/Apply, amber Defaults/Reset, slate Cancel, violet More, blue Tips. They also share SprigCast's look: pill shaped, a flat fill with a light shade inside the edge, and no top glow.
+- Changed: the Control Panel, Stream info and Jukebox remote use the Wizard's Night Canopy (Dark) and Morning Canopy (Light) colours, with rounder cards and Title Case headings.
+- Changed: the Control Panel's extension list puts each group (Community Play, Broadcast Director and so on) in its own titled card with a count, so the sections are easy to tell apart. On a phone the groups stack as cards of tappable chips, and picking one jumps straight to its controls.
+
 - Fixed: StreamBridge no longer stays "live" after a stream ends when a step at the start failed (for example Streamer.bot being offline). It also ends the session if the streaming app stops answering for 5 minutes mid-stream, so timed messages stop and safe restarts work again.
 - Added: when a restart is refused because StreamBridge still thinks you're live but your stream has ended, the Wizard offers End Session to close it, then restarts. If your streaming app is really still live, the session starts again at once.
 - Fixed: a single refused sign-in from SprigCast no longer tells you to pair again. StreamBridge tries twice more first, and the message now says to pair again only if StreamBridge is missing from SprigCast's Paired Devices.

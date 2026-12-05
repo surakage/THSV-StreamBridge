@@ -60,7 +60,7 @@
     const withConfiguration = part('configuration');
     if (!moduleIds.length && !withConfiguration) { status('Tick at least one thing to restore.'); return; }
     if (moduleIds.length && !part('data') && !part('settings')) { status('Tick data, settings or both.'); return; }
-    if (!confirm('Restore the ticked items? A backup of everything is saved first, and the restore happens the next time StreamBridge starts.')) return;
+    if (!await confirmDialog('Restore the ticked items? A backup of everything is saved first, and the restore happens the next time StreamBridge starts.')) return;
     const messages = [];
     if (moduleIds.length) {
       const result = await post('/wizard/api/data/restore', { ...restore.source, moduleIds, data: part('data'), settings: part('settings'), approvedByCreator: true });

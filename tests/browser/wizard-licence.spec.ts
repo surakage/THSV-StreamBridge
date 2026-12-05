@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { expect, test } from './fixtures.js';
+import { expect, test, acceptStreamBridgeDialogs } from './fixtures.js';
 
 async function unlock(page: Page): Promise<void> {
   await page.goto('/wizard/');
@@ -24,7 +24,7 @@ test('the licence card activates a key, shows only its hint and can remove it', 
   expect(sentKey).toBe('38B1460A-5104-4067-A91D-77B872934D51');
   await expect(card.locator('#licence-badge')).toHaveText('Active');
   await expect(card.getByLabel('Licence Key')).toBeHidden();
-  page.once('dialog', (dialog) => void dialog.accept());
+  await acceptStreamBridgeDialogs(page, { times: 1 });
   await card.getByRole('button', { name: 'Remove from This PC' }).click();
   await expect(card.locator('#licence-state')).toContainText('Removed from this PC.');
   await expect(card.getByLabel('Licence Key')).toBeVisible();
