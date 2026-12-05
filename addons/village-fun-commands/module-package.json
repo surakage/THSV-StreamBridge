@@ -3,7 +3,7 @@
   "packageKind": "executable",
   "author": "THSV StreamBridge",
   "description": "Adds safe facts, jokes, social commands, and small fun tools. Replies go to the platform that asked, with offline backups when online sources fail.",
-  "changelog": "4.1.177: aligned with THSV StreamBridge 4.1.177, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 3.5.0: initial release with automatic command registration, fixed-domain optional providers, bounded cooldowns, repeat protection, and local fallback libraries.",
+  "changelog": "4.1.178: aligned with THSV StreamBridge 4.1.178, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 3.5.0: initial release with automatic command registration, fixed-domain optional providers, bounded cooldowns, repeat protection, and local fallback libraries.",
   "permissions": [
     "events.subscribe",
     "state.private",
@@ -22,11 +22,11 @@
     "contractVersion": "2.0.0-preview.1",
     "moduleId": "thsv.village-fun-commands",
     "name": "Fun Commands",
-    "version": "4.1.177",
+    "version": "4.1.178",
     "minimumCoreVersion": "2.0.0-preview.1",
     "maximumTestedCoreVersion": "2.0.0-preview.1",
-    "minimumBridgeVersion": "4.1.177",
-    "maximumTestedBridgeVersion": "4.1.177",
+    "minimumBridgeVersion": "4.1.178",
+    "maximumTestedBridgeVersion": "4.1.178",
     "dependencies": [],
     "requiredCapabilities": [],
     "configurationSchema": "schemas/config.json",
@@ -139,7 +139,7 @@
     {
       "path": "dist/index.js",
       "size": 30436,
-      "sha256": "b67cfeca9b31c56ba6ea7eedb6f53a34bb69ff8d0fb84ccc96f43fc2b09b6daa"
+      "sha256": "4d88300c8cd9fd65ea9f1941e391e477342d8329e7978f8b649fad95c433d987"
     },
     {
       "path": "schemas/config.json",

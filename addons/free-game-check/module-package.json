@@ -3,7 +3,7 @@
   "packageKind": "executable",
   "author": "THSV StreamBridge",
   "description": "When a viewer redeems, checks public free-game giveaways, posts any it finds to Discord, and refunds when none are found (where supported).",
-  "changelog": "4.1.177: aligned with THSV StreamBridge 4.1.177, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 2.4.3: initial release with conservative polling, first-scan suppression, deduplication, and source-owned attribution.",
+  "changelog": "4.1.178: aligned with THSV StreamBridge 4.1.178, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 2.4.3: initial release with conservative polling, first-scan suppression, deduplication, and source-owned attribution.",
   "permissions": [
     "events.subscribe",
     "state.private",
@@ -25,11 +25,11 @@
     "contractVersion": "2.0.0-preview.1",
     "moduleId": "thsv.free-game-check",
     "name": "Free Game Check",
-    "version": "4.1.177",
+    "version": "4.1.178",
     "minimumCoreVersion": "2.0.0-preview.1",
     "maximumTestedCoreVersion": "2.0.0-preview.1",
-    "minimumBridgeVersion": "4.1.177",
-    "maximumTestedBridgeVersion": "4.1.177",
+    "minimumBridgeVersion": "4.1.178",
+    "maximumTestedBridgeVersion": "4.1.178",
     "dependencies": [
       "thsv.viewer-foundation"
     ],
@@ -88,7 +88,7 @@
     {
       "path": "dist/index.js",
       "size": 18345,
-      "sha256": "a849fc2b3a31f4c3178a38ae1fcfec89321cfbe6dbf298bc75043be632e1b110"
+      "sha256": "3b2e8238ab791e50bd6e950d9c5eb5cc91ece93bfd79434d166d766349598efd"
     },
     {
       "path": "schemas/config.json",
