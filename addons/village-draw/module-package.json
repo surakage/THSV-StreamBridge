@@ -3,7 +3,7 @@
   "packageKind": "executable",
   "author": "THSV StreamBridge",
   "description": "Runs free or Viewer Foundation points giveaways that survive a restart, with limited extra tickets, protected controls, announcements on every platform, and winner overlays.",
-  "changelog": "4.1.177: aligned with THSV StreamBridge 4.1.177, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 2.5.1: initial release with free and points entry modes, serialized recoverable spending/refunds, secure weighted selection, authenticated lifecycle controls, platform-bounded chat, and responsive giveaway/winner cards.",
+  "changelog": "4.1.178: aligned with THSV StreamBridge 4.1.178, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 2.5.1: initial release with free and points entry modes, serialized recoverable spending/refunds, secure weighted selection, authenticated lifecycle controls, platform-bounded chat, and responsive giveaway/winner cards.",
   "permissions": [
     "events.subscribe",
     "state.private",
@@ -24,11 +24,11 @@
     "contractVersion": "2.0.0-preview.1",
     "moduleId": "thsv.village-draw",
     "name": "Giveaway Draw",
-    "version": "4.1.177",
+    "version": "4.1.178",
     "minimumCoreVersion": "2.0.0-preview.1",
     "maximumTestedCoreVersion": "2.0.0-preview.1",
-    "minimumBridgeVersion": "4.1.177",
-    "maximumTestedBridgeVersion": "4.1.177",
+    "minimumBridgeVersion": "4.1.178",
+    "maximumTestedBridgeVersion": "4.1.178",
     "dependencies": [
       "thsv.viewer-foundation"
     ],
@@ -95,7 +95,7 @@
     {
       "path": "dist/index.js",
       "size": 72798,
-      "sha256": "0503038b326b0b5df34c86aa7543b813b59dc760fa12ccd02102d45f4de927b7"
+      "sha256": "c9a2c4e577174970aa7629fc01d6288ea05230eb41f0d2d743248aa73c7476d9"
     },
     {
       "path": "schemas/config.json",

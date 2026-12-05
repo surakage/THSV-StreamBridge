@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [4.1.178] - 2026-12-05
+
 - Changed: StreamBridge is English only for now. The language picker is hidden, and a language picked earlier shows English. The translations are kept, so each language can be switched back on when streamers ask for it.
 
 ## [4.1.177] - 2026-12-04
