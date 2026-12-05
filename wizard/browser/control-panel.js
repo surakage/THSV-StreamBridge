@@ -98,9 +98,13 @@
     }
     const named = [...groups.keys()].filter((name) => name !== 'More Extensions');
     const showHeadings = named.length > 0 && groups.size > 1;
+    // Each group is its own titled card, so the sections read apart at a glance (user 2026-12-04).
     for (const name of [...named, ...(groups.has('More Extensions') ? ['More Extensions'] : [])]) {
-      if (showHeadings) { const heading = element('p', 'tab-group', name); heading.setAttribute('role', 'presentation'); nav.append(heading); }
-      for (const button of groups.get(name)) nav.append(button);
+      const section = element('div', 'tab-section'); section.setAttribute('role', 'presentation');
+      if (showHeadings) { const heading = element('p', 'tab-group', name); heading.setAttribute('role', 'presentation'); heading.append(element('span', 'tab-count', String(groups.get(name).length))); section.append(heading); }
+      const list = element('div', 'tab-list'); list.setAttribute('role', 'presentation');
+      for (const button of groups.get(name)) list.append(button);
+      section.append(list); nav.append(section);
     }
     if (offList.childElementCount) { off.append(element('summary', '', `Turned off (${String(offList.childElementCount)})`), offList); nav.append(off); }
     filterTabs(byId('tab-filter')?.value);
@@ -109,10 +113,9 @@
     const words = String(query || '').trim().toLowerCase();
     for (const button of byId('tabs').querySelectorAll('[data-tab]')) button.hidden = words !== '' && !button.textContent.toLowerCase().includes(words);
     const off = byId('tabs').querySelector('.off-tabs'); if (off && words !== '' && off.querySelector('[data-tab]:not([hidden])')) off.open = true;
-    for (const heading of byId('tabs').querySelectorAll('.tab-group')) {
-      let next = heading.nextElementSibling; let visible = false;
-      while (next && next.matches('[data-tab]')) { if (!next.hidden) visible = true; next = next.nextElementSibling; }
-      heading.hidden = !visible;
+    for (const section of byId('tabs').querySelectorAll('.tab-section')) {
+      section.hidden = !section.querySelector('[data-tab]:not([hidden])');
+      const count = section.querySelector('.tab-count'); if (count) count.textContent = String(section.querySelectorAll('[data-tab]:not([hidden])').length);
     }
   }
   function selectedTab() { return state.tabs.find((tab) => tab.moduleId === state.selected); }
@@ -422,7 +425,10 @@
       if (document.querySelector('.fold.dirty') && !await confirmDialog('A list in this tab has unsaved changes. Leave without saving?')) return;
       state.selected = tabButton.dataset.tab; state.status = null; state.message = '';
       try { localStorage.setItem(TAB_KEY, state.selected); } catch { /* Not remembered. */ }
-      renderTabs(); renderPanel(); void refreshStatus(); return;
+      renderTabs(); renderPanel(); void refreshStatus();
+      // On a phone the list sits above the tab: show the picked tab.
+      if (window.matchMedia('(max-width: 46rem)').matches) byId('panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
     }
     const summary = target.closest('.fold > summary');
     if (summary) { const fold = summary.parentElement; const key = fold.dataset.foldKey; setTimeout(() => { if (fold.open) { state.openFolds.add(key); state.closedFolds.delete(key); } else { state.openFolds.delete(key); state.closedFolds.add(key); } }, 0); return; }
