@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [4.1.177] - 2026-12-04
+
 - Fixed: custom fonts in an overlay's Custom CSS now load, whether embedded in the CSS or from Google Fonts. Overlay pages used to block every font that wasn't built in.
 
 ## [4.1.176] - 2026-12-04

@@ -3,7 +3,7 @@
   "packageKind": "executable",
   "author": "THSV StreamBridge",
   "description": "Runs a fair, YouTube-first song-request queue across platforms, using one approved Streamer.bot song lookup action and the shared overlay.",
-  "changelog": "4.1.176: aligned with THSV StreamBridge 4.1.176, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 2.5.2: initial Jukebox release with source-routed commands, Twitch/Kick rewards, Viewer Foundation point spending, persistent queue limits, no-repeat history, vote skipping, serialized media playback, and an original YouTube overlay path.",
+  "changelog": "4.1.177: aligned with THSV StreamBridge 4.1.177, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 2.5.2: initial Jukebox release with source-routed commands, Twitch/Kick rewards, Viewer Foundation point spending, persistent queue limits, no-repeat history, vote skipping, serialized media playback, and an original YouTube overlay path.",
   "permissions": [
     "events.subscribe",
     "state.private",
@@ -26,11 +26,11 @@
     "contractVersion": "2.0.0-preview.1",
     "moduleId": "thsv.village-jukebox",
     "name": "Jukebox",
-    "version": "4.1.176",
+    "version": "4.1.177",
     "minimumCoreVersion": "2.0.0-preview.1",
     "maximumTestedCoreVersion": "2.0.0-preview.1",
-    "minimumBridgeVersion": "4.1.176",
-    "maximumTestedBridgeVersion": "4.1.176",
+    "minimumBridgeVersion": "4.1.177",
+    "maximumTestedBridgeVersion": "4.1.177",
     "dependencies": [
       "thsv.viewer-foundation"
     ],
@@ -120,7 +120,7 @@
     {
       "path": "dist/index.js",
       "size": 58396,
-      "sha256": "df02c1e847c0987474b1e5300068907adedd0cd619aeededdd15f759442307dd"
+      "sha256": "3f6d551c09bfcf5f4a8242873458162e5450c5a20e2cc74cc4efc6205023b0b6"
     },
     {
       "path": "schemas/config.json",

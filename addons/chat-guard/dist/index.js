@@ -4,8 +4,8 @@ const MODERATE_ACTION_ID = '9b8d5b4a-6a6f-4f63-a09a-85bddc872ea9';
 const RESULT_EVENT = 'addon.thsv.chat-guard.moderation-result';
 const TRUST_EVENT = 'addon.thsv.chat-guard.trusted-account-request';
 const manifest = {
-  contractVersion: '2.0.0-preview.1', moduleId: 'thsv.chat-guard', name: 'Chat Guard', version: '4.1.176',
-  minimumCoreVersion: '2.0.0-preview.1', maximumTestedCoreVersion: '2.0.0-preview.1', minimumBridgeVersion: '4.1.176', maximumTestedBridgeVersion: '4.1.176',
+  contractVersion: '2.0.0-preview.1', moduleId: 'thsv.chat-guard', name: 'Chat Guard', version: '4.1.177',
+  minimumCoreVersion: '2.0.0-preview.1', maximumTestedCoreVersion: '2.0.0-preview.1', minimumBridgeVersion: '4.1.177', maximumTestedBridgeVersion: '4.1.177',
   dependencies: [], requiredCapabilities: [], configurationSchema: 'schemas/config.json', eventSubscriptions: ['chat.message', 'command.received', RESULT_EVENT, TRUST_EVENT], commandsProvided: [{ id: 'chat-guard.trust-viewer', name: '!guardtrust' }], actionsProvided: [{ id: 'chat-guard.moderate', name: 'THSV Addon - Chat Guard - Moderate' }, { id: 'chat-guard.trust-viewer', name: 'THSV Addon - Chat Guard - Trust Viewer' }], browserSourcesProvided: [],
   dataStorageOwned: ['data/addons/thsv.chat-guard/', 'data/addons/.state/thsv.chat-guard/'],
   installationSteps: ['Turn on safe observation, pick the platforms to watch, add any blocked words or sites, then save and restart. Observation never moderates.', 'Import the matching Chat Guard Streamer.bot package. Leave both helpers triggerless; the legacy !guardtrust Command object may remain disabled.', 'Use the rule tester and privacy-safe moderation dashboard. Filter incidents and label false positives before changing enforcement rules.', 'To trust a viewer, reply to their message with !guardtrust as the broadcaster or a mod. It works after a restart.', 'Optional: approve Moderate, turn on both safety switches and start with Warn. Use delete, timeout or ban only once you trust it live.'],
