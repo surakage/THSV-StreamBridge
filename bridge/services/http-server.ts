@@ -2719,6 +2719,8 @@ const WIZARD_ASSETS: Readonly<Record<string, { readonly file: string; readonly c
   '/wizard/bug-report.js': { file: 'bug-report.js', contentType: 'text/javascript; charset=utf-8' },
   '/wizard/i18n.js': { file: 'i18n.js', contentType: 'text/javascript; charset=utf-8' },
   '/wizard/page-theme.js': { file: 'page-theme.js', contentType: 'text/javascript; charset=utf-8' },
+  '/wizard/dialog.js': { file: 'dialog.js', contentType: 'text/javascript; charset=utf-8' },
+  '/wizard/button-tones.js': { file: 'button-tones.js', contentType: 'text/javascript; charset=utf-8' },
   // One word list per Wizard language; English needs none.
   ...Object.fromEntries(['es', 'de', 'fr', 'it', 'pt-BR', 'ja', 'ko', 'zh-CN'].map((code) => [`/wizard/i18n/${code}.js`, { file: `i18n/${code}.js`, contentType: 'text/javascript; charset=utf-8' }])),
   '/wizard/stream-info': { file: 'stream-info.html', contentType: 'text/html; charset=utf-8' },

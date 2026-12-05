@@ -1,4 +1,4 @@
-import { expect, test as base } from '@playwright/test';
+import { expect, test as base, type Page } from '@playwright/test';
 import { spawn } from 'node:child_process';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { createServer } from 'node:net';
@@ -113,3 +113,17 @@ export const test = base.extend<{ isolatedServerUrl: string }>({
 });
 
 export { expect };
+
+/**
+ * StreamBridge asks through its own pop-up (dialog.js), not the browser's confirm(). This answers each one with its
+ * main button, the way the old `page.on('dialog', accept)` did. Returns the messages seen, for tests that check them.
+ */
+export async function acceptStreamBridgeDialogs(page: Page, options: { readonly times?: number } = {}): Promise<string[]> {
+  const seen: string[] = [];
+  const open = page.locator('dialog.thsv-dialog[open]');
+  await page.addLocatorHandler(open, async (dialog) => {
+    seen.push((await dialog.innerText()).replace(/\s+/gu, ' ').trim());
+    await dialog.locator('button[type=submit]').click();
+  }, options.times === undefined ? {} : { times: options.times });
+  return seen;
+}

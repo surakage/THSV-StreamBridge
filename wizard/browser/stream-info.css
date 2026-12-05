@@ -1,6 +1,7 @@
-/* THSV StreamBridge Stream info pop-out. Uses the Wizard's colours (moss and ember). */
-:root{color-scheme:dark;font-family:Inter,Segoe UI,system-ui,sans-serif;--page:#13140f;--text:#f2efe3;--muted:#b5b19e;--panel:#1c1d16;--border:#33352a;--input:#16170f;--input-border:#4a4c3c;--button:#4f7d2f;--button-hover:#5b8c38;--accent:#a8d26d;--eyebrow:#e8935a;--ok:#b4dc84;--bad:#ffb0bd;--warn:#f2c36b;background:var(--page);color:var(--text);accent-color:var(--button)}
-:root[data-theme="light"]{color-scheme:light;--page:#f5f2e7;--text:#22231a;--muted:#5d5d4b;--panel:#fffcf3;--border:#e2dbc6;--input:#fffefa;--input-border:#c4bca5;--button:#4a7a2b;--button-hover:#3d6623;--accent:#3f6d22;--eyebrow:#a9501b;--ok:#3d6b20;--bad:#a1263b;--warn:#7c5a12}
+/* THSV StreamBridge pop-outs (Stream info, Control Panel, Jukebox remote). Same colours as the Wizard and SprigCast:
+   Night Canopy in Dark, Morning Canopy cream in Light. */
+:root{color-scheme:dark;font-family:Inter,Segoe UI,system-ui,sans-serif;--page:#0a0e0c;--text:#e6ede8;--muted:#a2b0a8;--panel:#1a241f;--section:#202c26;--border:#465850;--input:#0b0f0d;--input-border:#6f867a;--button:#4fd88f;--button-hover:#6be3a3;--button-text:#07130d;--accent:#4fd88f;--eyebrow:#4fd88f;--ok:#7fe3a9;--bad:#f2665e;--warn:#e6c55a;--plain-fill:#374840;--plain-ink:#eef5f0;--plain-rim:#1f2823;background:var(--page);color:var(--text);accent-color:var(--button)}
+:root[data-theme="light"]{color-scheme:light;--page:#ddc488;--text:#102817;--muted:#343b37;--panel:#ecdfbe;--section:#f2e8d2;--border:#c59c3a;--input:#fdfdfc;--input-border:#a1812f;--button:#1f7145;--button-hover:#1c7747;--button-text:#fff;--accent:#17603a;--eyebrow:#17603a;--ok:#1d6b3c;--bad:#a21d16;--warn:#776118;--plain-fill:#dbe4df;--plain-ink:#14201a;--plain-rim:#9aa8a0}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--text)}
 .stream-info{max-width:34rem;margin:0 auto;padding:1rem}
@@ -32,3 +33,22 @@ button.ghost:hover:not(:disabled){background:transparent;border-color:var(--acce
 .console-row:last-child{border-bottom:0}
 .console-row button{margin:0}
 .hidden{display:none!important}
+
+/* ---------- Cards and buttons as in the Wizard (2026-12-04) ----------
+   Rounded titled cards with a visible edge, and pill buttons with one colour per job (SprigCast's colour sheet). */
+.card{border-radius:16px;padding:1.1rem 1.2rem}
+input:not([type=checkbox]),select,textarea{border-radius:10px}
+button{--fill:var(--plain-fill);--ink:var(--plain-ink);--rim:var(--plain-rim);min-height:38px;padding:.5rem 1.1rem;border-radius:99px;border:1px solid var(--rim);color:var(--ink);font-weight:800;background:radial-gradient(ellipse 60% 60% at 50% 50%,var(--fill),var(--fill) 60%,color-mix(in srgb,var(--fill) 96.5%,#000) 86%,color-mix(in srgb,var(--fill) 90%,#000));box-shadow:0 1px 2px rgba(0,0,0,.3)}
+:root[data-theme="light"] button[data-tone]{box-shadow:0 1px 2px rgba(70,52,12,.3)}
+button:hover:not(:disabled){background:radial-gradient(ellipse 60% 60% at 50% 50%,var(--fill),var(--fill) 60%,color-mix(in srgb,var(--fill) 96.5%,#000) 86%,color-mix(in srgb,var(--fill) 90%,#000));filter:brightness(1.07)}
+button:active:not(:disabled){filter:brightness(.94);box-shadow:none}
+button.ghost,button.ghost:hover:not(:disabled){--fill:var(--plain-fill);--ink:var(--plain-ink);--rim:var(--plain-rim)}
+button[data-tone="save"],button[data-tone="main"]{--fill:#60dd97;--ink:#0c2b1a;--rim:#1f7d4c}
+button[data-tone="danger"]{--fill:#d54249;--ink:#fff;--rim:#9c2229}
+button[data-tone="test"]{--fill:#70b7e6;--ink:#0b2236;--rim:#3a80b5}
+button[data-tone="defaults"]{--fill:#f2bc5a;--ink:#3a2504;--rim:#b07a1e}
+button[data-tone="cancel"]{--fill:#9cacc0;--ink:#101b27;--rim:#5d6f86}
+button[data-tone="settings"]{--fill:#e8702e;--ink:#3a1a04;--rim:#a8481a}
+button[data-tone="search"]{--fill:#5560e8;--ink:#fff;--rim:#3640b0}
+button[data-tone="menu"]{--fill:#8a55d6;--ink:#fff;--rim:#5b3296}
+button[data-tone="info"]{--fill:#3d7fd6;--ink:#fff;--rim:#285a9c}

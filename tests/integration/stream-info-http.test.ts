@@ -40,7 +40,7 @@ describe('Stream info pop-out HTTP surface', () => {
     expect(policy).toContain("script-src 'self'");
     expect(policy).not.toContain('unsafe-eval');
     expect(page.headers.get('x-content-type-options')).toBe('nosniff');
-    expect(await page.text()).toContain('Update all platforms');
+    expect(await page.text()).toContain('Update All');
     expect((await fetch(`${base}/wizard/stream-info.js`)).status).toBe(200);
     expect((await fetch(`${base}/wizard/stream-info-tools.js`)).status).toBe(200);
   });

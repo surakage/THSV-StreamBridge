@@ -2040,3 +2040,24 @@ button[data-tone][data-tone]:disabled{filter:saturate(.45);opacity:.62;box-shado
 .overlay-output .title-row>label{display:flex;align-items:center;gap:10px;margin:0;flex:0 0 auto}
 .overlay-output .title-row>label select{width:auto;min-width:8.5rem}
 .overlay-output .overlay-output-state{margin:0}
+
+/* ---------- SprigCast colour per job and pearl buttons (user 2026-12-04) ----------
+   The same colours as SprigCast's approved colour sheet, one colour for one job, and the same look: a pill with a
+   flat fill, no top glow, and a light darker shade just inside the edge. */
+:root:not([data-theme="light"]){--plain-fill:#374840;--plain-ink:#eef5f0;--plain-rim:#1f2823}
+:root[data-theme="light"]{--plain-fill:#dbe4df;--plain-ink:#14201a;--plain-rim:#9aa8a0}
+button[data-tone][data-tone],:root .header-actions button:not(.header-more-menu button){
+  background:radial-gradient(ellipse 60% 60% at 50% 50%,var(--fill),var(--fill) 60%,color-mix(in srgb,var(--fill) 96.5%,#000) 86%,color-mix(in srgb,var(--fill) 90%,#000));
+  border-radius:99px;border:1px solid var(--rim);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.3)}
+:root[data-theme="light"] button[data-tone][data-tone]{box-shadow:0 1px 2px rgba(70,52,12,.3)}
+button[data-tone="main"][data-tone],button[data-tone="save"][data-tone],:root[data-theme="light"] button[data-tone="save"][data-tone]{--fill:#60dd97;--ink:#0c2b1a;--rim:#1f7d4c}
+button[data-tone="danger"][data-tone],:root[data-theme="light"] button[data-tone="danger"][data-tone]{--fill:#d54249;--ink:#fff;--rim:#9c2229}
+button[data-tone="test"][data-tone],:root[data-theme="light"] button[data-tone="test"][data-tone]{--fill:#70b7e6;--ink:#0b2236;--rim:#3a80b5}
+button[data-tone="defaults"][data-tone]{--fill:#f2bc5a;--ink:#3a2504;--rim:#b07a1e}
+button[data-tone="cancel"][data-tone]{--fill:#9cacc0;--ink:#101b27;--rim:#5d6f86}
+button[data-tone="settings"][data-tone]{--fill:#e8702e;--ink:#3a1a04;--rim:#a8481a}
+button[data-tone="search"][data-tone]{--fill:#5560e8;--ink:#fff;--rim:#3640b0}
+button[data-tone="menu"][data-tone]{--fill:#8a55d6;--ink:#fff;--rim:#5b3296}
+button[data-tone="info"][data-tone]{--fill:#3d7fd6;--ink:#fff;--rim:#285a9c}
+:root .header-actions button.header-more-toggle.header-more-toggle:not(.header-more-menu button){--fill:#8a55d6;--ink:#fff;--rim:#5b3296}
+:root .header-actions button#tips-toggle:not(.header-more-menu button){--fill:#3d7fd6;--ink:#fff;--rim:#285a9c}

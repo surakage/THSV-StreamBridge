@@ -209,3 +209,11 @@ button.danger:hover:not(:disabled){background:transparent;border-color:var(--bad
 .fold-note{font-size:.8rem}
 .fold.dirty .fold-note{color:var(--warn);font-weight:600}
 .control .color-input, .color-input { width: 100%; height: 38px; padding: 3px; cursor: pointer; }
+
+/* Night Canopy pop-out look (2026-12-04): the extension list stays a flat list, and boxes use the input colour so they
+   stand out from the card in Light as well as Dark. */
+.tabs button{box-shadow:none;min-height:0;filter:none}
+.tabs button:not([aria-selected="true"]):not(:hover){background:transparent}
+.control input[type=text],.control select,.stepper input{background:var(--input)}
+.tab-panel .card{border-radius:16px}
+.summary div,.action-form{border-radius:10px}

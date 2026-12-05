@@ -9100,5 +9100,14 @@
   "existing Streamer.bot commands can stay while you test. Turn off duplicates once these work live.": "기존 Streamer.bot 명령은 테스트하는 동안 그대로 둬도 됩니다. 방송에서 잘 되면 중복은 끄세요.",
   "The commands below already work through your THSV chat actions, and no two features can share a command.": "아래 명령은 이미 THSV 채팅 액션으로 작동하며, 두 기능이 한 명령을 함께 쓸 수 없습니다.",
   "It gets stream events through StreamBridge. Keep your platform triggers on the main THSV actions.": "방송 이벤트는 StreamBridge로 받습니다. 플랫폼 트리거는 주 THSV 액션에 그대로 두세요.",
- "Snooze": "스누즈"
+ "Snooze": "스누즈",
+ "Quick Controls": "빠른 조작",
+ "Opened Elsewhere": "다른 창에서 열려 있어요",
+ "Use Here": "이 창 쓰기",
+ "Now Playing": "재생 중",
+ "Up Next": "다음 차례",
+ "Approve All": "모두 승인",
+ "Block a Video": "영상 차단",
+ "Update All": "모든 플랫폼 업데이트",
+ "Console Game": "콘솔 게임"
 }

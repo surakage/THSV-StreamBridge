@@ -11,7 +11,7 @@ test('Stream info unlocks with the Wizard password and says when Creator Control
   await page.getByLabel('Wizard Password').fill(TOKEN);
   await page.getByRole('button', { name: 'Unlock' }).click();
   await expect(page.getByText('Creator Controls is not installed.')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Update all platforms' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Update All' })).toBeDisabled();
   await expect(page.getByText('Nintendo Switch cannot be detected.')).toBeVisible();
 });
 
@@ -21,7 +21,7 @@ test('Stream info says when Streamer.bot is not connected', async ({ page }) => 
   await page.getByLabel('Wizard Password').fill(TOKEN);
   await page.getByRole('button', { name: 'Unlock' }).click();
   await expect(page.getByText('Streamer.bot is not connected. Start Streamer.bot, then press Refresh.')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Update all platforms' })).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Update All' })).toBeDisabled();
 });
 
 test('Stream info rejects a wrong password', async ({ page }) => {
@@ -47,7 +47,7 @@ test('Stream info sends the edited profile and shows each platform result', asyn
   await page.getByRole('radio', { name: 'Gameplay' }).click();
   await expect(page.getByLabel('Twitch category ID')).toHaveValue('12345');
   await page.getByLabel('Stream title').fill('Racing tonight');
-  await page.getByRole('button', { name: 'Update all platforms' }).click();
+  await page.getByRole('button', { name: 'Update All' }).click();
   await expect(page.getByText('Some platforms were not updated.')).toBeVisible();
   await expect(page.getByText('Twitch: updated')).toBeVisible();
   await expect(page.getByText('Kick: failed')).toBeVisible();

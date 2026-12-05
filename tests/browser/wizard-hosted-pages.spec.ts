@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { expect, test } from './fixtures.js';
+import { expect, test, acceptStreamBridgeDialogs } from './fixtures.js';
 
 async function unlock(page: Page): Promise<void> {
   await page.goto('/wizard/');
@@ -17,7 +17,7 @@ test('SlothBloom pages can be turned on, show a pairing code and unpair a browse
   });
   await page.route('**/wizard/api/hosted-pages/code', (route) => route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ code: '123456', expiresInSeconds: 300 }) }));
   await page.route('**/wizard/api/hosted-pages/browsers/b1', (route) => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ...status, browsers: [] }) }));
-  page.on('dialog', (dialog) => void dialog.accept());
+  await acceptStreamBridgeDialogs(page);
   await unlock(page);
   await page.evaluate(() => (window as unknown as { activatePanel: (id: string) => void }).activatePanel('overview'));
   const card = page.locator('#hosted-pages-card');
@@ -45,7 +45,7 @@ test('Phone Control Panel can be turned on, shows the address and a code, and re
   await page.route('**/wizard/api/phone-remote/firewall', (route) => route.fulfill({ contentType: 'application/json', body: JSON.stringify(route.request().method() === 'POST' ? { supported: true, allowed: true, blocked: false } : { supported: true, allowed: false, blocked: true }) }));
   await page.route('**/wizard/api/phone-remote/code', (route) => route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ code: '654321', expiresInSeconds: 300 }) }));
   await page.route('**/wizard/api/phone-remote/phones/p1', (route) => route.fulfill({ contentType: 'application/json', body: JSON.stringify({ ...status, phones: [] }) }));
-  page.on('dialog', (dialog) => void dialog.accept());
+  await acceptStreamBridgeDialogs(page);
   await unlock(page);
   await page.evaluate(() => (window as unknown as { activatePanel: (id: string) => void }).activatePanel('overview'));
   const card = page.locator('#phone-remote-card');

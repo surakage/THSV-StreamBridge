@@ -9093,5 +9093,14 @@
   "existing Streamer.bot commands can stay while you test. Turn off duplicates once these work live.": "bestehende Streamer.bot-Befehle können beim Testen bleiben. Schalte Doppelte aus, sobald diese live funktionieren.",
   "The commands below already work through your THSV chat actions, and no two features can share a command.": "Die Befehle unten funktionieren schon über deine THSV-Chataktionen, und keine zwei Funktionen können einen Befehl teilen.",
   "It gets stream events through StreamBridge. Keep your platform triggers on the main THSV actions.": "Es erhält Stream-Ereignisse über StreamBridge. Lass deine Plattform-Auslöser auf den THSV-Hauptaktionen.",
- "Snooze": "Pausieren"
+ "Snooze": "Pausieren",
+ "Quick Controls": "Schnellsteuerung",
+ "Opened Elsewhere": "In einem anderen Fenster geöffnet",
+ "Use Here": "Dieses Fenster nutzen",
+ "Now Playing": "Läuft gerade",
+ "Up Next": "Als Nächstes",
+ "Approve All": "Alle freigeben",
+ "Block a Video": "Video sperren",
+ "Update All": "Alle Plattformen aktualisieren",
+ "Console Game": "Konsolenspiel"
 }

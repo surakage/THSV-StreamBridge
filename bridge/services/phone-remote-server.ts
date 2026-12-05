@@ -21,6 +21,8 @@ const STATIC_FILES: Readonly<Record<string, { readonly file: string; readonly ty
   '/wizard/control-panel.css': { file: 'control-panel.css', type: 'text/css; charset=utf-8' },
   '/wizard/stream-info.css': { file: 'stream-info.css', type: 'text/css; charset=utf-8' },
   '/wizard/page-theme.js': { file: 'page-theme.js', type: 'text/javascript; charset=utf-8' },
+  '/wizard/dialog.js': { file: 'dialog.js', type: 'text/javascript; charset=utf-8' },
+  '/wizard/button-tones.js': { file: 'button-tones.js', type: 'text/javascript; charset=utf-8' },
   '/wizard/i18n.js': { file: 'i18n.js', type: 'text/javascript; charset=utf-8' },
   '/wizard/phone.js': { file: 'phone.js', type: 'text/javascript; charset=utf-8' },
   '/wizard/phone-icon.svg': { file: 'phone-icon.svg', type: 'image/svg+xml' },

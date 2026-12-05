@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { expect, isolatedServerRoot, test } from './fixtures.js';
+import { expect, isolatedServerRoot, test, acceptStreamBridgeDialogs } from './fixtures.js';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { zipSync } from 'fflate';
@@ -74,7 +74,7 @@ test('wizard prepares and starts a verified offline Bridge update without manual
     requests.push({ path: 'apply', body: route.request().postDataJSON() as Record<string, unknown> });
     await route.fulfill({ status: 202, contentType: 'application/json', body: JSON.stringify({ accepted: true, version: '3.6.0', installRoot: 'C:\\THSV StreamBridge', message: 'The verified updater started. StreamBridge will restart and reopen the wizard.' }) });
   });
-  page.on('dialog', async (dialog) => await dialog.accept());
+  await acceptStreamBridgeDialogs(page);
   await page.goto('/wizard/');
   await page.getByLabel('Control token').fill('playwright-control-token-with-32-characters');
   await page.getByRole('button', { name: 'Unlock' }).click();
@@ -714,7 +714,7 @@ test('wizard configures clip, executable, and hydration add-ons', async ({ page,
   await expect(page.locator('.addon-approved-actions')).toContainText('My Clip Lookup');
   await expect(page.locator('.addon-approved-actions')).toContainText('renamed from THSV Addon - Random Clip Player - Get Clips');
   await expect(page.locator('.addon-approved-actions')).toContainText('moved from THSV Addon - Random Clip Player');
-  page.once('dialog', (dialog) => dialog.accept());
+  await acceptStreamBridgeDialogs(page, { times: 1 });
   await page.getByRole('button', { name: 'Save Grants' }).click();
   await expect(page.locator('#wizard-feedback')).toContainText('Action grants saved for sample.no-op', { timeout: 15_000 });
   await openAddOnTab(page, 'sample.no-op', 'overlay');
@@ -824,8 +824,8 @@ test('Quote Vault exposes a responsive creator-managed quote library', async ({ 
   await card.getByRole('button', { name: 'Export CSV' }).click();
   expect((await download).suggestedFilename()).toMatch(/^streambridge-quotes-\d{4}-\d{2}-\d{2}\.csv$/u);
   await card.locator('[data-quote-vault-import-form] input[type="file"]').setInputFiles({ name: 'quotes.csv', mimeType: 'text/csv', buffer: Buffer.from('Quote,Author,Date\n"Hello, village",@Sloth,2025-03-01\nSecond line,Owl,\n') });
-  page.once('dialog', (dialog) => void dialog.accept());
   await card.getByRole('button', { name: 'Import Quotes' }).click();
+  await page.locator('dialog.thsv-dialog[open] button[type=submit]').click();
   await expect.poll(() => requests.find((request) => request.operation === 'import')?.['quotes']).toEqual([{ text: 'Hello, village', quotedName: 'Sloth', submittedAt: '2025-03-01T00:00:00.000Z' }, { text: 'Second line', quotedName: 'Owl' }]);
   await page.setViewportSize({ width: 520, height: 900 });
   await expect(page.locator('.content').evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).resolves.toBe(true);
@@ -849,7 +849,7 @@ test('approval step scans Streamer.bot and approves the recommended action in on
   await expect(grants.locator('.addon-recommended-actions')).toContainText('found in Streamer.bot');
   // Found, so the manual picker stays closed.
   await expect(grants.locator(':scope > details')).not.toHaveAttribute('open', '');
-  page.once('dialog', (dialog) => dialog.accept());
+  await acceptStreamBridgeDialogs(page, { times: 1 });
   await grants.getByRole('button', { name: 'Approve recommended (5)' }).click();
   await expect(page.locator('#wizard-feedback')).toContainText('Action grants saved for thsv.face-filters', { timeout: 15_000 });
   await expect(grants.locator('.addon-recommended-actions')).toContainText('approved');

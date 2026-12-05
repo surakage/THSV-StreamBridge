@@ -115,18 +115,18 @@
     finally { state.busy = false; if (source) source.disabled = false; }
   }
 
-  document.addEventListener('click', (event) => {
+  document.addEventListener('click', async (event) => {
     const target = event.target instanceof Element ? event.target : null; if (!target) return;
     const transport = target.closest('[data-op]');
     if (transport) {
       const operation = transport.dataset.op;
-      if (operation === 'clear' && !confirm('Clear the whole queue? Everyone in it gets their points back.')) return;
+      if (operation === 'clear' && !await confirmDialog('Clear the whole queue? Everyone in it gets their points back.')) return;
       void run({ operation }, transport); return;
     }
     const action = target.closest('[data-request]');
     if (action) {
       const request = JSON.parse(action.dataset.request);
-      if (request.operation === 'block' && !confirm(`Block "${request.title}"? It is removed and can never be requested again.`)) return;
+      if (request.operation === 'block' && !await confirmDialog(`Block "${request.title}"? It is removed and can never be requested again.`)) return;
       void run(request, action); return;
     }
     if (target.closest('#copy-links')) {
