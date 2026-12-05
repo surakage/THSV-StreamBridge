@@ -1,6 +1,6 @@
 # THSV Scene Actions — Streamer.bot package
 
-Import `THSV-StreamBridge-Scene-Actions-4.1.178.sb`. The package creates one intake action and five empty starter targets.
+Import `THSV-StreamBridge-Scene-Actions-4.1.179.sb`. The package creates one intake action and five empty starter targets.
 
 ## Add triggers to the Intake action
 

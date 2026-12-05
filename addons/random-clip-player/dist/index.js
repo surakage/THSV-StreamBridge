@@ -108,9 +108,9 @@ const manifest = {
   contractVersion: '2.0.0-preview.1',
   moduleId: 'thsv.random-clip-player',
   name: 'Random Clip Player',
-  version: '4.1.178',
+  version: '4.1.179',
   minimumCoreVersion: '2.0.0-preview.1',
-  maximumTestedCoreVersion: '2.0.0-preview.1', minimumBridgeVersion: '4.1.178', maximumTestedBridgeVersion: '4.1.178',
+  maximumTestedCoreVersion: '2.0.0-preview.1', minimumBridgeVersion: '4.1.179', maximumTestedBridgeVersion: '4.1.179',
   // Clip Library Cache is an optional event source. The built-in Get Clips action remains
   // a compatibility fallback, so the player must still load when the cache is not installed.
   dependencies: [],
@@ -122,7 +122,7 @@ const manifest = {
   browserSourcesProvided: [],
   dataStorageOwned: ['data/addons/thsv.random-clip-player/', 'data/addons/.state/thsv.random-clip-player/'],
   installationSteps: [
-    'Import the bundled Streamer.bot/THSV-StreamBridge-Random-Clip-Player-4.1.178.sb into Streamer.bot.',
+    'Import the bundled Streamer.bot/THSV-StreamBridge-Random-Clip-Player-4.1.179.sb into Streamer.bot.',
     'Install this add-on, then approve both fetch actions under Approved Streamer.bot actions: Get Clips and Get Clip Download. Neither needs a trigger.',
     'Enter the exact OBS, Meld, or Streamlabs program-scene names that should play clips, or bind the imported Enable and Disable actions for manual control.',
     'OBS only: Add the /overlay/clips browser source in OBS/Meld/Streamlabs. In OBS, leave Browser Source hardware acceleration enabled and turn off Shutdown source when not visible.',
