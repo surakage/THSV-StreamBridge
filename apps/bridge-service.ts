@@ -78,7 +78,7 @@ import { ObsBroadcastStateMonitor } from '../bridge/services/obs-broadcast-state
 import { ObsOutputHealthMonitor } from '../bridge/services/obs-output-health-monitor.js';
 import { TikTokLiveReminder } from '../bridge/services/tiktok-live-reminder.js';
 import { TikTokLiveAutomation } from '../bridge/services/tiktok-live-automation.js';
-import { onSprigCastAppEvent } from '../bridge/services/sprigcast-direct-scene-client.js';
+import { livePlatformsFrom, onSprigCastAppEvent } from '../bridge/services/sprigcast-direct-scene-client.js';
 import { STREAM_STATUS_LIVE, STREAM_STATUS_NOT_LIVE, TikTokLiveStudioControl } from '../bridge/services/tiktok-live-studio-control.js';
 import { OperationalReliabilityService } from '../bridge/services/operational-reliability-service.js';
 import { BroadcastConnectionVaultService, type ResolvedBroadcastConnection } from '../bridge/services/broadcast-connection-vault-service.js';
@@ -547,6 +547,15 @@ const tiktokLiveAutomation = new TikTokLiveAutomation({
   },
   logger,
 });
+/**
+ * The turned-on platforms the streaming app is really sending to. SprigCast names its live places, so a platform it
+ * isn't sending to is left out, and 'test' means it only sends in a test mode (Twitch bandwidth test). Any other app,
+ * or a SprigCast that can't say, keeps every turned-on platform.
+ */
+async function platformsReallyLive(): Promise<readonly string[] | 'test'> {
+  const sending = broadcastProvider === 'sprigcast' ? await directSceneConnections.sprigcastSendingPlatforms().catch(() => undefined) : undefined;
+  return livePlatformsFrom(liveRecoveryPlatformIds, sending);
+}
 let broadcastProvider: 'obs' | 'sprigcast' | 'meld' | 'streamlabs' = 'obs';
 const providerName = (provider: typeof broadcastProvider): string => (provider === 'obs' ? 'OBS' : provider === 'sprigcast' ? 'SprigCast' : provider === 'meld' ? 'Meld Studio' : 'Streamlabs Desktop');
 const obsBroadcastMonitor = new ObsBroadcastStateMonitor({
@@ -558,10 +567,14 @@ const obsBroadcastMonitor = new ObsBroadcastStateMonitor({
   // SprigCast, Meld and Streamlabs have no push signal here, so the poll is what notices them going live.
   intervalMs: 10_000,
   onStarted: async () => {
-    await activeBridge.recoverLiveSession(liveRecoveryPlatformIds);
-    overlayHub.recoverLiveSession(liveRecoveryPlatformIds);
-    operationalReliability.recoverLiveSession(liveRecoveryPlatformIds);
-    viewerCounts.markLive(liveRecoveryPlatformIds);
+    // SprigCast says which places really send: a test stream (Twitch bandwidth test only) starts no live session, so
+    // timed chat messages and extensions never reach real chats; otherwise only the platforms on air count as live.
+    const livePlatforms = await platformsReallyLive();
+    if (livePlatforms === 'test') { logger.info('Streaming app is in a test stream (bandwidth test only); no live session started', { provider: broadcastProvider }); return; }
+    await activeBridge.recoverLiveSession(livePlatforms);
+    overlayHub.recoverLiveSession(livePlatforms);
+    operationalReliability.recoverLiveSession(livePlatforms);
+    viewerCounts.markLive(livePlatforms);
     // The scene on air when the stream starts, so extensions waiting for it (clips on Starting Soon) can start even
     // when the scene was picked before StreamBridge started and so never sent a scene change.
     const onAir = broadcastProvider === 'obs' ? (await obsDirectSceneClient.getSceneList().catch(() => ({ scenes: [], currentScene: '' }))).currentScene : sceneCatalog.currentScene(broadcastProvider);

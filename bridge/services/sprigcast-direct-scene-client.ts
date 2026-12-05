@@ -104,6 +104,14 @@ export class SprigCastDirectSceneClient {
 
   public async isStreaming(): Promise<boolean> { return record(await this.request('stream.status'))['on'] === true; }
   /**
+   * The platforms SprigCast is really sending to right now, from stream.status (each place's service and whether it is
+   * on), with places in a test mode (Twitch bandwidth test: viewers never see it) listed apart under testOnly.
+   * Undefined on a SprigCast whose places don't say their service, so the caller keeps its own list.
+   */
+  public async sendingPlatforms(): Promise<SprigCastSendingPlatforms | undefined> {
+    return sendingPlatformsFrom(await this.request('stream.status'), await this.request('places.list').catch(() => ({})));
+  }
+  /**
    * Live viewers per platform from SprigCast's `viewers.counts` (YouTube across all its broadcasts, Twitch, Kick),
    * answered from a cache SprigCast refreshes about once a minute. Only platforms SprigCast is live on are listed; a
    * number is null until its first read lands. Falls back to `youtube.viewers` on a SprigCast that only has that, and
@@ -775,6 +783,41 @@ export function sprigcastAuthentication(password: string, salt: string, challeng
   if (salt === '' || challenge === '') throw new Error('SprigCast sent an incomplete password challenge.');
   const secret = createHash('sha256').update(password + salt).digest('base64');
   return createHash('sha256').update(secret + challenge).digest('base64');
+}
+
+/** What SprigCast sends to now: platforms viewers can watch, and platforms only reached in a test mode. */
+export interface SprigCastSendingPlatforms { readonly platforms: readonly string[]; readonly testOnly: readonly string[] }
+
+/**
+ * Reads stream.status (and places.list for each place's test mode) into the platforms really live. A place is a
+ * platform only while on (sending now); a Twitch place in bandwidth test reaches Twitch but no viewer, so it counts
+ * under testOnly. Undefined when the places don't name their service (an older SprigCast).
+ */
+export function sendingPlatformsFrom(status: unknown, list: unknown): SprigCastSendingPlatforms | undefined {
+  const places = record(status)['places'];
+  if (!Array.isArray(places)) return undefined;
+  const rows = places.map(record);
+  if (rows.length > 0 && !rows.some((place) => typeof place['service'] === 'string')) return undefined;
+  const testIds = new Set((Array.isArray(record(list)['places']) ? record(list)['places'] as unknown[] : []).map(record)
+    .filter((place) => place['bandwidth_test'] === true).map((place) => string(place['id'])));
+  const live = new Set<string>(); const test = new Set<string>();
+  for (const place of rows) {
+    const service = string(place['service']).trim().toLowerCase();
+    if (place['on'] !== true || service === '') continue;
+    (testIds.has(string(place['id'])) ? test : live).add(service);
+  }
+  return { platforms: [...live], testOnly: [...test].filter((platform) => !live.has(platform)) };
+}
+
+/**
+ * The turned-on platforms that count as live, given what SprigCast sends to: only those it really sends to, or 'test'
+ * when it only sends in a test mode. Without an answer (another app, an older SprigCast) or with no place on yet,
+ * every turned-on platform counts, as before.
+ */
+export function livePlatformsFrom(turnedOn: readonly string[], sending: SprigCastSendingPlatforms | undefined): readonly string[] | 'test' {
+  if (sending === undefined) return turnedOn;
+  if (sending.platforms.length === 0) return sending.testOnly.length > 0 ? 'test' : turnedOn;
+  return turnedOn.filter((platform) => sending.platforms.includes(platform));
 }
 
 /** Saved address → where SprigCast answered instead, found when the saved one stopped answering. */

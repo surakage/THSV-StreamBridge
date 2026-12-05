@@ -31,6 +31,10 @@ const MAX_TIMEOUT_MS = 2_147_000_000;
 const MAX_CHAT_ACTIVITY_ENTRIES = 10_000;
 const LEGACY_ACTIVE_SESSION_PLATFORM = '__restored-active-session__';
 const OPERATOR_ACTIVE_SESSION_PLATFORM = '__operator-started-session__';
+/** Platforms a stream session counts live on; a timed message only reaches their chats while they are live. */
+const STREAM_SESSION_PLATFORMS: ReadonlySet<string> = new Set(['twitch', 'youtube', 'kick', 'tiktok']);
+/** A failed timed action tries again after 1 s, then 2, 4, 8, 16 and 32 s; after that this run is skipped. */
+const EMIT_RETRY_DELAYS_MS: readonly number[] = Object.freeze([1_000, 2_000, 4_000, 8_000, 16_000, 32_000]);
 
 // Raised when a wizard test targets a timer the RUNNING bridge does not know about —
 // typically a staged-but-uncommitted timer, or a committed one awaiting a restart.
@@ -223,7 +227,7 @@ export class TimedActionsAdapter extends ManagedAdapter {
     this.timers.set(definition.id, setTimeout(() => void this.fire(definition, scheduledAt, occurrence, missedRuns), delay));
   }
 
-  private async fire(definition: TimedActionDefinition, scheduledAt: string, occurrence: number, missedRuns: number): Promise<void> {
+  private async fire(definition: TimedActionDefinition, scheduledAt: string, occurrence: number, missedRuns: number, attempt = 0): Promise<void> {
     if (this.stopping || this.context === undefined) return;
     this.timers.delete(definition.id);
     if (Date.parse(scheduledAt) > Date.now()) { this.arm(definition, scheduledAt, occurrence, missedRuns); return; }
@@ -243,8 +247,19 @@ export class TimedActionsAdapter extends ManagedAdapter {
       await this.persist(); await this.plan(definition);
     } catch (error) {
       this.lastError = error instanceof Error ? error.message : String(error); this.state = 'degraded';
-      this.context.logger.warn('Timed action emission failed; retrying', { timerId: definition.id, scheduledAt, error });
-      this.timers.set(definition.id, setTimeout(() => void this.fire(definition, scheduledAt, occurrence, missedRuns), 1_000));
+      const delay = EMIT_RETRY_DELAYS_MS[attempt];
+      if (delay === undefined) {
+        // Still failing after about a minute (Streamer.bot closed, say): skip this run and wait for the next one
+        // instead of trying every second for the rest of the stream.
+        const timer = this.timerState(definition.id);
+        timer.lastScheduledAt = scheduledAt; timer.occurrence = occurrence;
+        delete timer.nextScheduledAt; delete timer.nextIntervalMinutes;
+        await this.persist();
+        this.context.logger.warn('Timed action still failing; this run is skipped', { timerId: definition.id, scheduledAt, attempts: attempt + 1, error });
+        await this.plan(definition); return;
+      }
+      this.context.logger.warn('Timed action emission failed; retrying', { timerId: definition.id, scheduledAt, attempt: attempt + 1, retryInMs: delay, error });
+      this.timers.set(definition.id, setTimeout(() => void this.fire(definition, scheduledAt, occurrence, missedRuns, attempt + 1), delay));
     }
   }
 
@@ -263,7 +278,7 @@ export class TimedActionsAdapter extends ManagedAdapter {
           targetActionId: definition.target.actionId, targetActionName: definition.target.actionName, targetActionApproved: true,
         } : {}),
         targetPlatforms: definition.gates.platforms,
-        deliveryPlatforms: definition.target.provider === 'run-existing-action' ? definition.target.deliveryPlatforms : [],
+        deliveryPlatforms: definition.target.provider === 'run-existing-action' ? this.deliveryToLive(definition.target.deliveryPlatforms) : [],
       },
       simulated,
     });
@@ -342,9 +357,26 @@ export class TimedActionsAdapter extends ManagedAdapter {
     return { ready: definitions.length === 0 || definitions.every((definition) => (definition['projections'] as unknown[]).length === 3), timeZone, clock: 'UTC instants; immune to daylight-saving clock changes', enabledDefinitions: definitions.length, definitions };
   }
 
+  /** The platforms counted live in this session, without the placeholders for a session no platform reported. */
+  private actualLivePlatforms(): string[] {
+    return [...this.livePlatforms].filter((platform) => platform !== OPERATOR_ACTIVE_SESSION_PLATFORM && platform !== LEGACY_ACTIVE_SESSION_PLATFORM);
+  }
+
+  /**
+   * A timed message's chats, cut to the stream platforms that are live: a stream sent only to Twitch posts only in
+   * Twitch chat, never in YouTube, Kick or TikTok chat. Facebook keeps its own check, and with no platform known
+   * (a session started by hand) the list stays as it is.
+   */
+  private deliveryToLive(platforms: readonly string[]): string[] {
+    const live = this.actualLivePlatforms();
+    if (live.length === 0) return [...platforms];
+    return platforms.filter((platform) => !STREAM_SESSION_PLATFORMS.has(platform) || live.includes(platform));
+  }
+
   private gateReason(definition: TimedActionDefinition): string | undefined {
-    const actualLivePlatforms = [...this.livePlatforms].filter((platform) => platform !== OPERATOR_ACTIVE_SESSION_PLATFORM && platform !== LEGACY_ACTIVE_SESSION_PLATFORM);
+    const actualLivePlatforms = this.actualLivePlatforms();
     if (definition.gates.requireLive && actualLivePlatforms.length === 0) return 'stream-offline';
+    if (definition.target.provider === 'run-existing-action' && definition.target.deliveryPlatforms.length > 0 && this.deliveryToLive(definition.target.deliveryPlatforms).length === 0) return 'delivery-platforms-offline';
     if (definition.gates.platforms.length > 0 && !definition.gates.platforms.some((platform) => this.livePlatforms.has(platform))) return 'target-platform-offline';
     if (definition.gates.scenes.length > 0 && (this.currentScene === undefined || !definition.gates.scenes.includes(this.currentScene))) return this.currentScene === undefined ? 'scene-unavailable' : 'scene-mismatch';
     const { minimumMessages, windowMinutes } = definition.gates.activity;

@@ -14,7 +14,7 @@ import type { StreamingAppSupport } from './streaming-app-compatibility.js';
 import type { SprigCastLink } from './sprigcast-clip-video.js';
 import { OBS_SERVER_OFF, readObsWebSocketSettings } from './obs-websocket-settings.js';
 import { SPRIGCAST_PORTS, SprigCastDirectSceneClient, closeSprigCastRequestSessions,parseSprigCastConnectionFile, sprigcastAnswers, sprigcastConnectMessage, sprigcastLiveUrl } from './sprigcast-direct-scene-client.js';
-import type { SprigCastConnectionFile } from './sprigcast-direct-scene-client.js';
+import type { SprigCastConnectionFile, SprigCastSendingPlatforms } from './sprigcast-direct-scene-client.js';
 import type { BroadcastConnectionProvider, BroadcastConnectionVaultService, ResolvedBroadcastConnection } from './broadcast-connection-vault-service.js';
 
 export interface DirectSceneConnectionClient {
@@ -284,6 +284,22 @@ export class DirectSceneConnectionManager {
       if (!(target instanceof SprigCastDirectSceneClient)) continue;
       const outputs = await target.getStreamingOutputs().catch(() => undefined);
       if (outputs !== undefined) return outputs;
+    }
+    return undefined;
+  }
+
+  /**
+   * The platforms SprigCast is really sending to, when SprigCast is the creator's streaming app and connected; undefined
+   * for any other app or when SprigCast can't tell, so the caller keeps every turned-on platform.
+   */
+  public async sprigcastSendingPlatforms(): Promise<SprigCastSendingPlatforms | undefined> {
+    const { app, connected } = await this.streamingApp();
+    if (app !== 'sprigcast' || !connected.includes('sprigcast')) return undefined;
+    for (const profile of (await this.appProfiles('sprigcast')).filter((candidate) => this.runtimes.get(candidate.id)?.state === 'connected')) {
+      const target = this.createClient(profile);
+      if (!(target instanceof SprigCastDirectSceneClient)) continue;
+      const sending = await withTimeout(target.sendingPlatforms(), 10_000).catch(() => undefined);
+      if (sending !== undefined) return sending;
     }
     return undefined;
   }
