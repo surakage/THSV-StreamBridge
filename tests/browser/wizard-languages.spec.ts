@@ -6,6 +6,20 @@ async function pickLanguage(page: Page, code: string): Promise<void> {
   await page.locator(`#wizard-language-menu [data-language="${code}"]`).click();
 }
 
+// Only English is switched on for now; the word lists stay so each language can come back one by one.
+test('only English is on: no language picker, and a saved language that is turned off shows English', async ({ page }) => {
+  await page.addInitScript(() => { localStorage.setItem('thsv.wizard.language', 'de'); });
+  await page.goto('/wizard/');
+  await expect(page.locator('#wizard-language')).toHaveCount(0);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('#login-form button')).not.toHaveText('Entsperren');
+});
+
+test.describe('with every language switched back on', () => {
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => { (window as unknown as { __thsvEnabledLanguages: string[] }).__thsvEnabledLanguages = ['en', 'es', 'de', 'fr', 'it', 'pt-BR', 'ja', 'ko', 'zh-CN']; });
+});
+
 test('the Wizard switches language from the header and back to English', async ({ page }) => {
   await page.goto('/wizard/');
   const picker = page.locator('#wizard-language');
@@ -86,4 +100,5 @@ test('Stream info and the Jukebox remote follow the Wizard language', async ({ p
   await page.goto('/wizard/jukebox');
   await expect(page.locator('html')).toHaveAttribute('lang', 'de');
   await expect(page.getByRole('heading', { name: 'Jukebox-Fernbedienung' })).toHaveCount(1);
+});
 });

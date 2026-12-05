@@ -995,7 +995,7 @@ test('extension setup follows the picked streaming app (Streamer Punishments in 
 test('streaming-app setup is translated and reworded in other languages (German, SprigCast)', async ({ page }) => {
   test.setTimeout(60_000);
   await page.setViewportSize({ width: 2200, height: 1200 });
-  await page.addInitScript(() => { localStorage.setItem('thsv.wizard.language', 'de'); });
+  await page.addInitScript(() => { localStorage.setItem('thsv.wizard.language', 'de'); (window as unknown as { __thsvEnabledLanguages: string[] }).__thsvEnabledLanguages = ['en', 'de']; });
   const sprigcast = { choice: 'sprigcast', app: 'sprigcast', connected: ['sprigcast'], configured: ['sprigcast'], operations: {}, extensions: {} };
   await page.route('**/wizard/api/streaming-app', async (route) => await route.fulfill({ contentType: 'application/json', body: JSON.stringify(sprigcast) }));
   await page.goto('/wizard/');

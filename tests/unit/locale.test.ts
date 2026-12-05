@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { CommandsConfig } from '../../schemas/config.js';
-import { bridgeConfigSchema } from '../../schemas/config.js';
+import { ENABLED_LANGUAGE_CODES, bridgeConfigSchema } from '../../schemas/config.js';
 import { buildEffectiveCommands, type EffectiveCommandsResult } from '../../bridge/core/effective-commands.js';
 import { commandMatchKey, toCommandName } from '../../bridge/core/command-names.js';
 import { catalog, DEFAULT_LANGUAGE, languageOrDefault, SUPPORTED_LANGUAGE_CODES, SUPPORTED_LANGUAGES, t } from '../../bridge/core/locale.js';
@@ -71,7 +71,9 @@ describe('language setting', () => {
     const withoutLanguage: Record<string, unknown> = { ...config };
     delete withoutLanguage['language'];
     expect(bridgeConfigSchema.parse(withoutLanguage).language).toBe('en');
-    expect(bridgeConfigSchema.parse({ ...config, language: 'zh-CN' }).language).toBe('zh-CN');
+    // Only English is switched on for now; a saved language that is turned off reads as English.
+    expect(ENABLED_LANGUAGE_CODES).toEqual(['en']);
+    expect(bridgeConfigSchema.parse({ ...config, language: 'zh-CN' }).language).toBe('en');
     expect(bridgeConfigSchema.safeParse({ ...config, language: 'ru' }).success).toBe(false);
   });
 
@@ -90,9 +92,10 @@ describe('language setting', () => {
     expect(await gateway.export()).not.toHaveProperty('language');
     let draft = await gateway.begin();
     expect(() => gateway.stage(draft.id, { kind: 'language', language: 'ru' })).toThrow('Staged configuration change is invalid');
+    // A language that is turned off is accepted but saved as English.
     gateway.stage(draft.id, { kind: 'language', language: 'ja' });
     await gateway.commit(draft.id);
-    expect((await gateway.export()).language).toBe('ja');
+    expect(await gateway.export()).not.toHaveProperty('language');
     draft = await gateway.begin();
     gateway.stage(draft.id, { kind: 'language', language: 'en' });
     await gateway.commit(draft.id);

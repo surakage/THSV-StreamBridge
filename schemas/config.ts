@@ -609,7 +609,13 @@ export const outputSchema = z.object({
 // The creator's language for StreamBridge text and translated chat-command names. English is the
 // default; the language list and catalogs live in bridge/core/locale.ts.
 export const SUPPORTED_LANGUAGE_CODES = Object.freeze(['en', 'es', 'de', 'fr', 'ja', 'pt-BR', 'it', 'zh-CN', 'ko'] as const);
-export const languageSchema = z.enum(SUPPORTED_LANGUAGE_CODES);
+/**
+ * Languages streamers can pick right now. Every translation stays in the app; a language is
+ * switched back on by adding its code here when streamers ask for it (English only since 4.1.178).
+ * A saved choice of a language that is turned off reads as English.
+ */
+export const ENABLED_LANGUAGE_CODES: readonly (typeof SUPPORTED_LANGUAGE_CODES)[number][] = Object.freeze(['en']);
+export const languageSchema = z.enum(SUPPORTED_LANGUAGE_CODES).transform((code) => (ENABLED_LANGUAGE_CODES.includes(code) ? code : 'en'));
 
 export const communitySchema = z.object({
   name: z.string().trim().max(60).default(''),
