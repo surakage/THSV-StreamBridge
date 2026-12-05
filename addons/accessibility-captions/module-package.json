@@ -3,7 +3,7 @@
   "packageKind": "executable",
   "author": "THSV StreamBridge",
   "description": "Renders ephemeral high-contrast captions without retaining message bodies.",
-  "changelog": "4.1.178: aligned with THSV StreamBridge 4.1.178, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 2.4.3: initial release with opt-in public chat, bounded event captions, and accessible visual controls.",
+  "changelog": "4.1.179: aligned with THSV StreamBridge 4.1.179, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 2.4.3: initial release with opt-in public chat, bounded event captions, and accessible visual controls.",
   "permissions": [
     "events.subscribe",
     "overlay.publish"
@@ -19,11 +19,11 @@
     "contractVersion": "2.0.0-preview.1",
     "moduleId": "thsv.accessibility-captions",
     "name": "Accessibility Captions",
-    "version": "4.1.178",
+    "version": "4.1.179",
     "minimumCoreVersion": "2.0.0-preview.1",
     "maximumTestedCoreVersion": "2.0.0-preview.1",
-    "minimumBridgeVersion": "4.1.178",
-    "maximumTestedBridgeVersion": "4.1.178",
+    "minimumBridgeVersion": "4.1.179",
+    "maximumTestedBridgeVersion": "4.1.179",
     "dependencies": [],
     "requiredCapabilities": [],
     "configurationSchema": "schemas/config.json",
@@ -63,7 +63,7 @@
     {
       "path": "dist/index.js",
       "size": 4235,
-      "sha256": "fdda9b22b1c1bf2fb66655e3a6a6abef47d7b78a23defe4a0c5142d65f687427"
+      "sha256": "12c416d77bfc5d02f731f12adae3bc71f88b85a2b0b557eebf69258177dd2b88"
     },
     {
       "path": "schemas/config.json",

@@ -3,7 +3,7 @@
   "packageKind": "executable",
   "author": "THSV StreamBridge",
   "description": "An instant photo on stream. A reward, alert or button drops in a camera, the flash fires, and a photo prints with the viewer's message. Every snap is saved in your folder by date and time.",
-  "changelog": "4.1.178: aligned with THSV StreamBridge 4.1.178, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 4.1.104: initial release with the village camera, flash and print animation, two photo frames, captions from reward messages, alerts that snap by themselves, cooldowns, a queue, scenes where the camera is put away, rewards given back when no snap is taken, saving to your folder and optional Discord posts.",
+  "changelog": "4.1.179: aligned with THSV StreamBridge 4.1.179, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 4.1.104: initial release with the village camera, flash and print animation, two photo frames, captions from reward messages, alerts that snap by themselves, cooldowns, a queue, scenes where the camera is put away, rewards given back when no snap is taken, saving to your folder and optional Discord posts.",
   "permissions": [
     "events.subscribe",
     "state.private",
@@ -25,11 +25,11 @@
     "contractVersion": "2.0.0-preview.1",
     "moduleId": "thsv.snap",
     "name": "Snap",
-    "version": "4.1.178",
+    "version": "4.1.179",
     "minimumCoreVersion": "2.0.0-preview.1",
     "maximumTestedCoreVersion": "2.0.0-preview.1",
-    "minimumBridgeVersion": "4.1.178",
-    "maximumTestedBridgeVersion": "4.1.178",
+    "minimumBridgeVersion": "4.1.179",
+    "maximumTestedBridgeVersion": "4.1.179",
     "dependencies": [
       "thsv.viewer-foundation"
     ],
@@ -86,7 +86,7 @@
     {
       "path": "dist/index.js",
       "size": 24182,
-      "sha256": "38f5aed806feac29508937de89cef70fae6cd46256a9822514ed5001c61e52a2"
+      "sha256": "2d9fcfb1919e9a63110c4e14affc4281bf635a5d8483c520a9713a0244bbc0b3"
     },
     {
       "path": "schemas/config.json",

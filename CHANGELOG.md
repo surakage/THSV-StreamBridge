@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [4.1.179] - 2026-12-05
+
 - Fixed: with SprigCast, a test stream (Twitch bandwidth test only) no longer starts a live session, so timed chat messages and extensions stay quiet and never post in real chats during a test.
 - Fixed: with SprigCast, only the platforms it is really sending to count as live. A stream sent only to Twitch posts timed messages only in Twitch chat, not in YouTube, Kick or TikTok chat.
 - Fixed: a timed message that can't be sent (Streamer.bot closed, say) now tries again after 1, 2, 4, 8, 16 and 32 seconds, then skips that run and waits for the next. It used to try every second for the rest of the stream.
