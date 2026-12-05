@@ -46,7 +46,19 @@ const FALLBACKS = Object.freeze({
   cacheVideo: true,
   cacheTtlHours: 12,
   cacheMaximumFileMb: 40,
+  coverArtPosition: 'bottom-right',
+  coverArtOffsetX: 0,
+  coverArtOffsetY: 0,
+  coverArtSize: 30,
+  clipBorderColor: '#a970ff',
+  clipBorderWidth: 6,
 });
+const COVER_ART_POSITIONS = new Set(['top-left', 'top-right', 'bottom-left', 'bottom-right']);
+function wholeIn(value, minimum, maximum, fallback) { return Number.isInteger(value) ? Math.min(maximum, Math.max(minimum, value)) : fallback; }
+/** Twitch's box art for a category, the same 285x380 picture SprigCast shows. */
+export function coverArtUrl(gameId) {
+  return typeof gameId === 'string' && /^\d{1,20}$/u.test(gameId) ? `https://static-cdn.jtvnw.net/ttv-boxart/${gameId}-285x380.jpg` : undefined;
+}
 
 function readSettings(context) {
   const settings = context.settings ?? {};
@@ -64,7 +76,15 @@ function readSettings(context) {
   const mutedSceneNames = Array.isArray(settings.mutedSceneNames) ? settings.mutedSceneNames.filter((value) => typeof value === 'string' && value.trim()).slice(0, 20) : FALLBACKS.mutedSceneNames;
   // On by default: it only acts once Set it up for me has placed the SprigCast video source.
   const sprigcastVideoSource = settings.sprigcastVideoSource !== false;
-  return { automaticSceneNames, stopOutsideAutomaticScenes, mutedSceneNames, secondsBetweenClips, clipCount, minDurationSeconds, maxDurationSeconds, muted, volume, cacheVideo, cacheTtlHours, cacheMaximumFileMb, sprigcastVideoSource };
+  const coverArt = settings.coverArt !== false;
+  const coverArtPosition = COVER_ART_POSITIONS.has(settings.coverArtPosition) ? settings.coverArtPosition : FALLBACKS.coverArtPosition;
+  const coverArtOffsetX = wholeIn(settings.coverArtOffsetX, -20, 100, FALLBACKS.coverArtOffsetX);
+  const coverArtOffsetY = wholeIn(settings.coverArtOffsetY, -20, 100, FALLBACKS.coverArtOffsetY);
+  const coverArtSize = wholeIn(settings.coverArtSize, 10, 60, FALLBACKS.coverArtSize);
+  const clipBorder = settings.clipBorder !== false;
+  const clipBorderColor = typeof settings.clipBorderColor === 'string' && /^#[0-9a-f]{6}$/iu.test(settings.clipBorderColor) ? settings.clipBorderColor : FALLBACKS.clipBorderColor;
+  const clipBorderWidth = wholeIn(settings.clipBorderWidth, 1, 20, FALLBACKS.clipBorderWidth);
+  return { automaticSceneNames, stopOutsideAutomaticScenes, mutedSceneNames, secondsBetweenClips, clipCount, minDurationSeconds, maxDurationSeconds, muted, volume, cacheVideo, cacheTtlHours, cacheMaximumFileMb, sprigcastVideoSource, coverArt, coverArtPosition, coverArtOffsetX, coverArtOffsetY, coverArtSize, clipBorder, clipBorderColor, clipBorderWidth };
 }
 
 // A "role:break" style value follows the scene the creator mapped to that role under Add-ons >
@@ -135,7 +155,10 @@ export function selectNextClip(clips, seenClipIds, random = Math.random) {
 export function mergeClipPools(incomingClips, existingClips, maximum = MAX_LIBRARY_CLIPS) {
   const unique = new Map();
   for (const candidate of [...incomingClips, ...existingClips]) {
-    if (!candidate || typeof candidate.id !== 'string' || candidate.id === '' || unique.has(candidate.id)) continue;
+    if (!candidate || typeof candidate.id !== 'string' || candidate.id === '') continue;
+    const kept = unique.get(candidate.id);
+    // An older Clip Library Cache import sends no category. Keep the one the player's own fetch learned.
+    if (kept) { if (!kept.gameId && typeof candidate.gameId === 'string' && candidate.gameId) unique.set(candidate.id, { ...kept, gameId: candidate.gameId }); continue; }
     unique.set(candidate.id, candidate);
     if (unique.size >= maximum) break;
   }
@@ -393,6 +416,9 @@ async function prepareAndPublishClip(context, { clipId, playbackId, landscapeUrl
       ...(clip?.thumbnailUrl ? { posterUrl: clip.thumbnailUrl } : {}),
       ...(clip?.title ? { title: clip.title } : {}),
       ...(typeof clip?.durationSeconds === 'number' ? { durationMs: Math.round(clip.durationSeconds * 1_000) } : {}),
+      // The category's box art, joined to the clip's border wherever the creator placed it.
+      ...(settings.coverArt && coverArtUrl(clip?.gameId) ? { coverArt: { url: coverArtUrl(clip.gameId), position: settings.coverArtPosition, offsetX: settings.coverArtOffsetX, offsetY: settings.coverArtOffsetY, size: settings.coverArtSize } } : {}),
+      frame: settings.clipBorder ? { color: settings.clipBorderColor, width: settings.clipBorderWidth } : { width: 0 },
     }, { lane: 'media' });
   } catch {
     // The armed safety net retries without failing or stopping the optional module.

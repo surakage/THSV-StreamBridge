@@ -1,6 +1,6 @@
 # Random Clip Player
 
-**Module:** `thsv.random-clip-player` · **Version:** `4.1.173` · **Built in (extension)**
+**Module:** `thsv.random-clip-player` · **Version:** `4.1.175` · **Built in (extension)**
 
 Plays a random clip from your own Twitch clips on a timer, fetched through an approved Streamer.bot action.
 
@@ -79,6 +79,14 @@ Change these in the wizard. Defaults are what a fresh install uses.
 | Play clips in a SprigCast video source | For SprigCast builds whose Web pages can't play Twitch clips. The clip then plays in a SprigCast video source placed under the clips page, and the page draws its frame and title around it (use Set it up for me once). Newer SprigCast builds play clips right in the page and don't need this. | On |
 | Cache lifetime (hours) |  | 12 |
 | Maximum cached clip size (MB) |  | 40 |
+| Show cover art | Show the clip's game box art on the clip. | On |
+| Cover art corner | The corner the cover art starts from. | `bottom-right` |
+| Move across (%) | Moves the cover art in from its corner, as a share of the clip width. | 0 |
+| Move up or down (%) | Moves the cover art in from its corner, as a share of the clip height. | 0 |
+| Cover art size (%) | Cover art height as a share of the clip height. | 30 |
+| Clip border | A border around the clip that joins the cover art. | On |
+| Border color |  | `#a970ff` |
+| Border width (px) |  | 6 |
 
 ## Health checks
 

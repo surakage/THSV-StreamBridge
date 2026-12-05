@@ -98,6 +98,67 @@
       "minimum": 5,
       "maximum": 50,
       "default": 40
+    },
+    "coverArt": {
+      "type": "boolean",
+      "title": "Show cover art",
+      "description": "Show the clip's game box art on the clip.",
+      "default": true
+    },
+    "coverArtPosition": {
+      "type": "string",
+      "title": "Cover art corner",
+      "description": "The corner the cover art starts from.",
+      "enum": [
+        "top-left",
+        "top-right",
+        "bottom-left",
+        "bottom-right"
+      ],
+      "default": "bottom-right"
+    },
+    "coverArtOffsetX": {
+      "type": "integer",
+      "title": "Move across (%)",
+      "description": "Moves the cover art in from its corner, as a share of the clip width.",
+      "minimum": -20,
+      "maximum": 100,
+      "default": 0
+    },
+    "coverArtOffsetY": {
+      "type": "integer",
+      "title": "Move up or down (%)",
+      "description": "Moves the cover art in from its corner, as a share of the clip height.",
+      "minimum": -20,
+      "maximum": 100,
+      "default": 0
+    },
+    "coverArtSize": {
+      "type": "integer",
+      "title": "Cover art size (%)",
+      "description": "Cover art height as a share of the clip height.",
+      "minimum": 10,
+      "maximum": 60,
+      "default": 30
+    },
+    "clipBorder": {
+      "type": "boolean",
+      "title": "Clip border",
+      "description": "A border around the clip that joins the cover art.",
+      "default": true
+    },
+    "clipBorderColor": {
+      "type": "string",
+      "title": "Border color",
+      "pattern": "^#[0-9a-fA-F]{6}$",
+      "default": "#a970ff"
+    },
+    "clipBorderWidth": {
+      "type": "integer",
+      "title": "Border width (px)",
+      "minimum": 1,
+      "maximum": 20,
+      "default": 6
     }
   }
 }

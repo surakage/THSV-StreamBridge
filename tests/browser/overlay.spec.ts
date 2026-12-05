@@ -2823,3 +2823,62 @@ test('a combined page hosts several extension pages in one source and passes the
   await page.addStyleTag({ content: '.fan-crown-name { color: rgb(1, 2, 3) !important; }' });
   await expect.poll(() => fanCrown.evaluate(() => [...document.querySelectorAll('style[data-combined-host-css]')].map((node) => node.textContent).join(''))).toContain('rgb(1, 2, 3)');
 });
+
+test('Random Clip Player shows the category cover art joined to a creator-coloured clip border, wherever it is placed', async ({ page }) => {
+  await installAddOnOverlayTransport(page);
+  await page.setViewportSize({ width: 1280, height: 720 });
+  const hostHtml = await readFile('overlays/browser/addon-host.html', 'utf8');
+  await page.route('**/overlay/addons/thsv.random-clip-player', async (route) => await route.fulfill({ contentType: 'text/html', body: hostHtml }));
+  const picture = (fill: string, label: string, width: number, height: number): string => `<svg xmlns="http://www.w3.org/2000/svg" width="${String(width)}" height="${String(height)}"><defs><linearGradient id="g" x2="1" y2="1"><stop offset="0" stop-color="${fill}"/><stop offset="1" stop-color="#111"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/><text x="50%" y="50%" fill="#fff" font-family="sans-serif" font-size="${String(Math.round(height / 9))}" font-weight="800" text-anchor="middle">${label}</text></svg>`;
+  await page.route('https://clips.example/poster.jpg', async (route) => await route.fulfill({ contentType: 'image/svg+xml', body: picture('#2b6cb0', 'CLIP', 1280, 720) }));
+  await page.route('https://static-cdn.jtvnw.net/ttv-boxart/**', async (route) => {
+    if (route.request().url().includes('/404-')) { await route.fulfill({ status: 404, body: '' }); return; }
+    await route.fulfill({ contentType: 'image/svg+xml', body: picture('#d53f8c', 'GAME', 285, 380) });
+  });
+  await page.goto('/overlay/addons/thsv.random-clip-player');
+  await page.waitForFunction(() => typeof window.__thsvPublishAddOnEvent === 'function');
+  const shots = process.env.COVER_SHOTS;
+  const play = async (playbackId: string, coverArt: Record<string, unknown> | undefined, frame: Record<string, unknown>): Promise<void> => {
+    await publishAddOnEvent(page, 'thsv.random-clip-player', 'thsv.random-clip-player.media.play', {
+      playbackId, stillOnly: true, posterUrl: 'https://clips.example/poster.jpg', title: 'Big Play', durationMs: 60_000, frame, ...(coverArt ? { coverArt } : {}),
+    });
+  };
+
+  await play('cover-1', { url: 'https://static-cdn.jtvnw.net/ttv-boxart/509658-285x380.jpg', position: 'bottom-right', offsetX: 0, offsetY: 0, size: 30 }, { color: '#a970ff', width: 6 });
+  const cover = page.locator('#media-cover');
+  await expect(cover).toBeVisible();
+  const shell = await page.locator('#media-shell').boundingBox();
+  const art = await cover.boundingBox();
+  if (!shell || !art) throw new Error('The clip or its cover art has no box.');
+  // Flush in the corner, the art's outer edge is the clip border's outer edge: one frame.
+  expect(Math.abs((shell.x + shell.width) - (art.x + art.width))).toBeLessThan(1.5);
+  expect(Math.abs((shell.y + shell.height) - (art.y + art.height))).toBeLessThan(1.5);
+  expect(art.height / shell.height).toBeGreaterThan(0.28);
+  // The whole frame stays on the page, so the art is never cut off at the bottom.
+  expect(shell.y + shell.height).toBeLessThanOrEqual(720);
+  expect(await cover.evaluate((element) => getComputedStyle(element).borderTopColor)).toBe('rgb(169, 112, 255)');
+  expect(await page.locator('#media-shell').evaluate((element) => getComputedStyle(element).borderTopWidth)).toBe('6px');
+  if (shots) await page.screenshot({ path: `${shots}/cover-bottom-right.png` });
+
+  await play('cover-2', { url: 'https://static-cdn.jtvnw.net/ttv-boxart/33214-285x380.jpg', position: 'top-left', offsetX: 6, offsetY: 10, size: 40 }, { color: '#4fd88f', width: 10 });
+  await expect(cover).toBeVisible();
+  const moved = await cover.boundingBox();
+  const shell2 = await page.locator('#media-shell').boundingBox();
+  if (!moved || !shell2) throw new Error('The moved cover art has no box.');
+  expect(moved.x).toBeGreaterThan(shell2.x + 20);
+  expect(moved.y).toBeGreaterThan(shell2.y + 20);
+  expect(await cover.evaluate((element) => getComputedStyle(element).borderTopColor)).toBe('rgb(79, 216, 143)');
+  if (shots) await page.screenshot({ path: `${shots}/cover-moved.png` });
+
+  await play('cover-3', { url: 'https://static-cdn.jtvnw.net/ttv-boxart/33214-285x380.jpg', position: 'bottom-left', offsetX: 0, offsetY: 0, size: 30 }, { width: 0 });
+  await expect(cover).toBeVisible();
+  expect(await page.locator('#media-shell').evaluate((element) => getComputedStyle(element).borderTopColor)).toBe('rgba(0, 0, 0, 0)');
+  if (shots) await page.screenshot({ path: `${shots}/cover-no-border.png` });
+
+  // A category Twitch has no picture for shows nothing, and the art leaves with the clip.
+  await play('cover-4', { url: 'https://static-cdn.jtvnw.net/ttv-boxart/404-285x380.jpg', position: 'bottom-right', offsetX: 0, offsetY: 0, size: 30 }, { color: '#a970ff', width: 6 });
+  await expect(cover).toBeHidden();
+  await publishAddOnEvent(page, 'thsv.random-clip-player', 'thsv.random-clip-player.media.stop', {});
+  await expect(page.locator('#media-shell')).toBeHidden();
+  await expect(cover).toBeHidden();
+});

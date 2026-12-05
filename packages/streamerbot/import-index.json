@@ -142,8 +142,8 @@
       "imports": [
         {
           "filename": "THSV-StreamBridge-Clip-Library-Cache-4.1.175.sb",
-          "size": 4444,
-          "sha256": "1c0d0df25c60f7ee1a797c1b428c8cb9b38112d5ac0c98f99a07bfa899a10852"
+          "size": 4460,
+          "sha256": "35cec1712e944493c48c291680508faae1c81a0746db4bebcfd12939d49045c4"
         }
       ]
     },
