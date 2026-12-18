@@ -1,6 +1,6 @@
 # Chat Guard
 
-**Module:** `thsv.chat-guard` · **Version:** `4.1.173` · **Built in (extension)**
+**Module:** `thsv.chat-guard` · **Version:** `4.1.179` · **Built in (extension)**
 
 Checks public chat, keeps a list of viewers you trust, and can optionally take small, rate-limited moderation steps.
 
@@ -90,7 +90,7 @@ Change these in the wizard. Defaults are what a fresh install uses.
 | Exempt VIPs |  | On |
 | Exempt subscribers and members |  | Off |
 | Words or phrases you always want flagged | Preloaded with high-confidence hate, threat, sexual-exploitation, hard-drug, and promotion spam. Single words require a whole-word match; phrases use literal matching. Edit or remove any default. | `nigger`, `nigga`, `faggot`, `kike`, `wetback`, `tranny`, `chink`, `gook`, `spic`, `beaner`, `raghead`, `zipperhead`, `porch monkey`, `white power`, `heil hitler`, `gas the jews`, `kill yourself`, `go kill yourself`, `kys`, `rape you`, `dox you`, `swat you`, `child porn`, `crack`, `cocaine`, `crystal meth`, `meth`, `methamphetamine`, `heroin`, `fentanyl`, `oxycontin`, `oxycodone`, `mdma`, `ecstasy`, `molly`, `lsd`, `smoke weed`, `sell drugs`, `buy drugs`, `do drugs`, `want to become famous`, `buy followers`, `buy viewers`, `cheap viewers`, `get more viewers at`, `promote your channel at`, `grow your channel fast`, `best viewers on`, `bot liva`, `botliva`, `make your stream fire`, `ai-powered chatbot`, `chat stays active around the clock`, `!noads` |
-| Spam-bot phrases that get an instant ban | Messages containing any of these are hidden from THSV chat and, when both automatic-action switches are on, the sender is banned on the platforms below - regardless of the everyday action above. Use only phrases no real viewer would type. Single words require a whole-word match; phrases use literal matching. | (none) |
+| Spam-bot phrases that get an instant ban | Messages containing any of these are hidden from THSV chat and, when both automatic-action switches are on, the sender is banned on the platforms below - regardless of the everyday action above. Use only phrases no real viewer would type. Single words require a whole-word match; phrases use literal matching. | `liva com`, `livacom`, `with our ai service`, `chat stays online 24/7`, `to stop receiving messages`, `simply type !noads` |
 | Platforms where spam-bot phrases ban the sender |  | `kick` |
 | Websites you always want flagged | Preloaded with common promotion-spam hosts. Enter only the hostname, one per line; edit or remove any default. | `bigfollows.com`, `streamboo.com`, `bestviewers.com`, `viewers.shop` |
 | Advanced: allow only these websites | Leave empty unless you want every other linked website flagged. Enter only hostnames. | (none) |

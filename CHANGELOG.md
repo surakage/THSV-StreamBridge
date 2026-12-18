@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Changed: Chat Guard's instant-ban list now starts with the phrases from the new AI chatbot spam wave on Kick ("liva com", "livacom", "with our ai service", "chat stays online 24/7", "to stop receiving messages", "simply type !noads"). Matching messages are hidden from THSV chat, and when both automatic-action switches are on, the sender is banned. A ban list you already saved stays as it is.
+
 ## [4.1.179] - 2026-12-05
 
 - Fixed: with SprigCast, a test stream (Twitch bandwidth test only) no longer starts a live session, so timed chat messages and extensions stay quiet and never post in real chats during a test.
