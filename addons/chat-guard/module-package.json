@@ -79,13 +79,13 @@
   "files": [
     {
       "path": "dist/index.js",
-      "size": 41180,
-      "sha256": "1d12affd374d185b4156d408d0cf630b1b3e5cec079080cc34c1f0f0fb407080"
+      "size": 41323,
+      "sha256": "2596370db2b6b58f9a2b82a4777f9904dc6306cb8bfcaf66418cdd47bdf276ca"
     },
     {
       "path": "schemas/config.json",
-      "size": 10378,
-      "sha256": "3eaaf8349e442f5ccb168533830e48677a624722873da00beccce1ab559546e2"
+      "size": 10500,
+      "sha256": "dcec0add446f1d0ae7a42374bdeff861408eacffbbc256b8c8a533385bc6a691"
     },
     {
       "path": "ui/settings.json",
