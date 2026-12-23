@@ -2210,18 +2210,15 @@
   media.addEventListener('error', () => { reportLifecycle('failed', media.error?.message || `Media error ${media.error?.code || 0}`); clearMedia(); });
 
   // ---------- Critter Catch ----------
-  // One wild critter on screen (Village Critters art from /overlay/addons/critters.js, or the creator's own picture).
-  // Throws arrive with their result already rolled by StreamBridge; the overlay plays them one after another:
-  // the Jar arcs in, the critter swirls inside, the Jar wobbles, then "Caught!" or the critter breaks free.
+  // One wild critter on screen: SprigCast's moving 3D critters and Baskets (critter-stage.js), or, where those can't
+  // play, the drawn Village Critters (critters.js) or the creator's own picture. Throws arrive with their result
+  // already rolled by StreamBridge; the overlay plays them one after another (see "The stage" below).
   const critterCatch = document.getElementById('critter-catch');
   const ccField = document.getElementById('cc-field');
   const ccArt = document.getElementById('cc-art');
   const ccPlate = document.getElementById('cc-plate');
   const ccKeeper = document.getElementById('cc-keeper');
   const ccMotion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ccTime = (ms) => (ccMotion ? ms : Math.min(ms, 120));
-  const ccWait = (ms) => new Promise((done) => setTimeout(done, ccTime(ms)));
-  const ccAnimate = (element, frames, duration, easing = 'ease') => element.animate(frames, { duration: ccTime(duration), easing, fill: 'forwards' }).finished.catch(() => undefined);
   let ccArtLoad;
   let ccPayload = null;
   let ccSpawnId = '';
@@ -2233,12 +2230,6 @@
   let ccDuration = 1;
   let ccTimerFrame;
   let ccGeneration = 0;
-  const ccJarStyles = Object.freeze({
-    jar: { glass: '#cfeee6', opacity: 0.38, lid: '#9a6a3c', band: '#e8d6b0', mark: [['path', { d: 'M24 38 C26 32 34 32 36 38 C34 44 26 44 24 38 Z', fill: '#7bc96f' }]] },
-    honey: { glass: '#f4b13a', opacity: 0.55, lid: '#e2b23a', band: '#fff0c2', mark: [['path', { d: 'M24 36 l6 -3.5 l6 3.5 l0 7 l-6 3.5 l-6 -3.5 Z', fill: '#f0a92e', opacity: '.85' }]], drip: true },
-    moon: { glass: '#a9d4ff', opacity: 0.5, lid: '#d9e2ef', band: '#2a3a66', mark: [['path', { d: 'M27 40 a7 7 0 1 0 6 -10 a5.5 5.5 0 1 1 -6 10 Z', fill: '#fff8d6' }]] },
-  });
-
   function loadCritterArt() {
     if (ccArtLoad) return ccArtLoad;
     ccArtLoad = new Promise((done) => {
@@ -2256,12 +2247,6 @@
     return ccArtLoad;
   }
 
-  function ccSvg(tag, attributes) {
-    const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
-    for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
-    return element;
-  }
-
   // The critter art is first-party SVG from critters.js. It is parsed as SVG (never as HTML) and anything that could
   // run code is dropped before it is placed on the page.
   function ccParseArt(markup) {
@@ -2277,60 +2262,368 @@
     return document.importNode(parsed, true);
   }
 
-  function ccJar(kind) {
-    const style = ccJarStyles[kind] ?? ccJarStyles.jar;
-    const holder = document.createElement('div');
-    holder.className = 'cc-jar';
-    const svg = ccSvg('svg', { viewBox: '0 0 60 80', 'aria-hidden': 'true' });
-    svg.append(
-      ccSvg('path', { d: 'M12 22 C8 26 8 30 8 36 L8 66 C8 74 14 78 22 78 L38 78 C46 78 52 74 52 66 L52 36 C52 30 52 26 48 22 Z', fill: style.glass, 'fill-opacity': String(style.opacity), stroke: '#16211a', 'stroke-width': '3.2', 'stroke-linejoin': 'round' }),
-      ccSvg('path', { d: 'M15 30 C13 40 13 56 15 68', stroke: '#fff', 'stroke-width': '3', 'stroke-linecap': 'round', opacity: '.55', fill: 'none' }),
-      ccSvg('rect', { x: '16', y: '30', width: '28', height: '22', rx: '4', fill: style.band, opacity: '.9', stroke: '#16211a', 'stroke-width': '2' }),
-      ...style.mark.map(([tag, attributes]) => ccSvg(tag, attributes)),
-    );
-    const lid = ccSvg('g', { class: 'cc-lid' });
-    lid.append(
-      ccSvg('rect', { x: '9', y: '10', width: '42', height: '13', rx: '4', fill: style.lid, stroke: '#16211a', 'stroke-width': '3.2' }),
-      ccSvg('rect', { x: '12', y: '13', width: '36', height: '3', rx: '1.5', fill: '#fff', opacity: '.3' }),
-    );
-    if (style.drip) lid.append(ccSvg('path', { d: 'M14 18 C14 26 18 26 18 20 L18 16 Z', fill: style.lid, stroke: '#16211a', 'stroke-width': '1.6' }));
-    svg.append(lid);
-    holder.append(svg);
-    return holder;
+  // The stage (user 2026-12-23: "match the new design and animation for critter catch ... create the 3d baskets"):
+  // the same moving 3D critters and Woven Baskets SprigCast shows, from critter-stage.js. Box sizes are in the
+  // critter's square (--cc-size, "A"); timings, moves and easings are SprigCast's (store/critter_catch.py), so a visit
+  // looks the same in either app. The critter walks in to its spot and its plate shows. A throw: the Basket falls from
+  // the sky and stops over it, a beam of light pulls it up inside, the Basket drops over the spot and rocks three times.
+  // Caught: a click, its flower opens with stars, it sits, then floats away to its Keeper. Broke free: it struggles,
+  // then bursts or is flung aside, and the critter springs back (a fled one bolts). Throws play one after another.
+  // Without the films (an old browser) the drawn critter (or the creator's own picture) plays the same moves.
+  const CC = Object.freeze({
+    WALK_S: 1.5, BANNER_S: 2.6, BREATH_S: 2.2, ROUND_S: 7, BLINK_S: 0.16, CALL_S: 0.6, IDLE_FPS: 12, MOVE_FPS: 30,
+    LOOK_AROUND_S: 0.9, SCURRY_S: 0.9, STRIDE_S: 0.5,
+    FALL_S: 0.8, BEAM_S: 0.22, PULL_S: 0.65, BEAM_OFF_S: 0.32, DROP_S: 0.3, SQUASH_S: 0.24, ROCK_WAIT_S: 0.32, ROCK_S: 0.52, ROCKS: 3,
+    CAUGHT_WAIT_S: 0.25, SETTLE_S: 0.55, SIT_S: 2.8, FADE_S: 0.5, GROW_S: 0.65,
+    STRUGGLE_WAIT_S: 0.2, STRUGGLE_S: 0.6, BREAK_S: 0.9, OUT_GAP_S: 0.15, OUT_HOLD_S: 0.35,
+    UNIT: 110 * 0.0112,
+  });
+  const CC_PRE_S = CC.FALL_S + CC.BEAM_S + CC.PULL_S + CC.BEAM_OFF_S + CC.DROP_S + CC.SQUASH_S + CC.ROCKS * (CC.ROCK_WAIT_S + CC.ROCK_S);
+  const CC_CAUGHT_S = CC.CAUGHT_WAIT_S + CC.SETTLE_S + CC.SIT_S + CC.FADE_S + CC.GROW_S;
+  const CC_OUT_S = CC.STRUGGLE_WAIT_S + CC.STRUGGLE_S + CC.BREAK_S + CC.OUT_GAP_S + CC.GROW_S + CC.OUT_HOLD_S;
+  const ccCanvas = document.getElementById('cc-stage');
+  let ccStage; let ccFilm; let ccFilmFor = ''; let ccMoves = []; let ccFrame; let ccLastDraw = 0; let ccNextCall = 0; let ccKnown;
+  const ccBaskets = new Map();
+
+  function loadCritterStage() {
+    if (window.THSV_CRITTER_STAGE) return Promise.resolve(window.THSV_CRITTER_STAGE);
+    if (!ccStage) {
+      ccStage = new Promise((done) => {
+        const script = document.createElement('script');
+        script.src = '/overlay/addons/critter-stage.js?v=4.1.180';
+        script.addEventListener('load', () => done(window.THSV_CRITTER_STAGE));
+        script.addEventListener('error', () => { ccStage = undefined; done(undefined); });
+        document.head.append(script);
+      });
+    }
+    return ccStage;
   }
 
-  function ccBox(element) {
-    const field = ccField.getBoundingClientRect(); const box = element.getBoundingClientRect();
-    return { x: box.left - field.left, y: box.top - field.top, w: box.width, h: box.height };
+  function ccBezier(x1, y1, x2, y2) {
+    return (x) => {
+      x = Math.max(0, Math.min(1, x)); let lo = 0; let hi = 1;
+      for (let index = 0; index < 24; index += 1) { const mid = (lo + hi) / 2; const bx = 3 * (1 - mid) ** 2 * mid * x1 + 3 * (1 - mid) * mid ** 2 * x2 + mid ** 3; if (bx < x) lo = mid; else hi = mid; }
+      const t = (lo + hi) / 2; return 3 * (1 - t) ** 2 * t * y1 + 3 * (1 - t) * t ** 2 * y2 + t ** 3;
+    };
+  }
+  const CC_EASE = Object.freeze({ linear: (x) => Math.max(0, Math.min(1, x)), ease: ccBezier(0.25, 0.1, 0.25, 1), in: ccBezier(0.42, 0, 1, 1), out: ccBezier(0, 0, 0.58, 1), spark: ccBezier(0.2, 0.7, 0.3, 1), fall: ccBezier(0.3, 0.6, 0.4, 1), drop: ccBezier(0.55, 0, 1, 0.45), fling: ccBezier(0.3, 0.6, 0.5, 1) });
+  // CSS keyframes: frames [[offset 0..1, [values]]], at 0..1; the easing runs between each pair.
+  function ccKeys(frames, at, ease = 'linear') {
+    at = Math.max(0, Math.min(1, at));
+    for (let index = 0; index + 1 < frames.length; index += 1) {
+      const [a, va] = frames[index]; const [b, vb] = frames[index + 1];
+      if (at <= b) { const k = CC_EASE[ease](b > a ? (at - a) / (b - a) : 1); return va.map((x, i) => x + (vb[i] - x) * k); }
+    }
+    return frames[frames.length - 1][1];
+  }
+  // A seeded random, so a round's look about (and every puff) is the same each time it is drawn.
+  function ccRandom(seed) { let s = (Math.floor(seed) * 2654435761) >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+  const ccFilmAt = (t, length, first, last) => first + Math.min(last - first, Math.floor(Math.max(0, t) / length * (last - first + 1)));
+  const ccNow = () => performance.now() / 1000;
+
+  function ccMoveLength(kind, result = '') {
+    if (kind === 'spawn') return CC.WALK_S + 0.9;
+    if (kind === 'run') return CC.LOOK_AROUND_S + CC.SCURRY_S;
+    if (kind === 'call') return CC.CALL_S;
+    if (result === 'caught') return CC_PRE_S + CC_CAUGHT_S;
+    return CC_PRE_S + CC_OUT_S + (result === 'fled' ? CC.SCURRY_S + 0.2 : 0);
   }
 
-  function ccSparkles(x, y, count, spread, colors) {
-    for (let index = 0; index < count; index += 1) {
-      const spark = document.createElement('i');
-      spark.className = 'cc-spark';
-      spark.style.setProperty('--cc-spark', colors[index % colors.length]);
-      spark.style.left = `${String(x)}px`; spark.style.top = `${String(y)}px`;
-      ccField.append(spark);
-      const angle = Math.random() * Math.PI * 2; const distance = spread * (0.4 + Math.random() * 0.6);
-      ccAnimate(spark, [{ transform: 'translate(-50%, -50%) scale(.2)', opacity: 1 }, { transform: `translate(calc(-50% + ${String(Math.cos(angle) * distance)}px), calc(-50% + ${String(Math.sin(angle) * distance)}px)) scale(${String(0.7 + Math.random())}) rotate(${String(Math.random() * 180)}deg)`, opacity: 0 }], 700 + Math.random() * 500, 'cubic-bezier(.2,.7,.3,1)').then(() => spark.remove());
+  /** A move to play, and when it starts: a walk-in plays now; throws and the walk-off wait for the move before them. */
+  function ccQueueMove(kind, extra = {}) {
+    const now = ccNow();
+    const move = { kind, start: now, jar: 'jar', result: '', keeper: '', flung: false, ...extra };
+    if (kind === 'throw') move.flung = move.result !== 'caught' && Math.random() < 0.5;
+    if (kind === 'spawn') { ccMoves = [move]; ccDraw(true); return move; }
+    move.start = Math.max(now, ...ccMoves.map((other) => other.start + ccMoveLength(other.kind, other.result)));
+    ccMoves = [...ccMoves, move].slice(-12);
+    if (kind === 'throw' && window.THSV_CRITTER_STAGE) void window.THSV_CRITTER_STAGE.load(`basket-${move.jar}`).then((film) => { if (film) ccBaskets.set(move.jar, film); });
+    ccDraw(true);
+    return move;
+  }
+
+  function ccMoving(now) {
+    while (ccMoves.length && now - ccMoves[0].start >= ccMoveLength(ccMoves[0].kind, ccMoves[0].result)) { const done = ccMoves.shift(); for (const waiter of done.waiters ?? []) waiter(); }
+    return ccMoves.length && now >= ccMoves[0].start ? { ...ccMoves[0], at: now - ccMoves[0].start } : undefined;
+  }
+
+  function ccGeometry() {
+    const A = ccArt.offsetWidth || 300; const fw = ccField.offsetWidth; const fh = ccField.offsetHeight;
+    const position = critterCatch.dataset.position ?? 'bottom-right';
+    const left = position.endsWith('left'); const center = position.endsWith('-center');
+    const artLeft = center ? fw / 2 - A / 2 : left ? 0 : fw - A;
+    const artBottom = ccArt.offsetTop + A;
+    const known = ccKnown ?? { size: [240, 240], foot: [120, 235], tall: 180, half: 70 };
+    const scale = 1.5 / CC.UNIT * A / 300;
+    const beyond = (known.size[0] - known.foot[0]) * scale + 4 * A / 300;
+    const clampSpot = Math.max(A / 2, Math.min(A * 0.8, beyond));
+    const cx = center ? artLeft + A / 2 : left ? artLeft + clampSpot : artLeft + A - clampSpot;
+    const ground = artBottom - A * 0.07;
+    const basketW = A * 0.66; const basketH = basketW * 62 / 66;
+    const top = ground - known.tall * scale;
+    return { A, fw, fh, M: A / 170, dir: left ? -1 : 1, cx, ground, top, scale, basketW, basketH, basketUnit: basketW / 2.12 / 84, hover: Math.max(4 * A / 300, top - basketH - A * 0.05) + basketH, half: known.half ?? 70 };
+  }
+
+  function ccStanding(now) {
+    const turn = Math.floor(now / CC.ROUND_S); const t = now - turn * CC.ROUND_S; const random = ccRandom(turn + 1);
+    const look = 0.3 + random() * 2.7; const blink = 4.6 + random() * (CC.ROUND_S - CC.BLINK_S - 4.6);
+    if (t - look >= 0 && t - look < 16 / CC.IDLE_FPS) return 8 + Math.floor((t - look) * CC.IDLE_FPS);
+    if (t - blink >= 0 && t - blink < CC.BLINK_S) return 24;
+    return Math.floor((now % CC.BREATH_S) / CC.BREATH_S * 8);
+  }
+
+  const ccThump = (g, t, wide = g.A * 0.16) => [-1, 1].flatMap((side) => [0, 1].map((i) => [side * (wide + g.A * (0.10 + 0.05 * i) * Math.min(1, t / 0.35)), t + 0.05 * i]));
+
+  function ccScurry(pose, g, t) {
+    const k = Math.max(0, Math.min(1, t / CC.SCURRY_S));
+    const where = (share) => ccKeys([[0, [0]], [1, [-1.3 * g.A * g.dir]]], share, 'in')[0];
+    const fade = Math.max(0, Math.min(1, (1 - k) / 0.3));
+    pose.act = ['run', Math.floor(t / CC.STRIDE_S * 16) % 16]; pose.right = g.dir < 0;
+    pose.critter = [where(k), 0, 1, 1, fade]; pose.shown = fade > 0; pose.plate = 0; pose.shadow = fade; pose.shadowDx = where(k);
+    pose.dust = Array.from({ length: Math.floor(t / 0.09) + 1 }, (_, i) => [where(i * 0.09 / CC.SCURRY_S) + g.A * 0.12 * g.dir, t - i * 0.09]);
+  }
+
+  function ccGrow(pose, g, t, move, first) {
+    const [dy, size, op] = ccKeys([[0, [0, 0.12, 0.3]], [0.18, [-34 * g.M, 0.9, 1]], [0.36, [0, 1, 1]], [1, [0, 1, 1]]], t / CC.GROW_S, 'out');
+    pose.act = [move, ccFilmAt(t, CC.GROW_S + CC.OUT_HOLD_S - 0.05, first, 16)];
+    pose.shown = true; pose.critter = [0, dy, size, size, op]; pose.shadow = Math.min(1, op);
+    pose.plate = t < CC.GROW_S ? 0 : Math.min(1, (t - CC.GROW_S) / 0.3);
+  }
+
+  function ccPose(g, move, now, glimmer, name) {
+    const pose = { critter: [0, 0, 1, 1, 1], act: ['idle', ccStanding(now)], right: g.dir > 0, shown: true, glow: 0, shadow: 1, shadowDx: 0, plate: 1, keeper: false, basket: undefined, beam: undefined, motes: undefined, puff: -1, dust: [], banner: undefined, sparks: [] };
+    if (!move) return pose;
+    const { kind, at, result, flung } = move;
+    const twinkle = [g.cx, (g.ground + g.top) / 2, g.A * 0.7, ['#fff3b0', '#ffd36e', '#ffffff'], 14, 3];
+    if (kind === 'call') { pose.act = ['call', ccFilmAt(at, CC.CALL_S, 0, 8)]; return pose; }
+    if (kind === 'spawn') { // it runs in to its spot, then its plate shows
+      const k = at / CC.WALK_S;
+      if (k < 1) {
+        const x = ccKeys([[0, [-1.3 * g.A * g.dir]], [1, [0]]], k, 'ease')[0];
+        pose.act = ['run', Math.floor(at / CC.STRIDE_S * 16) % 16]; pose.critter = [x, 0, 1, 1, Math.min(1, k / 0.2)]; pose.shadowDx = x; pose.shadow = Math.min(1, k / 0.2);
+      }
+      pose.plate = k < 1 ? 0 : Math.min(1, (at - CC.WALK_S) / 0.3);
+      if (glimmer && k >= 1) pose.sparks.push([twinkle[0], twinkle[1], (at - CC.WALK_S) / 0.9, ...twinkle.slice(2)]);
+      return pose;
+    }
+    if (kind === 'run') { // time's up: it looks around, then scurries off and fades
+      if (at < CC.LOOK_AROUND_S) { pose.act = ['look', ccFilmAt(at, CC.LOOK_AROUND_S, 0, 14)]; pose.plate = 0; } else ccScurry(pose, g, at - CC.LOOK_AROUND_S);
+      return pose;
+    }
+    // A throw
+    pose.plate = 1; pose.keeper = true;
+    const basket = (y, film, i, op = 1, size = 1, dx = 0) => { pose.basket = [g.cx + dx, y, op, size, film, i]; };
+    let t = at;
+    pose.plate = Math.max(0, 1 - t / 0.3); // the plate makes room for the Basket
+    if (t < CC.FALL_S + CC.BEAM_S) pose.act = ['alarm', t < 4 / 14 ? Math.min(3, Math.floor(t * 14)) : 4 + Math.floor(t * 14) % 4];
+    if (t < CC.FALL_S) { // tumbles from the sky straight above it, stops, sways a little
+      const y = ccKeys([[0, [-30 * g.A / 300]], [0.7, [g.hover + 14 * g.M]], [0.85, [g.hover - 6 * g.M]], [1, [g.hover]]], t / CC.FALL_S, 'fall')[0];
+      basket(y, 'fall', ccFilmAt(t, CC.FALL_S * 0.8, 0, 13)); return pose;
+    }
+    t -= CC.FALL_S;
+    const bob = -6 * g.M * (1 - Math.abs(((t / 0.6) % 1) * 2 - 1));
+    const beamTop = g.hover + bob - 8 * g.M;
+    if (t < CC.BEAM_S + CC.PULL_S + CC.BEAM_OFF_S) {
+      if (t < CC.BEAM_S) { basket(g.hover + bob, 'open', ccFilmAt(t, CC.BEAM_S, 0, 5)); pose.beam = [beamTop, g.ground, t / CC.BEAM_S]; return pose; }
+      const t2 = t - CC.BEAM_S;
+      if (t2 < CC.PULL_S) { // the critter lights up and is pulled up into it, kicking
+        const k = t2 / CC.PULL_S; basket(g.hover + bob, 'hover', Math.floor(t2 * 16) % 8);
+        const tall = g.ground - g.top; const rise = beamTop - 6 * g.M - g.ground;
+        const [dy, size, glow, op] = ccKeys([[0, [0, 1, 0, 1]], [0.35, [-12 * g.M, 0.94, 0.45, 1]], [0.9, [rise + tall * 0.08, 0.16, 0.9, 1]], [1, [rise, 0.05, 1, 0.2]]], k, 'in');
+        pose.act = ['flail', Math.floor(t2 * 18) % 8]; pose.critter = [0, dy, size, size, op]; pose.glow = glow; pose.shadow = 1 - 0.6 * k;
+        pose.beam = [beamTop, g.ground, 1]; pose.motes = [beamTop, g.ground, t2]; return pose;
+      }
+      const t3 = t2 - CC.PULL_S;
+      pose.shown = false; pose.plate = 0; pose.shadow = 0.4; pose.beam = [beamTop, g.ground, Math.max(0, 1 - t3 / 0.14)];
+      basket(g.hover + bob, 'shut', ccFilmAt(t3, CC.BEAM_OFF_S, 0, 7)); return pose;
+    }
+    t -= CC.BEAM_S + CC.PULL_S + CC.BEAM_OFF_S;
+    pose.shown = false; pose.plate = 0;
+    if (t < CC.DROP_S) { pose.shadow = 0.4 + 0.6 * t / CC.DROP_S; basket(ccKeys([[0, [g.hover]], [1, [g.ground]]], t / CC.DROP_S, 'drop')[0], 'shut', 7); return pose; }
+    t -= CC.DROP_S;
+    if (t < 0.5) pose.dust = ccThump(g, t, g.basketW * 0.42);
+    if (t < CC.SQUASH_S) { basket(g.ground, 'land', ccFilmAt(t, CC.SQUASH_S, 0, 7)); return pose; }
+    t -= CC.SQUASH_S;
+    const each = CC.ROCK_WAIT_S + CC.ROCK_S;
+    if (t < CC.ROCKS * each) { const n = Math.floor(t / each); basket(g.ground, `rock${String(Math.min(3, n + 1))}`, ccFilmAt(t - n * each - CC.ROCK_WAIT_S, CC.ROCK_S, 0, 13)); return pose; }
+    t -= CC.ROCKS * each;
+    if (result === 'caught') {
+      if (t < CC.CAUGHT_WAIT_S) { basket(g.ground, 'caught', 0); return pose; }
+      t -= CC.CAUGHT_WAIT_S;
+      pose.banner = ['caught', name, glimmer ? '#f2c94c' : '#b6e37a', t];
+      pose.sparks.push([g.cx, g.ground - g.basketH * 0.8, t / 0.9, g.A * 0.6, glimmer ? ['#fff3b0', '#ffd36e', '#ffffff', '#f2c94c'] : ['#ffe27a', '#ffffff'], glimmer ? 20 : 12, 17]);
+      if (t < CC.SETTLE_S) { basket(g.ground, 'caught', ccFilmAt(t, CC.SETTLE_S, 0, 15)); return pose; }
+      t -= CC.SETTLE_S;
+      if (t < CC.SIT_S) { basket(g.ground, 'sit', Math.floor(t / 1.4 * 12) % 12); return pose; }
+      t -= CC.SIT_S;
+      if (t < CC.FADE_S) { const k = CC_EASE.in(t / CC.FADE_S); basket(g.ground - g.A * 0.3 * k, 'sit', Math.floor(t / 1.4 * 12) % 12, 1 - k, 1 - 0.45 * k); pose.keeper = false; pose.shadow = 1 - k; return pose; }
+      t -= CC.FADE_S; pose.keeper = false;
+      if (move.stays) ccGrow(pose, g, t, 'spawn', 8); else { pose.shown = false; pose.shadow = 0; pose.plate = 0; }
+      return pose;
+    }
+    // It breaks out: a struggle, then the Basket bursts or is thrown aside; once it's gone the critter springs back
+    if (t < CC.STRUGGLE_WAIT_S) { basket(g.ground, 'struggle', 0); return pose; }
+    t -= CC.STRUGGLE_WAIT_S;
+    if (t < CC.STRUGGLE_S) { basket(g.ground, 'struggle', ccFilmAt(t, CC.STRUGGLE_S, 0, 13)); return pose; }
+    t -= CC.STRUGGLE_S;
+    if (t < CC.BREAK_S) {
+      const k = t / CC.BREAK_S; const fade = Math.min(1, (1 - k) / 0.3); pose.shadow = 1 - Math.min(1, k / 0.4);
+      if (flung) { const [dx, dy, size] = ccKeys([[0, [0, 0, 1]], [0.35, [-60 * g.M * g.dir, -120 * g.M, 1]], [1, [g.dir > 0 ? -(g.cx + 200 * g.M) : g.fw - g.cx + 200 * g.M, -40 * g.M, 0.7]]], k, 'fling'); basket(g.ground + dy, 'tumble', Math.floor(t * 26) % 16, fade, size, dx); }
+      else { basket(g.ground, 'burst', ccFilmAt(t, CC.BREAK_S * 0.85, 0, 21), fade); pose.dust = t < 0.5 ? ccThump(g, t, g.basketW * 0.42) : []; }
+      pose.keeper = k <= 0.5; return pose;
+    }
+    t -= CC.BREAK_S; pose.keeper = false;
+    pose.banner = [result === 'fled' ? 'fled' : 'missed', name, '#ffd2c8', t];
+    if (t < CC.OUT_GAP_S) { pose.shadow = 0; pose.shown = false; return pose; }
+    t -= CC.OUT_GAP_S;
+    if (t < CC.GROW_S + CC.OUT_HOLD_S || result !== 'fled') { pose.puff = t; ccGrow(pose, g, t, 'burst', 0); if (result === 'fled') pose.plate = 0; return pose; }
+    ccScurry(pose, g, t - CC.GROW_S - CC.OUT_HOLD_S); // and it bolts
+    return pose;
+  }
+
+  function ccStar(pen, x, y, size, turn, colour, alpha) {
+    const points = [[50, 0], [62, 38], [100, 50], [62, 62], [50, 100], [38, 62], [0, 50], [38, 38]];
+    pen.save(); pen.translate(x, y); pen.rotate(turn * Math.PI / 180); pen.globalAlpha *= Math.max(0, Math.min(1, alpha)); pen.fillStyle = colour;
+    pen.beginPath(); points.forEach(([a, b], i) => { const px = (a - 50) / 100 * size; const py = (b - 50) / 100 * size; if (i) pen.lineTo(px, py); else pen.moveTo(px, py); }); pen.closePath(); pen.fill(); pen.restore();
+  }
+  function ccSparkle(pen, g, [x, y, at, spread, colours, count, seed]) {
+    if (!(at >= 0 && at < 1.2)) return;
+    const random = ccRandom(seed);
+    for (let i = 0; i < count; i += 1) {
+      const angle = random() * Math.PI * 2; const reach = spread * (0.4 + random() * 0.6);
+      const grow = 0.7 + random(); const turn = random() * 180; const life = (700 + random() * 500) / 1000;
+      const k = at / life; if (k >= 1) continue;
+      const e = CC_EASE.spark(k);
+      ccStar(pen, x + Math.cos(angle) * reach * e, y + Math.sin(angle) * reach * e, g.A * 0.045 * (0.2 + (grow - 0.2) * e), turn * e, colours[i % colours.length], 1 - e);
     }
   }
+  function ccDust(pen, g, dust) {
+    for (const [x, age] of dust) {
+      const k = age / 0.45; if (!(k >= 0 && k < 1)) continue;
+      const r = g.A * (0.022 + 0.04 * CC_EASE.out(k));
+      for (const [dy, colour] of [[0.12, '169 188 176'], [0, '233 243 238']]) { pen.fillStyle = `rgb(${colour} / ${String(0.75 * (1 - k))})`; pen.beginPath(); pen.ellipse(g.cx + x, g.ground - r * (0.7 + 0.8 * k - dy), r, r * 0.86, 0, 0, Math.PI * 2); pen.fill(); }
+    }
+  }
+  function ccBeam(pen, g, [top, bottom, op]) {
+    if (op <= 0.01) return;
+    const wide = 170 * g.M; const fill = pen.createLinearGradient(0, top, 0, bottom);
+    fill.addColorStop(0, 'rgb(255 244 196 / .93)'); fill.addColorStop(0.7, 'rgb(255 226 122 / .33)'); fill.addColorStop(1, 'rgb(255 226 122 / 0)');
+    pen.save(); pen.fillStyle = fill;
+    for (let i = 0; i < 6; i += 1) { const share = 1 - i * 0.13; pen.globalAlpha = Math.min(1, op) * 0.27; pen.beginPath(); pen.moveTo(g.cx - g.basketW * 0.4 * share, top); pen.lineTo(g.cx + g.basketW * 0.4 * share, top); pen.lineTo(g.cx + wide / 2 * share, bottom); pen.lineTo(g.cx - wide / 2 * share, bottom); pen.closePath(); pen.fill(); }
+    pen.restore();
+  }
+  function ccMotes(pen, g, [top, ground, t]) {
+    for (let i = 0; i < 10; i += 1) {
+      const k = (t - i * 0.045) / 0.7; if (!(k >= 0 && k < 1)) continue;
+      const off = (ccRandom(i + 31)() - 0.5) * 150 * g.M; const e = CC_EASE.in(k);
+      pen.fillStyle = `rgb(255 246 207 / ${String(k < 0.3 ? k / 0.3 : Math.max(0, (1 - k) / 0.7))})`;
+      pen.beginPath(); pen.arc(g.cx + off * (1 - e), ground - 10 * g.M + (top - ground + 10 * g.M) * e, 4 * g.M * (1 - 0.6 * e), 0, Math.PI * 2); pen.fill();
+    }
+  }
+  function ccPuff(pen, g, t) {
+    const k = t / 0.62; if (!(k >= 0 && k < 1)) return;
+    const e = CC_EASE.out(k);
+    for (const [shift, colour] of [[0.16, '169 188 176'], [0, '237 245 240']]) {
+      pen.fillStyle = `rgb(${colour} / ${String(Math.min(1, (1 - k) / 0.5))})`; pen.beginPath();
+      for (let i = 0; i < 11; i += 1) {
+        const random = ccRandom(i + 5); const a = Math.PI * (i + random() * 0.6) / 11;
+        const reach = g.A * (0.05 + 0.31 * e) * (0.8 + 0.3 * random());
+        const r = g.A * (0.05 + 0.07 * Math.sin(Math.PI * Math.min(1, k * 1.15 + 0.18))) * (0.75 + 0.5 * random()) * (1 - 0.75 * k ** 3);
+        const x = g.cx + Math.cos(a) * reach; const y = g.ground - Math.sin(a) * reach * 0.62 - r * 0.6 + r * shift;
+        pen.moveTo(x + r, y); pen.ellipse(x, y, r, shift ? r : r * 0.92, 0, 0, Math.PI * 2);
+      }
+      pen.fill();
+    }
+  }
+  function ccBannerDraw(pen, g, [kind, name, colour, t]) {
+    const k = t / CC.BANNER_S; if (!(k >= 0 && k < 1)) return;
+    const labels = ccPayload?.labels ?? {};
+    const keeper = ccMoves[0]?.keeper ?? '';
+    const big = kind === 'caught' ? boundedText(labels.caught, 30, 'Caught!') : kind === 'fled' ? boundedText(labels.ranOff, 30, 'It ran off!') : boundedText(labels.brokeFree, 30, 'Broke free!');
+    const small = kind === 'caught' ? (keeper ? `${keeper} · ${name}` : name) : kind === 'missed' && keeper ? `${name} · ${keeper}` : name;
+    const [size, op, rise] = ccKeys([[0, [0.6, 0, 0]], [0.25, [1.08, 1, 0]], [0.35, [1, 1, 0]], [0.85, [1, 1, 0]], [1, [1, 0, -10]]], k, 'ease');
+    pen.save(); pen.globalAlpha = op; pen.textAlign = 'center'; pen.textBaseline = 'alphabetic';
+    const bigPx = g.A * 0.2; pen.translate(g.fw / 2, rise + bigPx * 0.95); pen.scale(size, size);
+    const say = (text, px, y, ink, drop) => { pen.font = `900 ${String(px)}px Inter, Nunito, "Segoe UI", sans-serif`; pen.fillStyle = '#0b120d'; pen.fillText(text, 0, y + drop); pen.fillStyle = ink; pen.fillText(text, 0, y); };
+    say(big, bigPx, 0, colour, 4);
+    if (small) say(small, g.A * 0.07, bigPx * 0.25 + 2 + g.A * 0.07, '#ffffff', 2);
+    pen.restore();
+  }
 
-  function ccBanner(big, small, kind) {
-    const banner = document.createElement('div');
-    banner.className = `cc-banner cc-banner-${kind}`;
-    const word = document.createElement('strong'); word.textContent = big;
-    const line = document.createElement('span'); line.textContent = small;
-    banner.append(word, line); ccField.append(banner);
-    ccAnimate(banner, [{ transform: 'translateX(-50%) scale(.6)', opacity: 0 }, { transform: 'translateX(-50%) scale(1.08)', opacity: 1, offset: 0.25 }, { transform: 'translateX(-50%) scale(1)', opacity: 1, offset: 0.35 }, { transform: 'translateX(-50%) scale(1)', opacity: 1, offset: 0.85 }, { transform: 'translateX(-50%) translateY(-10px)', opacity: 0 }], 2600).then(() => banner.remove());
+  function ccDrawFilm(pen, film, act, scale, light) {
+    const found = film?.at(act[0], act[1]); if (!found) return false;
+    const { image, x, y } = found;
+    pen.drawImage(image, x * scale, y * scale, image.width * scale, image.height * scale);
+    if (light > 0.01) { pen.save(); pen.globalAlpha *= light; pen.filter = 'brightness(0) invert(1) sepia(.12)'; pen.drawImage(image, x * scale, y * scale, image.width * scale, image.height * scale); pen.restore(); }
+    return true;
+  }
+
+  function ccDraw(force = false) {
+    cancelAnimationFrame(ccFrame);
+    if (!ccShown || !ccCanvas) return;
+    const now = ccNow();
+    const move = ccMoving(now);
+    if (!move && ccPayload?.status === 'wild' && now >= ccNextCall && ccNextCall > 0) { ccNextCall = now + 14 + Math.random() * 12; ccQueueMove('call'); return; }
+    const fps = move ? CC.MOVE_FPS : CC.IDLE_FPS;
+    if (force || now - ccLastDraw >= 1 / fps - 0.004) {
+      ccLastDraw = now;
+      const g = ccGeometry();
+      const ratio = Math.min(2, window.devicePixelRatio || 1);
+      if (ccCanvas.width !== Math.round(g.fw * ratio) || ccCanvas.height !== Math.round(g.fh * ratio)) { ccCanvas.width = Math.round(g.fw * ratio); ccCanvas.height = Math.round(g.fh * ratio); }
+      const pen = ccCanvas.getContext('2d'); pen.setTransform(ratio, 0, 0, ratio, 0, 0); pen.clearRect(0, 0, g.fw, g.fh);
+      const glimmer = ccPayload?.critter?.glimmer === true; const name = boundedText(ccPayload?.critter?.name, 40, '?');
+      const pose = ccPose(g, move, now, glimmer, name);
+      ccPlate.style.opacity = String(pose.plate);
+      ccKeeper.classList.toggle('hidden', !pose.keeper);
+      if (pose.shadow > 0.01) { const wide = pose.shown ? g.half * g.scale * 1.15 : g.basketW * 0.6; pen.fillStyle = `rgb(0 0 0 / ${String(0.28 * Math.min(1, pose.shadow))})`; pen.beginPath(); pen.ellipse(g.cx + pose.shadowDx, g.ground - 2, wide, wide * 0.15, 0, 0, Math.PI * 2); pen.fill(); }
+      if (pose.beam) ccBeam(pen, g, pose.beam);
+      if (pose.puff >= 0) ccPuff(pen, g, pose.puff);
+      if (pose.dust.length) ccDust(pen, g, pose.dust);
+      const jar = move?.jar ?? 'jar';
+      const basketFilm = ccBaskets.get(jar);
+      const drawBasket = () => {
+        if (!pose.basket || !basketFilm) return;
+        const [x, y, op, size, film, i] = pose.basket;
+        pen.save(); pen.globalAlpha = Math.max(0, Math.min(1, op)); pen.translate(x, y); ccDrawFilm(pen, basketFilm, [film, i], g.basketUnit * size, 0); pen.restore();
+      };
+      const pulled = pose.act[0] === 'flail';
+      if (pulled) drawBasket();
+      const [dx, dy, sx, sy, op] = pose.critter;
+      const drawn = pose.shown && op > 0.01 && Math.abs(sx) > 0.01;
+      if (drawn && ccFilm) {
+        pen.save(); pen.globalAlpha = Math.min(1, op); pen.translate(g.cx + dx, g.ground + dy); pen.scale(pose.right ? sx : -sx, sy);
+        if (glimmer) { const tall = g.ground - g.top; const glow = pen.createRadialGradient(0, -tall / 2, 0, 0, -tall / 2, g.A * 0.45); glow.addColorStop(0, 'rgb(255 240 180 / .35)'); glow.addColorStop(1, 'rgb(255 240 180 / 0)'); pen.fillStyle = glow; pen.beginPath(); pen.arc(0, -tall / 2, g.A * 0.45, 0, Math.PI * 2); pen.fill(); }
+        ccDrawFilm(pen, ccFilm, pose.act, g.scale, pose.glow);
+        pen.restore();
+      }
+      // No film here (an older browser, or the creator's own picture): the drawn critter plays the same moves.
+      ccArt.style.visibility = !ccFilm && drawn ? '' : 'hidden';
+      if (!ccFilm) { const artX = g.cx - (ccArt.offsetLeft + ccArt.offsetWidth / 2); ccArt.style.transform = `translate(${String(artX + dx)}px, ${String(dy)}px) scale(${String(pose.right ? sx : -sx)}, ${String(sy)})`; ccArt.style.opacity = String(Math.min(1, op)); }
+      if (pose.motes) ccMotes(pen, g, pose.motes);
+      if (!pulled) drawBasket();
+      for (const spark of pose.sparks) ccSparkle(pen, g, spark);
+      if (pose.banner) ccBannerDraw(pen, g, pose.banner);
+      // What the stage shows, for the dress rehearsal and the tests: the result words while they are up.
+      const banner = pose.banner && pose.banner[3] >= 0 && pose.banner[3] < CC.BANNER_S ? pose.banner[0] : '';
+      if (ccField.dataset.banner !== banner) ccField.dataset.banner = banner;
+    }
+    ccFrame = requestAnimationFrame(() => ccDraw());
   }
 
   async function ccDrawCritter(critter) {
     ccArt.replaceChildren(); ccArt.classList.toggle('shiny', critter?.glimmer === true);
+    ccFilm = undefined; ccKnown = undefined; ccField.dataset.film = '';
+    const id = typeof critter?.art === 'string' && /^[a-z]{1,40}$/u.test(critter.art) ? critter.art : '';
+    ccFilmFor = id;
     const picture = safeUrl(critter?.picture);
     if (picture) { const image = document.createElement('img'); image.src = picture; image.alt = ''; ccArt.append(image); return; }
+    const stage = id ? await loadCritterStage() : undefined;
+    if (stage) {
+      ccKnown = await stage.info(id);
+      const film = await stage.load(id, critter?.glimmer === true);
+      if (film && ccFilmFor === id) { ccFilm = film; ccField.dataset.film = '3d'; return; }
+    }
     const art = await loadCritterArt();
-    const id = typeof critter?.art === 'string' && /^[a-z]{1,40}$/u.test(critter.art) ? critter.art : '';
     const svg = id && art?.svgs && Object.hasOwn(art.svgs, id) ? art.svgs[id] : '';
     const drawn = svg ? ccParseArt(svg) : undefined;
     if (drawn) { ccArt.append(drawn); return; }
@@ -2350,16 +2643,19 @@
   function ccTick() {
     cancelAnimationFrame(ccTimerFrame);
     const bar = document.getElementById('cc-timer-fill');
-    const step = () => { bar.style.transform = `scaleX(${String(Math.max(0, Math.min(1, (ccDeadline - Date.now()) / ccDuration)))})`; if (ccShown) ccTimerFrame = requestAnimationFrame(step); };
-    step();
+    let last = 0;
+    const step = (time) => { if (time - last >= 250 || !last) { last = time; bar.style.transform = `scaleX(${String(Math.max(0, Math.min(1, (ccDeadline - Date.now()) / ccDuration)))})`; } if (ccShown) ccTimerFrame = requestAnimationFrame(step); };
+    step(0);
   }
 
   function hideCritterCatch() {
     ccGeneration += 1; ccPayload = null; ccSpawnId = ''; ccQueue = []; ccPlaying = false; ccShown = false; ccSeen = new Set();
-    cancelAnimationFrame(ccTimerFrame);
+    cancelAnimationFrame(ccTimerFrame); cancelAnimationFrame(ccFrame);
+    ccMoves = []; ccFilm = undefined; ccFilmFor = ''; ccKnown = undefined; ccNextCall = 0; ccBaskets.clear();
+    window.THSV_CRITTER_STAGE?.rest(0);
     critterCatch.classList.add('hidden'); ccArt.replaceChildren(); ccArt.getAnimations().forEach((animation) => animation.cancel());
-    // A catch hides the critter inside the Jar (visibility) and fades the name plate; the next visitor starts clean.
-    ccArt.style.visibility = ''; ccPlate.style.opacity = '';
+    ccArt.style.visibility = ''; ccArt.style.transform = ''; ccArt.style.opacity = ''; ccPlate.style.opacity = '';
+    ccCanvas?.getContext('2d')?.clearRect(0, 0, ccCanvas.width, ccCanvas.height);
     ccField.querySelectorAll('.cc-jar, .cc-spark, .cc-banner').forEach((element) => element.remove());
     ccKeeper.classList.add('hidden');
   }
@@ -2382,21 +2678,13 @@
       ccSpawnId = spawnId; ccPayload = payload; ccSeen = new Set(throws.map((item) => item.id));
       ccPlateText(payload);
       // The name plate waits for the critter: its art loads first, and a fresh visitor walks in before it is named.
-      // Shown at once, the plate flashed for a moment, hid for the walk, then came back (seen live 2026-11-27).
-      ccPlate.style.opacity = '0';
+      ccPlate.style.opacity = '0'; ccArt.style.visibility = 'hidden';
       critterCatch.classList.remove('hidden'); ccShown = true;
       ccDuration = Math.max(1_000, Number(payload.durationMs) || 1_000); ccDeadline = Date.now() + Math.max(0, Number(payload.remainingMs) || 0); ccTick();
       await ccDrawCritter(payload.critter);
       if (generation !== ccGeneration) return;
-      if (fresh) {
-        const frames = [{ transform: 'translateX(160%)' }];
-        for (let index = 1; index < 6; index += 1) frames.push({ transform: `translateX(${String(160 - (index * 160) / 6)}%) translateY(${index % 2 ? '-8%' : '0'})` });
-        frames.push({ transform: 'translateX(0) translateY(0)' });
-        await ccAnimate(ccArt, frames, 1_500, 'linear');
-        if (generation !== ccGeneration) return;
-        if (payload.critter.glimmer === true) { const box = ccBox(ccArt); ccSparkles(box.x + box.w / 2, box.y + box.h * 0.4, 14, box.w * 0.7, ['#fff3b0', '#ffd36e', '#ffffff']); }
-      }
-      ccPlate.style.opacity = '1';
+      ccNextCall = ccNow() + 14 + Math.random() * 12;
+      if (fresh && ccMotion) ccQueueMove('spawn'); else ccDraw(true);
       ccRun();
       return;
     }
@@ -2417,10 +2705,13 @@
     if (ccPayload && ccPayload.status !== 'wild' && ccShown) await ccLeave(generation);
   }
 
+  function ccAfter(move) { return new Promise((done) => { (move.waiters ??= []).push(done); }); }
+
   async function ccLeave(generation) {
     const status = ccPayload?.status;
-    ccPlate.style.opacity = '0';
-    if (status === 'left' || status === 'fled') await ccAnimate(ccArt, [{ transform: 'translateX(0)' }, { transform: 'translateX(20%) translateY(-6%)', offset: 0.2 }, { transform: 'translateX(220%)' }], 900, 'ease-in');
+    await Promise.all(ccMoves.map((move) => ccAfter(move)));
+    if (generation !== ccGeneration) return;
+    if (status === 'left') await ccAfter(ccQueueMove('run'));
     if (generation === ccGeneration) hideCritterCatch();
   }
 
@@ -2429,76 +2720,22 @@
     const jarKind = ['jar', 'honey', 'moon'].includes(item.jar) ? item.jar : 'jar';
     const jarLabel = boundedText(labels.jars?.[jarKind], 20, 'Jar');
     const keeperName = boundedText(item.keeper, 60);
-    document.getElementById('cc-keeper-name').textContent = keeperName || jarLabel;
-    document.getElementById('cc-keeper-jar').textContent = keeperName ? jarLabel : '';
-    ccKeeper.classList.remove('hidden');
-    await ccWait(250);
-    const jar = ccJar(jarKind); ccField.append(jar);
-    const keeper = ccBox(ccKeeper); const critter = ccBox(ccArt); const size = ccBox(jar);
-    const startX = keeper.x + keeper.w / 2 - size.w / 2; const startY = keeper.y - size.h * 0.6;
-    const endX = critter.x + critter.w / 2 - size.w / 2; const endY = critter.y + critter.h * 0.9 - size.h;
-    const peak = Math.min(startY, endY) - critter.h * 0.6;
-    const arc = [];
-    for (let index = 0; index <= 14; index += 1) { const t = index / 14; arc.push({ transform: `translate(${String(startX + (endX - startX) * t)}px, ${String((1 - t) * (1 - t) * startY + 2 * (1 - t) * t * peak + t * t * endY)}px) rotate(${String(t * 720)}deg)` }); }
-    await ccAnimate(jar, arc, 800, 'linear');
-    const at = `translate(${String(endX)}px, ${String(endY)}px)`;
-    const lid = jar.querySelector('.cc-lid');
-    await ccAnimate(jar, [{ transform: `${at} rotate(0)` }, { transform: `${at} scale(1.12, .9)` }, { transform: at }], 220);
-    await ccAnimate(lid, [{ transform: 'none' }, { transform: 'translate(-30%, -90%) rotate(-35deg)' }], 200, 'cubic-bezier(.3,1.6,.6,1)');
-    const mouthX = endX + size.w / 2 - critter.x - critter.w / 2; const mouthY = endY + size.h * 0.15 - critter.y - critter.h / 2;
-    ccPlate.style.opacity = '0';
-    ccSparkles(endX + size.w / 2, endY + size.h * 0.2, 10, critter.w * 0.5, ['#e8fff6', '#b6e37a', '#ffffff']);
-    await ccAnimate(ccArt, [{ transform: 'translate(0, 0) scale(1) rotate(0)', opacity: 1 }, { transform: `translate(${String(mouthX * 0.4)}px, ${String(mouthY * 0.3)}px) scale(.7) rotate(-120deg)`, opacity: 1, offset: 0.4 }, { transform: `translate(${String(mouthX)}px, ${String(mouthY)}px) scale(.05) rotate(-540deg)`, opacity: 0.6 }], 700, 'ease-in');
-    ccArt.style.visibility = 'hidden';
-    await ccAnimate(lid, [{ transform: 'translate(-30%, -90%) rotate(-35deg)' }, { transform: 'none' }], 160, 'ease-in');
-    await ccWait(250);
-    const wobbles = Number.isInteger(item.wobbles) ? Math.max(0, Math.min(3, item.wobbles)) : 0;
-    for (let index = 0; index < wobbles; index += 1) {
-      await ccAnimate(jar, [{ transform: `${at} rotate(0)` }, { transform: `${at} rotate(-16deg)`, offset: 0.3 }, { transform: `${at} rotate(14deg)`, offset: 0.65 }, { transform: `${at} rotate(0)` }], 520, 'ease-in-out');
-      ccSparkles(endX + size.w / 2, endY, 3, size.w * 0.7, ['#ffffff']);
-      await ccWait(380);
-    }
-    if (generation !== ccGeneration) { jar.remove(); return; }
-    const glimmer = ccPayload?.critter?.glimmer === true;
-    const name = boundedText(ccPayload?.critter?.name, 40, '?');
-    if (item.ok === true) {
-      ccSparkles(endX + size.w / 2, endY + size.h / 2, glimmer ? 30 : 20, critter.w * 1.1, glimmer ? ['#fff3b0', '#ffd36e', '#ffffff', '#f2c94c'] : ['#b6e37a', '#7bc96f', '#ffffff', '#f2c94c']);
-      jar.animate([{ filter: 'drop-shadow(0 0 0 #fff)' }, { filter: `drop-shadow(0 0 14px ${glimmer ? '#f2c94c' : '#b6e37a'})` }], { duration: ccTime(400), fill: 'forwards' });
-      ccBanner(boundedText(labels.caught, 30, 'Caught!'), keeperName ? `${keeperName} · ${name}` : name, glimmer ? 'glimmer' : 'caught');
-      await ccWait(900);
-      const home = ccBox(ccKeeper);
-      await ccAnimate(jar, [{ transform: `${at} scale(1)`, opacity: 1 }, { transform: `translate(${String((endX + home.x) / 2)}px, ${String(endY - critter.h * 0.4)}px) scale(.7)`, opacity: 1, offset: 0.5 }, { transform: `translate(${String(home.x)}px, ${String(home.y)}px) scale(.25)`, opacity: 0 }], 700, 'ease-in');
-      jar.remove(); ccKeeper.classList.add('hidden');
-      if (generation !== ccGeneration) return;
-      // Everyone whose Jar lands catches it, so while it is still wild the critter pops back for the next Keeper.
-      if (ccPayload?.status === 'wild' || ccQueue.length > 0) {
-        ccArt.getAnimations().forEach((animation) => animation.cancel()); ccArt.style.visibility = '';
-        await ccAnimate(ccArt, [{ transform: 'scale(.2)', opacity: 0 }, { transform: 'scale(1.06)', opacity: 1, offset: 0.7 }, { transform: 'scale(1)', opacity: 1 }], 500, 'ease-out');
-        ccPlate.style.opacity = '1';
-      } else hideCritterCatch();
-      return;
-    }
-    await ccAnimate(lid, [{ transform: 'none' }, { transform: 'translate(40%, -140%) rotate(50deg)' }], 220, 'ease-out');
-    // Clear what the swirl into the Jar holds (fill forwards) before the critter breaks free.
-    ccArt.getAnimations().forEach((animation) => animation.cancel());
-    ccArt.style.visibility = '';
-    await ccAnimate(ccArt, [{ transform: `translate(${String(mouthX)}px, ${String(mouthY)}px) scale(.05)` }, { transform: `translate(${String(mouthX * 0.5)}px, ${String(mouthY - critter.h * 0.3)}px) scale(.8)`, offset: 0.55 }, { transform: 'translate(0, 0) scale(1.06, .94)', offset: 0.85 }, { transform: 'translate(0, 0) scale(1)' }], 650, 'ease-out');
-    ccAnimate(jar, [{ transform: at, opacity: 1 }, { transform: `translate(${String(endX)}px, ${String(endY + 10)}px)`, opacity: 0 }], 500).then(() => jar.remove());
-    ccKeeper.classList.add('hidden');
-    if (item.fled === true) {
-      ccBanner(boundedText(labels.ranOff, 30, 'It ran off!'), name, 'missed');
-      await ccWait(500);
-      await ccAnimate(ccArt, [{ transform: 'translateX(0)' }, { transform: 'translateX(20%) translateY(-6%)', offset: 0.2 }, { transform: 'translateX(220%)' }], 800, 'ease-in');
-      if (generation === ccGeneration) hideCritterCatch();
-      return;
-    }
-    ccBanner(boundedText(labels.brokeFree, 30, 'Broke free!'), keeperName ? `${name} · ${keeperName}` : name, 'missed');
-    await ccWait(700);
-    ccPlate.style.opacity = '1';
-    // Dress rehearsal: after breaking free the critter must look like itself again (no filter held from the Jar swirl).
-    if (typeof ccPayload?.rehearsalId === 'string') {
+    const result = item.ok === true ? 'caught' : item.fled === true ? 'fled' : 'missed';
+    const stage = await loadCritterStage();
+    if (stage) { const film = await stage.load(`basket-${jarKind}`); if (film) ccBaskets.set(jarKind, film); }
+    if (generation !== ccGeneration) return;
+    const move = ccQueueMove('throw', { jar: jarKind, result, keeper: keeperName });
+    // Everyone whose Basket lands catches it, so while it is still wild the critter springs back for the next Keeper.
+    move.stays = result !== 'caught' || ccPayload?.status === 'wild' || ccQueue.length > 0;
+    const shown = () => { document.getElementById('cc-keeper-name').textContent = keeperName || jarLabel; document.getElementById('cc-keeper-jar').textContent = keeperName ? jarLabel : ''; };
+    setTimeout(shown, Math.max(0, (move.start - ccNow()) * 1000));
+    await ccAfter(move);
+    if (generation !== ccGeneration) return;
+    if (result === 'fled' || (result === 'caught' && !move.stays)) { hideCritterCatch(); return; }
+    // Dress rehearsal: after breaking free the critter must look like itself again (nothing held from the Basket's beam).
+    if (result === 'missed' && typeof ccPayload?.rehearsalId === 'string') {
       const filter = getComputedStyle(ccArt).filter || 'none';
-      const ok = (filter === 'none' || filter === 'brightness(1)') && ccArt.style.visibility !== 'hidden';
+      const ok = filter === 'none' || filter === 'brightness(1)';
       reportRehearsal(ccPayload.rehearsalId, 'check', { check: 'critter-colours', ok, detail: ok ? '' : `filter ${filter}` });
     }
   }

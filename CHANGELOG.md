@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Changed: Critter Catch now uses the same moving 3D critters and 3D Woven Baskets as SprigCast. Each of the 151 critters breathes, blinks, looks about and calls out while it waits, and walks in to its spot. A throw drops the Basket from the sky, a beam pulls the critter up inside, and the Basket lands and rocks three times. Caught: its flower opens with stars and it floats off to the Keeper. Broke free: the Basket bursts or is flung aside and the critter springs back out, and a critter that runs off bolts. Honey and Moon Baskets have their own look, and Glimmers get their Glimmer colours. Browsers that can't play the 3D films show the drawn critters as before.
+
 - Changed: Chat Guard's instant-ban list now starts with the phrases from the new AI chatbot spam wave on Kick ("liva com", "livacom", "with our ai service", "chat stays online 24/7", "to stop receiving messages", "simply type !noads"). Matching messages are hidden from THSV chat, and when both automatic-action switches are on, the sender is banned. A ban list you already saved stays as it is.
 
 ## [4.1.179] - 2026-12-05

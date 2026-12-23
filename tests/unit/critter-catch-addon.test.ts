@@ -1,5 +1,5 @@
 import type * as Crypto from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // Throws and visits use secure random numbers. The tests queue the numbers they need; anything else gets the highest
@@ -348,5 +348,14 @@ describe('Critter Catch extension', () => {
     const art = await readFile('overlays/browser/critters.js', 'utf8');
     for (const row of VILLAGE) expect(art.includes(`"${String(row[1]).toLowerCase()}":"<svg`), String(row[1])).toBe(true);
     expect(art.includes('class="prop"')).toBe(false);
+    // Every Village critter has its moving 3D film (the drawn art above stays for browsers that can't play them),
+    // and each Basket has one too.
+    const stage = JSON.parse(await readFile('overlays/browser/critter-stage/stage.json', 'utf8')) as Record<string, { actions: [string, number][] }>;
+    for (const row of VILLAGE) {
+      const name = String(row[1]).toLowerCase();
+      expect(stage[name]?.actions.map(([move]) => move), name).toEqual(['idle', 'spawn', 'call', 'alarm', 'flail', 'burst', 'look', 'run']);
+      expect((await stat(`overlays/browser/critter-stage/${name}.webm`)).size, name).toBeGreaterThan(5_000);
+    }
+    for (const jar of ['jar', 'honey', 'moon']) expect(stage[`basket-${jar}`]?.actions.map(([move]) => move)).toContain('caught');
   });
 });

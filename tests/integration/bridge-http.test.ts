@@ -167,6 +167,16 @@ describe('bridge HTTP integration', () => {
     expect(addOnHost.headers.get('content-security-policy')).toContain("style-src 'self' 'unsafe-inline'");
     expect(addOnHost.headers.get('content-security-policy')).toContain("media-src 'self' blob:");
     expect((await fetch(`${baseUrl}/overlay/addons/host.css`)).status).toBe(200);
+    // Critter Catch's 3D films: only the named films and their index, never another file.
+    expect((await fetch(`${baseUrl}/overlay/addons/critter-stage.js`)).status).toBe(200);
+    const stageIndex = await fetch(`${baseUrl}/overlay/addons/critter-stage/stage.json`);
+    expect(stageIndex.status).toBe(200);
+    expect(Object.keys(await stageIndex.json() as Record<string, unknown>)).toHaveLength(154);
+    const film = await fetch(`${baseUrl}/overlay/addons/critter-stage/basket-moon.webm`);
+    expect(film.headers.get('content-type')).toBe('video/webm');
+    expect((await film.arrayBuffer()).byteLength).toBeGreaterThan(10_000);
+    expect((await fetch(`${baseUrl}/overlay/addons/critter-stage/nobody.webm`)).status).toBe(404);
+    expect((await fetch(`${baseUrl}/overlay/addons/critter-stage/..%2Fcritters.js`)).status).toBe(404);
     expect((await fetch(`${baseUrl}/wizard/api/live-captions`)).status).toBe(401);
     const captionHeaders = { authorization: `Bearer ${TEST_CONTROL_TOKEN}`, 'content-type': 'application/json' };
     expect(await fetch(`${baseUrl}/wizard/api/live-captions`, { headers: captionHeaders }).then((response) => response.json())).toMatchObject({ enabled: true, listening: true });
