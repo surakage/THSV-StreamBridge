@@ -2705,7 +2705,8 @@ test('A dress rehearsal test gets an answer from the page, and Critter Catch rep
   await expect.poll(async () => (await reports()).filter((report) => report['phase'] === 'shown').length).toBe(1);
   expect((await reports())[0]).toMatchObject({ moduleId: 'thsv.critter-catch', rehearsalId: 'rehearsal-1-critters', host: 'browser', visible: true });
   await publishAddOnEvent(page, 'thsv.critter-catch', 'thsv.critter-catch.critters.update', { ...base, throws: [{ id: 'miss', keeper: 'Dress Rehearsal', jar: 'honey', ok: false, wobbles: 1 }] });
-  await expect.poll(async () => (await reports()).find((report) => report['phase'] === 'check'), { timeout: 10_000 }).toMatchObject({ check: 'critter-colours', ok: true });
+  // The walk-in (2.4 s), the Basket's fall, beam and rocks (5 s) and the break-free (2.9 s) play in full first.
+  await expect.poll(async () => (await reports()).find((report) => report['phase'] === 'check'), { timeout: 20_000 }).toMatchObject({ check: 'critter-colours', ok: true });
 });
 
 test('Critter Catch falls back to the drawn critter where the 3D films can\'t play', async ({ page }) => {
