@@ -2321,6 +2321,10 @@
   const ccFilmAt = (t, length, first, last) => first + Math.min(last - first, Math.floor(Math.max(0, t) / length * (last - first + 1)));
   const ccNow = () => performance.now() / 1000;
 
+  let ccIdleFrom = 0;
+  let ccPending = null; // a critter sent while a catch still plays: it comes once the catch is over
+  let ccLeaving = false;
+
   function ccMoveLength(kind, result = '') {
     if (kind === 'spawn') return CC.WALK_S + 0.9;
     if (kind === 'run') return CC.LOOK_AROUND_S + CC.SCURRY_S;
@@ -2333,17 +2337,20 @@
   function ccQueueMove(kind, extra = {}) {
     const now = ccNow();
     const move = { kind, start: now, jar: 'jar', result: '', keeper: '', flung: false, ...extra };
-    if (kind === 'throw') move.flung = move.result !== 'caught' && Math.random() < 0.5;
+    // The user found the flung-aside Basket awkward: a Basket that is broken out of always bursts now (the fling stays, switched off).
+    const CC_FLING = false;
+    if (kind === 'throw') move.flung = CC_FLING && move.result !== 'caught' && Math.random() < 0.5;
     if (kind === 'spawn') { ccMoves = [move]; ccDraw(true); return move; }
     move.start = Math.max(now, ...ccMoves.map((other) => other.start + ccMoveLength(other.kind, other.result)));
-    ccMoves = [...ccMoves, move].slice(-12);
+    // At most 12 waiting moves, but never the one playing now.
+    ccMoves = [...ccMoves, move]; if (ccMoves.length > 12) ccMoves = [ccMoves[0], ...ccMoves.slice(-11)];
     if (kind === 'throw' && window.THSV_CRITTER_STAGE) void window.THSV_CRITTER_STAGE.load(`basket-${move.jar}`).then((film) => { if (film) ccBaskets.set(move.jar, film); });
     ccDraw(true);
     return move;
   }
 
   function ccMoving(now) {
-    while (ccMoves.length && now - ccMoves[0].start >= ccMoveLength(ccMoves[0].kind, ccMoves[0].result)) { const done = ccMoves.shift(); for (const waiter of done.waiters ?? []) waiter(); }
+    while (ccMoves.length && now - ccMoves[0].start >= ccMoveLength(ccMoves[0].kind, ccMoves[0].result)) { const done = ccMoves.shift(); ccIdleFrom = now; for (const waiter of done.waiters ?? []) waiter(); }
     return ccMoves.length && now >= ccMoves[0].start ? { ...ccMoves[0], at: now - ccMoves[0].start } : undefined;
   }
 
@@ -2367,7 +2374,8 @@
   function ccStanding(now) {
     const turn = Math.floor(now / CC.ROUND_S); const t = now - turn * CC.ROUND_S; const random = ccRandom(turn + 1);
     const look = 0.3 + random() * 2.7; const blink = 4.6 + random() * (CC.ROUND_S - CC.BLINK_S - 4.6);
-    if (t - look >= 0 && t - look < 16 / CC.IDLE_FPS) return 8 + Math.floor((t - look) * CC.IDLE_FPS);
+    // A look about that began before the last move ended is skipped, so the head never jumps in halfway through it.
+    if (t - look >= 0 && t - look < 16 / CC.IDLE_FPS && turn * CC.ROUND_S + look >= ccIdleFrom) return 8 + Math.floor((t - look) * CC.IDLE_FPS);
     if (t - blink >= 0 && t - blink < CC.BLINK_S) return 24;
     return Math.floor((now % CC.BREATH_S) / CC.BREATH_S * 8);
   }
@@ -2470,14 +2478,17 @@
       const k = t / CC.BREAK_S; const fade = Math.min(1, (1 - k) / 0.3); pose.shadow = 1 - Math.min(1, k / 0.4);
       if (flung) { const [dx, dy, size] = ccKeys([[0, [0, 0, 1]], [0.35, [-60 * g.M * g.dir, -120 * g.M, 1]], [1, [g.dir > 0 ? -(g.cx + 200 * g.M) : g.fw - g.cx + 200 * g.M, -40 * g.M, 0.7]]], k, 'fling'); basket(g.ground + dy, 'tumble', Math.floor(t * 26) % 16, fade, size, dx); }
       else { basket(g.ground, 'burst', ccFilmAt(t, CC.BREAK_S * 0.85, 0, 21), fade); pose.dust = t < 0.5 ? ccThump(g, t, g.basketW * 0.42) : []; }
+      // "Broke free!" shows as the Basket breaks and stays to the end of the move.
+      if (result !== 'fled') pose.banner = ['missed', name, '#ffd2c8', t, CC_OUT_S - CC.STRUGGLE_WAIT_S - CC.STRUGGLE_S];
       pose.keeper = k <= 0.5; return pose;
     }
     t -= CC.BREAK_S; pose.keeper = false;
-    pose.banner = [result === 'fled' ? 'fled' : 'missed', name, '#ffd2c8', t];
+    if (result !== 'fled') pose.banner = ['missed', name, '#ffd2c8', t + CC.BREAK_S, CC_OUT_S - CC.STRUGGLE_WAIT_S - CC.STRUGGLE_S];
     if (t < CC.OUT_GAP_S) { pose.shadow = 0; pose.shown = false; return pose; }
     t -= CC.OUT_GAP_S;
     if (t < CC.GROW_S + CC.OUT_HOLD_S || result !== 'fled') { pose.puff = t; ccGrow(pose, g, t, 'burst', 0); if (result === 'fled') pose.plate = 0; return pose; }
-    ccScurry(pose, g, t - CC.GROW_S - CC.OUT_HOLD_S); // and it bolts
+    ccScurry(pose, g, t - CC.GROW_S - CC.OUT_HOLD_S); // and it bolts, with "It ran off!" as it goes
+    pose.banner = ['fled', name, '#ffd2c8', t - CC.GROW_S - CC.OUT_HOLD_S, CC.SCURRY_S + 0.2];
     return pose;
   }
 
@@ -2535,8 +2546,8 @@
       pen.fill();
     }
   }
-  function ccBannerDraw(pen, g, [kind, name, colour, t]) {
-    const k = t / CC.BANNER_S; if (!(k >= 0 && k < 1)) return;
+  function ccBannerDraw(pen, g, [kind, name, colour, t, length = CC.BANNER_S]) {
+    const k = t / length; if (!(k >= 0 && k < 1)) return;
     const labels = ccPayload?.labels ?? {};
     const keeper = ccMoves[0]?.keeper ?? '';
     const big = kind === 'caught' ? boundedText(labels.caught, 30, 'Caught!') : kind === 'fled' ? boundedText(labels.ranOff, 30, 'It ran off!') : boundedText(labels.brokeFree, 30, 'Broke free!');
@@ -2604,7 +2615,7 @@
       for (const spark of pose.sparks) ccSparkle(pen, g, spark);
       if (pose.banner) ccBannerDraw(pen, g, pose.banner);
       // What the stage shows, for the dress rehearsal and the tests: the result words while they are up.
-      const banner = pose.banner && pose.banner[3] >= 0 && pose.banner[3] < CC.BANNER_S ? pose.banner[0] : '';
+      const banner = pose.banner && pose.banner[3] >= 0 && pose.banner[3] < (pose.banner[4] ?? CC.BANNER_S) ? pose.banner[0] : '';
       if (ccField.dataset.banner !== banner) ccField.dataset.banner = banner;
     }
     ccFrame = requestAnimationFrame(() => ccDraw());
@@ -2649,7 +2660,7 @@
   }
 
   function hideCritterCatch() {
-    ccGeneration += 1; ccPayload = null; ccSpawnId = ''; ccQueue = []; ccPlaying = false; ccShown = false; ccSeen = new Set();
+    ccGeneration += 1; ccPayload = null; ccSpawnId = ''; ccQueue = []; ccPlaying = false; ccLeaving = false; ccShown = false; ccSeen = new Set();
     cancelAnimationFrame(ccTimerFrame); cancelAnimationFrame(ccFrame);
     ccMoves = []; ccFilm = undefined; ccFilmFor = ''; ccKnown = undefined; ccNextCall = 0; ccBaskets.clear();
     window.THSV_CRITTER_STAGE?.rest(0);
@@ -2660,8 +2671,16 @@
     ccKeeper.classList.add('hidden');
   }
 
-  async function showCritterCatch(payload) {
-    if (payload.visible === false || !payload.critter) { hideCritterCatch(); return; }
+  /** The waiting critter (sent while a catch played), if any, comes now: its time left counts from when it was sent. */
+  function ccNextVisitor() {
+    const next = ccPending; ccPending = null;
+    if (next) void showCritterCatch({ ...next.payload, remainingMs: Math.max(0, Number(next.payload.remainingMs) - (Date.now() - next.at)) }, true);
+  }
+
+  function dropCritterCatch() { ccPending = null; hideCritterCatch(); }
+
+  async function showCritterCatch(payload, fromPending = false) {
+    if (payload.visible === false || !payload.critter) { dropCritterCatch(); return; }
     const urlPosition = document.documentElement.dataset.cardPosition;
     const positions = ['top-left', 'top-center', 'top-right', 'center-left', 'center-right', 'bottom-left', 'bottom-center', 'bottom-right'];
     critterCatch.dataset.position = positions.includes(urlPosition) ? urlPosition : positions.includes(payload.position) ? payload.position : 'bottom-right';
@@ -2669,10 +2688,12 @@
     const throws = Array.isArray(payload.throws) ? payload.throws.slice(-12).filter((item) => item && typeof item.id === 'string') : [];
     const spawnId = boundedText(payload.spawnId, 60, 'wild');
     if (spawnId !== ccSpawnId) {
+      // A new visitor while a catch (or a walk-off) still plays waits for it to finish instead of cutting it off.
+      if ((ccPlaying || ccLeaving) && ccShown && !fromPending) { if (payload.status === 'wild') ccPending = { payload, at: Date.now() }; return; }
       // A new visitor. One that already left (a reloaded source) is never replayed.
       if (payload.status !== 'wild') { hideCritterCatch(); return; }
       // It walks in when it just arrived; a source opened mid-visit (or the settings preview) shows it standing there.
-      const fresh = payload.preview !== true && Number(payload.remainingMs) >= Number(payload.durationMs) - 4_000;
+      const fresh = payload.preview !== true && (fromPending || Number(payload.remainingMs) >= Number(payload.durationMs) - 4_000);
       hideCritterCatch();
       const generation = ccGeneration;
       ccSpawnId = spawnId; ccPayload = payload; ccSeen = new Set(throws.map((item) => item.id));
@@ -2703,16 +2724,19 @@
     if (generation !== ccGeneration) return;
     ccPlaying = false;
     if (ccPayload && ccPayload.status !== 'wild' && ccShown) await ccLeave(generation);
+    else if (ccPending) { hideCritterCatch(); ccNextVisitor(); }
   }
 
   function ccAfter(move) { return new Promise((done) => { (move.waiters ??= []).push(done); }); }
 
   async function ccLeave(generation) {
     const status = ccPayload?.status;
+    ccLeaving = true;
     await Promise.all(ccMoves.map((move) => ccAfter(move)));
-    if (generation !== ccGeneration) return;
+    if (generation !== ccGeneration) { ccLeaving = false; return; }
     if (status === 'left') await ccAfter(ccQueueMove('run'));
-    if (generation === ccGeneration) hideCritterCatch();
+    ccLeaving = false;
+    if (generation === ccGeneration) { hideCritterCatch(); ccNextVisitor(); }
   }
 
   async function ccPlayThrow(item, generation) {
@@ -2731,7 +2755,7 @@
     setTimeout(shown, Math.max(0, (move.start - ccNow()) * 1000));
     await ccAfter(move);
     if (generation !== ccGeneration) return;
-    if (result === 'fled' || (result === 'caught' && !move.stays)) { hideCritterCatch(); return; }
+    if (result === 'fled' || (result === 'caught' && !move.stays)) { hideCritterCatch(); ccNextVisitor(); return; }
     // Dress rehearsal: after breaking free the critter must look like itself again (nothing held from the Basket's beam).
     if (result === 'missed' && typeof ccPayload?.rehearsalId === 'string') {
       const filter = getComputedStyle(ccArt).filter || 'none';
@@ -2807,7 +2831,7 @@
     if (event?.kind === 'overlay.theme') { window.thsvOverlayTheme?.apply(event.payload); return; }
     if (event?.kind === 'overlay.reset') { resetOverlaySurface(); return; }
     if (event?.contractVersion !== 'thsv-addon-overlay-v1' || event.kind !== 'addon.publish' || event.moduleId !== moduleId || typeof event.topic !== 'string' || !event.payload || typeof event.payload !== 'object') return;
-    if (event.topic === `${moduleId}.preview.hide`) { hideCard(); hideTimer({ force: true }); hideLabels(); hideCounter(); hideHydration(); hideWheel(); hidePoll(); hideCredits(); hideGreetings(); hideScoreboard(); hideVoteBoard(); hideRewardTimers(); hideChatFirst(); hideStreamBingo(); hideCritterCatch(); hideTracker(); if (window.THSV_SNAP) snapEvent('hide', {}); clearMedia(); stopSounds(); }
+    if (event.topic === `${moduleId}.preview.hide`) { hideCard(); hideTimer({ force: true }); hideLabels(); hideCounter(); hideHydration(); hideWheel(); hidePoll(); hideCredits(); hideGreetings(); hideScoreboard(); hideVoteBoard(); hideRewardTimers(); hideChatFirst(); hideStreamBingo(); dropCritterCatch(); hideTracker(); if (window.THSV_SNAP) snapEvent('hide', {}); clearMedia(); stopSounds(); }
     else if (event.topic === `${moduleId}.card.show`) showCard(event.payload);
     else if (event.topic === `${moduleId}.card.hide`) hideCard();
     else if (event.topic === `${moduleId}.result.show`) showCard(event.payload);
@@ -2842,7 +2866,7 @@
     else if (event.topic === `${moduleId}.bingo.update`) showStreamBingo(event.payload);
     else if (event.topic === `${moduleId}.bingo.hide`) hideStreamBingo();
     else if (event.topic === `${moduleId}.critters.update`) showCritterCatch(event.payload);
-    else if (event.topic === `${moduleId}.critters.hide`) hideCritterCatch();
+    else if (event.topic === `${moduleId}.critters.hide`) dropCritterCatch();
     else if (event.topic === `${moduleId}.sound.play`) playSound(event.payload);
     else if (event.topic === `${moduleId}.sound.stop`) stopSounds();
     else if (event.topic === `${moduleId}.snap.start`) snapEvent('start', event.payload);
@@ -2888,7 +2912,7 @@
   function resetOverlaySurface() {
     hideGoals();
     hideRewardTimers();
-    hideChatFirst(); hideStreamBingo(); hideCritterCatch();
+    hideChatFirst(); hideStreamBingo(); dropCritterCatch();
     hideGreetings();
     hideScoreboard();
     hideVoteBoard();

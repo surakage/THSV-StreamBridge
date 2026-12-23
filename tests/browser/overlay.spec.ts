@@ -2688,6 +2688,34 @@ test('Critter Catch keeps the critter\'s own colours after it breaks free of a B
   await expect.poll(async () => await page.locator('#cc-art').evaluate((element) => getComputedStyle(element).filter)).toBe('none');
 });
 
+test('Critter Catch lets a catch finish before a critter sent meanwhile walks in, and "Broke free!" shows as the Basket breaks', async ({ page }) => {
+  await installAddOnOverlayTransport(page);
+  const hostHtml = await readFile('overlays/browser/addon-host.html', 'utf8');
+  await page.route('**/overlay/addons/thsv.critter-catch', async (route) => await route.fulfill({ contentType: 'text/html', body: hostHtml }));
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto('/overlay/addons/thsv.critter-catch');
+  const base = {
+    moduleId: 'thsv.critter-catch', cardKind: 'critter-catch', visible: true, spawnId: 'visit-3', position: 'bottom-right', size: 'medium', showKeepers: true, hint: 'Type !catch',
+    remainingMs: 90_000, durationMs: 90_000, status: 'wild', preview: true,
+    critter: { number: 2, name: 'Mushmop', rarity: 'common', rarityName: 'Common', type: 'Moss', art: 'mushmop', glimmer: false },
+    labels: { wild: 'A wild', glimmer: 'Glimmer', caught: 'Caught!', brokeFree: 'Broke free!', ranOff: 'It ran off!', jars: { jar: 'Jar', honey: 'Honey Jar', moon: 'Moon Jar' } },
+  };
+  await publishAddOnEvent(page, 'thsv.critter-catch', 'thsv.critter-catch.critters.update', { ...base, throws: [] });
+  await expect(page.locator('#cc-field')).toHaveAttribute('data-film', '3d');
+  await publishAddOnEvent(page, 'thsv.critter-catch', 'thsv.critter-catch.critters.update', { ...base, throws: [{ id: 't1', keeper: 'Bo', jar: 'jar', ok: false, wobbles: 1, fled: false }] });
+  await page.waitForTimeout(1_500);
+  // A moderator sends Pinecub while Bo's Jar is still in the air: Mushmop's catch plays on to its end first.
+  await publishAddOnEvent(page, 'thsv.critter-catch', 'thsv.critter-catch.critters.update', { ...base, spawnId: 'visit-4', preview: false, critter: { number: 106, name: 'Pinecub', rarity: 'common', rarityName: 'Common', type: 'Moss', art: 'pinecub', glimmer: false }, throws: [] });
+  await expect(page.locator('#cc-name')).toContainText('Mushmop');
+  // The banner comes as the Basket bursts (struggle ends about 5.9 s after the throw), not a second after it.
+  const shownAt = Date.now();
+  await expect(page.locator('#cc-field')).toHaveAttribute('data-banner', 'missed', { timeout: 15_000 });
+  await expect(page.locator('#cc-name')).toContainText('Mushmop');
+  await expect(page.locator('#cc-field')).toHaveAttribute('data-banner', '', { timeout: 5_000 });
+  expect(Date.now() - shownAt).toBeGreaterThan(1_500);
+  await expect(page.locator('#cc-name')).toContainText('Pinecub', { timeout: 6_000 });
+});
+
 test('A dress rehearsal test gets an answer from the page, and Critter Catch reports its colours after breaking free', async ({ page }) => {
   await installAddOnOverlayTransport(page);
   const hostHtml = await readFile('overlays/browser/addon-host.html', 'utf8');

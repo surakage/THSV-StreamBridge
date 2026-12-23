@@ -436,11 +436,11 @@ export class DressRehearsal {
       }
       run.current = 'critters:miss';
       await this.dependencies.publishAddOn(moduleId, topic, { ...base, status: 'wild', throws: [miss] });
-      await this.waitFor(() => reports.some((report) => report.phase === 'check' && report.check === 'critter-colours'), 9_000);
+      await this.waitFor(() => reports.some((report) => report.phase === 'check' && report.check === 'critter-colours'), 16_000); // the Basket's fall, rocks and break-free take about 8 s, plus loading its film
       const check = reports.find((report) => report.phase === 'check' && report.check === 'critter-colours');
       run.current = 'critters:catch';
       await this.dependencies.publishAddOn(moduleId, topic, { ...base, status: 'caught', throws: [miss, catchThrow] });
-      await this.sleep(5_000);
+      await this.sleep(11_000); // the whole catch plays (Basket, rocks, flower, float off) before the page is cleared
       if (check === undefined) this.add(run, { id: 'critters-screen', area: 'critters', title: T.crittersTitle, status: 'look', detail: T.crittersNoCheck });
       else if (check.ok === true) this.add(run, { id: 'critters-screen', area: 'critters', title: T.crittersTitle, status: 'pass', detail: T.crittersShown });
       else this.add(run, { id: 'critters-screen', area: 'critters', title: T.crittersTitle, status: 'fail', detail: fill(T.crittersColours, check.detail ?? ''), fix: T.crittersColoursFix });

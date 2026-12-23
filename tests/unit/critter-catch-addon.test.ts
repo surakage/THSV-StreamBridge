@@ -171,8 +171,14 @@ describe('Critter Catch extension', () => {
     await critters.onEvent(command('twitch', 'Ana'), test.context);
     expect(test.state().wild?.status).toBe('caught');
     expect(test.state().nextSpawnAt).toBeGreaterThan(Date.now());
+    // Ana's Jar still plays on screen, so Bo hears that it is in a Jar, not that nothing is here (nor how it ends).
     await critters.onEvent(command('twitch', 'Bo'), test.context);
-    expect(messages(test).at(-1)).toBe('No critter is wandering about right now. Watch the stream!');
+    expect(messages(test).at(-1)).toBe('Bo, Pinecub is inside a Jar right now. Watch what happens!');
+    vi.useFakeTimers({ now: Date.now() + 11_000, toFake: ['Date'] });
+    try {
+      await critters.onEvent(command('twitch', 'Cy'), test.context);
+      expect(messages(test).at(-1)).toBe('No critter is wandering about right now. Watch the stream!');
+    } finally { vi.useRealTimers(); }
   });
 
   it('can scare the critter off after a miss', async () => {
