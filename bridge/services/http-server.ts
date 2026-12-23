@@ -768,7 +768,8 @@ export class DiagnosticsServer {
           return this.reply(response, 202, { accepted: deliveries.every((delivery) => delivery.accepted), deliveries });
         } finally { releaseDock(); }
       }
-      if (request.method === 'GET' && requestPath !== undefined && ['/overlay/addons/host.js', '/overlay/addons/host.css', '/overlay/addons/critters.js', '/overlay/addons/snap.js'].includes(requestPath)) return await this.overlayAsset(response, requestPath);
+      if (request.method === 'GET' && requestPath !== undefined && ['/overlay/addons/host.js', '/overlay/addons/host.css', '/overlay/addons/critters.js', '/overlay/addons/critter-stage.js', '/overlay/addons/snap.js'].includes(requestPath)) return await this.overlayAsset(response, requestPath);
+      if (request.method === 'GET' && requestPath !== undefined && CRITTER_STAGE_FILE.test(requestPath)) return await this.critterStageFile(response, requestPath);
       const combinedModules = request.method === 'GET' && requestPath !== undefined ? COMBINED_OVERLAYS[requestPath] : undefined;
       if (combinedModules !== undefined && this.overlayHub !== undefined && this.wizard !== undefined) {
         this.guard.assertLoopback(request);
@@ -1831,6 +1832,19 @@ export class DiagnosticsServer {
     response.end(body);
   }
 
+  /** Critter Catch's stage films and their index (overlays/browser/critter-stage), named by a fixed pattern only. */
+  private async critterStageFile(response: ServerResponse, url: string): Promise<void> {
+    const name = url.slice('/overlay/addons/critter-stage/'.length);
+    const body = await readFile(resolve(process.cwd(), 'overlays', 'browser', 'critter-stage', name)).catch(() => undefined);
+    if (body === undefined) return this.reply(response, 404, { error: 'Not found' });
+    response.statusCode = 200;
+    response.setHeader('content-type', name.endsWith('.json') ? 'application/json; charset=utf-8' : 'video/webm');
+    // The films only change with a StreamBridge update, which changes the page's ?v= too.
+    response.setHeader('cache-control', 'public, max-age=86400');
+    response.setHeader('x-content-type-options', 'nosniff');
+    response.end(body);
+  }
+
   /** The overlay test sequence, created on first use (it needs the overlay hub and the Wizard). */
   private dressRehearsalRunner: DressRehearsal | undefined;
   private dressRehearsal(): DressRehearsal | undefined {
@@ -2813,9 +2827,12 @@ const OVERLAY_ASSETS: Readonly<Record<string, { readonly file: string; readonly 
   '/overlay/addons/host.js': { file: 'addon-host.js', contentType: 'text/javascript; charset=utf-8' },
   '/overlay/addons/host.css': { file: 'addon-host.css', contentType: 'text/css; charset=utf-8' },
   '/overlay/addons/critters.js': { file: 'critters.js', contentType: 'text/javascript; charset=utf-8' },
+  '/overlay/addons/critter-stage.js': { file: 'critter-stage.js', contentType: 'text/javascript; charset=utf-8' },
   '/overlay/addons/snap.js': { file: 'snap.js', contentType: 'text/javascript; charset=utf-8' },
   '/overlay/combined.js': { file: 'combined.js', contentType: 'text/javascript; charset=utf-8' },
 };
+
+const CRITTER_STAGE_FILE = /^\/overlay\/addons\/critter-stage\/(?:stage\.json|[a-z]{1,30}(?:-[a-z]{1,10})?\.webm)$/u;
 
 interface RequestBody { readonly text: string; readonly bytes: number; }
 

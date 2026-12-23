@@ -655,6 +655,10 @@ function critterFromWild(settings, wild) {
   return critterPool(settings).find((critter) => critter.key === wild.key) ?? { key: wild.key, num: wild.num, name: wild.name, rarity: wild.rarity, type: wild.type, base: CUSTOM_RATES[wild.rarity] ?? 30 };
 }
 
+// How long the overlay plays one Jar (fall, rocks, then caught or broke free), and the reply to a throw made meanwhile.
+const CATCH_PLAYS_MS = 11_000;
+const BUSY_MESSAGE = '{name}, {critter} is inside a Jar right now. Watch what happens!';
+
 /** One throw: pays for the jar (unless a reward or gift paid already), rolls it fairly and records the result. */
 export async function throwJar(context, settings, state, event, jar, { paid = true, pick = randomInt } = {}) {
   const wild = state.wild;
@@ -662,6 +666,12 @@ export async function throwJar(context, settings, state, event, jar, { paid = tr
   const platform = PLATFORMS.includes(event.platform) ? event.platform : '';
   if (!wild || wild.status !== 'wild' || Date.now() >= wild.endsAt) {
     if (wild?.status === 'wild') await endWild(context, settings, state, 'left');
+    // The last Jar is still playing on screen: say so, without giving away how it ends.
+    const lastAt = wild?.throws.at(-1)?.at ?? 0;
+    if (wild && Date.now() - lastAt < CATCH_PLAYS_MS) {
+      await explain(context, platform, `${platform}:${name}`, 'busy', fill(BUSY_MESSAGE, { name, critter: wild.name }));
+      return { result: 'busy' };
+    }
     await explain(context, platform, `${platform}:${name}`, 'none', fill(settings.noCritterMessage, { name, command: settings.command }));
     return { result: 'none' };
   }
@@ -810,8 +820,8 @@ async function onPaidThrow(event, context, settings) {
   if (!match) return;
   const state = await load(context, settings);
   const outcome = await throwJar(context, settings, state, event, match.jar, { paid: false });
-  // Channel points come back when the Jar could not be thrown (no critter, or this Keeper already caught it).
-  if (reward && ['none', 'already', 'elsewhere'].includes(outcome?.result)) await refundRedemption(context, event);
+  // Channel points come back when the Jar could not be thrown (no critter, one still in a Jar, or this Keeper already caught it).
+  if (reward && ['none', 'busy', 'already', 'elsewhere'].includes(outcome?.result)) await refundRedemption(context, event);
 }
 
 async function process(event, context) {

@@ -74,8 +74,8 @@
   "files": [
     {
       "path": "dist/index.js",
-      "size": 83024,
-      "sha256": "4b42f17263fcae61597ac3ddd67cfde08ab8a83d5090c160a22444e4db5c1e93"
+      "size": 83648,
+      "sha256": "ee489883d1779a73f9f4e2df761adc49f38159c6a289c103aa974fe99cfc5fdb"
     },
     {
       "path": "schemas/config.json",

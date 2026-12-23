@@ -1,5 +1,5 @@
 import type * as Crypto from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // Throws and visits use secure random numbers. The tests queue the numbers they need; anything else gets the highest
@@ -171,8 +171,14 @@ describe('Critter Catch extension', () => {
     await critters.onEvent(command('twitch', 'Ana'), test.context);
     expect(test.state().wild?.status).toBe('caught');
     expect(test.state().nextSpawnAt).toBeGreaterThan(Date.now());
+    // Ana's Jar still plays on screen, so Bo hears that it is in a Jar, not that nothing is here (nor how it ends).
     await critters.onEvent(command('twitch', 'Bo'), test.context);
-    expect(messages(test).at(-1)).toBe('No critter is wandering about right now. Watch the stream!');
+    expect(messages(test).at(-1)).toBe('Bo, Pinecub is inside a Jar right now. Watch what happens!');
+    vi.useFakeTimers({ now: Date.now() + 11_000, toFake: ['Date'] });
+    try {
+      await critters.onEvent(command('twitch', 'Cy'), test.context);
+      expect(messages(test).at(-1)).toBe('No critter is wandering about right now. Watch the stream!');
+    } finally { vi.useRealTimers(); }
   });
 
   it('can scare the critter off after a miss', async () => {
@@ -348,5 +354,14 @@ describe('Critter Catch extension', () => {
     const art = await readFile('overlays/browser/critters.js', 'utf8');
     for (const row of VILLAGE) expect(art.includes(`"${String(row[1]).toLowerCase()}":"<svg`), String(row[1])).toBe(true);
     expect(art.includes('class="prop"')).toBe(false);
+    // Every Village critter has its moving 3D film (the drawn art above stays for browsers that can't play them),
+    // and each Basket has one too.
+    const stage = JSON.parse(await readFile('overlays/browser/critter-stage/stage.json', 'utf8')) as Record<string, { actions: [string, number][] }>;
+    for (const row of VILLAGE) {
+      const name = String(row[1]).toLowerCase();
+      expect(stage[name]?.actions.map(([move]) => move), name).toEqual(['idle', 'spawn', 'call', 'alarm', 'flail', 'burst', 'look', 'run']);
+      expect((await stat(`overlays/browser/critter-stage/${name}.webm`)).size, name).toBeGreaterThan(5_000);
+    }
+    for (const jar of ['jar', 'honey', 'moon']) expect(stage[`basket-${jar}`]?.actions.map(([move]) => move)).toContain('caught');
   });
 });

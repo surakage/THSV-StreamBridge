@@ -112,6 +112,15 @@ async function publishViewerSpotlightCard(page: Page, payload: Record<string, un
   }), payload);
 }
 
+/** How much of the Critter Catch stage is drawn (pixels that aren't see-through). */
+async function stageInk(page: Page): Promise<number> {
+  return await page.locator('#cc-stage').evaluate((canvas) => {
+    const data = (canvas as HTMLCanvasElement).getContext('2d')?.getImageData(0, 0, (canvas as HTMLCanvasElement).width, (canvas as HTMLCanvasElement).height).data ?? new Uint8ClampedArray();
+    let ink = 0; for (let index = 3; index < data.length; index += 4) if ((data[index] ?? 0) > 40) ink += 1;
+    return ink;
+  });
+}
+
 async function publishAddOnEvent(page: Page, moduleId: string, topic: string, payload: Record<string, unknown>): Promise<void> {
   await page.evaluate(({ moduleId: eventModuleId, topic: eventTopic, payload: eventPayload }) => window.__thsvPublishAddOnEvent?.({
     contractVersion: 'thsv-addon-overlay-v1',
@@ -2581,7 +2590,7 @@ test('built-in overlay wording follows the StreamBridge language, including text
   await expect(page.locator('#card-text .lobby-name').first()).toHaveText('Alex');
 });
 
-test('Critter Catch draws a critter without props and plays a catch', async ({ page }, testInfo) => {
+test('Critter Catch shows the moving 3D critter and plays a Basket catch', async ({ page }, testInfo) => {
   await installAddOnOverlayTransport(page);
   const hostHtml = await readFile('overlays/browser/addon-host.html', 'utf8');
   await page.route('**/overlay/addons/thsv.critter-catch', async (route) => await route.fulfill({ contentType: 'text/html', body: hostHtml }));
@@ -2596,14 +2605,14 @@ test('Critter Catch draws a critter without props and plays a catch', async ({ p
   await publishAddOnEvent(page, 'thsv.critter-catch', 'thsv.critter-catch.critters.update', { ...base, status: 'wild', throws: [] });
   await expect(page.locator('#critter-catch')).toBeVisible();
   await expect(page.locator('#cc-name')).toHaveText('A wild Pinecub');
-  await expect(page.locator('#cc-art svg')).toHaveCount(1);
-  expect(await page.locator('#cc-art svg *').count()).toBeGreaterThan(10);
-  await expect(page.locator('#cc-art .prop')).toHaveCount(0);
+  // The moving 3D critter, the same one SprigCast shows, drawn on the stage.
+  await expect(page.locator('#cc-field')).toHaveAttribute('data-film', '3d');
   await page.waitForTimeout(1_800);
+  expect(await stageInk(page)).toBeGreaterThan(2_000);
   await page.screenshot({ path: testInfo.outputPath('critter-catch-wild.png') });
   await publishAddOnEvent(page, 'thsv.critter-catch', 'thsv.critter-catch.critters.update', { ...base, status: 'caught', remainingMs: 0, throws: [{ id: 't1', keeper: 'Ana', platform: 'twitch', jar: 'honey', ok: true, wobbles: 3, fled: false }] });
   await expect(page.locator('#cc-keeper-name')).toHaveText('Ana');
-  await expect(page.locator('.cc-banner')).toContainText('Caught!', { timeout: 8_000 });
+  await expect(page.locator('#cc-field')).toHaveAttribute('data-banner', 'caught', { timeout: 10_000 });
   await page.screenshot({ path: testInfo.outputPath('critter-catch-caught.png') });
 });
 
@@ -2620,18 +2629,17 @@ test('Critter Catch shows the next critter after the last one was caught', async
     labels: { wild: 'A wild', glimmer: 'Glimmer', caught: 'Caught!', brokeFree: 'Broke free!', ranOff: 'It ran off!', jars: { jar: 'Jar', honey: 'Honey Jar', moon: 'Moon Jar' } },
   };
   await publishAddOnEvent(page, 'thsv.critter-catch', 'thsv.critter-catch.critters.update', { ...base, throws: [] });
-  await expect(page.locator('#cc-art svg')).toHaveCount(1);
+  await expect(page.locator('#cc-field')).toHaveAttribute('data-film', '3d');
   await page.waitForTimeout(1_800);
   await publishAddOnEvent(page, 'thsv.critter-catch', 'thsv.critter-catch.critters.update', { ...base, status: 'caught', remainingMs: 0, throws: [{ id: 't1', keeper: 'Ana', platform: 'twitch', jar: 'jar', ok: true, wobbles: 1, fled: false }] });
-  await expect(page.locator('#critter-catch')).toBeHidden({ timeout: 10_000 });
+  await expect(page.locator('#critter-catch')).toBeHidden({ timeout: 15_000 });
   // A new visitor wanders in: its picture must be on screen, not only its name.
   await publishAddOnEvent(page, 'thsv.critter-catch', 'thsv.critter-catch.critters.update', { ...base, spawnId: 'visit-b', throws: [], critter: { ...base.critter, number: 2, name: 'Mushmop', type: 'Moss', art: 'mushmop' } });
   await expect(page.locator('#cc-name')).toHaveText('A wild Mushmop');
-  await expect(page.locator('#cc-art svg')).toHaveCount(1);
-  await expect(page.locator('#cc-art')).toBeVisible();
+  await expect(page.locator('#cc-field')).toHaveAttribute('data-film', '3d');
   await page.waitForTimeout(1_800);
-  expect(await page.locator('#cc-art').evaluate((element) => getComputedStyle(element).visibility)).toBe('visible');
-  expect(await page.locator('#cc-plate').evaluate((element) => getComputedStyle(element).opacity)).toBe('1');
+  expect(await stageInk(page)).toBeGreaterThan(2_000);
+  await expect.poll(async () => await page.locator('#cc-plate').evaluate((element) => getComputedStyle(element).opacity)).toBe('1');
 });
 
 test('Critter Catch names a critter only once it has walked in', async ({ page }) => {
@@ -2639,7 +2647,7 @@ test('Critter Catch names a critter only once it has walked in', async ({ page }
   await installAddOnOverlayTransport(page);
   const hostHtml = await readFile('overlays/browser/addon-host.html', 'utf8');
   await page.route('**/overlay/addons/thsv.critter-catch', async (route) => await route.fulfill({ contentType: 'text/html', body: hostHtml }));
-  await page.route('**/overlay/addons/critters.js*', async (route) => { await new Promise((done) => setTimeout(done, 700)); await route.continue(); });
+  await page.route('**/overlay/addons/critter-stage/pinecub.webm', async (route) => { await new Promise((done) => setTimeout(done, 700)); await route.continue(); });
   await page.setViewportSize({ width: 1920, height: 1080 });
   await page.goto('/overlay/addons/thsv.critter-catch');
   const plateOpacity = async () => await page.locator('#cc-plate').evaluate((element) => getComputedStyle(element).opacity);
@@ -2651,14 +2659,14 @@ test('Critter Catch names a critter only once it has walked in', async ({ page }
   });
   await expect(page.locator('#critter-catch')).toBeVisible();
   // While the art is still loading there is no critter, so no name either.
-  await expect(page.locator('#cc-art svg')).toHaveCount(0);
+  expect(await page.locator('#cc-field').getAttribute('data-film')).not.toBe('3d');
   expect(await plateOpacity()).toBe('0');
-  await expect(page.locator('#cc-art svg')).toHaveCount(1);
+  await expect(page.locator('#cc-field')).toHaveAttribute('data-film', '3d');
   expect(await plateOpacity()).toBe('0'); // walking in
   await expect.poll(plateOpacity, { timeout: 5_000 }).toBe('1');
 });
 
-test('Critter Catch keeps the critter\'s own colours after it breaks free of a Jar', async ({ page }) => {
+test('Critter Catch keeps the critter\'s own colours after it breaks free of a Basket', async ({ page }) => {
   await installAddOnOverlayTransport(page);
   const hostHtml = await readFile('overlays/browser/addon-host.html', 'utf8');
   await page.route('**/overlay/addons/thsv.critter-catch', async (route) => await route.fulfill({ contentType: 'text/html', body: hostHtml }));
@@ -2671,13 +2679,41 @@ test('Critter Catch keeps the critter\'s own colours after it breaks free of a J
     labels: { wild: 'A wild', glimmer: 'Glimmer', caught: 'Caught!', brokeFree: 'Broke free!', ranOff: 'It ran off!', jars: { jar: 'Jar', honey: 'Honey Jar', moon: 'Moon Jar' } },
   };
   await publishAddOnEvent(page, 'thsv.critter-catch', 'thsv.critter-catch.critters.update', { ...base, throws: [] });
-  await expect(page.locator('#cc-art svg')).toHaveCount(1);
+  await expect(page.locator('#cc-field')).toHaveAttribute('data-film', '3d');
   await page.waitForTimeout(1_800);
   await publishAddOnEvent(page, 'thsv.critter-catch', 'thsv.critter-catch.critters.update', { ...base, throws: [{ id: 't1', keeper: 'Bo', platform: 'tiktok', jar: 'jar', ok: false, wobbles: 1, fled: false }] });
-  await expect(page.locator('.cc-banner')).toContainText('Broke free!', { timeout: 8_000 });
+  await expect(page.locator('#cc-field')).toHaveAttribute('data-banner', 'missed', { timeout: 10_000 });
   await page.waitForTimeout(800);
   // The swirl's brightness(3) must not stay on the critter after it pops back out.
   await expect.poll(async () => await page.locator('#cc-art').evaluate((element) => getComputedStyle(element).filter)).toBe('none');
+});
+
+test('Critter Catch lets a catch finish before a critter sent meanwhile walks in, and "Broke free!" shows as the Basket breaks', async ({ page }) => {
+  await installAddOnOverlayTransport(page);
+  const hostHtml = await readFile('overlays/browser/addon-host.html', 'utf8');
+  await page.route('**/overlay/addons/thsv.critter-catch', async (route) => await route.fulfill({ contentType: 'text/html', body: hostHtml }));
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto('/overlay/addons/thsv.critter-catch');
+  const base = {
+    moduleId: 'thsv.critter-catch', cardKind: 'critter-catch', visible: true, spawnId: 'visit-3', position: 'bottom-right', size: 'medium', showKeepers: true, hint: 'Type !catch',
+    remainingMs: 90_000, durationMs: 90_000, status: 'wild', preview: true,
+    critter: { number: 2, name: 'Mushmop', rarity: 'common', rarityName: 'Common', type: 'Moss', art: 'mushmop', glimmer: false },
+    labels: { wild: 'A wild', glimmer: 'Glimmer', caught: 'Caught!', brokeFree: 'Broke free!', ranOff: 'It ran off!', jars: { jar: 'Jar', honey: 'Honey Jar', moon: 'Moon Jar' } },
+  };
+  await publishAddOnEvent(page, 'thsv.critter-catch', 'thsv.critter-catch.critters.update', { ...base, throws: [] });
+  await expect(page.locator('#cc-field')).toHaveAttribute('data-film', '3d');
+  await publishAddOnEvent(page, 'thsv.critter-catch', 'thsv.critter-catch.critters.update', { ...base, throws: [{ id: 't1', keeper: 'Bo', jar: 'jar', ok: false, wobbles: 1, fled: false }] });
+  await page.waitForTimeout(1_500);
+  // A moderator sends Pinecub while Bo's Jar is still in the air: Mushmop's catch plays on to its end first.
+  await publishAddOnEvent(page, 'thsv.critter-catch', 'thsv.critter-catch.critters.update', { ...base, spawnId: 'visit-4', preview: false, critter: { number: 106, name: 'Pinecub', rarity: 'common', rarityName: 'Common', type: 'Moss', art: 'pinecub', glimmer: false }, throws: [] });
+  await expect(page.locator('#cc-name')).toContainText('Mushmop');
+  // The banner comes as the Basket bursts (struggle ends about 5.9 s after the throw), not a second after it.
+  const shownAt = Date.now();
+  await expect(page.locator('#cc-field')).toHaveAttribute('data-banner', 'missed', { timeout: 15_000 });
+  await expect(page.locator('#cc-name')).toContainText('Mushmop');
+  await expect(page.locator('#cc-field')).toHaveAttribute('data-banner', '', { timeout: 5_000 });
+  expect(Date.now() - shownAt).toBeGreaterThan(1_500);
+  await expect(page.locator('#cc-name')).toContainText('Pinecub', { timeout: 6_000 });
 });
 
 test('A dress rehearsal test gets an answer from the page, and Critter Catch reports its colours after breaking free', async ({ page }) => {
@@ -2697,7 +2733,27 @@ test('A dress rehearsal test gets an answer from the page, and Critter Catch rep
   await expect.poll(async () => (await reports()).filter((report) => report['phase'] === 'shown').length).toBe(1);
   expect((await reports())[0]).toMatchObject({ moduleId: 'thsv.critter-catch', rehearsalId: 'rehearsal-1-critters', host: 'browser', visible: true });
   await publishAddOnEvent(page, 'thsv.critter-catch', 'thsv.critter-catch.critters.update', { ...base, throws: [{ id: 'miss', keeper: 'Dress Rehearsal', jar: 'honey', ok: false, wobbles: 1 }] });
-  await expect.poll(async () => (await reports()).find((report) => report['phase'] === 'check'), { timeout: 10_000 }).toMatchObject({ check: 'critter-colours', ok: true });
+  // The walk-in (2.4 s), the Basket's fall, beam and rocks (5 s) and the break-free (2.9 s) play in full first.
+  await expect.poll(async () => (await reports()).find((report) => report['phase'] === 'check'), { timeout: 20_000 }).toMatchObject({ check: 'critter-colours', ok: true });
+});
+
+test('Critter Catch falls back to the drawn critter where the 3D films can\'t play', async ({ page }) => {
+  await installAddOnOverlayTransport(page);
+  const hostHtml = await readFile('overlays/browser/addon-host.html', 'utf8');
+  await page.route('**/overlay/addons/thsv.critter-catch', async (route) => await route.fulfill({ contentType: 'text/html', body: hostHtml }));
+  await page.route('**/overlay/addons/critter-stage/*.webm', async (route) => await route.abort());
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.goto('/overlay/addons/thsv.critter-catch');
+  await publishAddOnEvent(page, 'thsv.critter-catch', 'thsv.critter-catch.critters.update', {
+    moduleId: 'thsv.critter-catch', cardKind: 'critter-catch', visible: true, spawnId: 'visit-drawn', position: 'bottom-right', size: 'medium', showKeepers: true, hint: 'Type !catch',
+    remainingMs: 90_000, durationMs: 90_000, status: 'wild', throws: [],
+    critter: { number: 1, name: 'Pinecub', rarity: 'common', rarityName: 'Common', type: 'Forest', art: 'pinecub', glimmer: false },
+    labels: { wild: 'A wild', glimmer: 'Glimmer', caught: 'Caught!', brokeFree: 'Broke free!', ranOff: 'It ran off!', jars: { jar: 'Jar', honey: 'Honey Jar', moon: 'Moon Jar' } },
+  });
+  await expect(page.locator('#cc-art svg')).toHaveCount(1);
+  expect(await page.locator('#cc-art svg *').count()).toBeGreaterThan(10);
+  await expect(page.locator('#cc-art .prop')).toHaveCount(0);
+  await expect.poll(async () => await page.locator('#cc-art').evaluate((element) => getComputedStyle(element).visibility), { timeout: 5_000 }).toBe('visible');
 });
 
 test('A vertical Punishment Countdown page sized to its window shows the whole compact card', async ({ page }) => {
