@@ -2275,7 +2275,7 @@
     LOOK_AROUND_S: 0.9, SCURRY_S: 0.9, STRIDE_S: 0.5,
     FALL_S: 0.8, BEAM_S: 0.22, PULL_S: 0.65, BEAM_OFF_S: 0.32, DROP_S: 0.3, SQUASH_S: 0.24, ROCK_WAIT_S: 0.32, ROCK_S: 0.52, ROCKS: 3,
     CAUGHT_WAIT_S: 0.25, SETTLE_S: 0.55, SIT_S: 2.8, FADE_S: 0.5, GROW_S: 0.65,
-    STRUGGLE_WAIT_S: 0.2, STRUGGLE_S: 0.6, BREAK_S: 0.9, OUT_GAP_S: 0.15, OUT_HOLD_S: 0.35,
+    STRUGGLE_WAIT_S: 0.2, STRUGGLE_S: 0.6, BREAK_S: 1.15, OUT_GAP_S: 0.15, OUT_HOLD_S: 0.35,
     UNIT: 110 * 0.0112,
   });
   const CC_PRE_S = CC.FALL_S + CC.BEAM_S + CC.PULL_S + CC.BEAM_OFF_S + CC.DROP_S + CC.SQUASH_S + CC.ROCKS * (CC.ROCK_WAIT_S + CC.ROCK_S);
@@ -2365,7 +2365,7 @@
     const beyond = (known.size[0] - known.foot[0]) * scale + 4 * A / 300;
     const clampSpot = Math.max(A / 2, Math.min(A * 0.8, beyond));
     const cx = center ? artLeft + A / 2 : left ? artLeft + clampSpot : artLeft + A - clampSpot;
-    const ground = artBottom - A * 0.07;
+    const ground = artBottom - A * 0.09; // where feet and Baskets stand (big paws reach a little below it)
     const basketW = A * 0.66; const basketH = basketW * 62 / 66;
     const top = ground - known.tall * scale;
     return { A, fw, fh, M: A / 170, dir: left ? -1 : 1, cx, ground, top, scale, basketW, basketH, basketUnit: basketW / 2.12 / 84, hover: Math.max(4 * A / 300, top - basketH - A * 0.05) + basketH, half: known.half ?? 70 };
@@ -2475,9 +2475,9 @@
     if (t < CC.STRUGGLE_S) { basket(g.ground, 'struggle', ccFilmAt(t, CC.STRUGGLE_S, 0, 13)); return pose; }
     t -= CC.STRUGGLE_S;
     if (t < CC.BREAK_S) {
-      const k = t / CC.BREAK_S; const fade = Math.min(1, (1 - k) / 0.3); pose.shadow = 1 - Math.min(1, k / 0.4);
+      const k = t / CC.BREAK_S; const fade = Math.min(1, (1 - k) / 0.26); // its pieces fly up, land, lie there a moment and fade pose.shadow = 1 - Math.min(1, k / 0.4);
       if (flung) { const [dx, dy, size] = ccKeys([[0, [0, 0, 1]], [0.35, [-60 * g.M * g.dir, -120 * g.M, 1]], [1, [g.dir > 0 ? -(g.cx + 200 * g.M) : g.fw - g.cx + 200 * g.M, -40 * g.M, 0.7]]], k, 'fling'); basket(g.ground + dy, 'tumble', Math.floor(t * 26) % 16, fade, size, dx); }
-      else { basket(g.ground, 'burst', ccFilmAt(t, CC.BREAK_S * 0.85, 0, 21), fade); pose.dust = t < 0.5 ? ccThump(g, t, g.basketW * 0.42) : []; }
+      else { basket(g.ground, 'burst', ccFilmAt(t, CC.BREAK_S * 0.75, 0, 25), fade); pose.dust = t < 0.5 ? ccThump(g, t, g.basketW * 0.42) : []; }
       // "Broke free!" shows as the Basket breaks and stays to the end of the move.
       if (result !== 'fled') pose.banner = ['missed', name, '#ffd2c8', t, CC_OUT_S - CC.STRUGGLE_WAIT_S - CC.STRUGGLE_S];
       pose.keeper = k <= 0.5; return pose;
