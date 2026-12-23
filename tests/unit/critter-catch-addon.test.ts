@@ -164,6 +164,20 @@ describe('Critter Catch extension', () => {
     expect(administerReward).toHaveBeenLastCalledWith({ platform: 'twitch', operation: 'disable', rewardId });
   });
 
+  it('hides the Jar rewards when switched off while a critter is out, and brings them back if it is still visiting', async () => {
+    const rewardId = '3f6c1a2e-9b7d-4c21-8e55-0a1b2c3d4e5f';
+    const test = runtime({ platforms: ['twitch'], commandPlatforms: [], rewardThrows: [`${rewardId} | honey`] });
+    const administerReward = vi.fn(async () => undefined);
+    Object.assign(test.context, { streamerbot: { administerReward } });
+    await critters.start(test.context);
+    await critters.controlPanel({ operation: 'action', action: 'spawn-named', values: { critter: 'Pinecub' } }, test.context);
+    expect(administerReward).toHaveBeenLastCalledWith({ platform: 'twitch', operation: 'enable', rewardId });
+    await critters.stop(test.context);
+    expect(administerReward).toHaveBeenLastCalledWith({ platform: 'twitch', operation: 'disable', rewardId });
+    await critters.start(test.context);
+    expect(administerReward).toHaveBeenLastCalledWith({ platform: 'twitch', operation: 'enable', rewardId });
+  });
+
   it('lets only the first catch count when the creator picks that, then the critter leaves', async () => {
     const test = runtime({ catchMode: 'first' });
     await sendPinecub(test);
@@ -224,6 +238,9 @@ describe('Critter Catch extension', () => {
       await leave?.task();
       expect(test.state().wild?.status).toBe('left');
       expect(messages(test).at(-1)).toBe('Pinecub wandered off. Watch for the next visitor!');
+      // A !catch just after it left may have been typed in time: it hears it was too late.
+      await critters.onEvent(command('twitch', 'Late'), test.context);
+      expect(messages(test).at(-1)).toBe('Late, too late: Pinecub already wandered off, so no Jar was thrown. Watch for the next visitor!');
       const visit = test.tasks.at(-1);
       expect(visit?.delay).toBeGreaterThanOrEqual(6 * 60_000);
       expect(visit?.delay).toBeLessThanOrEqual(12 * 60_000);

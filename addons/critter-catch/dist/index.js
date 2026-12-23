@@ -658,6 +658,8 @@ function critterFromWild(settings, wild) {
 // How long the overlay plays one Jar (fall, rocks, then caught or broke free), and the reply to a throw made meanwhile.
 const CATCH_PLAYS_MS = 11_000;
 const BUSY_MESSAGE = '{name}, {critter} is inside a Jar right now. Watch what happens!';
+const TOO_LATE_MS = 10_000;
+const TOO_LATE_MESSAGE = '{name}, too late: {critter} already wandered off, so no Jar was thrown. Watch for the next visitor!';
 
 /** One throw: pays for the jar (unless a reward or gift paid already), rolls it fairly and records the result. */
 export async function throwJar(context, settings, state, event, jar, { paid = true, pick = randomInt } = {}) {
@@ -671,6 +673,11 @@ export async function throwJar(context, settings, state, event, jar, { paid = tr
     if (wild && Date.now() - lastAt < CATCH_PLAYS_MS) {
       await explain(context, platform, `${platform}:${name}`, 'busy', fill(BUSY_MESSAGE, { name, critter: wild.name }));
       return { result: 'busy' };
+    }
+    // It wandered off by itself only moments ago: the !catch may have been typed in time, so say it was too late.
+    if (wild && wild.status === 'left' && Date.now() - (wild.endedAt || wild.endsAt) < TOO_LATE_MS) {
+      await explain(context, platform, `${platform}:${name}`, 'late', fill(TOO_LATE_MESSAGE, { name, critter: wild.name }));
+      return { result: 'none' };
     }
     await explain(context, platform, `${platform}:${name}`, 'none', fill(settings.noCritterMessage, { name, command: settings.command }));
     return { result: 'none' };
@@ -921,9 +928,13 @@ export default {
     await save(context, state);
     await publish(context, settings, state);
     plan(context, settings, state);
-    if (state.wild?.status !== 'wild') await setRewards(context, settings, false);
+    await setRewards(context, settings, state.wild?.status === 'wild');
   },
-  async stop(context) { stopped = true; cancelTasks(context); await operation.catch(() => undefined); },
+  async stop(context) {
+    stopped = true; cancelTasks(context); await operation.catch(() => undefined);
+    // Switched off (or taken away) while a critter is out: its Jar rewards hide too, and come back if it is still visiting on start.
+    try { const settings = settingsFor(context); if ((await load(context, settings)).wild?.status === 'wild') await setRewards(context, settings, false); } catch { /* best effort */ }
+  },
   async onEvent(event, context) { if (!stopped) await serialize(() => process(event, context)); },
   async controlPanel(request, context) { return serialize(() => critterPanel(request, context)); },
 };
