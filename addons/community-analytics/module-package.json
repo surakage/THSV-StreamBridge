@@ -3,7 +3,7 @@
   "packageKind": "executable",
   "author": "THSV StreamBridge",
   "description": "Maintains private local cross-platform attendance, message, command, and optional participation-score counters using Viewer Foundation identities.",
-  "changelog": "4.1.179: aligned with THSV StreamBridge 4.1.179, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 2.4.2: private session/counter foundation, authenticated privacy administration, permission-gated projections, and local size-bounded session JSON plus pseudonymous viewer CSV reports.",
+  "changelog": "4.1.180: aligned with THSV StreamBridge 4.1.180, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 2.4.2: private session/counter foundation, authenticated privacy administration, permission-gated projections, and local size-bounded session JSON plus pseudonymous viewer CSV reports.",
   "permissions": [
     "events.subscribe",
     "state.private",
@@ -22,11 +22,11 @@
     "contractVersion": "2.0.0-preview.1",
     "moduleId": "thsv.community-analytics",
     "name": "Community Analytics",
-    "version": "4.1.179",
+    "version": "4.1.180",
     "minimumCoreVersion": "2.0.0-preview.1",
     "maximumTestedCoreVersion": "2.0.0-preview.1",
-    "minimumBridgeVersion": "4.1.179",
-    "maximumTestedBridgeVersion": "4.1.179",
+    "minimumBridgeVersion": "4.1.180",
+    "maximumTestedBridgeVersion": "4.1.180",
     "dependencies": [
       "thsv.viewer-foundation"
     ],
@@ -78,7 +78,7 @@
     {
       "path": "dist/index.js",
       "size": 25346,
-      "sha256": "04b1e5bd30cf89cbff6efa6ec6f3e167c5f85a79f708e7ac639e1e4ce07d04f2"
+      "sha256": "1fb00530ac43b946a779ff716118a099cdb020a1238385028e6f5ac8cf8318e7"
     },
     {
       "path": "schemas/config.json",
