@@ -3,7 +3,7 @@
   "packageKind": "executable",
   "author": "THSV StreamBridge",
   "description": "Point it at a folder of sounds on this PC. Each command, reward or Control Panel press plays one at random.",
-  "changelog": "4.1.179: aligned with THSV StreamBridge 4.1.179, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. Initial release.",
+  "changelog": "4.1.180: aligned with THSV StreamBridge 4.1.180, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. Initial release.",
   "permissions": [
     "events.subscribe",
     "chat.send",
@@ -21,11 +21,11 @@
     "contractVersion": "2.0.0-preview.1",
     "moduleId": "thsv.random-sound",
     "name": "Random Sound",
-    "version": "4.1.179",
+    "version": "4.1.180",
     "minimumCoreVersion": "2.0.0-preview.1",
     "maximumTestedCoreVersion": "2.0.0-preview.1",
-    "minimumBridgeVersion": "4.1.179",
-    "maximumTestedBridgeVersion": "4.1.179",
+    "minimumBridgeVersion": "4.1.180",
+    "maximumTestedBridgeVersion": "4.1.180",
     "dependencies": [],
     "requiredCapabilities": [],
     "configurationSchema": "schemas/config.json",
@@ -63,7 +63,7 @@
     {
       "path": "dist/index.js",
       "size": 14390,
-      "sha256": "ad95b550535233d4595908d328eb7bee9c2c54964f461ffedc1b0025736721b8"
+      "sha256": "c0c31100da46d54421213c2a084f07e21912fb2bfcc1649af31d4cadf9383c00"
     },
     {
       "path": "schemas/config.json",

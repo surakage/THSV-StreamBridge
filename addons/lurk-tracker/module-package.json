@@ -3,7 +3,7 @@
   "packageKind": "executable",
   "author": "THSV StreamBridge",
   "description": "Tracks explicit lurks, automatic returns, and monthly participation recaps across five platforms.",
-  "changelog": "4.1.179: aligned with THSV StreamBridge 4.1.179, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 4.0.12: initial Lurk Tracker.",
+  "changelog": "4.1.180: aligned with THSV StreamBridge 4.1.180, guided wizard UI, verified update metadata, and regenerated Streamer.bot imports. 4.0.12: initial Lurk Tracker.",
   "permissions": [
     "events.subscribe",
     "state.private",
@@ -22,11 +22,11 @@
     "contractVersion": "2.0.0-preview.1",
     "moduleId": "thsv.lurk-tracker",
     "name": "Lurk Tracker",
-    "version": "4.1.179",
+    "version": "4.1.180",
     "minimumCoreVersion": "2.0.0-preview.1",
     "maximumTestedCoreVersion": "2.0.0-preview.1",
-    "minimumBridgeVersion": "4.1.179",
-    "maximumTestedBridgeVersion": "4.1.179",
+    "minimumBridgeVersion": "4.1.180",
+    "maximumTestedBridgeVersion": "4.1.180",
     "dependencies": [
       "thsv.viewer-foundation"
     ],
@@ -67,7 +67,7 @@
     {
       "path": "dist/index.js",
       "size": 12009,
-      "sha256": "154bc1ed337dc184272ac63ca7c43d6d96cad478a0ac98b98d04f1d3de24f5c8"
+      "sha256": "b0c57d49efdfd8762160070a8de943f6a714010c890245887f96ee0b074022ae"
     },
     {
       "path": "schemas/config.json",
