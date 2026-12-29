@@ -848,9 +848,9 @@ const STREAMING_EFFECT_GUIDES = Object.freeze({
     filter: 'Add any filter to the source, name it exactly like the Filter box, and turn it off. StreamBridge turns it on for the effect seconds.',
   },
   sprigcast: {
-    blackout: 'Add the Hide it plugin in SprigCast under Tools › Plugin store. Type the source (or sprig) name in the Source box and leave Filter empty: SprigCast blacks it out by itself.',
-    pixelate: 'Add the Hide it plugin in SprigCast under Tools › Plugin store. Type the source (or sprig) name in the Source box and leave Filter empty.',
-    'barrel-roll': 'Add the Barrel Roll plugin in SprigCast under Tools › Plugin store. Type the source (or sprig) name in the Source box and leave Filter empty.',
+    blackout: 'SprigCast\'s built-in Curtain filter does this. Type the source (or sprig) name in the Source box and leave Filter empty: SprigCast blacks it out by itself.',
+    pixelate: 'SprigCast\'s built-in Mosaic filter does this. Type the source (or sprig) name in the Source box and leave Filter empty.',
+    'barrel-roll': 'SprigCast\'s built-in Spin filter does this. Type the source (or sprig) name in the Source box and leave Filter empty.',
     filter: 'Add the filter to the source in SprigCast, name it exactly like the Filter box, and turn it off.',
   },
   meld: {
@@ -1874,7 +1874,7 @@ function renderFeatureDetails(feature, result, runtimeFeature) {
 
 const STREAMING_APPS = Object.freeze([
   { id: 'obs', name: 'OBS Studio', detail: 'Sources, scenes and filters. Aitum helpers are OBS only.' },
-  { id: 'sprigcast', name: 'SprigCast', detail: 'Driven through its own API: blooms, filters, Hide it and Barrel Roll effects.' },
+  { id: 'sprigcast', name: 'SprigCast', detail: 'Driven through its own API: blooms, filters, and its Curtain, Mosaic and Spin effects.' },
   { id: 'meld', name: 'Meld Studio', detail: 'Browser layers, scenes, and effects on layers. Cannot rotate a layer.' },
   { id: 'streamlabs', name: 'Streamlabs Desktop', detail: 'Browser sources, scenes and filters. No screenshots.' },
 ]);

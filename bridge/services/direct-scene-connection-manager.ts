@@ -56,7 +56,7 @@ export interface DirectSceneConnectionClient {
   ensureVirtualCamera?(): Promise<boolean>;
   /** OBS and SprigCast: every browser (Web page) source and its URL. */
   browserSources?(): Promise<readonly { readonly name: string; readonly url: string }[]>;
-  /** SprigCast only: its own Hide it and Barrel Roll plugin effects. */
+  /** SprigCast only: its built-in Curtain, Mosaic and Spin filter effects. */
   runEffect?(effect: SprigCastEffect, target: string, seconds: number): Promise<void>;
   /** Streamlabs: a barrel roll by turning the source one full circle. */
   spinSource?(sourceName: string, seconds: number): Promise<void>;

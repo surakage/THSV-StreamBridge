@@ -221,8 +221,8 @@ describe('SprigCast direct scene client (its own API, never the OBS door)', () =
     });
     const client = new SprigCastDirectSceneClient(fake.url, '', 2_000);
     expect(await client.isBusy()).toBe(true);
-    await expect(client.runEffect('pixelate', 'Facecam', 5)).rejects.toThrow('SprigCast needs the Hide it plugin for this. Add it in SprigCast under Tools › Plugin store.');
-    await expect(client.runEffect('barrel-roll', 'Facecam', 5)).rejects.toThrow(/Barrel Roll plugin/u);
+    await expect(client.runEffect('pixelate', 'Facecam', 5)).rejects.toThrow('This SprigCast can\'t do Mosaic yet. Update SprigCast to the newest version, which has the Mosaic filter built in.');
+    await expect(client.runEffect('barrel-roll', 'Facecam', 5)).rejects.toThrow(/Spin filter built in/u);
   });
 
   it('reads YouTube viewers from youtube.viewers, and asks nothing of a SprigCast without the feature', async () => {
@@ -445,10 +445,12 @@ describe('SprigCast direct scene client (its own API, never the OBS door)', () =
     ]);
     expect(effects[0]).not.toHaveProperty('in');
     expect(fake.asked.some((entry) => entry['do'] === 'filter.set' || entry['do'] === 'filter.add')).toBe(false);
-    // Without Hide it there is no filter fallback: the creator is asked to add the plugin.
-    expect(await client.checkEffect('blackout', 'Facecam', '')).toMatchObject({ status: 'needs-setup', canCreate: false, detail: 'Add the Hide it plugin in SprigCast under Tools › Plugin store.' });
+    // An older SprigCast whose Hide it plugin isn't added: no filter fallback, the creator is asked to update SprigCast.
+    expect(await client.checkEffect('blackout', 'Facecam', '')).toMatchObject({ status: 'needs-setup', canCreate: false, detail: 'Update SprigCast to the newest version, which has the Curtain filter built in.' });
     expect(await client.checkEffect('pixelate', 'Elgato', '')).toMatchObject({ status: 'needs-setup' });
-    await expect(client.createEffect('blackout')).rejects.toThrow(/Hide it plugin/u);
+    // A newer SprigCast has no such plugin: Curtain, Mosaic and Spin are built in.
+    expect(await client.checkEffect('barrel-roll', 'Facecam', '')).toMatchObject({ status: 'ready', detail: '"Facecam" is there, and SprigCast\'s Spin filter does this effect.' });
+    await expect(client.createEffect('blackout')).rejects.toThrow(/built-in Curtain filter/u);
   });
 
   it('Save power turns keep_running off only on StreamBridge overlays that are safe to pause', async () => {
