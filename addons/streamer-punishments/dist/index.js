@@ -64,7 +64,7 @@ const manifest = {
     'Pick your streaming app at the top of Extensions. This page then shows the boxes, checks and how-tos for that app.',
     'OBS only: Add one filter per effect to its source and turn it off, for example a Color Correction filter named "THSV Blackout" (Set it up for me can add it). Pixelate and Barrel Roll need the free Composite Blur and Move plugins; keep each Move duration a few seconds under the effect.',
     'OBS only: Import the Streamer Punishments Streamer.bot package, approve Set Filter and Switch Scene in the wizard, and leave both triggerless.',
-    'SprigCast only: Effects named Blackout, Pixelate or Barrel roll use SprigCast\'s own Hide it and Barrel Roll plugins on the source or sprig you name, so add those plugins and leave the Filter box empty. Any other effect turns on a SprigCast filter.',
+    'SprigCast only: Effects named Blackout, Pixelate or Barrel roll use SprigCast\'s built-in Curtain, Mosaic and Spin filters on the source or sprig you name, so leave the Filter box empty. Any other effect turns on a SprigCast filter.',
     'Meld only: On each layer, add one Meld effect per screen effect, name it like the Effect box, and switch it off. Meld cannot turn a layer, so Barrel roll is not available there.',
     'Streamlabs only: Add one filter per screen effect to the source and switch it off (Set it up for me can add the Blackout filter). Barrel roll needs no filter: StreamBridge turns the source one full circle.',
     'Fill in each effect\'s source and filter, press Check, then check the exercises, prices and safe scene.',

@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Changed: With SprigCast, Streamer Punishments' Blackout, Pixelate and Barrel roll now name SprigCast's built-in Curtain, Mosaic and Spin filters instead of the old Hide it and Barrel Roll plugins. The check says Ready when the source is there, and an older SprigCast that still needs the plugin is asked to update.
+
 ## [4.1.180] - 2026-12-27
 
 - Changed: Critter Catch now uses the same moving 3D critters and 3D Woven Baskets as SprigCast. Each of the 151 critters breathes, blinks, looks about and calls out while it waits, and walks in to its spot. A throw drops the Basket from the sky, a beam pulls the critter up inside, and the Basket lands and rocks three times. Caught: its flower opens with stars and it floats off to the Keeper. Broke free: the Basket bursts or is flung aside and the critter springs back out, and a critter that runs off bolts. Honey and Moon Baskets have their own look, and Glimmers get their Glimmer colours. Browsers that can't play the 3D films show the drawn critters as before.

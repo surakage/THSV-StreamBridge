@@ -21,7 +21,6 @@ export const SPRIGCAST_DEFAULT_URL = 'ws://127.0.0.1:4455/sprigcast';
 /** SprigCast uses its saved port (4455), or the next free one from 4456 to 4460 when OBS already holds 4455. */
 export const SPRIGCAST_PORTS: readonly number[] = [4455, 4456, 4457, 4458, 4459, 4460];
 /** Store plugins SprigCast's own effects need, as SprigCast names them. */
-const SPRIGCAST_PLUGIN_HELP = 'Add it in SprigCast under Tools › Plugin store.';
 const BLOOM_EVENTS = new Set(['bloom.shown', 'blooms.changed', 'garden.changed']);
 const OUTPUT_EVENTS = new Set(['stream.changed', 'record.changed']);
 const MAXIMUM_SOURCES = 300;
@@ -178,17 +177,18 @@ export class SprigCastDirectSceneClient {
   public async stopStreaming(): Promise<void> { if (await this.isStreaming()) await this.request('stream.stop'); }
 
   /**
-   * SprigCast's own screen effects, from its store plugins: Hide it (blackout, pixelate) and Barrel Roll.
+   * SprigCast's own screen effects, its built-in filters Curtain (blackout), Mosaic (pixelate) and Spin (barrel roll).
+   * (An older SprigCast had them as the store plugins Hide it and Barrel Roll; the actions are the same.)
    * They always go through the effect requests, which change the target on the horizontal AND the vertical canvas.
    * (filter.set only changes one canvas's placement, so it is never used for these.) A source is changed everywhere
-   * it shows; a sprig is changed in the bloom on air (Hide it needs a bloom for sprigs; Barrel Roll spins it everywhere).
+   * it shows; a sprig is changed in the bloom on air (Curtain and Mosaic need a bloom for sprigs; Spin spins it everywhere).
    */
   public async runEffect(effect: SprigCastEffect, target: string, seconds: number): Promise<void> {
     const wait = Math.max(1, Math.min(600, Math.round(seconds)));
     const name = target.trim();
     const sources = await this.listSources();
     const sprig = await this.isSprig(name) && !sources.includes(name);
-    if (effect === 'barrel-roll') await pluginNeeded(this.request('roll.spin', { ...(sprig ? { sprig: name } : { source: name }), seconds: wait }), 'Barrel Roll');
+    if (effect === 'barrel-roll') await effectNeeded(this.request('roll.spin', { ...(sprig ? { sprig: name } : { source: name }), seconds: wait }), 'barrel-roll');
     else {
       let where: Record<string, unknown> = { source: name };
       if (sprig) {
@@ -196,7 +196,7 @@ export class SprigCastDirectSceneClient {
         if (bloom === undefined) throw new Error(`SprigCast has no bloom on air, so it can't find the sprig "${name}".`);
         where = { sprig: name, in: bloom };
       }
-      await pluginNeeded(this.request(effect === 'blackout' ? 'hide.blackout' : 'hide.pixelate', { ...where, seconds: wait }), 'Hide it');
+      await effectNeeded(this.request(effect === 'blackout' ? 'hide.blackout' : 'hide.pixelate', { ...where, seconds: wait }), effect);
     }
     // A setup imported from OBS often has a separate copy for the vertical canvas, named "<name> (Vertical)". The viewer
     // paid for the effect on both streams, so its vertical twin gets it too (best effort: the main one already ran).
@@ -220,24 +220,24 @@ export class SprigCastDirectSceneClient {
   }
 
   /**
-   * Is the source (or sprig) there, and the plugin a built-in effect needs? Older SprigCast without plugins.list
-   * answers "unchecked": SprigCast itself says which plugin is missing when the effect runs.
+   * Is the source (or sprig) there, and can this SprigCast do the effect? Newer SprigCast has Curtain, Mosaic and Spin
+   * built in; an older one lists the Hide it or Barrel Roll store plugin instead, and needs updating if it isn't added.
    */
   public async checkEffect(kind: StreamingEffectKind, target: string, filterName: string): Promise<StreamingEffectCheck> {
     const sources = await this.listSources();
     const isSource = sources.includes(target.trim());
     if (!isSource && !(kind !== 'filter' && await this.isSprig(target))) return { status: 'needs-setup', detail: `SprigCast has no ${kind === 'filter' ? 'source' : 'source or sprig'} called "${target}".`, canCreate: false };
     if (kind === 'filter') return { status: 'unchecked', detail: `"${target}" is there. Check that it has a filter called "${filterName}".`, canCreate: false };
-    const plugin = kind === 'barrel-roll' ? 'Barrel Roll' : 'Hide it';
+    const filter = SPRIGCAST_EFFECT_FILTERS[kind];
     let plugins: unknown;
     try { plugins = record(await this.request('plugins.list'))['plugins']; }
-    catch { return { status: 'unchecked', detail: `"${target}" is there. This SprigCast can't list its plugins, so make sure ${plugin} is added.`, canCreate: false }; }
+    catch { return { status: 'unchecked', detail: `"${target}" is there. SprigCast's ${filter} filter does this effect.`, canCreate: false }; }
     const wanted = kind === 'barrel-roll' ? /roll/iu : /hide/iu;
     const found = (Array.isArray(plugins) ? plugins : []).map(record).find((entry) => wanted.test(`${string(entry['id'])} ${string(entry['name'])}`));
-    // plugins.list also names the store's plugins that are not added (enabled false).
+    // An older SprigCast lists its store plugin for this (enabled false while not added). A newer one has none: it's built in.
     // No filter fallback: a filter only changes one canvas, and the effect must show on both.
-    if (found === undefined || found['enabled'] === false) return { status: 'needs-setup', detail: `Add the ${plugin} plugin in SprigCast under Tools › Plugin store.`, canCreate: false };
-    return { status: 'ready', detail: `${plugin} is added and "${target}" is there.`, canCreate: false };
+    if (found !== undefined && found['enabled'] === false) return { status: 'needs-setup', detail: `Update SprigCast to the newest version, which has the ${filter} filter built in.`, canCreate: false };
+    return { status: 'ready', detail: `"${target}" is there, and SprigCast's ${filter} filter does this effect.`, canCreate: false };
   }
 
   /** app.info, read once per client: features and canvas sizes (empty for a SprigCast from before 0.2.0). */
@@ -254,9 +254,9 @@ export class SprigCastDirectSceneClient {
     return await this.infoCache;
   }
 
-  /** Nothing to set up by hand in SprigCast: its effects come from the Hide it and Barrel Roll plugins and cover both canvases. */
+  /** Nothing to set up by hand in SprigCast: its built-in Curtain, Mosaic and Spin filters do the effects on both canvases. */
   public async createEffect(kind: StreamingEffectKind): Promise<void> {
-    throw new Error(kind === 'barrel-roll' ? 'Add the Barrel Roll plugin in SprigCast under Tools › Plugin store.' : kind === 'filter' ? 'Add the filter to the source in SprigCast, name it exactly like the Filter box, and turn it off.' : 'Add the Hide it plugin in SprigCast under Tools › Plugin store. It covers the horizontal and the vertical canvas.');
+    throw new Error(kind === 'filter' ? 'Add the filter to the source in SprigCast, name it exactly like the Filter box, and turn it off.' : `Nothing to add: SprigCast's built-in ${SPRIGCAST_EFFECT_FILTERS[kind]} filter does this on the horizontal and vertical canvas. If this SprigCast is older, update it to the newest version.`);
   }
 
   private async isSprig(name: string): Promise<boolean> {
@@ -873,10 +873,14 @@ function record(value: unknown): Record<string, unknown> { return isRecord(value
 function string(value: unknown): string { return typeof value === 'string' ? value : ''; }
 
 /** A SprigCast effect that needs a store plugin: say which one and where to add it, instead of a bare plugin_missing. */
-function pluginError(error: unknown, plugin: string): unknown {
-  if (!(error instanceof SprigCastApiError) || (error.code !== 'plugin_missing' && error.code !== 'unknown_action')) return error;
-  return new SprigCastApiError(error.code, `SprigCast needs the ${plugin} plugin for this. ${SPRIGCAST_PLUGIN_HELP}`, error.what, error.missingName);
+/** The SprigCast filter that does each built-in screen effect. */
+const SPRIGCAST_EFFECT_FILTERS: Readonly<Record<'blackout' | 'pixelate' | 'barrel-roll', string>> = { blackout: 'Curtain', pixelate: 'Mosaic', 'barrel-roll': 'Spin' };
+
+/** An older SprigCast without the built-in filter (and without the old plugin that did it) is asked to update. */
+async function effectNeeded(work: Promise<unknown>, effect: 'blackout' | 'pixelate' | 'barrel-roll'): Promise<void> {
+  try { await work; } catch (error) {
+    if (!(error instanceof SprigCastApiError) || (error.code !== 'plugin_missing' && error.code !== 'unknown_action')) throw error;
+    throw new SprigCastApiError(error.code, `This SprigCast can't do ${SPRIGCAST_EFFECT_FILTERS[effect]} yet. Update SprigCast to the newest version, which has the ${SPRIGCAST_EFFECT_FILTERS[effect]} filter built in.`, error.what, error.missingName);
+  }
 }
-async function pluginNeeded(work: Promise<unknown>, plugin: string): Promise<void> {
-  try { await work; } catch (error) { throw pluginError(error, plugin); }
-}
+
