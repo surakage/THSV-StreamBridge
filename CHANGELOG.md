@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Changed: The build and release workflows use the newest GitHub Actions (checkout 7.0.1, setup-node 7.2.0, cache 6.1.0, upload-artifact 7.0.2, download-artifact 8.0.2, attest-build-provenance 4.2.2), each pinned to its exact commit. Nothing changes in the app.
+
 - Changed: With SprigCast, Streamer Punishments' Blackout, Pixelate and Barrel roll now name SprigCast's built-in Curtain, Mosaic and Spin filters instead of the old Hide it and Barrel Roll plugins. The check says Ready when the source is there, and an older SprigCast that still needs the plugin is asked to update.
 
 ## [4.1.180] - 2026-12-27
