@@ -29,7 +29,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Check out protected main
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
           fetch-depth: 0
@@ -83,7 +83,7 @@ jobs:
           $validation | Add-Member -NotePropertyName artifacts -NotePropertyValue $artifactEvidence
           [System.IO.File]::WriteAllText('artifacts\toolchain-promotion\canary-evidence.json', ($validation | ConvertTo-Json -Depth 8), [System.Text.UTF8Encoding]::new($false))
       - name: Set up supported release runtime
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
           cache: npm
@@ -142,7 +142,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Protected CI failed for draft promotion PR $prUrl." }
       - name: Retain promotion eligibility evidence
         if: always()
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: toolchain-promotion-${{ github.run_id }}
           path: |
